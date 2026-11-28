@@ -1,0 +1,44 @@
+{
+  "name": "yt-animations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor de video vertical 9:16 con Remotion: siluetas vectoriales, subtítulos estilo Figma y metáforas visuales literales.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts RelationshipRulesVideo out/video.mp4",
+    "render:lowmem": "node scripts/render-lowmem.mjs RelationshipRulesVideo out/video.mp4",
+    "still": "remotion still src/index.ts RelationshipRulesVideo out/still.png",
+    "typecheck": "tsc --noEmit",
+    "sfx:catalog": "node scripts/build-sfx-catalog.mjs",
+    "narration": "node scripts/analyze-narration.mjs",
+    "master": "node scripts/master.mjs",
+    "qa": "node scripts/qa.mjs",
+    "render:draft": "remotion render src/index.ts RelationshipRulesVideo out/draft.mp4 --scale=0.5 --jpeg-quality=70",
+    "new-video": "node scripts/new-video.mjs",
+    "make": "node scripts/make.mjs",
+    "thumb": "node scripts/make.mjs --thumb-only",
+    "sfx:gen": "node scripts/gen-sfx.mjs",
+    "tighten": "node scripts/tighten-audio.mjs",
+    "check-script": "node scripts/check-script.mjs",
+    "music:gen": "node scripts/gen-music.mjs",
+    "pdf": "node scripts/build-pdf.mjs",
+    "stats": "node scripts/metrics.mjs",
+    "study": "node scripts/study.mjs",
+    "demand": "node scripts/demand.mjs",
+    "lambda:site": "remotion lambda sites create src/index.ts --site-name=lm-191102d0e1ca",
+    "lambda:render": "remotion lambda render lm-191102d0e1ca"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.544",
+    "@remotion/google-fonts": "^4.0.544",
+    "@remotion/lambda": "4.0.544",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.6.3"
+  }
+}

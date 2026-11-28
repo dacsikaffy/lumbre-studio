@@ -1,0 +1,4096 @@
+{
+  "generatedAt": "2026-11-24T01:47:59.977Z",
+  "targets": {
+    "impact": -16,
+    "thunder": -18,
+    "whoosh": -20,
+    "ui": -21,
+    "riser": -20,
+    "warm": -20,
+    "heartbeat": -20,
+    "sting": -18,
+    "foley": -22,
+    "ambience": -24,
+    "music": -18,
+    "misc": -20
+  },
+  "entries": [
+    {
+      "src": "audio/music/battle.wav",
+      "category": "music",
+      "tags": [
+        "battle",
+        "music",
+        "long"
+      ],
+      "durationSec": 80,
+      "lufs": -17.9,
+      "truePeak": -3.1,
+      "gainDb": -0.1
+    },
+    {
+      "src": "audio/music/drone-epico.mp3",
+      "category": "music",
+      "tags": [
+        "drone",
+        "epico",
+        "music",
+        "long"
+      ],
+      "durationSec": 136.046,
+      "lufs": -12.7,
+      "truePeak": 0,
+      "gainDb": -5.3
+    },
+    {
+      "src": "audio/music/el/culpa-1-peso.mp3",
+      "category": "music",
+      "tags": [
+        "culpa",
+        "peso",
+        "music",
+        "long"
+      ],
+      "durationSec": 35.056,
+      "lufs": -16.8,
+      "truePeak": -1.8,
+      "gainDb": -1.2
+    },
+    {
+      "src": "audio/music/el/culpa-2-acusador.mp3",
+      "category": "music",
+      "tags": [
+        "culpa",
+        "acusador",
+        "music",
+        "long"
+      ],
+      "durationSec": 49.998,
+      "lufs": -13.6,
+      "truePeak": -1,
+      "gainDb": -4.4
+    },
+    {
+      "src": "audio/music/el/culpa-3-lavado.mp3",
+      "category": "music",
+      "tags": [
+        "culpa",
+        "lavado",
+        "music",
+        "long"
+      ],
+      "durationSec": 50.051,
+      "lufs": -15.5,
+      "truePeak": -1.2,
+      "gainDb": -2.5
+    },
+    {
+      "src": "audio/music/el/culpa-4-libre.mp3",
+      "category": "music",
+      "tags": [
+        "culpa",
+        "libre",
+        "music",
+        "long"
+      ],
+      "durationSec": 40.072,
+      "lufs": -16.1,
+      "truePeak": -1.2,
+      "gainDb": -1.9
+    },
+    {
+      "src": "audio/music/el/soledad-1-rutina.mp3",
+      "category": "music",
+      "tags": [
+        "soledad",
+        "rutina",
+        "music",
+        "long"
+      ],
+      "durationSec": 40.072,
+      "lufs": -19.1,
+      "truePeak": -0.6,
+      "gainDb": -0.4
+    },
+    {
+      "src": "audio/music/el/soledad-2-voz.mp3",
+      "category": "music",
+      "tags": [
+        "soledad",
+        "voz",
+        "music",
+        "long"
+      ],
+      "durationSec": 50.051,
+      "lufs": -13.8,
+      "truePeak": -0.8,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/music/el/soledad-3-luz.mp3",
+      "category": "music",
+      "tags": [
+        "soledad",
+        "luz",
+        "music",
+        "long"
+      ],
+      "durationSec": 50.051,
+      "lufs": -13.3,
+      "truePeak": -0.7,
+      "gainDb": -4.7
+    },
+    {
+      "src": "audio/music/el/soledad-4-amanecer.mp3",
+      "category": "music",
+      "tags": [
+        "soledad",
+        "amanecer",
+        "music",
+        "long"
+      ],
+      "durationSec": 40.02,
+      "lufs": -14.4,
+      "truePeak": -1.3,
+      "gainDb": -3.6
+    },
+    {
+      "src": "audio/music/gen/amanecer.mp3",
+      "category": "music",
+      "tags": [
+        "amanecer",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 45.035,
+      "lufs": -13.8,
+      "truePeak": -0.9,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/music/gen/cierre-devocional.mp3",
+      "category": "music",
+      "tags": [
+        "cierre",
+        "devocional",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.082,
+      "lufs": -16.6,
+      "truePeak": -1.5,
+      "gainDb": -1.4
+    },
+    {
+      "src": "audio/music/gen/epica-batalla.mp3",
+      "category": "music",
+      "tags": [
+        "epica",
+        "batalla",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.029,
+      "lufs": -12.3,
+      "truePeak": -0.2,
+      "gainDb": -5.7
+    },
+    {
+      "src": "audio/music/gen/esperanza-crece.mp3",
+      "category": "music",
+      "tags": [
+        "esperanza",
+        "crece",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.029,
+      "lufs": -13.7,
+      "truePeak": -1.3,
+      "gainDb": -4.3
+    },
+    {
+      "src": "audio/music/gen/expediente-sting.mp3",
+      "category": "music",
+      "tags": [
+        "expediente",
+        "sting",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 8.072,
+      "lufs": -17.8,
+      "truePeak": -1.4,
+      "gainDb": -0.2
+    },
+    {
+      "src": "audio/music/gen/expediente-tema.mp3",
+      "category": "music",
+      "tags": [
+        "expediente",
+        "tema",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.082,
+      "lufs": -22,
+      "truePeak": -1,
+      "gainDb": 0
+    },
+    {
+      "src": "audio/music/gen/giro-dramatico.mp3",
+      "category": "music",
+      "tags": [
+        "giro",
+        "dramatico",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 20.062,
+      "lufs": -15.8,
+      "truePeak": -1.3,
+      "gainDb": -2.2
+    },
+    {
+      "src": "audio/music/gen/himno-adoracion.mp3",
+      "category": "music",
+      "tags": [
+        "himno",
+        "adoracion",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 30.041,
+      "lufs": -13.8,
+      "truePeak": -2.1,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/music/gen/jubilo-danza.mp3",
+      "category": "music",
+      "tags": [
+        "jubilo",
+        "danza",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 25.025,
+      "lufs": -13.3,
+      "truePeak": -0.3,
+      "gainDb": -4.7
+    },
+    {
+      "src": "audio/music/gen/juicio-oscuridad.mp3",
+      "category": "music",
+      "tags": [
+        "juicio",
+        "oscuridad",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 30.041,
+      "lufs": -13.4,
+      "truePeak": -1.2,
+      "gainDb": -4.6
+    },
+    {
+      "src": "audio/music/gen/lamento.mp3",
+      "category": "music",
+      "tags": [
+        "lamento",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.082,
+      "lufs": -11.3,
+      "truePeak": -1.5,
+      "gainDb": -6.7
+    },
+    {
+      "src": "audio/music/gen/logo-lumbre.mp3",
+      "category": "music",
+      "tags": [
+        "logo",
+        "lumbre",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 6.087,
+      "lufs": -14.7,
+      "truePeak": -2.9,
+      "gainDb": -3.3
+    },
+    {
+      "src": "audio/music/gen/maravilla-milagro.mp3",
+      "category": "music",
+      "tags": [
+        "maravilla",
+        "milagro",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.029,
+      "lufs": -14.4,
+      "truePeak": -1.5,
+      "gainDb": -3.6
+    },
+    {
+      "src": "audio/music/gen/misterio.mp3",
+      "category": "music",
+      "tags": [
+        "misterio",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.029,
+      "lufs": -12.9,
+      "truePeak": -0.6,
+      "gainDb": -5.1
+    },
+    {
+      "src": "audio/music/gen/patio-lamento.mp3",
+      "category": "music",
+      "tags": [
+        "patio",
+        "lamento",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 45.035,
+      "lufs": -13.3,
+      "truePeak": -1.5,
+      "gainDb": -4.7
+    },
+    {
+      "src": "audio/music/gen/paz-pastoral.mp3",
+      "category": "music",
+      "tags": [
+        "paz",
+        "pastoral",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 30.041,
+      "lufs": -13.9,
+      "truePeak": -1.3,
+      "gainDb": -4.1
+    },
+    {
+      "src": "audio/music/gen/persecucion-tension.mp3",
+      "category": "music",
+      "tags": [
+        "persecucion",
+        "tension",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 50.051,
+      "lufs": -13.8,
+      "truePeak": -0.6,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/music/gen/reflexion-final.mp3",
+      "category": "music",
+      "tags": [
+        "reflexion",
+        "final",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 45.035,
+      "lufs": -15.2,
+      "truePeak": -1.3,
+      "gainDb": -2.8
+    },
+    {
+      "src": "audio/music/gen/revelacion.mp3",
+      "category": "music",
+      "tags": [
+        "revelacion",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 25.078,
+      "lufs": -13.8,
+      "truePeak": -0.8,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/music/gen/sting-esperanza.mp3",
+      "category": "music",
+      "tags": [
+        "sting",
+        "esperanza",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 7.053,
+      "lufs": -14.2,
+      "truePeak": -1.5,
+      "gainDb": -3.8
+    },
+    {
+      "src": "audio/music/gen/sting-golpe.mp3",
+      "category": "music",
+      "tags": [
+        "sting",
+        "golpe",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 7.053,
+      "lufs": -14.9,
+      "truePeak": -1,
+      "gainDb": -3.1
+    },
+    {
+      "src": "audio/music/gen/sting-misterio.mp3",
+      "category": "music",
+      "tags": [
+        "sting",
+        "misterio",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 7.549,
+      "lufs": -11.7,
+      "truePeak": -1.4,
+      "gainDb": -6.3
+    },
+    {
+      "src": "audio/music/gen/sv-musica-tension.mp3",
+      "category": "music",
+      "tags": [
+        "musica",
+        "tension",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 48.065,
+      "lufs": -9.5,
+      "truePeak": -1.5,
+      "gainDb": -8.5
+    },
+    {
+      "src": "audio/music/gen/tension-investigativa.mp3",
+      "category": "music",
+      "tags": [
+        "tension",
+        "investigativa",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 75.05,
+      "lufs": -16.2,
+      "truePeak": -1.1,
+      "gainDb": -1.8
+    },
+    {
+      "src": "audio/music/gen/triunfo.mp3",
+      "category": "music",
+      "tags": [
+        "triunfo",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 50.051,
+      "lufs": -11.2,
+      "truePeak": -0.6,
+      "gainDb": -6.8
+    },
+    {
+      "src": "audio/music/gen/underscore-neutro-1.mp3",
+      "category": "music",
+      "tags": [
+        "underscore",
+        "neutro",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 20.01,
+      "lufs": -22.9,
+      "truePeak": -11,
+      "gainDb": 4.9
+    },
+    {
+      "src": "audio/music/gen/underscore-neutro-2.mp3",
+      "category": "music",
+      "tags": [
+        "underscore",
+        "neutro",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 20.01,
+      "lufs": -16.7,
+      "truePeak": -5.6,
+      "gainDb": -1.3
+    },
+    {
+      "src": "audio/music/gen/viaje-travesia.mp3",
+      "category": "music",
+      "tags": [
+        "viaje",
+        "travesia",
+        "music",
+        "long",
+        "generated"
+      ],
+      "durationSec": 60.029,
+      "lufs": -15.3,
+      "truePeak": -1.5,
+      "gainDb": -2.7
+    },
+    {
+      "src": "audio/music/hope.wav",
+      "category": "music",
+      "tags": [
+        "hope",
+        "music",
+        "long"
+      ],
+      "durationSec": 80,
+      "lufs": -14.6,
+      "truePeak": -3.1,
+      "gainDb": -3.4
+    },
+    {
+      "src": "audio/music/real/aase-death.mp3",
+      "category": "music",
+      "tags": [
+        "aase",
+        "death",
+        "music",
+        "long",
+        "recorded"
+      ],
+      "durationSec": 84,
+      "lufs": -18.1,
+      "truePeak": -2.7,
+      "gainDb": 0.1
+    },
+    {
+      "src": "audio/music/real/albinoni-adagio.mp3",
+      "category": "music",
+      "tags": [
+        "albinoni",
+        "adagio",
+        "music",
+        "long",
+        "recorded"
+      ],
+      "durationSec": 84,
+      "lufs": -19.5,
+      "truePeak": -4.3,
+      "gainDb": 1.5
+    },
+    {
+      "src": "audio/music/sorrow.wav",
+      "category": "music",
+      "tags": [
+        "sorrow",
+        "music",
+        "long"
+      ],
+      "durationSec": 80,
+      "lufs": -13.6,
+      "truePeak": -3.1,
+      "gainDb": -4.4
+    },
+    {
+      "src": "audio/music/tension.wav",
+      "category": "music",
+      "tags": [
+        "tension",
+        "music",
+        "long"
+      ],
+      "durationSec": 80,
+      "lufs": -16.8,
+      "truePeak": -3.1,
+      "gainDb": -1.2
+    },
+    {
+      "src": "audio/music/wonder.wav",
+      "category": "music",
+      "tags": [
+        "wonder",
+        "music",
+        "long"
+      ],
+      "durationSec": 80,
+      "lufs": -14.4,
+      "truePeak": -3.1,
+      "gainDb": -3.6
+    },
+    {
+      "src": "audio/sfx/coins-clink.mp3",
+      "category": "foley",
+      "tags": [
+        "coins",
+        "clink",
+        "foley"
+      ],
+      "durationSec": 5.112,
+      "lufs": -15,
+      "truePeak": 2.9,
+      "gainDb": -7
+    },
+    {
+      "src": "audio/sfx/crack.mp3",
+      "category": "impact",
+      "tags": [
+        "crack",
+        "impact"
+      ],
+      "durationSec": 1.071,
+      "lufs": -11.9,
+      "truePeak": -0.9,
+      "gainDb": -4.1
+    },
+    {
+      "src": "audio/sfx/crowd-chant.mp3",
+      "category": "ambience",
+      "tags": [
+        "crowd",
+        "chant",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 36.696,
+      "lufs": -11.5,
+      "truePeak": -0.5,
+      "gainDb": -12.5
+    },
+    {
+      "src": "audio/sfx/dawn-birds.mp3",
+      "category": "ambience",
+      "tags": [
+        "dawn",
+        "birds",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 36.31,
+      "lufs": -46.7,
+      "truePeak": -6.3,
+      "gainDb": 5.3
+    },
+    {
+      "src": "audio/sfx/desert-wind.mp3",
+      "category": "ambience",
+      "tags": [
+        "desert",
+        "wind",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 32.392,
+      "lufs": -23.6,
+      "truePeak": -4.4,
+      "gainDb": -0.4
+    },
+    {
+      "src": "audio/sfx/fire-whoosh.mp3",
+      "category": "whoosh",
+      "tags": [
+        "fire",
+        "whoosh"
+      ],
+      "durationSec": 2.403,
+      "lufs": -13.5,
+      "truePeak": -1.5,
+      "gainDb": -6.5
+    },
+    {
+      "src": "audio/sfx/foley/marker.wav",
+      "category": "ui",
+      "tags": [
+        "marker",
+        "ui"
+      ],
+      "durationSec": 1,
+      "lufs": -27.6,
+      "truePeak": -4.4,
+      "gainDb": 3.4
+    },
+    {
+      "src": "audio/sfx/foley/page.wav",
+      "category": "ui",
+      "tags": [
+        "page",
+        "ui"
+      ],
+      "durationSec": 1.45,
+      "lufs": -20.5,
+      "truePeak": -3.1,
+      "gainDb": -0.5
+    },
+    {
+      "src": "audio/sfx/foley/paper.wav",
+      "category": "ui",
+      "tags": [
+        "paper",
+        "ui",
+        "short"
+      ],
+      "durationSec": 0.7,
+      "lufs": -15.3,
+      "truePeak": -4.1,
+      "gainDb": -5.7
+    },
+    {
+      "src": "audio/sfx/fuego-ambiente.mp3",
+      "category": "ambience",
+      "tags": [
+        "fuego",
+        "ambiente",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 60.208,
+      "lufs": -43.2,
+      "truePeak": -6.2,
+      "gainDb": 5.2
+    },
+    {
+      "src": "audio/sfx/gallo.mp3",
+      "category": "foley",
+      "tags": [
+        "gallo",
+        "foley",
+        "long"
+      ],
+      "durationSec": 8.307,
+      "lufs": -8.8,
+      "truePeak": -3.3,
+      "gainDb": -13.2
+    },
+    {
+      "src": "audio/sfx/gen/agua-vertida.mp3",
+      "category": "foley",
+      "tags": [
+        "agua",
+        "vertida",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -20,
+      "truePeak": -3.6,
+      "gainDb": -2
+    },
+    {
+      "src": "audio/sfx/gen/antorcha.mp3",
+      "category": "foley",
+      "tags": [
+        "antorcha",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -11.8,
+      "truePeak": 0.2,
+      "gainDb": -10.2
+    },
+    {
+      "src": "audio/sfx/gen/archivador-cajon.mp3",
+      "category": "foley",
+      "tags": [
+        "archivador",
+        "cajon",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -11.4,
+      "truePeak": 1.4,
+      "gainDb": -10.6
+    },
+    {
+      "src": "audio/sfx/gen/ariete.mp3",
+      "category": "impact",
+      "tags": [
+        "ariete",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -11,
+      "truePeak": 1.7,
+      "gainDb": -5
+    },
+    {
+      "src": "audio/sfx/gen/armadura-marcha.mp3",
+      "category": "foley",
+      "tags": [
+        "armadura",
+        "marcha",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -16.2,
+      "truePeak": 0.7,
+      "gainDb": -5.8
+    },
+    {
+      "src": "audio/sfx/gen/bed-amanecer.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "amanecer",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -41.2,
+      "truePeak": -27.1,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/bed-barco-mar.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "barco",
+        "mar",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -31.6,
+      "truePeak": -5.7,
+      "gainDb": 4.7
+    },
+    {
+      "src": "audio/sfx/gen/bed-batalla-lejana.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "batalla",
+        "lejana",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -24.6,
+      "truePeak": -2.7,
+      "gainDb": 0.6
+    },
+    {
+      "src": "audio/sfx/gen/bed-campamento-noche.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "campamento",
+        "noche",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -27.2,
+      "truePeak": -9,
+      "gainDb": 3.2
+    },
+    {
+      "src": "audio/sfx/gen/bed-casa-humilde.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "casa",
+        "humilde",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -48.4,
+      "truePeak": -30.1,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/bed-cueva-prision.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "cueva",
+        "prision",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -18.4,
+      "truePeak": -0.3,
+      "gainDb": -5.6
+    },
+    {
+      "src": "audio/sfx/gen/bed-desierto-viento.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "desierto",
+        "viento",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -33.1,
+      "truePeak": -9.9,
+      "gainDb": 8.9
+    },
+    {
+      "src": "audio/sfx/gen/bed-fuego-patio.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "fuego",
+        "patio",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -30.6,
+      "truePeak": 1.1,
+      "gainDb": -2.1
+    },
+    {
+      "src": "audio/sfx/gen/bed-huerto-olivos.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "huerto",
+        "olivos",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -24.8,
+      "truePeak": -10.6,
+      "gainDb": 0.8
+    },
+    {
+      "src": "audio/sfx/gen/bed-lago-galilea.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "lago",
+        "galilea",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -26.3,
+      "truePeak": -5.9,
+      "gainDb": 2.3
+    },
+    {
+      "src": "audio/sfx/gen/bed-lluvia-suave.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "lluvia",
+        "suave",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -33.8,
+      "truePeak": -10.2,
+      "gainDb": 9.2
+    },
+    {
+      "src": "audio/sfx/gen/bed-mar-olas.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "mar",
+        "olas",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -25.9,
+      "truePeak": -8.8,
+      "gainDb": 1.9
+    },
+    {
+      "src": "audio/sfx/gen/bed-mercado-antiguo.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "mercado",
+        "antiguo",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -25.6,
+      "truePeak": -8,
+      "gainDb": 1.6
+    },
+    {
+      "src": "audio/sfx/gen/bed-montana-viento.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "montana",
+        "viento",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -34.1,
+      "truePeak": -9,
+      "gainDb": 8
+    },
+    {
+      "src": "audio/sfx/gen/bed-multitud.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "multitud",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -24.7,
+      "truePeak": -12.2,
+      "gainDb": 0.7
+    },
+    {
+      "src": "audio/sfx/gen/bed-noche-viento.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "noche",
+        "viento",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -39.4,
+      "truePeak": -15.5,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/bed-puerta-ciudad.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "puerta",
+        "ciudad",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -24.5,
+      "truePeak": -0.6,
+      "gainDb": -0.4
+    },
+    {
+      "src": "audio/sfx/gen/bed-rio.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "rio",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -25.2,
+      "truePeak": -6.5,
+      "gainDb": 1.2
+    },
+    {
+      "src": "audio/sfx/gen/bed-sala-piedra.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "sala",
+        "piedra",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -29.3,
+      "truePeak": -13.1,
+      "gainDb": 5.3
+    },
+    {
+      "src": "audio/sfx/gen/bed-templo-eco.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "templo",
+        "eco",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -28.5,
+      "truePeak": -9.4,
+      "gainDb": 4.5
+    },
+    {
+      "src": "audio/sfx/gen/bed-tormenta-lluvia.mp3",
+      "category": "ambience",
+      "tags": [
+        "bed",
+        "tormenta",
+        "lluvia",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -16.1,
+      "truePeak": 0,
+      "gainDb": -7.9
+    },
+    {
+      "src": "audio/sfx/gen/bronce-saqueo.mp3",
+      "category": "foley",
+      "tags": [
+        "bronce",
+        "saqueo",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -16.3,
+      "truePeak": -1.9,
+      "gainDb": -5.7
+    },
+    {
+      "src": "audio/sfx/gen/caballo-relincho.mp3",
+      "category": "foley",
+      "tags": [
+        "caballo",
+        "relincho",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -7.5,
+      "truePeak": 0.6,
+      "gainDb": -14.5
+    },
+    {
+      "src": "audio/sfx/gen/caballos-galope.mp3",
+      "category": "foley",
+      "tags": [
+        "caballos",
+        "galope",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -26.9,
+      "truePeak": -6.9,
+      "gainDb": 4.9
+    },
+    {
+      "src": "audio/sfx/gen/cadenas.mp3",
+      "category": "foley",
+      "tags": [
+        "cadenas",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2.2,
+      "lufs": -12.8,
+      "truePeak": -0.4,
+      "gainDb": -9.2
+    },
+    {
+      "src": "audio/sfx/gen/camellos.mp3",
+      "category": "foley",
+      "tags": [
+        "camellos",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -15.7,
+      "truePeak": -5.6,
+      "gainDb": -6.3
+    },
+    {
+      "src": "audio/sfx/gen/campana-cielo.mp3",
+      "category": "warm",
+      "tags": [
+        "campana",
+        "cielo",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -32,
+      "truePeak": -21.8,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/campana-lejana.mp3",
+      "category": "warm",
+      "tags": [
+        "campana",
+        "lejana",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -13.6,
+      "truePeak": -0.5,
+      "gainDb": -6.4
+    },
+    {
+      "src": "audio/sfx/gen/campana-templo.mp3",
+      "category": "warm",
+      "tags": [
+        "campana",
+        "templo",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -11.8,
+      "truePeak": -0.3,
+      "gainDb": -8.2
+    },
+    {
+      "src": "audio/sfx/gen/capa-tela.mp3",
+      "category": "foley",
+      "tags": [
+        "capa",
+        "tela",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -28.5,
+      "truePeak": -8.3,
+      "gainDb": 6.5
+    },
+    {
+      "src": "audio/sfx/gen/carros-guerra.mp3",
+      "category": "ambience",
+      "tags": [
+        "carros",
+        "guerra",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -22.7,
+      "truePeak": -4.7,
+      "gainDb": -1.3
+    },
+    {
+      "src": "audio/sfx/gen/cerrojo.mp3",
+      "category": "foley",
+      "tags": [
+        "cerrojo",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -12.4,
+      "truePeak": 0.9,
+      "gainDb": -9.6
+    },
+    {
+      "src": "audio/sfx/gen/chincheta-corcho.mp3",
+      "category": "ui",
+      "tags": [
+        "chincheta",
+        "corcho",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -28.5,
+      "truePeak": -6.1,
+      "gainDb": 5.1
+    },
+    {
+      "src": "audio/sfx/gen/choque-espadas.mp3",
+      "category": "impact",
+      "tags": [
+        "choque",
+        "espadas",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -16.9,
+      "truePeak": -0.1,
+      "gainDb": -0.9
+    },
+    {
+      "src": "audio/sfx/gen/cielo-oscurece.mp3",
+      "category": "warm",
+      "tags": [
+        "cielo",
+        "oscurece",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -16.7,
+      "truePeak": -3.9,
+      "gainDb": -3.3
+    },
+    {
+      "src": "audio/sfx/gen/ciudad-arde.mp3",
+      "category": "ambience",
+      "tags": [
+        "ciudad",
+        "arde",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -14.9,
+      "truePeak": -0.4,
+      "gainDb": -9.1
+    },
+    {
+      "src": "audio/sfx/gen/cola-reverb.mp3",
+      "category": "riser",
+      "tags": [
+        "cola",
+        "reverb",
+        "riser",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -16.4,
+      "truePeak": -1.1,
+      "gainDb": -3.6
+    },
+    {
+      "src": "audio/sfx/gen/contador-1.mp3",
+      "category": "ui",
+      "tags": [
+        "contador",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -14.6,
+      "truePeak": 0.4,
+      "gainDb": -6.4
+    },
+    {
+      "src": "audio/sfx/gen/contador-2.mp3",
+      "category": "ui",
+      "tags": [
+        "contador",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -14.4,
+      "truePeak": -3.6,
+      "gainDb": -6.6
+    },
+    {
+      "src": "audio/sfx/gen/copa-piedra.mp3",
+      "category": "foley",
+      "tags": [
+        "copa",
+        "piedra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -27.7,
+      "truePeak": -6.4,
+      "gainDb": 5.4
+    },
+    {
+      "src": "audio/sfx/gen/coro-pad.mp3",
+      "category": "warm",
+      "tags": [
+        "coro",
+        "pad",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -12.5,
+      "truePeak": -0.5,
+      "gainDb": -7.5
+    },
+    {
+      "src": "audio/sfx/gen/cuerda-barco.mp3",
+      "category": "foley",
+      "tags": [
+        "cuerda",
+        "barco",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -16.9,
+      "truePeak": 0.6,
+      "gainDb": -5.1
+    },
+    {
+      "src": "audio/sfx/gen/cuerno-romano.mp3",
+      "category": "foley",
+      "tags": [
+        "cuerno",
+        "romano",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -8.7,
+      "truePeak": -0.3,
+      "gainDb": -13.3
+    },
+    {
+      "src": "audio/sfx/gen/dron-tension.mp3",
+      "category": "ambience",
+      "tags": [
+        "dron",
+        "tension",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 8,
+      "lufs": -9,
+      "truePeak": -0.3,
+      "gainDb": -15
+    },
+    {
+      "src": "audio/sfx/gen/el-chain-fall-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "chain",
+        "fall",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -16.1,
+      "truePeak": -8.6,
+      "gainDb": -3.9
+    },
+    {
+      "src": "audio/sfx/gen/el-coin-ding-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "coin",
+        "ding",
+        "misc",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.68,
+      "lufs": -16.2,
+      "truePeak": -6.8,
+      "gainDb": -3.8
+    },
+    {
+      "src": "audio/sfx/gen/el-coin-ding-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "coin",
+        "ding",
+        "misc",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.68,
+      "lufs": -30.6,
+      "truePeak": -20.5,
+      "gainDb": 10.6
+    },
+    {
+      "src": "audio/sfx/gen/el-coin-ding-3.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "coin",
+        "ding",
+        "misc",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.68,
+      "lufs": -21.1,
+      "truePeak": -6,
+      "gainDb": 1.1
+    },
+    {
+      "src": "audio/sfx/gen/el-coins-cascade-1.mp3",
+      "category": "foley",
+      "tags": [
+        "el",
+        "coins",
+        "cascade",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -13.4,
+      "truePeak": -1.9,
+      "gainDb": -8.6
+    },
+    {
+      "src": "audio/sfx/gen/el-door-open-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "door",
+        "open",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -10.7,
+      "truePeak": 1.1,
+      "gainDb": -9.3
+    },
+    {
+      "src": "audio/sfx/gen/el-door-slam-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "door",
+        "slam",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -32.8,
+      "truePeak": -14,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/el-impact-cine-1.mp3",
+      "category": "impact",
+      "tags": [
+        "el",
+        "impact",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -9.1,
+      "truePeak": 0.7,
+      "gainDb": -6.9
+    },
+    {
+      "src": "audio/sfx/gen/el-impact-cine-2.mp3",
+      "category": "impact",
+      "tags": [
+        "el",
+        "impact",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -12.2,
+      "truePeak": -0.4,
+      "gainDb": -3.8
+    },
+    {
+      "src": "audio/sfx/gen/el-impact-cine-3.mp3",
+      "category": "impact",
+      "tags": [
+        "el",
+        "impact",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -11.2,
+      "truePeak": 0.8,
+      "gainDb": -4.8
+    },
+    {
+      "src": "audio/sfx/gen/el-pop-3.mp3",
+      "category": "ui",
+      "tags": [
+        "el",
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.48,
+      "lufs": -21.9,
+      "truePeak": -5.4,
+      "gainDb": 0.9
+    },
+    {
+      "src": "audio/sfx/gen/el-pop-4.mp3",
+      "category": "ui",
+      "tags": [
+        "el",
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.48,
+      "lufs": -17.4,
+      "truePeak": -2.7,
+      "gainDb": -3.6
+    },
+    {
+      "src": "audio/sfx/gen/el-pop-5.mp3",
+      "category": "ui",
+      "tags": [
+        "el",
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.48,
+      "lufs": -38.6,
+      "truePeak": -17.4,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/el-pop-6.mp3",
+      "category": "ui",
+      "tags": [
+        "el",
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.48,
+      "lufs": -32.8,
+      "truePeak": -17.2,
+      "gainDb": 11.8
+    },
+    {
+      "src": "audio/sfx/gen/el-reveal-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "reveal",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -7.8,
+      "truePeak": 0.1,
+      "gainDb": -12.2
+    },
+    {
+      "src": "audio/sfx/gen/el-reveal-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "reveal",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -11.6,
+      "truePeak": -0.3,
+      "gainDb": -8.4
+    },
+    {
+      "src": "audio/sfx/gen/el-reveal-3.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "reveal",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -9.3,
+      "truePeak": 0.3,
+      "gainDb": -10.7
+    },
+    {
+      "src": "audio/sfx/gen/el-reverse-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "reverse",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -7.9,
+      "truePeak": 0.5,
+      "gainDb": -12.1
+    },
+    {
+      "src": "audio/sfx/gen/el-reverse-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "reverse",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -11.3,
+      "truePeak": 0.7,
+      "gainDb": -8.7
+    },
+    {
+      "src": "audio/sfx/gen/el-send-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "send",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -13.9,
+      "truePeak": -1.7,
+      "gainDb": -6.1
+    },
+    {
+      "src": "audio/sfx/gen/el-send-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "send",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -15.4,
+      "truePeak": -0.3,
+      "gainDb": -4.6
+    },
+    {
+      "src": "audio/sfx/gen/el-shatter-heart-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "shatter",
+        "heart",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -14.4,
+      "truePeak": -1.2,
+      "gainDb": -5.6
+    },
+    {
+      "src": "audio/sfx/gen/el-shatter-jar-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "shatter",
+        "jar",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -11.7,
+      "truePeak": 1.2,
+      "gainDb": -8.3
+    },
+    {
+      "src": "audio/sfx/gen/el-shine-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "shine",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -15.4,
+      "truePeak": -5.8,
+      "gainDb": -4.6
+    },
+    {
+      "src": "audio/sfx/gen/el-shine-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "shine",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -12.6,
+      "truePeak": -3.2,
+      "gainDb": -7.4
+    },
+    {
+      "src": "audio/sfx/gen/el-shine-3.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "shine",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -15.8,
+      "truePeak": -3,
+      "gainDb": -4.2
+    },
+    {
+      "src": "audio/sfx/gen/el-subdrop-1.mp3",
+      "category": "impact",
+      "tags": [
+        "el",
+        "subdrop",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -5.5,
+      "truePeak": -0.4,
+      "gainDb": -10.5
+    },
+    {
+      "src": "audio/sfx/gen/el-subdrop-2.mp3",
+      "category": "impact",
+      "tags": [
+        "el",
+        "subdrop",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -3.8,
+      "truePeak": 0.8,
+      "gainDb": -12.2
+    },
+    {
+      "src": "audio/sfx/gen/el-typing-1.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "typing",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -18.5,
+      "truePeak": 1,
+      "gainDb": -2
+    },
+    {
+      "src": "audio/sfx/gen/el-typing-2.mp3",
+      "category": "misc",
+      "tags": [
+        "el",
+        "typing",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -24,
+      "truePeak": -0.8,
+      "gainDb": -0.2
+    },
+    {
+      "src": "audio/sfx/gen/escudo-golpe.mp3",
+      "category": "impact",
+      "tags": [
+        "escudo",
+        "golpe",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -59.2,
+      "truePeak": -36.6,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/escudos-chocan.mp3",
+      "category": "impact",
+      "tags": [
+        "escudos",
+        "chocan",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -9.5,
+      "truePeak": 1.3,
+      "gainDb": -6.5
+    },
+    {
+      "src": "audio/sfx/gen/espada-desenvainada.mp3",
+      "category": "foley",
+      "tags": [
+        "espada",
+        "desenvainada",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -8.4,
+      "truePeak": 0.2,
+      "gainDb": -13.6
+    },
+    {
+      "src": "audio/sfx/gen/film-agua-luz.mp3",
+      "category": "warm",
+      "tags": [
+        "film",
+        "agua",
+        "luz",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -12.2,
+      "truePeak": -2.2,
+      "gainDb": -7.8
+    },
+    {
+      "src": "audio/sfx/gen/film-calle-noche.mp3",
+      "category": "ambience",
+      "tags": [
+        "film",
+        "calle",
+        "noche",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 10,
+      "lufs": -39.1,
+      "truePeak": -24.6,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-cerilla-vela.mp3",
+      "category": "foley",
+      "tags": [
+        "film",
+        "cerilla",
+        "vela",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -37.8,
+      "truePeak": -6.2,
+      "gainDb": 5.2
+    },
+    {
+      "src": "audio/sfx/gen/film-cremallera.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "cremallera",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -37,
+      "truePeak": -24.9,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-cubiertos.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "cubiertos",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -44.6,
+      "truePeak": -24.2,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-frotar-tela.mp3",
+      "category": "foley",
+      "tags": [
+        "film",
+        "frotar",
+        "tela",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -42.1,
+      "truePeak": -28.8,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-gota-tinta.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "gota",
+        "tinta",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -46.5,
+      "truePeak": -20.4,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-iglesia-murmullo.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "iglesia",
+        "murmullo",
+        "misc",
+        "long",
+        "generated"
+      ],
+      "durationSec": 8,
+      "lufs": -48.3,
+      "truePeak": -33.3,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-luz-crece.mp3",
+      "category": "warm",
+      "tags": [
+        "film",
+        "luz",
+        "crece",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -15.6,
+      "truePeak": -3.8,
+      "gainDb": -4.4
+    },
+    {
+      "src": "audio/sfx/gen/film-pasos-rapidos.mp3",
+      "category": "foley",
+      "tags": [
+        "film",
+        "pasos",
+        "rapidos",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -26.7,
+      "truePeak": -0.2,
+      "gainDb": -0.8
+    },
+    {
+      "src": "audio/sfx/gen/film-puerta-cruje.mp3",
+      "category": "foley",
+      "tags": [
+        "film",
+        "puerta",
+        "cruje",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -57.4,
+      "truePeak": -38.2,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/film-risas-lejanas.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "risas",
+        "lejanas",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -14.9,
+      "truePeak": -0.4,
+      "gainDb": -5.1
+    },
+    {
+      "src": "audio/sfx/gen/film-voz-aliento.mp3",
+      "category": "misc",
+      "tags": [
+        "film",
+        "voz",
+        "aliento",
+        "misc",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -23.6,
+      "truePeak": -9.4,
+      "gainDb": 3.6
+    },
+    {
+      "src": "audio/sfx/gen/flash-camara-antigua.mp3",
+      "category": "ui",
+      "tags": [
+        "flash",
+        "camara",
+        "antigua",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -13.2,
+      "truePeak": -0.1,
+      "gainDb": -7.8
+    },
+    {
+      "src": "audio/sfx/gen/flechas.mp3",
+      "category": "whoosh",
+      "tags": [
+        "flechas",
+        "whoosh",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -19.6,
+      "truePeak": -4.7,
+      "gainDb": -0.4
+    },
+    {
+      "src": "audio/sfx/gen/fuego-aviva.mp3",
+      "category": "ambience",
+      "tags": [
+        "fuego",
+        "aviva",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -14.5,
+      "truePeak": -0.1,
+      "gainDb": -9.5
+    },
+    {
+      "src": "audio/sfx/gen/fuego-cielo.mp3",
+      "category": "warm",
+      "tags": [
+        "fuego",
+        "cielo",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -9.9,
+      "truePeak": 0.5,
+      "gainDb": -10.1
+    },
+    {
+      "src": "audio/sfx/gen/golpe-cine-1.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -13.2,
+      "truePeak": -0.4,
+      "gainDb": -2.8
+    },
+    {
+      "src": "audio/sfx/gen/golpe-cine-2.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -10,
+      "truePeak": 1.8,
+      "gainDb": -6
+    },
+    {
+      "src": "audio/sfx/gen/golpe-cine-3.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -4.6,
+      "truePeak": 1.2,
+      "gainDb": -11.4
+    },
+    {
+      "src": "audio/sfx/gen/golpe-veredicto.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "veredicto",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2.2,
+      "lufs": -7.8,
+      "truePeak": 1,
+      "gainDb": -8.2
+    },
+    {
+      "src": "audio/sfx/gen/grito-guerra.mp3",
+      "category": "ambience",
+      "tags": [
+        "grito",
+        "guerra",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -8.9,
+      "truePeak": -0.3,
+      "gainDb": -15.1
+    },
+    {
+      "src": "audio/sfx/gen/hacha-madera.mp3",
+      "category": "impact",
+      "tags": [
+        "hacha",
+        "madera",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -11.9,
+      "truePeak": 1.1,
+      "gainDb": -4.1
+    },
+    {
+      "src": "audio/sfx/gen/hilo-tenso.mp3",
+      "category": "foley",
+      "tags": [
+        "hilo",
+        "tenso",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -19.4,
+      "truePeak": -0.4,
+      "gainDb": -2.6
+    },
+    {
+      "src": "audio/sfx/gen/honda-piedra.mp3",
+      "category": "foley",
+      "tags": [
+        "honda",
+        "piedra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -22.9,
+      "truePeak": -9.2,
+      "gainDb": 0.9
+    },
+    {
+      "src": "audio/sfx/gen/hoz-trigo.mp3",
+      "category": "foley",
+      "tags": [
+        "hoz",
+        "trigo",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -16,
+      "truePeak": -3,
+      "gainDb": -6
+    },
+    {
+      "src": "audio/sfx/gen/idolo-cae.mp3",
+      "category": "impact",
+      "tags": [
+        "idolo",
+        "cae",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -6.2,
+      "truePeak": 2.6,
+      "gainDb": -9.8
+    },
+    {
+      "src": "audio/sfx/gen/impacto-bajo-1.mp3",
+      "category": "impact",
+      "tags": [
+        "impacto",
+        "bajo",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 1.76,
+      "lufs": -6.7,
+      "truePeak": -0.1,
+      "gainDb": -9.3
+    },
+    {
+      "src": "audio/sfx/gen/impacto-cine-1.mp3",
+      "category": "impact",
+      "tags": [
+        "impacto",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -7,
+      "truePeak": 2,
+      "gainDb": -9
+    },
+    {
+      "src": "audio/sfx/gen/impacto-cine-2.mp3",
+      "category": "impact",
+      "tags": [
+        "impacto",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -20.6,
+      "truePeak": -0.3,
+      "gainDb": -0.7
+    },
+    {
+      "src": "audio/sfx/gen/impacto-cine-3.mp3",
+      "category": "impact",
+      "tags": [
+        "impacto",
+        "cine",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -16.5,
+      "truePeak": -0.9,
+      "gainDb": -0.1
+    },
+    {
+      "src": "audio/sfx/gen/jarra-rompe.mp3",
+      "category": "impact",
+      "tags": [
+        "jarra",
+        "rompe",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -20.5,
+      "truePeak": 1,
+      "gainDb": -2
+    },
+    {
+      "src": "audio/sfx/gen/lampara-aceite.mp3",
+      "category": "foley",
+      "tags": [
+        "lampara",
+        "aceite",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -36.1,
+      "truePeak": -11.4,
+      "gainDb": 10.4
+    },
+    {
+      "src": "audio/sfx/gen/lanza-impacto.mp3",
+      "category": "impact",
+      "tags": [
+        "lanza",
+        "impacto",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -9.2,
+      "truePeak": 0.8,
+      "gainDb": -6.8
+    },
+    {
+      "src": "audio/sfx/gen/latido-profundo.mp3",
+      "category": "heartbeat",
+      "tags": [
+        "latido",
+        "profundo",
+        "heartbeat",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -14,
+      "truePeak": -0.4,
+      "gainDb": -6
+    },
+    {
+      "src": "audio/sfx/gen/latidos.mp3",
+      "category": "heartbeat",
+      "tags": [
+        "latidos",
+        "heartbeat",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -13.4,
+      "truePeak": -0.4,
+      "gainDb": -6.6
+    },
+    {
+      "src": "audio/sfx/gen/llamar-puerta.mp3",
+      "category": "ambience",
+      "tags": [
+        "llamar",
+        "puerta",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -16,
+      "truePeak": -0.3,
+      "gainDb": -8
+    },
+    {
+      "src": "audio/sfx/gen/logo-lumbre.mp3",
+      "category": "sting",
+      "tags": [
+        "logo",
+        "lumbre",
+        "sting",
+        "long",
+        "generated"
+      ],
+      "durationSec": 6.087,
+      "lufs": -14.7,
+      "truePeak": -2.9,
+      "gainDb": -3.3
+    },
+    {
+      "src": "audio/sfx/gen/luz-revelacion.mp3",
+      "category": "warm",
+      "tags": [
+        "luz",
+        "revelacion",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -20.2,
+      "truePeak": -10.4,
+      "gainDb": 0.2
+    },
+    {
+      "src": "audio/sfx/gen/maquina-escribir-1.mp3",
+      "category": "ui",
+      "tags": [
+        "maquina",
+        "escribir",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -21.2,
+      "truePeak": -1.3,
+      "gainDb": 0.2
+    },
+    {
+      "src": "audio/sfx/gen/maquina-escribir-2.mp3",
+      "category": "ui",
+      "tags": [
+        "maquina",
+        "escribir",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -17.3,
+      "truePeak": -0.1,
+      "gainDb": -3.7
+    },
+    {
+      "src": "audio/sfx/gen/mar-abre.mp3",
+      "category": "ambience",
+      "tags": [
+        "mar",
+        "abre",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -10.7,
+      "truePeak": -0.4,
+      "gainDb": -13.3
+    },
+    {
+      "src": "audio/sfx/gen/mazo.mp3",
+      "category": "impact",
+      "tags": [
+        "mazo",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -19.6,
+      "truePeak": -0.9,
+      "gainDb": -0.1
+    },
+    {
+      "src": "audio/sfx/gen/monedas.mp3",
+      "category": "foley",
+      "tags": [
+        "monedas",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2.2,
+      "lufs": -19.8,
+      "truePeak": -3.1,
+      "gainDb": -2.2
+    },
+    {
+      "src": "audio/sfx/gen/multitud-celebra.mp3",
+      "category": "ambience",
+      "tags": [
+        "multitud",
+        "celebra",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -11.3,
+      "truePeak": 0.4,
+      "gainDb": -12.7
+    },
+    {
+      "src": "audio/sfx/gen/multitud-grito.mp3",
+      "category": "ambience",
+      "tags": [
+        "multitud",
+        "grito",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -7.8,
+      "truePeak": 0.6,
+      "gainDb": -16.2
+    },
+    {
+      "src": "audio/sfx/gen/multitud-lamento.mp3",
+      "category": "ambience",
+      "tags": [
+        "multitud",
+        "lamento",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -23.6,
+      "truePeak": -9.6,
+      "gainDb": -0.4
+    },
+    {
+      "src": "audio/sfx/gen/muro-cae.mp3",
+      "category": "impact",
+      "tags": [
+        "muro",
+        "cae",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -6.8,
+      "truePeak": 1.5,
+      "gainDb": -9.2
+    },
+    {
+      "src": "audio/sfx/gen/ola-rompiendo.mp3",
+      "category": "ambience",
+      "tags": [
+        "ola",
+        "rompiendo",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -10.6,
+      "truePeak": 1.2,
+      "gainDb": -13.4
+    },
+    {
+      "src": "audio/sfx/gen/ovejas.mp3",
+      "category": "foley",
+      "tags": [
+        "ovejas",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -22.7,
+      "truePeak": -10.7,
+      "gainDb": 0.7
+    },
+    {
+      "src": "audio/sfx/gen/papel-1.mp3",
+      "category": "ui",
+      "tags": [
+        "papel",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -28.8,
+      "truePeak": -11.9,
+      "gainDb": 7.8
+    },
+    {
+      "src": "audio/sfx/gen/papel-2.mp3",
+      "category": "ui",
+      "tags": [
+        "papel",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -27.3,
+      "truePeak": -6.2,
+      "gainDb": 5.2
+    },
+    {
+      "src": "audio/sfx/gen/papel-3.mp3",
+      "category": "ui",
+      "tags": [
+        "papel",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -34.6,
+      "truePeak": -15.4,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/paso-piedra-1.mp3",
+      "category": "foley",
+      "tags": [
+        "paso",
+        "piedra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -30.8,
+      "truePeak": -3.4,
+      "gainDb": 2.4
+    },
+    {
+      "src": "audio/sfx/gen/paso-piedra-2.mp3",
+      "category": "foley",
+      "tags": [
+        "paso",
+        "piedra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -30.2,
+      "truePeak": -3,
+      "gainDb": 2
+    },
+    {
+      "src": "audio/sfx/gen/pasos-arena.mp3",
+      "category": "foley",
+      "tags": [
+        "pasos",
+        "arena",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -33.3,
+      "truePeak": -12.5,
+      "gainDb": 11.3
+    },
+    {
+      "src": "audio/sfx/gen/pasos-grava.mp3",
+      "category": "foley",
+      "tags": [
+        "pasos",
+        "grava",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -23.9,
+      "truePeak": -6.1,
+      "gainDb": 1.9
+    },
+    {
+      "src": "audio/sfx/gen/pasos-madera.mp3",
+      "category": "foley",
+      "tags": [
+        "pasos",
+        "madera",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -24.4,
+      "truePeak": -2.1,
+      "gainDb": 1.1
+    },
+    {
+      "src": "audio/sfx/gen/pergamino.mp3",
+      "category": "foley",
+      "tags": [
+        "pergamino",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.76,
+      "lufs": -28.1,
+      "truePeak": -2.5,
+      "gainDb": 1.5
+    },
+    {
+      "src": "audio/sfx/gen/piedra-arrastra.mp3",
+      "category": "foley",
+      "tags": [
+        "piedra",
+        "arrastra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -15.1,
+      "truePeak": -0.3,
+      "gainDb": -6.9
+    },
+    {
+      "src": "audio/sfx/gen/plaga-moscas.mp3",
+      "category": "ambience",
+      "tags": [
+        "plaga",
+        "moscas",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -28.6,
+      "truePeak": -9.1,
+      "gainDb": 4.6
+    },
+    {
+      "src": "audio/sfx/gen/pluma.mp3",
+      "category": "ui",
+      "tags": [
+        "pluma",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -26.6,
+      "truePeak": -6.1,
+      "gainDb": 5.1
+    },
+    {
+      "src": "audio/sfx/gen/polaroid-1.mp3",
+      "category": "ui",
+      "tags": [
+        "polaroid",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.28,
+      "lufs": -20.9,
+      "truePeak": 0,
+      "gainDb": -1
+    },
+    {
+      "src": "audio/sfx/gen/polaroid-2.mp3",
+      "category": "ui",
+      "tags": [
+        "polaroid",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.28,
+      "lufs": -19.8,
+      "truePeak": -3.3,
+      "gainDb": -1.2
+    },
+    {
+      "src": "audio/sfx/gen/pop-1.mp3",
+      "category": "ui",
+      "tags": [
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.6,
+      "lufs": -30.4,
+      "truePeak": -12.2,
+      "gainDb": 9.4
+    },
+    {
+      "src": "audio/sfx/gen/pop-2.mp3",
+      "category": "ui",
+      "tags": [
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.6,
+      "lufs": -38.5,
+      "truePeak": -19.6,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/pop-3.mp3",
+      "category": "ui",
+      "tags": [
+        "pop",
+        "ui",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.6,
+      "lufs": -54,
+      "truePeak": -28.6,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/proyector-1.mp3",
+      "category": "foley",
+      "tags": [
+        "proyector",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -29.2,
+      "truePeak": -11.3,
+      "gainDb": 7.2
+    },
+    {
+      "src": "audio/sfx/gen/puerta-madera.mp3",
+      "category": "foley",
+      "tags": [
+        "puerta",
+        "madera",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -25.3,
+      "truePeak": -3.4,
+      "gainDb": 2.4
+    },
+    {
+      "src": "audio/sfx/gen/puerta-pesada.mp3",
+      "category": "foley",
+      "tags": [
+        "puerta",
+        "pesada",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -15.9,
+      "truePeak": -0.3,
+      "gainDb": -6.1
+    },
+    {
+      "src": "audio/sfx/gen/remo-agua.mp3",
+      "category": "foley",
+      "tags": [
+        "remo",
+        "agua",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -11.3,
+      "truePeak": 0,
+      "gainDb": -10.7
+    },
+    {
+      "src": "audio/sfx/gen/reverse-swell-1.mp3",
+      "category": "riser",
+      "tags": [
+        "reverse",
+        "swell",
+        "riser",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -10.3,
+      "truePeak": 0.1,
+      "gainDb": -9.7
+    },
+    {
+      "src": "audio/sfx/gen/reverse-swell-2.mp3",
+      "category": "riser",
+      "tags": [
+        "reverse",
+        "swell",
+        "riser",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -14,
+      "truePeak": -0.6,
+      "gainDb": -6
+    },
+    {
+      "src": "audio/sfx/gen/rio-se-detiene.mp3",
+      "category": "ambience",
+      "tags": [
+        "rio",
+        "se",
+        "detiene",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -3.6,
+      "truePeak": 1,
+      "gainDb": -18
+    },
+    {
+      "src": "audio/sfx/gen/riser-3s.mp3",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "3s",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -14.1,
+      "truePeak": 1.1,
+      "gainDb": -5.9
+    },
+    {
+      "src": "audio/sfx/gen/riser-6s.mp3",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "6s",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -14.7,
+      "truePeak": 0,
+      "gainDb": -5.3
+    },
+    {
+      "src": "audio/sfx/gen/rollo-desenrolla.mp3",
+      "category": "foley",
+      "tags": [
+        "rollo",
+        "desenrolla",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -32.2,
+      "truePeak": -10.7,
+      "gainDb": 9.7
+    },
+    {
+      "src": "audio/sfx/gen/sanacion-suave.mp3",
+      "category": "warm",
+      "tags": [
+        "sanacion",
+        "suave",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -18.9,
+      "truePeak": -9.1,
+      "gainDb": -1.1
+    },
+    {
+      "src": "audio/sfx/gen/sd-dron-oscuro.mp3",
+      "category": "ambience",
+      "tags": [
+        "dron",
+        "oscuro",
+        "ambience",
+        "long",
+        "generated"
+      ],
+      "durationSec": 22,
+      "lufs": -7.3,
+      "truePeak": -0.4,
+      "gainDb": -16.7
+    },
+    {
+      "src": "audio/sfx/gen/sd-marcador-trazo.mp3",
+      "category": "ui",
+      "tags": [
+        "marcador",
+        "trazo",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -24.2,
+      "truePeak": -12.5,
+      "gainDb": 3.2
+    },
+    {
+      "src": "audio/sfx/gen/sd-papel-rasgado.mp3",
+      "category": "ui",
+      "tags": [
+        "papel",
+        "rasgado",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -16.9,
+      "truePeak": -4.8,
+      "gainDb": -4.1
+    },
+    {
+      "src": "audio/sfx/gen/sd-tijeras-asmr.mp3",
+      "category": "foley",
+      "tags": [
+        "tijeras",
+        "asmr",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -19.5,
+      "truePeak": -3.7,
+      "gainDb": -2.5
+    },
+    {
+      "src": "audio/sfx/gen/sello-1.mp3",
+      "category": "ui",
+      "tags": [
+        "sello",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -26.3,
+      "truePeak": -6.6,
+      "gainDb": 5.3
+    },
+    {
+      "src": "audio/sfx/gen/sello-2.mp3",
+      "category": "ui",
+      "tags": [
+        "sello",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -25.7,
+      "truePeak": -2.5,
+      "gainDb": 1.5
+    },
+    {
+      "src": "audio/sfx/gen/sello-3.mp3",
+      "category": "ui",
+      "tags": [
+        "sello",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -23.4,
+      "truePeak": -5.6,
+      "gainDb": 2.4
+    },
+    {
+      "src": "audio/sfx/gen/sello-goma.mp3",
+      "category": "ui",
+      "tags": [
+        "sello",
+        "goma",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 1,
+      "lufs": -20,
+      "truePeak": 0.4,
+      "gainDb": -1.4
+    },
+    {
+      "src": "audio/sfx/gen/shofar-1.mp3",
+      "category": "warm",
+      "tags": [
+        "shofar",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -21.2,
+      "truePeak": -14.6,
+      "gainDb": 1.2
+    },
+    {
+      "src": "audio/sfx/gen/shofar-2.mp3",
+      "category": "warm",
+      "tags": [
+        "shofar",
+        "warm",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -6.2,
+      "truePeak": 0.1,
+      "gainDb": -13.8
+    },
+    {
+      "src": "audio/sfx/gen/sub-drop.mp3",
+      "category": "impact",
+      "tags": [
+        "sub",
+        "drop",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -5.4,
+      "truePeak": -0.3,
+      "gainDb": -10.6
+    },
+    {
+      "src": "audio/sfx/gen/subida-1.mp3",
+      "category": "riser",
+      "tags": [
+        "subida",
+        "riser",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -15,
+      "truePeak": 1.7,
+      "gainDb": -5
+    },
+    {
+      "src": "audio/sfx/gen/suspenso-cola.mp3",
+      "category": "riser",
+      "tags": [
+        "suspenso",
+        "cola",
+        "riser",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -64.1,
+      "truePeak": -44.4,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-cadena.mp3",
+      "category": "foley",
+      "tags": [
+        "cadena",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -10.5,
+      "truePeak": -0.4,
+      "gainDb": -11.5
+    },
+    {
+      "src": "audio/sfx/gen/sv-cuerda-bejuco.mp3",
+      "category": "foley",
+      "tags": [
+        "cuerda",
+        "bejuco",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -34.5,
+      "truePeak": -10,
+      "gainDb": 9
+    },
+    {
+      "src": "audio/sfx/gen/sv-cuerda-soga.mp3",
+      "category": "foley",
+      "tags": [
+        "cuerda",
+        "soga",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -18.3,
+      "truePeak": 0.6,
+      "gainDb": -3.7
+    },
+    {
+      "src": "audio/sfx/gen/sv-estaca-telar.mp3",
+      "category": "foley",
+      "tags": [
+        "estaca",
+        "telar",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -13.3,
+      "truePeak": 1.1,
+      "gainDb": -8.7
+    },
+    {
+      "src": "audio/sfx/gen/sv-golpe-inicio.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "inicio",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -12.2,
+      "truePeak": -0.3,
+      "gainDb": -3.8
+    },
+    {
+      "src": "audio/sfx/gen/sv-golpe-seco.mp3",
+      "category": "impact",
+      "tags": [
+        "golpe",
+        "seco",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -21.1,
+      "truePeak": -0.2,
+      "gainDb": -0.8
+    },
+    {
+      "src": "audio/sfx/gen/sv-latido-se-detiene.mp3",
+      "category": "heartbeat",
+      "tags": [
+        "latido",
+        "se",
+        "detiene",
+        "heartbeat",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -20.3,
+      "truePeak": -3,
+      "gainDb": 0.3
+    },
+    {
+      "src": "audio/sfx/gen/sv-molino.mp3",
+      "category": "foley",
+      "tags": [
+        "molino",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -17.2,
+      "truePeak": -1.5,
+      "gainDb": -4.8
+    },
+    {
+      "src": "audio/sfx/gen/sv-pasos-sigilo-st.wav",
+      "category": "foley",
+      "tags": [
+        "pasos",
+        "sigilo",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -46.9,
+      "truePeak": -23.5,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-pasos-sigilo.mp3",
+      "category": "foley",
+      "tags": [
+        "pasos",
+        "sigilo",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -46.2,
+      "truePeak": -25.2,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-pelo-cae.mp3",
+      "category": "foley",
+      "tags": [
+        "pelo",
+        "cae",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -23.6,
+      "truePeak": 0.2,
+      "gainDb": -1.2
+    },
+    {
+      "src": "audio/sfx/gen/sv-piano-nota.mp3",
+      "category": "sting",
+      "tags": [
+        "piano",
+        "nota",
+        "sting",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -48.5,
+      "truePeak": -32.6,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-pitido.mp3",
+      "category": "ui",
+      "tags": [
+        "pitido",
+        "ui",
+        "generated"
+      ],
+      "durationSec": 3.48,
+      "lufs": -19.9,
+      "truePeak": -5.8,
+      "gainDb": -1.1
+    },
+    {
+      "src": "audio/sfx/gen/sv-puerta-crujido-st.wav",
+      "category": "foley",
+      "tags": [
+        "puerta",
+        "crujido",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -15.3,
+      "truePeak": 0.2,
+      "gainDb": -6.7
+    },
+    {
+      "src": "audio/sfx/gen/sv-puerta-crujido.mp3",
+      "category": "foley",
+      "tags": [
+        "puerta",
+        "crujido",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -14.5,
+      "truePeak": -0.1,
+      "gainDb": -7.5
+    },
+    {
+      "src": "audio/sfx/gen/sv-respiracion.mp3",
+      "category": "foley",
+      "tags": [
+        "respiracion",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -53.7,
+      "truePeak": -34.8,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-riser-corto.mp3",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "corto",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -10,
+      "truePeak": 2.2,
+      "gainDb": -10
+    },
+    {
+      "src": "audio/sfx/gen/sv-roce-tela.mp3",
+      "category": "foley",
+      "tags": [
+        "roce",
+        "tela",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -53.7,
+      "truePeak": -42,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/sv-subboom.mp3",
+      "category": "impact",
+      "tags": [
+        "subboom",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -8.8,
+      "truePeak": -0.7,
+      "gainDb": -7.2
+    },
+    {
+      "src": "audio/sfx/gen/sv-tijera-metal-eco.mp3",
+      "category": "foley",
+      "tags": [
+        "tijera",
+        "metal",
+        "eco",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 2,
+      "lufs": -9.4,
+      "truePeak": 0,
+      "gainDb": -12.6
+    },
+    {
+      "src": "audio/sfx/gen/sv-tijera-snip.mp3",
+      "category": "foley",
+      "tags": [
+        "tijera",
+        "snip",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -18.1,
+      "truePeak": -0.1,
+      "gainDb": -3.9
+    },
+    {
+      "src": "audio/sfx/gen/sv-vela.mp3",
+      "category": "foley",
+      "tags": [
+        "vela",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -51.6,
+      "truePeak": -29.5,
+      "gainDb": 12
+    },
+    {
+      "src": "audio/sfx/gen/swoosh-1.mp3",
+      "category": "whoosh",
+      "tags": [
+        "swoosh",
+        "whoosh",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.88,
+      "lufs": -29.8,
+      "truePeak": -13.5,
+      "gainDb": 9.8
+    },
+    {
+      "src": "audio/sfx/gen/swoosh-2.mp3",
+      "category": "whoosh",
+      "tags": [
+        "swoosh",
+        "whoosh",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.88,
+      "lufs": -22.7,
+      "truePeak": -11.6,
+      "gainDb": 2.7
+    },
+    {
+      "src": "audio/sfx/gen/swoosh-3.mp3",
+      "category": "whoosh",
+      "tags": [
+        "swoosh",
+        "whoosh",
+        "short",
+        "generated"
+      ],
+      "durationSec": 0.88,
+      "lufs": -15.3,
+      "truePeak": -3.5,
+      "gainDb": -4.7
+    },
+    {
+      "src": "audio/sfx/gen/tambor-guerra.mp3",
+      "category": "foley",
+      "tags": [
+        "tambor",
+        "guerra",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -19.9,
+      "truePeak": -1.1,
+      "gainDb": -2.1
+    },
+    {
+      "src": "audio/sfx/gen/tambores-rituales.mp3",
+      "category": "foley",
+      "tags": [
+        "tambores",
+        "rituales",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -22.2,
+      "truePeak": -2.9,
+      "gainDb": 0.2
+    },
+    {
+      "src": "audio/sfx/gen/tapa-oro-pesada.mp3",
+      "category": "impact",
+      "tags": [
+        "tapa",
+        "oro",
+        "pesada",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 2.48,
+      "lufs": -9.2,
+      "truePeak": 0,
+      "gainDb": -6.8
+    },
+    {
+      "src": "audio/sfx/gen/tela-rasgada.mp3",
+      "category": "foley",
+      "tags": [
+        "tela",
+        "rasgada",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 1.6,
+      "lufs": -12.6,
+      "truePeak": -0.9,
+      "gainDb": -9.4
+    },
+    {
+      "src": "audio/sfx/gen/terremoto.mp3",
+      "category": "impact",
+      "tags": [
+        "terremoto",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 6,
+      "lufs": -20.3,
+      "truePeak": -3.1,
+      "gainDb": 2.1
+    },
+    {
+      "src": "audio/sfx/gen/trompetas-batalla.mp3",
+      "category": "foley",
+      "tags": [
+        "trompetas",
+        "batalla",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -3.8,
+      "truePeak": 1.5,
+      "gainDb": -18
+    },
+    {
+      "src": "audio/sfx/gen/trueno-1.mp3",
+      "category": "thunder",
+      "tags": [
+        "trueno",
+        "thunder",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -16.5,
+      "truePeak": -0.2,
+      "gainDb": -1.5
+    },
+    {
+      "src": "audio/sfx/gen/trueno-2.mp3",
+      "category": "thunder",
+      "tags": [
+        "trueno",
+        "thunder",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -22.8,
+      "truePeak": -4.5,
+      "gainDb": 3.5
+    },
+    {
+      "src": "audio/sfx/gen/vacas-carreta.mp3",
+      "category": "foley",
+      "tags": [
+        "vacas",
+        "carreta",
+        "foley",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -12.5,
+      "truePeak": -0.2,
+      "gainDb": -9.5
+    },
+    {
+      "src": "audio/sfx/gen/viento-cueva.mp3",
+      "category": "ambience",
+      "tags": [
+        "viento",
+        "cueva",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -25.1,
+      "truePeak": -2.7,
+      "gainDb": 1.1
+    },
+    {
+      "src": "audio/sfx/gen/viento-frio.mp3",
+      "category": "ambience",
+      "tags": [
+        "viento",
+        "frio",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 3,
+      "lufs": -12,
+      "truePeak": -0.3,
+      "gainDb": -12
+    },
+    {
+      "src": "audio/sfx/gen/viento-fuerte.mp3",
+      "category": "ambience",
+      "tags": [
+        "viento",
+        "fuerte",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -15.9,
+      "truePeak": -2.6,
+      "gainDb": -8.1
+    },
+    {
+      "src": "audio/sfx/gen/viento-recio.mp3",
+      "category": "ambience",
+      "tags": [
+        "viento",
+        "recio",
+        "ambience",
+        "generated"
+      ],
+      "durationSec": 5,
+      "lufs": -8.1,
+      "truePeak": 0.5,
+      "gainDb": -15.9
+    },
+    {
+      "src": "audio/sfx/gen/whoosh-cine-1.mp3",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -9.5,
+      "truePeak": 0.8,
+      "gainDb": -10.5
+    },
+    {
+      "src": "audio/sfx/gen/whoosh-cine-2.mp3",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -10.5,
+      "truePeak": -0.3,
+      "gainDb": -9.5
+    },
+    {
+      "src": "audio/sfx/gen/whoosh-cine-3.mp3",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "cine",
+        "generated"
+      ],
+      "durationSec": 1.48,
+      "lufs": -12.3,
+      "truePeak": 1.2,
+      "gainDb": -7.7
+    },
+    {
+      "src": "audio/sfx/gen/whoosh-corte-1.mp3",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "corte",
+        "generated"
+      ],
+      "durationSec": 1.2,
+      "lufs": -16.1,
+      "truePeak": -0.1,
+      "gainDb": -3.9
+    },
+    {
+      "src": "audio/sfx/gen/whoosh-corte-2.mp3",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "corte",
+        "generated"
+      ],
+      "durationSec": 1.36,
+      "lufs": -7.2,
+      "truePeak": 1.9,
+      "gainDb": -12.8
+    },
+    {
+      "src": "audio/sfx/gen/zumbido-shock.mp3",
+      "category": "impact",
+      "tags": [
+        "zumbido",
+        "shock",
+        "impact",
+        "generated"
+      ],
+      "durationSec": 4,
+      "lufs": -22.9,
+      "truePeak": -7.1,
+      "gainDb": 6.1
+    },
+    {
+      "src": "audio/sfx/heartbeat.mp3",
+      "category": "heartbeat",
+      "tags": [
+        "heartbeat",
+        "long"
+      ],
+      "durationSec": 30.936,
+      "lufs": -14.3,
+      "truePeak": -0.1,
+      "gainDb": -5.7
+    },
+    {
+      "src": "audio/sfx/impact-boom.mp3",
+      "category": "impact",
+      "tags": [
+        "impact",
+        "boom"
+      ],
+      "durationSec": 2.088,
+      "lufs": -16.6,
+      "truePeak": -5.1,
+      "gainDb": 0.6
+    },
+    {
+      "src": "audio/sfx/lion-roar.mp3",
+      "category": "foley",
+      "tags": [
+        "lion",
+        "roar",
+        "foley"
+      ],
+      "durationSec": 2.688,
+      "lufs": -5.1,
+      "truePeak": 0.2,
+      "gainDb": -16.9
+    },
+    {
+      "src": "audio/sfx/low-drone.mp3",
+      "category": "ambience",
+      "tags": [
+        "low",
+        "drone",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 44.04,
+      "lufs": -12.8,
+      "truePeak": -0.2,
+      "gainDb": -11.2
+    },
+    {
+      "src": "audio/sfx/march-rumble.mp3",
+      "category": "foley",
+      "tags": [
+        "march",
+        "rumble",
+        "foley",
+        "long"
+      ],
+      "durationSec": 38.568,
+      "lufs": -19.6,
+      "truePeak": 0.1,
+      "gainDb": -2.4
+    },
+    {
+      "src": "audio/sfx/puerta-chirrido.mp3",
+      "category": "foley",
+      "tags": [
+        "puerta",
+        "chirrido",
+        "foley",
+        "long"
+      ],
+      "durationSec": 8.49,
+      "lufs": -23.9,
+      "truePeak": -5.1,
+      "gainDb": 1.9
+    },
+    {
+      "src": "audio/sfx/real/tijeras-corte.wav",
+      "category": "foley",
+      "tags": [
+        "tijeras",
+        "corte",
+        "foley",
+        "short",
+        "recorded"
+      ],
+      "durationSec": 0.5,
+      "lufs": -28.7,
+      "truePeak": -0.7,
+      "gainDb": -0.3
+    },
+    {
+      "src": "audio/sfx/real/tijeras.wav",
+      "category": "foley",
+      "tags": [
+        "tijeras",
+        "foley",
+        "long",
+        "recorded"
+      ],
+      "durationSec": 25.909,
+      "lufs": -34.9,
+      "truePeak": -1.1,
+      "gainDb": 0.1
+    },
+    {
+      "src": "audio/sfx/reloj-bed.wav",
+      "category": "ambience",
+      "tags": [
+        "reloj",
+        "bed",
+        "ambience",
+        "long"
+      ],
+      "durationSec": 90,
+      "lufs": -24.8,
+      "truePeak": -1.9,
+      "gainDb": 0.8
+    },
+    {
+      "src": "audio/sfx/reloj-tictac-largo.mp3",
+      "category": "foley",
+      "tags": [
+        "reloj",
+        "tictac",
+        "largo",
+        "foley",
+        "long"
+      ],
+      "durationSec": 18.051,
+      "lufs": -26.8,
+      "truePeak": -4.6,
+      "gainDb": 3.6
+    },
+    {
+      "src": "audio/sfx/reloj-tictac.mp3",
+      "category": "foley",
+      "tags": [
+        "reloj",
+        "tictac",
+        "foley",
+        "long"
+      ],
+      "durationSec": 18.363,
+      "lufs": -32.6,
+      "truePeak": -8.3,
+      "gainDb": 7.3
+    },
+    {
+      "src": "audio/sfx/riser-reveal.mp3",
+      "category": "riser",
+      "tags": [
+        "riser",
+        "reveal",
+        "long"
+      ],
+      "durationSec": 11.52,
+      "lufs": -10.3,
+      "truePeak": -0.5,
+      "gainDb": -9.7
+    },
+    {
+      "src": "audio/sfx/shofar.wav",
+      "category": "warm",
+      "tags": [
+        "shofar",
+        "warm"
+      ],
+      "durationSec": 2.6,
+      "lufs": -10.4,
+      "truePeak": -1.4,
+      "gainDb": -9.6
+    },
+    {
+      "src": "audio/sfx/struggle.mp3",
+      "category": "foley",
+      "tags": [
+        "struggle",
+        "foley",
+        "long"
+      ],
+      "durationSec": 12,
+      "lufs": -28.6,
+      "truePeak": -2.8,
+      "gainDb": 1.8
+    },
+    {
+      "src": "audio/sfx/thunder-storm.wav",
+      "category": "thunder",
+      "tags": [
+        "thunder",
+        "storm",
+        "long"
+      ],
+      "durationSec": 6.5,
+      "lufs": -19.1,
+      "truePeak": -3,
+      "gainDb": 1.1
+    },
+    {
+      "src": "audio/sfx/water-pour.mp3",
+      "category": "foley",
+      "tags": [
+        "water",
+        "pour",
+        "foley"
+      ],
+      "durationSec": 2.52,
+      "lufs": -11.6,
+      "truePeak": 0.4,
+      "gainDb": -10.4
+    },
+    {
+      "src": "audio/sfx/whoosh.wav",
+      "category": "whoosh",
+      "tags": [
+        "whoosh",
+        "short"
+      ],
+      "durationSec": 0.75,
+      "lufs": -13,
+      "truePeak": -3.4,
+      "gainDb": -7
+    }
+  ]
+}

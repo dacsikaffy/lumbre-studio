@@ -1,0 +1,142 @@
+/* Lumbre: guía PDF. A5, papel crema, acentos dorados, páginas de apertura oscuras como el canal. */
+:root {
+  --ink: #2a2420;
+  --ink-soft: #5b5149;
+  --paper: #fbf7ef;
+  --gold: #b7791f;
+  --gold-light: #e9c46a;
+  --night: #0e1220;
+  --night2: #1c1630;
+  --rose: #b4535c;
+  --rose-bg: #f7e6e4;
+  --sage-bg: #eef1e6;
+  --cream-box: #f3ead8;
+}
+@page {
+  size: A5;
+  background: #fbf7ef;
+  margin: 17mm 15mm 18mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8pt;
+    color: #a1907c;
+  }
+}
+@page full {
+  margin: 0;
+  @bottom-center { content: none; }
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { background: var(--paper); }
+body { margin: 0; font-family: 'Lora', Georgia, serif; font-size: 10.4pt; line-height: 1.55; color: var(--ink); }
+.page { break-after: page; position: relative; }
+.page:last-child { break-after: auto; }
+p { margin: 0 0 0.7em; }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
+h4 { font-family: 'Montserrat', sans-serif; font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.45em; }
+.kicker { font-family: 'Montserrat', sans-serif; font-size: 7.6pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.6em; }
+.kicker.light { color: var(--gold-light); }
+.title { font-size: 21pt; margin-bottom: 0.7em; }
+.rule { width: 46px; height: 2px; background: var(--gold-light); margin: 14px auto; }
+.rule.gold { background: var(--gold); margin: 14px 0 18px; }
+.small { font-size: 8pt; color: var(--ink-soft); }
+.center { text-align: center; margin-top: 2em; }
+
+/* Páginas oscuras a sangre */
+.dark {
+  page: full;
+  height: 210mm;
+  background: radial-gradient(ellipse at 50% 28%, #2a2140 0%, var(--night2) 38%, var(--night) 100%);
+  color: #fdf8ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18mm;
+  overflow: hidden;
+}
+.cover { text-align: center; }
+.cover-in { display: flex; flex-direction: column; align-items: center; }
+.cover h1 { font-size: 27pt; color: #fffaf0; margin-top: 6mm; }
+.cover .sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 12.5pt; color: var(--gold-light); max-width: 112mm; }
+.brand { position: absolute; bottom: 14mm; left: 0; right: 0; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 8pt; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold-light); }
+.candle { filter: drop-shadow(0 0 18px rgba(253, 230, 138, 0.35)); }
+.opener { text-align: center; }
+.opener h2 { font-size: 22pt; color: #fffaf0; }
+.open-text { font-size: 11pt; line-height: 1.7; color: #e9e2d4; max-width: 100mm; margin: 0 auto; }
+
+.credits { display: flex; flex-direction: column; justify-content: flex-end; height: 172mm; }
+.credits-in { border-top: 1px solid #e4d8c3; padding-top: 10px; }
+
+/* Índice */
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; gap: 6px; padding: 3.2px 0; font-size: 9.6pt; }
+.toc li.major { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 11pt; margin-top: 10px; }
+.toc li.minor { padding-left: 12px; color: var(--ink-soft); }
+.toc li i { flex: 1; border-bottom: 1px dotted #cdbfa8; transform: translateY(-3px); }
+.toc .pg { font-family: 'Montserrat', sans-serif; font-size: 8.5pt; color: var(--gold); min-width: 14px; text-align: right; }
+
+/* Prosa */
+.prose p { text-align: justify; hyphens: auto; }
+.dropcap::first-letter { float: left; font-family: 'Playfair Display', serif; font-size: 34pt; line-height: 0.85; padding: 4px 6px 0 0; color: var(--gold); }
+.sign { font-style: italic; color: var(--ink-soft); text-align: right; margin-top: 1em; }
+
+.box { border-radius: 8px; padding: 9px 12px 7px; margin: 10px 0; break-inside: avoid; }
+.box p { margin: 0 0 0.3em; }
+.box ul, .box ol { margin: 0; padding-left: 1.1em; }
+.box li { margin-bottom: 0.25em; }
+.box.soft { background: var(--cream-box); }
+.box.looks { background: var(--sage-bg); }
+.box.looks ul { list-style: none; padding-left: 0; }
+.box.looks li::before { content: '✓'; color: #6b8f47; font-weight: 700; margin-right: 7px; }
+.box.alert { background: var(--rose-bg); }
+.box.alert h4 { color: var(--rose); }
+.box.step { background: var(--cream-box); border-left: 3px solid var(--gold); }
+
+.verse { margin: 14px 4mm; padding: 10px 0; border-top: 1px solid #e2d3b4; border-bottom: 1px solid #e2d3b4; text-align: center; break-inside: avoid; }
+.verse p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11pt; line-height: 1.45; margin: 0 0 4px; }
+.verse cite { font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.verse.big p { font-size: 12.2pt; }
+.verse.light { border-color: rgba(233, 196, 106, 0.4); max-width: 105mm; margin-top: 10mm; }
+.verse.light p { color: #fdf8ee; }
+.verse.light cite { color: var(--gold-light); }
+
+/* Señales */
+.sign-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.sign-head .num { font-family: 'Playfair Display', serif; font-size: 40pt; line-height: 1; color: var(--gold); min-width: 34px; }
+.sign-head .kicker { margin: 0 0 2px; }
+.sign-head h3 { font-size: 17pt; }
+.lead { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11.6pt; color: var(--ink-soft); }
+.sign-page > p { text-align: justify; hyphens: auto; }
+.mirror { margin-top: 10px; }
+.ask { margin-top: 10px; break-inside: avoid; }
+.q { font-weight: 600; font-style: italic; }
+.lines div { border-bottom: 1px solid #ddd0b8; height: 22px; }
+
+/* Semanas y días */
+.week-open { display: flex; flex-direction: column; justify-content: center; min-height: 168mm; }
+.week-open h2 { font-size: 24pt; }
+.days-list { list-style: none; padding: 0; margin: 0; }
+.days-list li { padding: 5px 0; border-bottom: 1px solid #eadfca; font-size: 10.4pt; }
+.days-list b { font-family: 'Montserrat', sans-serif; font-size: 7.8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); display: inline-block; width: 52px; }
+.day-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #e2d3b4; padding-bottom: 5px; margin-bottom: 10px; }
+.day-num { font-family: 'Playfair Display', serif; font-size: 15pt; font-weight: 700; color: var(--gold); }
+.day-week { font-family: 'Montserrat', sans-serif; font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: #a1907c; }
+.day h3 { font-size: 17pt; margin-bottom: 4px; }
+.prayer p { font-size: 10.6pt; line-height: 1.62; text-align: justify; hyphens: auto; }
+.notes { margin-top: 10px; }
+.check { font-family: 'Montserrat', sans-serif; font-size: 8.5pt; color: var(--ink-soft); margin-top: 10px; }
+
+.journal .jq { margin-bottom: 14px; }
+
+.community { text-decoration: none; color: inherit; display: flex; gap: 12px; align-items: center; background: #e7f6ec; border: 1.5px solid #25d366; border-radius: 10px; padding: 12px 14px; margin-top: 16px; }
+.community .dot { width: 30px; height: 30px; border-radius: 50%; background: #25d366; flex-shrink: 0; }
+.community b { display: block; font-family: 'Montserrat', sans-serif; font-size: 9.6pt; }
+.community span { font-size: 9pt; color: var(--ink-soft); }
+
+/* Señal: segunda página = versículo + reflexión */
+.sign-p2 { break-before: page; display: flex; flex-direction: column; min-height: 172mm; }
+.sign-p2 .verse { margin-top: 18mm; }
+.sign-p2 .verse p { font-size: 13pt; }
+.sign-p2 .ask { margin-top: 14px; }
+.sign-p2 .p2-head { font-family: "Montserrat", sans-serif; font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: #a1907c; text-align: center; }

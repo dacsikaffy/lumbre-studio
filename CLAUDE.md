@@ -1,0 +1,52 @@
+# Project rules (YT-animations)
+
+Remotion engine for a vertical (1080×1920, 60 fps) Bible / Christian-relationships channel. Spanish content; keep the chat with the user in English.
+
+## Narration: always tighten before syncing (mandatory)
+
+Every narration from ElevenLabs goes through `scripts/tighten-audio.mjs` **before** anything is timed to it: Whisper word timings, captions, `durationInFrames`, scene beats, the script data file.
+Long pauses (0.8–1.5 s) leave the screen still, and that is where viewers swipe.
+
+- The ElevenLabs original is kept untouched in `narration/raw/<id>.mp3`. The tightened file goes to `public/<id>.mp3`, and only that file is analyzed and used in the video.
+- Rules:
+  - **Start:** no leading silence (the voice starts at frame 0–2).
+  - **Inside:** every pause longer than **0.35 s** is cut to exactly 0.35 s (−38 dB threshold). Cuts land in measured silences with 10 ms fades, so no words are clipped and there are no clicks.
+  - **End:** 0.12 s after the last word plus a 30 ms fade, so the loop back to frame 0 is immediate.
+  - **Speed:** `npm run new-video` uses 1.05 by default (Nov 2026, for retention pacing); pass `--speed 1` if the read already sounds fast. Standalone `npm run tighten` stays at 1.0 unless `--speed` is given. `--paragraph 0.5` gives pauses that were ≥ 1 s (paragraph breaks, "...") a little more air.
+- `npm run new-video` does this automatically (raw → tighten → analyze). Use `--no-tighten` only if the user explicitly asks.
+- Standalone: `npm run tighten -- narration/raw/<id>.mp3 public/<id>.mp3`. It prints the original vs. new duration, seconds removed and the exact frame count at 60 fps.
+- If a narration is replaced or re-tightened, re-run `npm run narration -- public/<id>.mp3 <id>`. Scenes re-sync by themselves because they are timed from words.
+
+## New video workflow
+
+`npm run new-video -- <Id> <narration> <script.txt> [listicle|story|contrast|verse]` → edit sections in `src/data/videos/<id>.ts` → `npm run make -- <Id>`. Full guide: `docs/NEW_VIDEO.md`.
+
+## Other standing rules
+
+- Loop ending in scripts: the last line ends ONLY on an open connector ("…y envíaselo a esa amiga, porque…"), and the hook completes the sentence when the video restarts. Never repeat the hook's opening words at the end, or the sentence plays twice at the loop. `check-script` warns about it. Fix it in the script text; don't re-cut finished videos unless the user asks.
+- Frame-0 hook = KINETIC short title (default `hook.style: 'kinetic'`): the first clause (≤ 8 words), word by word with the voice, and captions continue below. On YouTube Shorts a full-sentence title wall on frame 0 got 28% "stayed to watch" vs 43–51% for openings with less text. Never put "Parte 2" or other series labels on a video. Multi-word `[keys like this]` are allowed (each word gets the box).
+- Comment prompt = a short declaration of faith ("…escribe Confío", "Dios primero", "No me conformo"), not "escribe 1, 2 o 3". On Facebook "Confío" got about 2.5x the comment rate. Set `comment.text` to the same declaration.
+- Retention defaults for new videos: the frame-0 hook title (`hook`), the last-point re-hook (`rehook`), and `npm run check-script` on the script before the narration is generated. Aim for 25–35 s for TikTok, a curiosity hook of 14 words or fewer, a re-hook line before the last point, and a one-word-answer question at the end.
+- 0:04 handoff and short close (FB, Nov 2026: −15–20 % at 0:04–0:05 and a cliff when the CTA starts): first point ≤ 5 s in, with an open loop on the hook ("…y la última casi nadie la nota"); `defineVideo` whips + punches the first cut automatically. Closing line ≤ 11 words, a declaration, no recap scene; the `cta` section uses `continue: true` and the HUD stays until the loop. `check-script` warns on both.
+- Visual rhythm (Nov 2026): the image should never sit still for more than 2 s. `defineVideo` reframes the camera on each new caption block (`reframe: false` turns it off); `npm run qa` reports the % of time in still stretches (target ≤ 25 %; Nov 2026 videos measured 28–83 %).
+- Monetization (Nov 2026): keyword CTA "comenta FE" → ManyChat DM with the Shopify link; WhatsApp community pop-up rendered per platform (`npm run make` outputs `.fb/.tt/.ig.mp4`; upload each platform its own file). Phrase the CTA as an offer, never as "comment if you agree" (Meta engagement-bait demotion). Full guide and DM copy: `docs/MONETIZATION.md`.
+- TikTok For You safety (Nov 2026: GodClosesDoor and ChosenMan lost For You eligibility at their peak, "Community Guidelines"): no self-harm-adjacent imagery or words (cutting, blood, broken glass that cuts, "lloras toda la noche"), no vivid abuse/control language ("juega con tu mente", "te hace rogar"); say the same thing in positive terms. Turn on TikTok's "AI-generated content" label on every upload (AI voice + generated visuals). `check-script` flags risky words.
+- Captions use `layout: 'center'` (the default in `defineVideo`): block centred at y 1240, verse pill at the top. Do not put captions back at the top; TikTok's top bar covers them. Videos 1–3 stay `'classic'` because they are already published.
+- Characters keep the channel's own look (glass bodies, the "light within"). Reference videos guide worlds, light and grade only (`docs/STYLE_GUIDE.md`).
+- Final audio is mastered to −14 LUFS / −1 dBTP (`npm run make` does it), and QA must pass.
+- 8 GB RAM PC: if Chrome runs out of memory, use `npm run make -- <Id> --lowmem`.
+- Sound effects: new variants via `npm run sfx:gen` (key in `.env`, never in code or chat), then `npm run sfx:catalog`.
+
+## AWS Lambda rendering
+See `docs/AWS-LAMBDA.md`. Shared AWS account; keys in `.env`; private random site name; waiting on AWS to lift the 512 MB memory cap.
+
+## Cloud sessions (claude.ai/code, from the phone)
+The repo is `dacsikaffy/lumbre-studio` (private). Cloud sessions run on Linux with no `.env`, no `tools/`, no `out/`.
+
+- **Setup, once per session:** `bash scripts/cloud-setup.sh` (idempotent: `npm ci`, ffmpeg via apt, whisper.cpp v1.8.2 built in `tools/whisper`, the small model, `npx remotion browser ensure`). Whisper is found at `tools/whisper/build/bin/whisper-cli` on Linux and `tools/whisper/bin/Release/whisper-cli.exe` on Windows (override with `WHISPER_CLI`).
+- **Render Shorts with `--concurrency=1`** (`remotion.config.ts` already forces it and the software GL renderer `swangle` on Linux). `npm run make -- <Id>` works as on the PC; add `--lowmem` if Chrome is killed.
+- **Deliver MP4s on a branch under `deliveries/`** (e.g. `deliveries/2026-11-28-oracion-noche`): commit the finished `.fb/.tt/.ig.mp4` there with `git add -f` (renders are gitignored), never on `main`. Keep each file under 100 MB.
+- **Never commit secrets:** `.env`, keys, tokens. ElevenLabs/YouTube keys are not in the cloud unless the user adds them as environment variables; if a step needs one (new narration, `sfx:gen`, `demand`), say so instead of working around it.
+- **Never push to `main` unless the user asks.** Work on a branch.
+- **Long-form videos (16:9 WomenVideo, MagdalenaVideo, Oracion-*) wait for AWS Lambda** (`docs/AWS-LAMBDA.md`): they take hours and too much memory for a cloud container. Prepare scripts, data and thumbnails in the cloud; render long-form on the PC or on Lambda once the memory cap is lifted.
+- Not in the repo (local PC only): `src/race/`, `docs/race/`, `scripts/race-stills.mjs` (another brand; `Root.tsx` loads them only if present), `study/`, `narration/raw/`, `products/*/out/`.

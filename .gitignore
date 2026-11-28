@@ -1,0 +1,48 @@
+# ── Secrets: NEVER commit ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*secret*
+*token*.json
+.aws/
+.claude/settings.local.json
+
+# ── Dependencies / tools (rebuilt by scripts/cloud-setup.sh) ──────────
+node_modules/
+tools/
+
+# ── Renders and build output ──────────────────────────────────────────
+out/
+build/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.zip
+*.7z
+*.rar
+*.log
+
+# ── Raw recordings (ElevenLabs originals stay local; public/ has the tightened copies)
+narration/raw/
+
+# ── Private research ──────────────────────────────────────────────────
+study/
+
+# ── Paid product builds (source is committed, the PDF is rebuilt) ─────
+products/*/out/
+
+# ── Other brand (VS race / UDM channel): local PC only ────────────────
+src/race/
+docs/race/
+scripts/race-stills.mjs
+
+# ── Local scratch ─────────────────────────────────────────────────────
+.tmp-*/
+.DS_Store
+Thumbs.db
