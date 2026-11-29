@@ -34,13 +34,17 @@ const run = (cmd, argv, opts = {}) => {
   if (r.status !== 0) throw new Error(`${[cmd, ...argv].join(' ')} → exit ${r.status}`);
   return r;
 };
-const remotion = (...a) => run(process.execPath, [CLI, ...a]);
+// Nube (Linux): Chromium completo (el headless shell no confía en el proxy → las fuentes no cargan).
+const LINUX_CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+const BROWSER = process.env.REMOTION_BROWSER ?? (process.platform === 'linux' && existsSync(LINUX_CHROME) ? LINUX_CHROME : undefined);
+const BROWSER_ARGS = BROWSER ? [`--browser-executable=${BROWSER}`] : [];
+const remotion = (...a) => run(process.execPath, [CLI, ...a, ...(['render', 'still', 'compositions'].includes(a[0]) ? BROWSER_ARGS : [])]);
 const t0 = Date.now();
 const mins = () => `${((Date.now() - t0) / 60000).toFixed(1)} min`;
 
 // Número de frames de la composición (para el render por tramos).
 const frameCount = () => {
-  const r = spawnSync(process.execPath, [CLI, 'compositions', 'src/index.ts'] /* sin --log=error (con él no imprime la lista) */, {encoding: 'utf8'});
+  const r = spawnSync(process.execPath, [CLI, 'compositions', 'src/index.ts', ...BROWSER_ARGS] /* sin --log=error (con él no imprime la lista) */, {encoding: 'utf8'});
   const line = r.stdout.split('\n').find((l) => l.trim().split(/\s+/)[0] === id);
   if (!line) throw new Error(`No existe la composición ${id} (¿está en src/data/videos/index.ts?)`);
   return Number(line.match(/(\d+) \(/)?.[1]);
@@ -101,6 +105,8 @@ if (flag('--draft')) {
 const raw = `out/${kebab}.mp4`;
 const master = `out/${kebab}.master.mp4`;
 if (flag('--lowmem')) run(process.execPath, ['scripts/render-lowmem.mjs', id, raw], {env: {...process.env, TOTAL_FRAMES: String(total)}});
+// Linux sin GPU (nube): varios Chrome en paralelo, ~1.5× más rápido (ver scripts/render-parallel.mjs). --single lo desactiva.
+else if (process.platform === 'linux' && !flag('--single')) run(process.execPath, ['scripts/render-parallel.mjs', id, raw]);
 else remotion('render', 'src/index.ts', id, raw);
 console.log(`\n✔ render (${mins()})`);
 run(process.execPath, ['scripts/master.mjs', raw, master]);
