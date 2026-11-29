@@ -49,6 +49,7 @@ if (missing.length) {
 }
 
 const out = [];
+const aspect = meta.height / meta.width;
 for (let i = 0; i < count; i++) {
   if (only && !only.includes(i)) continue;
   const inputProps = {carouselId: id, index: i, files};
@@ -59,11 +60,11 @@ for (let i = 0; i < count; i++) {
   console.log('✓', path.relative('.', output));
 }
 
-// Hoja de contacto (6 columnas, miniaturas de 270×360) para revisar el carrusel de un vistazo.
+// Hoja de contacto (6 columnas, miniaturas de 270 px de ancho) para revisar el carrusel de un vistazo.
 if (out.length > 1) {
   const cols = Math.min(6, out.length);
   const w = 270;
-  const h = 360;
+  const h = Math.round(w * aspect);
   const inputs = out.flatMap((f) => ['-i', f]);
   const scaled = out.map((_, i) => `[${i}:v]scale=${w}:${h}[v${i}]`).join(';');
   const layout = out.map((_, i) => `${(i % cols) * w}_${Math.floor(i / cols) * h}`).join('|');

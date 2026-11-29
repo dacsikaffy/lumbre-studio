@@ -14,6 +14,7 @@ const {fontFamily: SERIF} = loadCormorant('italic', {weights: ['600', '700'], su
 
 export const CAROUSEL_W = 1080;
 export const CAROUSEL_H = 1440;
+const carouselSize = (format?: '9:16' | '3:4') => ({width: 1080, height: format === '9:16' ? 1920 : 1440});
 
 const GOLD = '#B8862B';
 const INK = '#141210';
@@ -32,7 +33,8 @@ export type CarouselSlideProps = {
 export const carouselMetadata = ({props}: {props: CarouselSlideProps}) => {
   const c = CAROUSELS[props.carouselId];
   if (!c) throw new Error(`Carrusel desconocido: ${props.carouselId}. Existen: ${Object.keys(CAROUSELS).join(', ')}`);
-  return {props: {...props, count: c.slides.length, baseNames: Object.keys(c.bases)}};
+  const {width, height} = carouselSize(c.format);
+  return {width, height, props: {...props, count: c.slides.length, baseNames: Object.keys(c.bases)}};
 };
 
 /** Texto con acentos: `*así*` va en oro. */
@@ -73,7 +75,7 @@ const EyePair: React.FC<{a: EyeAnchor; mode: Eyes}> = ({a, mode}) => {
   const w = h * 0.62;
   const gap = a.gap ?? h * 1.3;
   return (
-    <svg width={CAROUSEL_W} height={CAROUSEL_H} style={{position: 'absolute', inset: 0}}>
+    <svg width={CAROUSEL_W} height={1920} style={{position: 'absolute', inset: 0}}>
       <g transform={`rotate(${a.tilt ?? 0} ${a.x} ${a.y})`}>
         <Eye id="eyeL" cx={a.x - gap / 2} cy={a.y} w={w} h={h} mode={mode} side={-1} />
         <Eye id="eyeR" cx={a.x + gap / 2} cy={a.y} w={w} h={h} mode={mode} side={1} />
@@ -126,8 +128,8 @@ const Icon: React.FC<{icon: CardIcon}> = ({icon}) => {
   }
 };
 
-const Card: React.FC<{card: NonNullable<Slide['card']>}> = ({card}) => (
-  <div style={{position: 'absolute', left: (CAROUSEL_W - 540) / 2, top: 420, width: 540, height: 400, background: '#F3EFE6', border: `5px solid ${INK}`, borderRadius: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22, boxShadow: '0 14px 30px rgba(0,0,0,0.12)'}}>
+const Card: React.FC<{card: NonNullable<Slide['card']>; top: number}> = ({card, top}) => (
+  <div style={{position: 'absolute', left: (CAROUSEL_W - 540) / 2, top, width: 540, height: 400, background: '#F3EFE6', border: `5px solid ${INK}`, borderRadius: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22, boxShadow: '0 14px 30px rgba(0,0,0,0.12)'}}>
     <Icon icon={card.icon} />
     <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 44, color: card.accent ?? INK}}>{card.label}</div>
   </div>
@@ -148,20 +150,23 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({carouselId, index, 
   const eyes = base.eyes ? s.eyes ?? base.defaultEyes ?? 'neutral' : null;
   const isJesus = s.who === 'jesus';
   const shadow = dark ? '0 4px 18px rgba(0,0,0,0.7)' : 'none';
+  const tall = c.format === '9:16';
+  // 9:16 ocupa toda la pantalla: el texto baja por debajo de la barra superior de TikTok.
+  const textTop = tall ? 330 : 120;
 
   return (
     <AbsoluteFill style={{background: dark ? '#0A0A0E' : '#FAF7F0'}}>
       <Img src={staticFile(`carousel/${c.id}/${file}`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} />
       {base.eyes && eyes ? <EyePair a={base.eyes} mode={eyes} /> : null}
       {/* Velo suave arriba: el texto se lee aunque la imagen de Flow no deje el cielo del todo limpio. */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 470, background: `linear-gradient(rgba(${fade},0.92) 0%, rgba(${fade},0.75) 55%, rgba(${fade},0) 100%)`}} />
-      <div style={{position: 'absolute', left: 84, right: 84, top: 120, textAlign: 'center', color: ink, textShadow: shadow}}>
+      {c.fade === false ? null : <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: textTop + 350, background: `linear-gradient(rgba(${fade},0.92) 0%, rgba(${fade},0.75) 55%, rgba(${fade},0) 100%)`}} />}
+      <div style={{position: 'absolute', left: 84, right: 84, top: textTop, textAlign: 'center', color: ink, textShadow: shadow}}>
         {isJesus ? (
           <>
-            <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: s.text.length > 70 ? 60 : 70, lineHeight: 1.12}}>
-              «<Rich text={s.text} accent={accent} />»
+            <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: s.text.length > 70 ? 66 : 76, lineHeight: 1.12}}>
+              <Rich text={s.text} accent={accent} />
             </div>
-            <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: '0.2em', color: accent, textTransform: 'uppercase'}}>{s.ref ?? '¡FALTA LA CITA!'}</div>
+            {s.ref ? <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: '0.2em', color: accent, textTransform: 'uppercase'}}>{s.ref}</div> : null}
           </>
         ) : (
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: s.text.length > 50 ? 52 : 58, lineHeight: 1.2}}>
@@ -172,7 +177,7 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({carouselId, index, 
           <div style={{display: 'inline-block', marginTop: 34, padding: '18px 44px 22px', borderRadius: 999, background: dark ? '#F5C451' : INK, color: dark ? INK : '#F5C451', fontFamily: SANS, fontWeight: 800, fontSize: 54}}>{s.cta}</div>
         ) : null}
       </div>
-      {s.card ? <Card card={s.card} /> : null}
+      {s.card ? <Card card={s.card} top={tall ? 640 : 420} /> : null}
     </AbsoluteFill>
   );
 };

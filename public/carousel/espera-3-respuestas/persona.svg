@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440"><rect width="1080" height="1440" fill="#FAF7F0"/>
-<path d="M230 1440 Q240 1010 420 930 Q600 880 790 930 Q990 1010 1010 1440 Z" fill="#111"/>
-<path d="M560 960 L540 1150 M650 960 L668 1150" stroke="#FAF7F0" stroke-width="6"/>
-<ellipse cx="650" cy="735" rx="215" ry="250" fill="#2a2a2a"/>
-<ellipse cx="600" cy="720" rx="170" ry="205" fill="#111"/>
-<path d="M560 915 L650 920 L660 990 L560 990 Z" fill="#111"/><text x="1060" y="1425" text-anchor="end" font-family="sans-serif" font-size="22" fill="#b33" opacity="0.7">PROVISIONAL · reemplazar con imagen de Flow</text></svg>

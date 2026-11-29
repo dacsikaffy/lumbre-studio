@@ -24,9 +24,9 @@ export type Slide = {
   base: string;
   /** Texto superior. `*palabra*` = acento en oro. */
   text: string;
-  /** Quién habla: cambia la tipografía. `jesus` = solo palabras de la Escritura, con su cita. */
+  /** Quién habla: cambia la tipografía (Jesús en serif cursiva). */
   who?: 'narrador' | 'persona' | 'jesus';
-  /** Cita bíblica (obligatoria si who = 'jesus'). */
+  /** Cita bíblica opcional, en oro debajo del texto. */
   ref?: string;
   eyes?: Eyes;
   card?: {icon: CardIcon; label: string; accent?: string};
@@ -38,6 +38,10 @@ export type Carousel = {
   id: string;
   /** Tema del texto: 'light' = texto oscuro sobre fondo claro; 'dark' = texto claro. */
   theme: 'light' | 'dark';
+  /** '9:16' = pantalla completa (1080×1920, lo que da Flow en vertical); '3:4' = 1080×1440. Por defecto 3:4. */
+  format?: '9:16' | '3:4';
+  /** Velo suave detrás del texto; desactivarlo si las imágenes ya dejan el tercio superior limpio. */
+  fade?: boolean;
   bases: Record<string, BaseImage>;
   slides: Slide[];
   /** Pie de foto sugerido para la publicación (no se dibuja). */
