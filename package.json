@@ -26,7 +26,8 @@
     "study": "node scripts/study.mjs",
     "demand": "node scripts/demand.mjs",
     "lambda:site": "remotion lambda sites create src/index.ts --site-name=lm-191102d0e1ca",
-    "lambda:render": "remotion lambda render lm-191102d0e1ca"
+    "lambda:render": "remotion lambda render lm-191102d0e1ca",
+    "carousel": "node scripts/carousel.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.544",

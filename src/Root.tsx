@@ -22,6 +22,7 @@ import {PaperMax} from './film/PaperMax';
 import {HybridTest} from './film/HybridTest';
 import {PoseSheet} from './film/PoseSheet';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
+import {CarouselSlide, carouselMetadata, CAROUSEL_W, CAROUSEL_H} from './carousel/CarouselSlide';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
 import {lumi01Long, lumi01Short} from './data/lumi/lumi01';
 import {PrayerShort, SHORT_FPS, shortTimeline} from './prayer/PrayerShort';
@@ -77,6 +78,8 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Lumi">
       <Composition id="Lumi-Still-A" component={LumiStillA} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Lumi-Still-B" component={LumiStillB} durationInFrames={1} fps={30} width={1080} height={1920} />
+      {/* Carruseles de fotos (npm run carousel -- <id>): una diapositiva por render, ver docs/CAROUSEL.md. */}
+      <Composition id="Carrusel" component={CarouselSlide} durationInFrames={1} fps={30} width={CAROUSEL_W} height={CAROUSEL_H} defaultProps={{carouselId: 'espera-3-respuestas', index: 0}} calculateMetadata={carouselMetadata} />
       {[lumi01Long, lumi01Short].map((d) => (
         <Composition key={d.id} id={d.id} component={LumiVideo} durationInFrames={Math.ceil(lumiTimeline(d).total * LUMI_FPS)} fps={LUMI_FPS} width={1080} height={1920} defaultProps={{def: d}} />
       ))}
