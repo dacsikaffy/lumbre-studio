@@ -30,6 +30,8 @@ export type Slide = {
   ref?: string;
   eyes?: Eyes;
   card?: {icon: CardIcon; label: string; accent?: string};
+  /** Portada (diapositiva 1, la que se ve en el feed): texto más grande. */
+  hook?: boolean;
   /** Última diapositiva: pastilla con la declaración para comentar. */
   cta?: string;
 };

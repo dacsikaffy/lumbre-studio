@@ -16,30 +16,34 @@ export const espera3Respuestas: Carousel = {
     mesaBaja: {},
     jesus: {},
     persona: {},
+    personaTriste: {},
+    personaArriba: {},
     personaLuz: {},
+    hombro: {},
   },
+  // Orden: el "no" va primero (la persona que se fue: lo más vivido por la audiencia), el "sí" en medio,
+  // y el "todavía no" al final, que es el bucle abierto del gancho ("la última casi nadie la entiende").
   slides: [
-    {base: 'mesa', text: 'Llevaba 3 años orando por lo mismo… y nada.'},
-    {base: 'persona', who: 'persona', text: '¿Por qué no me contestas?'},
+    {base: 'mesa', hook: true, text: 'Le pregunté a Jesús por qué no contesta mis oraciones.'},
     {base: 'jesus', who: 'jesus', text: 'Sí te contesté. Solo que no te gustó la respuesta.'},
-    {base: 'persona', who: 'persona', text: '¿Cuál respuesta?'},
-    {base: 'jesus', who: 'jesus', text: 'Te di tres. Y la última casi nadie la acepta.'},
+    {base: 'personaTriste', who: 'persona', text: 'Llevo 3 años pidiendo lo mismo.'},
+    {base: 'jesus', who: 'jesus', text: 'Y te respondí 3 veces. La última casi nadie la entiende.'},
 
-    {base: 'mesaBaja', who: 'jesus', text: 'Me pediste un árbol. Te di una *semilla.*', card: {icon: 'seed', label: 'lo que recibiste'}},
+    {base: 'mesaBaja', who: 'jesus', text: 'Me pediste que volviera. Y cerré esa *puerta.*', card: {icon: 'door', label: 'cerrada'}},
+    {base: 'persona', who: 'persona', text: '¿Por qué me harías eso?'},
+    {base: 'jesus', who: 'jesus', text: 'Porque vi lo que tú no viste. Eso fue un *no… porque te amo.*'},
+
+    {base: 'mesaBaja', who: 'jesus', text: 'Me pediste un sueño enorme. Te di una *semilla.*', card: {icon: 'seed', label: 'lo que recibiste'}},
     {base: 'persona', who: 'persona', text: '¿Una semilla?'},
-    {base: 'jesus', who: 'jesus', text: 'Quería verlo crecer contigo. Eso fue un *sí.*'},
+    {base: 'jesus', who: 'jesus', text: 'Lo grande se construye conmigo, poco a poco. Eso fue un *sí.*'},
 
-    {base: 'mesaBaja', who: 'jesus', text: 'Esa puerta la cerré *yo.*', card: {icon: 'door', label: 'cerrada'}},
-    {base: 'persona', who: 'persona', text: '¿Por qué?'},
-    {base: 'jesus', who: 'jesus', text: 'Detrás no estaba lo que creías. Eso fue un *no, porque te amo.*'},
-
-    {base: 'persona', who: 'persona', text: '¿Y la última?'},
-    {base: 'mesaBaja', who: 'jesus', text: 'Cuando no pasa *nada.*', card: {icon: 'hourglass', label: 'ni sí, ni no'}},
+    {base: 'personaArriba', who: 'persona', text: '¿Y la última?'},
+    {base: 'mesaBaja', who: 'jesus', text: 'La que más duele: cuando no pasa *nada.*', card: {icon: 'hourglass', label: 'ni sí, ni no'}},
     {base: 'jesus', who: 'jesus', text: 'Ahí es cuando más estoy trabajando. Eso es un *todavía no.*'},
 
     {base: 'personaLuz', who: 'persona', text: 'Entonces… nunca me ignoraste.'},
-    {base: 'jesus', who: 'jesus', text: 'Nunca. Estaba preparando algo *mejor.*'},
+    {base: 'hombro', who: 'jesus', text: 'Nunca. Ni un solo *día.*'},
     {base: 'mesa', text: 'Si hoy te toca esperar…', cta: 'escribe: Confío'},
   ],
-  caption: 'Dios siempre contesta. Guarda esto para el día que te toque esperar 🙏',
+  caption: 'Dios siempre contesta, aunque no sea la respuesta que esperabas. Guárdalo y envíaselo a quien lleva años orando por lo mismo 🙏',
 };

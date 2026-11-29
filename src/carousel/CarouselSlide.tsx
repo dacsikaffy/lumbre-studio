@@ -160,7 +160,7 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({carouselId, index, 
       {base.eyes && eyes ? <EyePair a={base.eyes} mode={eyes} /> : null}
       {/* Velo suave arriba: el texto se lee aunque la imagen de Flow no deje el cielo del todo limpio. */}
       {c.fade === false ? null : <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: textTop + 350, background: `linear-gradient(rgba(${fade},0.92) 0%, rgba(${fade},0.75) 55%, rgba(${fade},0) 100%)`}} />}
-      <div style={{position: 'absolute', left: 84, right: 84, top: textTop, textAlign: 'center', color: ink, textShadow: shadow}}>
+      <div style={{position: 'absolute', left: 84, right: 84, top: textTop, textAlign: 'center', textWrap: 'balance', color: ink, textShadow: shadow}}>
         {isJesus ? (
           <>
             <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: s.text.length > 70 ? 66 : 76, lineHeight: 1.12}}>
@@ -169,7 +169,7 @@ export const CarouselSlide: React.FC<CarouselSlideProps> = ({carouselId, index, 
             {s.ref ? <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: '0.2em', color: accent, textTransform: 'uppercase'}}>{s.ref}</div> : null}
           </>
         ) : (
-          <div style={{fontFamily: SANS, fontWeight: 700, fontSize: s.text.length > 50 ? 52 : 58, lineHeight: 1.2}}>
+          <div style={{fontFamily: SANS, fontWeight: s.hook ? 800 : 700, fontSize: s.hook ? 74 : s.text.length > 50 ? 52 : 58, lineHeight: 1.2}}>
             <Rich text={s.text} accent={accent} />
           </div>
         )}
