@@ -12,13 +12,89 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, extname, join, resolve} from 'node:path';
 import {durationSec, runFfmpeg, ffmpegPath} from './lib/ffmpeg.mjs';
 
-const input = process.argv[2];
+const argv = process.argv.slice(2);
+const scriptFile = argv.includes('--script') ? argv[argv.indexOf('--script') + 1] : undefined;
+const pos = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--script');
+const input = pos[0];
 if (!input) {
-  console.error('Uso: node scripts/analyze-narration.mjs <audio> [nombre] [idioma]');
+  console.error('Uso: node scripts/analyze-narration.mjs <audio> [nombre] [idioma] [--script guion.txt]');
   process.exit(1);
 }
-const name = process.argv[3] ?? basename(input, extname(input));
-const lang = process.argv[4] ?? 'es';
+const name = pos[1] ?? basename(input, extname(input));
+const lang = pos[2] ?? 'es';
+
+/**
+ * Sin Whisper (p. ej. una sesión en la nube sin el modelo): reparte las palabras del guion por los tramos de voz
+ * medidos. Partición monótona (programación dinámica) de las palabras en tramos: cada tramo debe durar ≈ sus
+ * sílabas × la velocidad media, y los cortes caen de preferencia en signos de puntuación. Dentro del tramo, por sílabas.
+ */
+function estimateWords(audio, text, total) {
+  const sil = runFfmpeg(['-i', audio, '-af', 'silencedetect=noise=-35dB:d=0.11', '-f', 'null', '-']);
+  const s0 = [...sil.matchAll(/silence_start: ([\d.]+)/g)].map((m) => Number(m[1]));
+  const e0 = [...sil.matchAll(/silence_end: ([\d.]+)/g)].map((m) => Number(m[1]));
+  let segs = [];
+  let cur = 0;
+  s0.forEach((s, i) => {
+    if (s - cur > 0.03) segs.push({start: cur, end: s});
+    cur = e0[i] ?? total;
+  });
+  if (total - cur > 0.03) segs.push({start: cur, end: total});
+  // tramos diminutos (respiraciones, clics) se unen al vecino más cercano
+  segs = segs.reduce((acc, s) => {
+    const last = acc[acc.length - 1];
+    if (last && (s.end - s.start < 0.09 || last.end - last.start < 0.09) && s.start - last.end < 0.25) last.end = s.end;
+    else acc.push({...s});
+    return acc;
+  }, []);
+  const toks = text.replace(/\r/g, '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  const syl = (w) => Math.max(1, (w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[aeiouy]+/g) ?? []).length);
+  const wt = toks.map((w) => syl(w) + 0.35);
+  const brk = toks.map((w) => /[.,;:!?…"”»]$/.test(w));
+  const n = toks.length;
+  const m = segs.length;
+  const cum = [0];
+  wt.forEach((x) => cum.push(cum[cum.length - 1] + x));
+  const speechDur = segs.reduce((a, s) => a + s.end - s.start, 0);
+  const rate = speechDur / cum[n];
+  const cost = (j, a, b) => {
+    const d = segs[j].end - segs[j].start;
+    const exp = rate * (cum[b] - cum[a]);
+    return ((d - exp) ** 2) / Math.max(0.3, d) + (b < n && !brk[b - 1] ? 0.35 : 0);
+  };
+  // D[j][b]: mejor coste con los tramos 0..j-1 cubriendo las palabras 0..b-1
+  const D = Array.from({length: m + 1}, () => new Float64Array(n + 1).fill(Infinity));
+  const P = Array.from({length: m + 1}, () => new Int32Array(n + 1).fill(-1));
+  D[0][0] = 0;
+  for (let j = 1; j <= m; j++)
+    for (let b = j; b <= n - (m - j); b++)
+      for (let a = j - 1; a < b; a++) {
+        if (D[j - 1][a] === Infinity) continue;
+        const c = D[j - 1][a] + cost(j - 1, a, b);
+        if (c < D[j][b]) {
+          D[j][b] = c;
+          P[j][b] = a;
+        }
+      }
+  if (m > n || D[m][n] === Infinity) throw new Error(`no se pudo alinear (${n} palabras, ${m} tramos)`);
+  const bounds = [];
+  for (let j = m, b = n; j > 0; j--) {
+    const a = P[j][b];
+    bounds.unshift([a, b]);
+    b = a;
+  }
+  const out = [];
+  bounds.forEach(([a, b], j) => {
+    const {start, end} = segs[j];
+    const span = cum[b] - cum[a];
+    for (let i = a; i < b; i++) {
+      const t0 = start + ((end - start) * (cum[i] - cum[a])) / span;
+      const t1 = start + ((end - start) * (cum[i + 1] - cum[a])) / span;
+      out.push({text: toks[i], start: +t0.toFixed(3), end: +t1.toFixed(3), p: null, est: true});
+    }
+  });
+  console.log(`  alineación estimada: ${n} palabras en ${m} tramos (velocidad ${(1 / rate).toFixed(2)} unidades/s)`);
+  return out;
+}
 const FPS = 60;
 const WORK = resolve('out/_analysis', name);
 const OUT_DIR = 'src/data/narration';
@@ -76,8 +152,12 @@ if (existsSync(WHISPER) && existsSync(MODEL)) {
     if (w.end <= w.start) w.end = +(w.start + 0.12).toFixed(3);
   });
   console.log(`  ${words.length} palabras`);
+} else if (scriptFile) {
+  words = estimateWords(input, readFileSync(scriptFile, 'utf8'), duration);
+  console.warn(`! Whisper no instalado: ${words.length} palabras ESTIMADAS desde el guion y los tramos de voz (est: true).`);
+  console.warn('  En el PC (con Whisper) vuelve a correr: npm run narration -- <audio> <nombre>  → tiempos reales.');
 } else {
-  console.warn('! Whisper no instalado (tools/whisper): se omiten las palabras.');
+  console.warn('! Whisper no instalado (tools/whisper): se omiten las palabras (o pasa --script <guion.txt> para estimarlas).');
 }
 
 // 3) Tramos de voz

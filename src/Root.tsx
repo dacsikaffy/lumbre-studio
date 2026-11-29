@@ -31,6 +31,7 @@ import {WomenVideo, WV_FPS, womenDurationFrames} from './longform/WomenVideo';
 import {ArcaThumbProcesion, ArcaThumbBrillo, ArcaThumbCueva} from './longform/ArcaThumb';
 import {MagThumbDespues, MagThumbMito, MagThumbNombre} from './longform/MagdalenaThumb';
 import {MagdalenaVideo, MV_FPS, magDurationFrames} from './longform/MagdalenaVideo';
+import {MagdalenaEtiqueta, ME_FPS, meDurationFrames} from './shorts/MagdalenaEtiqueta';
 import {BrandLogo, BrandBannerYT, BrandCoverFB} from './brand/Brand';
 import {Culpa, CULPA_DURATION, CulpaVertical, CULPA_VERTICAL_DURATION} from './film/Culpa';
 import {Soledad, SOLEDAD_DURATION, SOLEDAD_FPS, SoledadVertical, SOLEDAD_VERTICAL_DURATION} from './film/Soledad';
@@ -56,6 +57,9 @@ export const RemotionRoot: React.FC = () => (
       ))}
     </Folder>
     {/* Vídeo largo de prueba: "Cada Mujer que Dios Usó en la Biblia" — miniaturas (study/longform/REPORT.md) */}
+    <Folder name="Shorts-Largos">
+      <Composition id="MagdalenaEtiqueta" component={MagdalenaEtiqueta} durationInFrames={meDurationFrames()} fps={ME_FPS} width={1080} height={1920} />
+    </Folder>
     <Folder name="Largo-Magdalena">
       <Composition id="Magdalena-Video" component={MagdalenaVideo} durationInFrames={magDurationFrames()} fps={MV_FPS} width={1920} height={1080} />
       <Composition id="Magdalena-Thumb-Despues" component={MagThumbDespues} durationInFrames={1} fps={30} width={1280} height={720} />
