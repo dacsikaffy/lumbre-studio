@@ -21,7 +21,7 @@ const PATH = new CamPath({pos: [0, 1.4, 6.2], target: [0.1, 1.1, -0.4], fov: 40,
   .tiltReveal(2.0, {to: head(MATEO), drift: [-0.5, -0.7, -0.9], fov: 36}, 'Tilt que revela (luna → él)')
   .cut({pos: [-0.05, 0.3, 2.9], target: [-0.45, 1.15, -0.1], fov: 46, iris: 0.42, focus: 3.0, aperture: 0})
   .move(2.2, {pos: [-0.15, 0.36, 2.4]}, E.inOut, 'Contrapicado subjetivo (POV) con iris')
-  .flyThrough(3.2, {points: [[0.1, 0.95, 0.9], [0.1, 1.3, -0.2], [1.0, 1.8, -1.6], [1.55, 2.05, -2.4]], lookAhead: 0.2, fov: 50}, 'Vuelo entre los dos → ventana');
+  .flyThrough(3.2, {points: [[0.1, 0.95, 0.9], [0.1, 1.3, -0.2], [0.9, 1.7, -1.3], [1.45, 2.0, -1.85]], lookAhead: 0.2, lookAt: [1.7, 2.1, -2.9], fov: 48}, 'Vuelo entre los dos → ventana');
 
 // foco: ella al terminar el empuje → él durante la órbita; apertura e iris se abren/cierran por pistas
 PATH.rack(4.0, 0.7, {focus: 2.0}).rack(5.6, 0.8, {aperture: 3}).rack(6.2, 1.5, {aperture: 0}).rack(13.0, 1.4, {iris: 0}).rack(14.0, 0.5, {aperture: 0});

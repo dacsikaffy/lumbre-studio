@@ -87,21 +87,29 @@ export const projectRig = (cam: THREE.PerspectiveCamera, world: V3, W: number, H
 
 /* ───────────── Aspecto toon ───────────── */
 
-/** Rampa de 3 tonos (sombra dura, medio, luz) para MeshToonMaterial. */
-export const useToonRamp = () =>
+/**
+ * Rampas de sombreado:
+ *   · 'hard'  (muebles y objetos): 3 tonos duros como las referencias — la sombra ya no es casi negra
+ *   · 'soft'  (paredes, suelo, techo): degradado suave pintado, sin anillos duros alrededor de las lámparas
+ */
+export const useToonRamp = (kind: 'hard' | 'soft' = 'hard') =>
   useMemo(() => {
-    const data = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
-    const tex = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
-    tex.minFilter = THREE.NearestFilter;
-    tex.magFilter = THREE.NearestFilter;
+    const steps = kind === 'hard' ? [138, 205, 255] : Array.from({length: 16}, (_, i) => Math.round(120 + (135 * i) / 15));
+    const data = new Uint8Array(steps.flatMap((v) => [v, v, v, 255]));
+    const tex = new THREE.DataTexture(data, steps.length, 1, THREE.RGBAFormat);
+    tex.minFilter = kind === 'hard' ? THREE.NearestFilter : THREE.LinearFilter;
+    tex.magFilter = kind === 'hard' ? THREE.NearestFilter : THREE.LinearFilter;
     tex.generateMipmaps = false;
     tex.needsUpdate = true;
     return tex;
-  }, []);
+  }, [kind]);
 
 const outlineMat = new THREE.MeshBasicMaterial({color: TOON_OUTLINE, side: THREE.BackSide});
 
-/** Malla toon con contorno de casco invertido (la misma línea gruesa ciruela que los personajes). */
+/**
+ * Malla toon con contorno de casco invertido (la misma línea ciruela que los personajes).
+ * La escala se hornea en la geometría: así el contorno mide lo mismo (en metros) en todas las caras.
+ */
 export const ToonMesh: React.FC<{
   geometry: THREE.BufferGeometry;
   color: string;
@@ -113,14 +121,17 @@ export const ToonMesh: React.FC<{
   emissiveIntensity?: number;
   ramp: THREE.Texture;
   map?: THREE.Texture;
-}> = ({geometry, color, position, rotation, scale, outline = 0.035, emissive, emissiveIntensity = 1, ramp, map}) => (
-  <group position={position} rotation={rotation} scale={scale}>
-    <mesh geometry={geometry}>
-      <meshToonMaterial color={color} gradientMap={ramp} emissive={emissive ?? '#000000'} emissiveIntensity={emissive ? emissiveIntensity : 0} map={map ?? null} />
-    </mesh>
-    {outline > 0 && <OutlineHull geometry={geometry} width={outline} />}
-  </group>
-);
+}> = ({geometry, color, position, rotation, scale, outline = 0.022, emissive, emissiveIntensity = 1, ramp, map}) => {
+  const g = useMemo(() => (scale ? geometry.clone().scale(...scale) : geometry), [geometry, scale?.[0], scale?.[1], scale?.[2]]);
+  return (
+    <group position={position} rotation={rotation}>
+      <mesh geometry={g}>
+        <meshToonMaterial color={color} gradientMap={ramp} emissive={emissive ?? '#000000'} emissiveIntensity={emissive ? emissiveIntensity : 0} map={map ?? null} />
+      </mesh>
+      {outline > 0 && <OutlineHull geometry={g} width={outline} />}
+    </group>
+  );
+};
 
 /** Contorno: copia de la geometría inflada por las normales, sólo caras traseras, color plano. */
 const OutlineHull: React.FC<{geometry: THREE.BufferGeometry; width: number}> = ({geometry, width}) => {
@@ -186,3 +197,86 @@ export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric', base: stri
     tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   }, [kind, base, repeat[0], repeat[1]]);
+
+/* ───────────── Luz pintada: halos, haces y polvo ───────────── */
+
+const glowTexCache = new Map<string, THREE.Texture>();
+/** Textura radial suave (halo) — se cachea por color. */
+const glowTexture = (color: string) => {
+  const hit = glowTexCache.get(color);
+  if (hit) return hit;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext('2d')!;
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, color);
+  grd.addColorStop(0.25, color + 'AA');
+  grd.addColorStop(1, color + '00');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  glowTexCache.set(color, tex);
+  return tex;
+};
+
+/** Halo (bloom barato): sprite aditivo que siempre mira a cámara. `color` en #RRGGBB. */
+export const Glow: React.FC<{position: V3; size: number; color: string; opacity?: number}> = ({position, size, color, opacity = 0.8}) => (
+  <sprite position={position} scale={[size, size, size]}>
+    <spriteMaterial map={glowTexture(color)} transparent opacity={opacity} blending={THREE.AdditiveBlending} depthWrite={false} />
+  </sprite>
+);
+
+/** Haz de luz (ventana, foco): cono abierto aditivo que se desvanece hacia el suelo. */
+export const LightShaft: React.FC<{from: V3; to: V3; r0: number; r1: number; color: string; opacity?: number}> = ({from, to, r0, r1, color, opacity = 0.16}) => {
+  const geo = useMemo(() => {
+    const len = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+    const g = new THREE.CylinderGeometry(r0, r1, len, 32, 8, true);
+    // opacidad por vértice: fuerte junto a la fuente, nula al final
+    const pos = g.getAttribute('position') as THREE.BufferAttribute;
+    const cols = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const k = 1 - (pos.getY(i) / len + 0.5); // 0 arriba (fuente) → 1 abajo
+      const a = Math.pow(1 - k, 1.6);
+      cols[i * 3] = a;
+      cols[i * 3 + 1] = a;
+      cols[i * 3 + 2] = a;
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    return g;
+  }, [from[0], from[1], from[2], to[0], to[1], to[2], r0, r1]);
+  const mid: V3 = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
+  const q = useMemo(() => {
+    const dir = new THREE.Vector3(from[0] - to[0], from[1] - to[1], from[2] - to[2]).normalize();
+    return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  }, [from[0], from[1], from[2], to[0], to[1], to[2]]);
+  return (
+    <mesh geometry={geo} position={mid} quaternion={q}>
+      <meshBasicMaterial color={color} vertexColors transparent opacity={opacity} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+    </mesh>
+  );
+};
+
+/** Polvo flotando en la luz (determinista: depende sólo del tiempo). */
+export const Dust: React.FC<{t: number; box: [V3, V3]; count?: number; color?: string; size?: number}> = ({t, box, count = 70, color = '#FFE3B0', size = 0.018}) => {
+  const seeds = useMemo(() => {
+    let s = 12345;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    return Array.from({length: count}, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
+  }, [count]);
+  const [a, b] = box;
+  const geo = useMemo(() => new THREE.BufferGeometry(), []);
+  const pos = new Float32Array(count * 3);
+  seeds.forEach(([u, v, w, p, q], i) => {
+    pos[i * 3] = a[0] + (b[0] - a[0]) * ((u + 0.02 * Math.sin(t * 0.4 + p * 9)) % 1);
+    pos[i * 3 + 1] = a[1] + (b[1] - a[1]) * ((v + t * (0.008 + 0.01 * q)) % 1);
+    pos[i * 3 + 2] = a[2] + (b[2] - a[2]) * ((w + 0.02 * Math.cos(t * 0.33 + q * 7)) % 1);
+  });
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return (
+    <points geometry={geo}>
+      <pointsMaterial map={glowTexture(color)} color="#FFFFFF" size={size * 3} sizeAttenuation transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
+    </points>
+  );
+};

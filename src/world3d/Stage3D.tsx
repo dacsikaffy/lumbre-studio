@@ -34,9 +34,40 @@ export interface Stage3DProps {
   cast: (t: number) => Actor3D[];
   /** Etiqueta DEMO con el nombre del movimiento. */
   labels?: boolean;
+  grade?: Grade3D;
 }
 
 const SHUTTER = 0.5; // fracción de frame con el obturador abierto (180°)
+
+/** Grano de película: textura de ruido generada una vez (se desplaza cada frame). */
+let grainURL: string | null = null;
+const grain = () => {
+  if (grainURL) return grainURL;
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  const img = g.createImageData(256, 256);
+  let s = 4242;
+  for (let i = 0; i < img.data.length; i += 4) {
+    s = (s * 16807) % 2147483647;
+    const v = (s / 2147483647) * 255;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  grainURL = c.toDataURL('image/png');
+  return grainURL;
+};
+
+/** Etalonaje común (encima de set + personajes): los dos se leen como una sola imagen. */
+export interface Grade3D {
+  /** Color del lavado (multiplicar suave). */
+  wash?: string;
+  washOpacity?: number;
+  vignette?: number;
+  grain?: number;
+}
 
 /** Velocidad en pantalla (px/frame): traslación media + componente radial (zoom). */
 const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
@@ -74,7 +105,7 @@ const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
   return {mx, my, radial};
 };
 
-export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false}) => {
+export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}}) => {
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const t = frame / fps;
@@ -160,6 +191,17 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
       ) : (
         content
       )}
+      {/* etalonaje: lavado de color, viñeta y grano */}
+      <AbsoluteFill style={{background: grade.wash ?? '#FF9A5A', opacity: grade.washOpacity ?? 0.07, mixBlendMode: 'soft-light'}} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(10,4,20,${grade.vignette ?? 0.55}) 100%)`}} />
+      <AbsoluteFill
+        style={{
+          backgroundImage: `url(${grain()})`,
+          backgroundPosition: `${(frame * 97) % 256}px ${(frame * 61) % 256}px`,
+          opacity: grade.grain ?? 0.05,
+          mixBlendMode: 'overlay',
+        }}
+      />
       {iris > 0.01 && (
         <AbsoluteFill
           style={{
