@@ -44,6 +44,7 @@ See `docs/AWS-LAMBDA.md`. Shared AWS account; keys in `.env`; private random sit
 The repo is `dacsikaffy/lumbre-studio` (private). Cloud sessions run on Linux with no `.env`, no `tools/`, no `out/`.
 
 - **Setup, once per session:** `bash scripts/cloud-setup.sh` (idempotent: `npm ci`, ffmpeg via apt, whisper.cpp v1.8.2 built in `tools/whisper`, the small model, `npx remotion browser ensure`). Whisper is found at `tools/whisper/build/bin/whisper-cli` on Linux and `tools/whisper/bin/Release/whisper-cli.exe` on Windows (override with `WHISPER_CLI`).
+- **Browser in the cloud:** Remotion can't download its Chrome here, and Google Fonts time out unless Chrome goes through the proxy. Pass `--browser-executable=scripts/cloud-chrome.sh` to `remotion render`/`still` (it uses the pre-installed Chromium plus the session proxy).
 - **Render Shorts with `--concurrency=1`** (`remotion.config.ts` already forces it and the software GL renderer `swangle` on Linux). `npm run make -- <Id>` works as on the PC; add `--lowmem` if Chrome is killed.
 - **Deliver MP4s on a branch under `deliveries/`** (e.g. `deliveries/2026-11-28-oracion-noche`): commit the finished `.fb/.tt/.ig.mp4` there with `git add -f` (renders are gitignored), never on `main`. Keep each file under 100 MB.
 - **Never commit secrets:** `.env`, keys, tokens. ElevenLabs/YouTube keys are not in the cloud unless the user adds them as environment variables; if a step needs one (new narration, `sfx:gen`, `demand`), say so instead of working around it.

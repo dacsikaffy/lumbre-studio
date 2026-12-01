@@ -8,6 +8,7 @@ import {useSvgId} from '../utils/svg';
 import {GlowFilter} from './GlowFilter';
 import {useSceneLight} from '../environment/lightContext';
 import {PersonRig} from '../characters/PersonRig';
+import {RigFace} from '../characters/Face';
 import {useCast} from '../characters/castContext';
 
 /*
@@ -45,7 +46,7 @@ export {armChain, computeSkeleton, getRigAnchors, type Skeleton} from '../charac
 /** Elenco bíblico (túnica y capucha). */
 const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
   const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const {durationInFrames, fps} = useVideoConfig();
   const {
     role,
     x,
@@ -74,6 +75,7 @@ const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
     rim: useSvgId('rig-rim'),
     clip: useSvgId('rig-clip'),
     face: useSvgId('rig-face'),
+    faceRig: useSvgId('rig-facerig'),
   };
   const light = useSceneLight();
   if (visible <= 0.001) return null;
@@ -285,12 +287,19 @@ const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
             <path d={hood} {...glass} />
             <path d={hood} fill={`url(#${ids.fresnel})`} />
             <path d={face} fill={`url(#${ids.face})`} />
+            {props.face && <path d={face} fill={mixHex(cFrom, '#FFFFFF', 0.86)} fillOpacity={0.78} />}
             <path d={face} fill="none" stroke={GOLD} strokeWidth={2.4} opacity={0.75} />
             <path d={`M ${-HEAD_R + 2} ${hc - 30} Q -30 ${hc - HEAD_R - 26} -10 ${hc - HEAD_R - 34}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />
           </g>
         )}
         <g transform={`rotate(${lean} 0 ${hy})`}>{showArms && arm(R, 'arm-r')}</g>
       </g>
+
+      {showBody && props.face && (
+        <g transform={`rotate(${lean} 0 ${hy}) rotate(${r.headTilt + tiltBreath} 0 ${neckY})`}>
+          <RigFace spec={props.face} t={frame / fps} seed={`${role}-robe-${Math.round(x)}`} uid={ids.faceRig} headPath={face} cx={19} cy={hc + 6} r={27} top={hc - 36} bottom={hc + 46} view="threeQuarter" halo={cGlow} />
+        </g>
+      )}
 
       {showBody && (
         <g transform={`rotate(${lean} 0 ${hy})`}>

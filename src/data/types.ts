@@ -81,6 +81,10 @@ export interface SilhouetteRigProps {
   look?: 'glass' | 'matte';
   /** 'body' = todo menos brazos, 'arms' = sólo brazos (para abrazar objetos por delante). */
   layer?: 'all' | 'body' | 'arms';
+  /** Cara con expresiones (src/characters/Face.tsx). Sin `face` el personaje no tiene rasgos (como antes). */
+  face?: import('../characters/Face').RigFaceSpec;
+  /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
+  headScale?: number;
 }
 
 /** Configuración de un personaje dentro de una escena (role, x, y obligatorios). */

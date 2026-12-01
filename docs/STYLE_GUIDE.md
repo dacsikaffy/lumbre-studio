@@ -36,9 +36,10 @@ Never a void. Each scene sits in an environment with a sky or wall, a horizon or
 - What we take from the references is only **how light from the world touches the characters**: a rim in the scene's light color on the side facing the source, a glow at the feet.
 - Size in frame (one or two figures filling the action zone) is a good composition rule to keep.
 - **Two casts, one material** (decided 2026-11-18 from the user's character references):
-  - **Modern cast** for relationship and Bible-topic videos: real proportions, faceless with hairline and ears, t-shirt and jeans / sleeveless dress, neon cyan (man) and magenta (woman) outlines, hands with fingers, front and profile views.
+  - **Modern cast** for relationship and Bible-topic videos: real proportions, hairline and ears (faceless by default; faces optional since Dec 2026, see below), t-shirt and jeans / sleeveless dress, neon cyan (man) and magenta (woman) outlines, hands with fingers, front and profile views.
   - **Robed cast** for Bible stories: hood, gold sash and hood trim.
   - Both share the glass fill, neon edges, scene rim light and the **light within** in the chest (the channel's signature).
+- **Faces (added 2026-12-01, from the 3D toon references, `docs/REFERENCE_3D_BREAKDOWN.md`):** a character's `face` prop gives dark-ink features on a frosted face area (brows, eyes with lids, a simple mouth). There are 16 expressions that change every 0.3–0.6 s, with automatic blinks and eye movements. Emotion shows as the light within rising through the head in an emotion colour (purple for frustration, gold for peace), plus steam, sweat, sparkles and tears. `headScale: 1.35` makes the face read better on a phone.
 
 ## 5. Props
 

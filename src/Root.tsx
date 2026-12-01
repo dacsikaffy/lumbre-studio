@@ -21,6 +21,8 @@ import {FilmThumb, FilmThumbVertical} from './film/FilmThumb';
 import {PaperMax} from './film/PaperMax';
 import {HybridTest} from './film/HybridTest';
 import {PoseSheet} from './film/PoseSheet';
+import {FaceSheet} from './showcase/FaceSheet';
+import {Showcase, SHOWCASE_FPS, SHOWCASE_SECONDS} from './showcase/Showcase';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
 import {lumi01Long, lumi01Short} from './data/lumi/lumi01';
@@ -102,6 +104,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Brand-Banner-YT" component={BrandBannerYT} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{guides: false}} />
       <Composition id="Brand-Cover-FB" component={BrandCoverFB} durationInFrames={1} fps={30} width={1640} height={856} defaultProps={{guides: false}} />
       <Composition id="Film-Pose-Sheet" component={PoseSheet} durationInFrames={120} fps={30} width={1920} height={1080} />
+      <Composition id="Showcase-2D" component={Showcase} durationInFrames={SHOWCASE_FPS * SHOWCASE_SECONDS} fps={SHOWCASE_FPS} width={1080} height={1920} />
+      <Composition id="Face-Sheet" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} />
+      <Composition id="Face-Sheet-Robe" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{robe: true, headScale: 1.2}} />
       <Composition id="Film-Hybrid-Test" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom.webp', tx: 0, ty: 0, s: 1, eyesX: 1560, eyesY: 395, stripX: 1110, stripY: 170}} />
       <Composition id="Film-Hybrid-Flat" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom-flat.webp', tx: 3, ty: 253, s: 0.68, eyesX: 1528, eyesY: 470, stripX: 1040, stripY: 300}} />
       <Composition id="Film-Paper-Max" component={PaperMax} durationInFrames={1} fps={30} width={1920} height={1080} />
