@@ -21,10 +21,10 @@ const POSES: (RigConfig & {label: string})[] = [
   {role: 'male', x: 0, y: 0, pose: 'kneelPray', label: 'kneelPray', face: {expr: 'pray'}},
   {role: 'female', x: 0, y: 0, pose: 'praise', label: 'praise', face: {expr: 'joy'}, heartGlow: 1},
   {role: 'male', x: 0, y: 0, pose: 'think', label: 'think', face: {expr: 'doubt'}},
-  {role: 'female', x: 0, y: 0, pose: 'hug', label: 'hug', face: {expr: 'love'}},
+  {role: 'female', x: 0, y: 0, posture: 'sitting', leftArmAngle: 20, rightArmAngle: 20, leftElbow: -70, rightElbow: -70, label: 'sentada', face: {expr: 'sad'}},
   {role: 'male', x: 0, y: 0, view: 'profile', posture: 'walking', walkPhase: 0.25, label: 'walk (perfil)', face: {expr: 'determined'}},
   {role: 'female', x: 0, y: 0, view: 'profile', pose: 'kneelPray', label: 'kneelPray (perfil)', face: {expr: 'pray'}},
-  {role: 'male', x: 0, y: 0, pose: 'despair', label: 'despair', face: {expr: 'cry', fx: [{kind: 'tear', at: -1}]}},
+  {role: 'male', x: 0, y: 0, posture: 'sitting', view: 'profile', label: 'sentado (perfil)', face: {expr: 'neutral'}},
   {role: 'female', x: 0, y: 0, pose: 'shrug', label: 'shrug', face: {expr: 'worried', fx: [{kind: 'sweat', at: -0.3}]}},
 ];
 

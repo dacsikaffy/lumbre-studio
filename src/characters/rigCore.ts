@@ -37,6 +37,7 @@ export const POSTURE_DEFAULTS: Record<Posture, {l: number; r: number; le: number
   walking: {l: 12, r: 12, le: 16, re: 16, lean: 4},
   kneeling: {l: 18, r: 18, le: 40, re: 40, lean: 8},
   protective: {l: 118, r: 118, le: 48, re: 48, lean: 6},
+  sitting: {l: 14, r: 14, le: -40, re: -40, lean: 2},
 };
 
 export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, crouch = 0, extraBreath = 0): Skeleton => {
@@ -68,6 +69,14 @@ export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, cr
     ];
     armSwing = 20 * s;
     robeSway = 10 * s;
+  } else if (posture === 'sitting') {
+    // Sentado (asiento ≈ 0.47 m): de perfil el muslo va horizontal hacia delante y la tibia baja;
+    // de frente el Toon Glass dibuja el muslo en escorzo (rodillas hacia cámara).
+    hipY = -200;
+    legs = [
+      {hx: -24, thigh: 88, shin: -86},
+      {hx: 24, thigh: 86, shin: -84},
+    ];
   } else if (posture === 'protective') {
     hipY = -288;
     legs = [
@@ -76,7 +85,7 @@ export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, cr
     ];
   }
   // Agachado continuo (0..1): baja la cadera y flexiona rodillas sin cambiar de postura discreta.
-  const c = posture === 'kneeling' ? 0 : clamp01(crouch);
+  const c = posture === 'kneeling' || posture === 'sitting' ? 0 : clamp01(crouch);
   if (c > 0) {
     hipY += 125 * c;
     legs = [

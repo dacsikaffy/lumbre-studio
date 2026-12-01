@@ -294,7 +294,11 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     return {H: hip, K, A};
   };
   const kneelFront = !profile && r.posture === 'kneeling';
-  const legs = kneelFront
+  // Sentado de frente: muslo en escorzo (corto, hacia cámara), rodilla redonda y tibia vertical hasta el suelo.
+  const sitFront = !profile && r.posture === 'sitting';
+  const legs = sitFront
+    ? [-1, 1].map((sd) => ({H: {x: sd * 28 * bx + hipShift, y: hy + 10}, K: {x: sd * 34 * bx, y: hy + 70}, A: {x: sd * 38 * bx, y: -22}}))
+    : kneelFront
     ? [-1, 1].map((sd) => {
         const H = {x: sd * 26 * bx, y: hy + 10};
         const A = {x: sd * 44 * bx, y: -26};
@@ -310,7 +314,9 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const legW = bareLegs ? 24 : 34;
   const legPieces: Piece[] = legs.flatMap((l, i) => {
     const out: Piece[] = [{k: `leg${i}`, d: tube(l.H, l.K, l.A, legW + 2, legW - 4), c: bareLegs ? glass : look.bottom}];
-    if (kneelFront) out.push({k: `knee${i}`, d: ellipse({x: l.A.x, y: l.A.y + 4}, legW / 2 + 8, 14), c: bareLegs ? glass : look.bottom});
+    if (sitFront) out.push({k: `knee${i}`, d: ellipse({x: l.K.x, y: l.K.y - 6}, legW / 2 + 9, legW / 2 + 6), c: bareLegs ? glass : look.bottom});
+    if (sitFront) out.push({k: `shoe${i}`, d: ellipse({x: l.A.x + (i ? 8 : -8), y: l.A.y - 4}, 30, 17), c: look.shoes});
+    else if (kneelFront) out.push({k: `knee${i}`, d: ellipse({x: l.A.x, y: l.A.y + 4}, legW / 2 + 8, 14), c: bareLegs ? glass : look.bottom});
     else if (profile && r.posture === 'kneeling') out.push({k: `shoe${i}`, d: `M ${fp({x: l.A.x + 10, y: l.A.y - 16})} Q ${fp({x: l.A.x - 6, y: l.A.y - 34})} ${fp({x: l.A.x - 26, y: l.A.y - 24})} L ${fp({x: l.A.x - 32, y: l.A.y + 8})} Q ${fp({x: l.A.x - 12, y: l.A.y + 16})} ${fp({x: l.A.x + 10, y: l.A.y + 8})} Z`, c: look.shoes});
     else out.push({k: `shoe${i}`, d: profile ? ellipse({x: l.A.x + 14, y: l.A.y - 4}, 34, 16) : ellipse({x: l.A.x + (i ? 8 : -8), y: l.A.y - 4}, 30, 17), c: look.shoes});
     return out;

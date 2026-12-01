@@ -27,6 +27,7 @@ import {CastSheet} from './showcase/CastSheet';
 import {MotionTest} from './showcase/MotionTest';
 import {World3DTest} from './world3d/World3DTest';
 import {CameraReel3D, REEL3D_SECONDS} from './world3d/CameraReel3D';
+import {ParkTest} from './world3d/ParkTest';
 import {Showcase, SHOWCASE_FPS, SHOWCASE_SECONDS} from './showcase/Showcase';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
@@ -115,6 +116,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Toon-Motion-Test" component={MotionTest} durationInFrames={360} fps={60} width={1080} height={1920} />
       <Composition id="World3D-Test" component={World3DTest} durationInFrames={240} fps={60} width={1080} height={1920} />
       <Composition id="World3D-CameraReel" component={CameraReel3D} durationInFrames={Math.round(REEL3D_SECONDS * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Park-Test" component={ParkTest} durationInFrames={300} fps={60} width={1080} height={1920} />
       <Composition id="Face-Sheet" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} />
       <Composition id="Face-Sheet-Robe" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{robe: true, headScale: 1.2}} />
       <Composition id="Film-Hybrid-Test" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom.webp', tx: 0, ty: 0, s: 1, eyesX: 1560, eyesY: 395, stripX: 1110, stripY: 170}} />

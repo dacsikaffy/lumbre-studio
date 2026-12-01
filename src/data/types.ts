@@ -19,7 +19,7 @@ export type {Point} from '../utils/animation';
 
 /* ───────────────────────── Personajes ───────────────────────── */
 
-export type Posture = 'standing' | 'kneeling' | 'walking' | 'protective';
+export type Posture = 'standing' | 'kneeling' | 'walking' | 'protective' | 'sitting';
 
 export interface SilhouetteRigProps {
   role: Role;
