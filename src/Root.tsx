@@ -23,6 +23,7 @@ import {HybridTest} from './film/HybridTest';
 import {PoseSheet} from './film/PoseSheet';
 import {FaceSheet} from './showcase/FaceSheet';
 import {ToonTest} from './showcase/ToonTest';
+import {CastSheet} from './showcase/CastSheet';
 import {Showcase, SHOWCASE_FPS, SHOWCASE_SECONDS} from './showcase/Showcase';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
@@ -107,6 +108,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Film-Pose-Sheet" component={PoseSheet} durationInFrames={120} fps={30} width={1920} height={1080} />
       <Composition id="Showcase-2D" component={Showcase} durationInFrames={SHOWCASE_FPS * SHOWCASE_SECONDS} fps={SHOWCASE_FPS} width={1080} height={1920} />
       <Composition id="Toon-Test" component={ToonTest} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{variant: 'D' as 'A' | 'D'}} />
+      <Composition id="Cast-Sheet" component={CastSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{sheet: 'cast' as 'cast' | 'poses', mood: 'sunset' as const}} />
       <Composition id="Face-Sheet" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} />
       <Composition id="Face-Sheet-Robe" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{robe: true, headScale: 1.2}} />
       <Composition id="Film-Hybrid-Test" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom.webp', tx: 0, ty: 0, s: 1, eyesX: 1560, eyesY: 395, stripX: 1110, stripY: 170}} />

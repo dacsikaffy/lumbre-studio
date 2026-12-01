@@ -77,7 +77,7 @@ export interface SilhouetteRigProps {
   build?: 'slim' | 'regular' | 'broad';
   /** Vista: frente (por defecto) o perfil (ideal para caminar). */
   view?: 'front' | 'profile';
-  /** Estilo del personaje (por defecto CHARACTER_LOOK = 'glass'). */
+  /** Elenco bíblico: 'glass' | 'matte'. Elenco moderno: por defecto Toon Glass; 'glass' = rig de cristal neón anterior. */
   look?: 'glass' | 'matte';
   /** 'body' = todo menos brazos, 'arms' = sólo brazos (para abrazar objetos por delante). */
   layer?: 'all' | 'body' | 'arms';

@@ -8,6 +8,7 @@ import {useSvgId} from '../utils/svg';
 import {GlowFilter} from './GlowFilter';
 import {useSceneLight} from '../environment/lightContext';
 import {PersonRig} from '../characters/PersonRig';
+import {ToonPerson} from '../characters/ToonPerson';
 import {RigFace} from '../characters/Face';
 import {useCast} from '../characters/castContext';
 
@@ -328,10 +329,12 @@ const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
 
 /**
  * Personaje del canal. `outfit` elige el elenco:
- *   'robe' (por defecto) → elenco bíblico · 'tshirt-jeans' / 'dress' → elenco moderno (PersonRig).
+ *   'robe' (por defecto) → elenco bíblico · 'tshirt-jeans' / 'dress' / … → elenco moderno Toon Glass (ToonPerson).
  */
 export const SilhouetteRig: React.FC<SilhouetteRigProps> = (props) => {
   const cast = useCast();
   const outfit = props.outfit ?? (cast === 'modern' ? (props.role === 'female' ? 'dress' : 'tshirt-jeans') : 'robe');
-  return outfit !== 'robe' ? <PersonRig {...props} outfit={outfit} /> : <RobeRig {...props} />;
+  if (outfit === 'robe') return <RobeRig {...props} />;
+  // Elenco moderno = "Toon Glass" desde dic. 2026; `look: 'glass'` recupera el rig de cristal neón anterior.
+  return props.look === 'glass' ? <PersonRig {...props} outfit={outfit} /> : <ToonPerson {...props} outfit={outfit} />;
 };
