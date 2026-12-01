@@ -83,6 +83,8 @@ export interface SilhouetteRigProps {
   layer?: 'all' | 'body' | 'arms';
   /** Cara con expresiones (src/characters/Face.tsx). Sin `face` el personaje no tiene rasgos (como antes). */
   face?: import('../characters/Face').RigFaceSpec;
+  /** 0..1 animación secundaria automática del elenco Toon Glass (peso, respiración, pelo/falda, gestos al hablar). Por defecto 1. */
+  lively?: number;
   /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
   headScale?: number;
 }

@@ -84,9 +84,10 @@ interface Shot {
   extra?: (t: number) => React.ReactNode;
 }
 
-const MAN = {role: 'male' as const, outfit: 'tshirt-jeans' as const, hair: 'short' as const, headScale: 1.35};
-const WOMAN = {role: 'female' as const, outfit: 'dress' as const, hair: 'long' as const, headScale: 1.35};
-/** Cabeza y pecho de un personaje a escala s con los pies en (x, y) (headScale 1.35). */
+/** Elenco Toon Glass: Mateo y Sofía (cabeza grande de serie, sin headScale). */
+const MAN = {role: 'male' as const, outfit: 'tshirt-jeans' as const};
+const WOMAN = {role: 'female' as const, outfit: 'dress' as const};
+/** Cabeza y pecho de un personaje a escala s con los pies en (x, y) (Toon Glass: centro de cabeza ≈ hombro − 92). */
 const headOf = (x: number, y: number, s: number) => ({x, y: y - 642 * s});
 const chestOf = (x: number, y: number, s: number) => ({x, y: y - 470 * s});
 
@@ -193,8 +194,8 @@ const SHOTS: Shot[] = [
     end: 14.4,
     env: {mood: 'storm'},
     cam: [
-      {at: 10.6, cam: {...headOf(S4_M.x, S4_M.y, S4_M.s), z: 2.2, r: -2}},
-      {at: 12.4, cam: {...headOf(S4_M.x, S4_M.y, S4_M.s), z: 2.9, r: 1}, ease: inOut},
+      {at: 10.6, cam: {...headOf(S4_M.x, S4_M.y, S4_M.s), y: headOf(S4_M.x, S4_M.y, S4_M.s).y + 40, z: 1.7, r: -2}},
+      {at: 12.4, cam: {...headOf(S4_M.x, S4_M.y, S4_M.s), y: headOf(S4_M.x, S4_M.y, S4_M.s).y + 20, z: 2.15, r: 1}, ease: inOut},
       {at: 14.4, cam: {x: 540, y: 1500, z: 1.6, r: 0}, ease: inCubic},
     ],
     cast: (t) => [

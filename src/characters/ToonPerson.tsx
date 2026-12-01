@@ -20,7 +20,7 @@ import {useSceneLight} from '../environment/lightContext';
 import {mixHex} from '../utils/color';
 import {clamp01, loopPhase, type Point} from '../utils/animation';
 import {useSvgId} from '../utils/svg';
-import {RigFace} from './Face';
+import {RigFace, faceAt} from './Face';
 import {CHEST_CRACKS, armChain, resolveRig} from './rigCore';
 
 export const TOON_OUTLINE = '#1D1530';
@@ -168,12 +168,52 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const breathW = (breathCycles * Math.PI * 2) / durationInFrames;
   const autoBreath = Math.sin(frame * breathW + x * 0.013);
   const tiltBreath = Math.sin(frame * breathW + x * 0.013 + 0.9) * 1.4;
-  const r = resolveRig(props, autoBreath * 2.6, autoBreath * 0.6);
+  const r0 = resolveRig(props, autoBreath * 2.6, autoBreath * 0.6);
+
+  // ── VIDA (animación secundaria automática; `lively: 0` la apaga) ──
+  // Cada personaje tiene su propia fase: dos personajes nunca se mueven a la vez.
+  const t = frame / fps;
+  const lv = props.lively ?? 1;
+  const ph = x * 0.0137 + (female ? 1.7 : 0) + outfit.length * 0.9;
+  const TAU = Math.PI * 2;
+  const still = r0.posture === 'kneeling' ? 0.5 : 1;
+  const w = Math.sin((TAU * t) / 3.8 + ph) * lv * still; // cambio de peso de pierna a pierna
+  const wLag = Math.sin((TAU * t) / 3.8 + ph - 0.9) * lv * still; // lo que va "detrás" (pelo, falda, bufanda)
+  const br = Math.sin((TAU * t) / 3.3 + ph * 1.3) * lv; // respiración
+  const faceTL = props.face?.expr ? faceAt(props.face.expr, t) : {sinceChange: 99};
+  const sc = faceTL.sinceChange;
+  const pop = sc >= 0 && sc < 0.45 ? Math.sin((sc / 0.45) * Math.PI) * (1 - sc / 0.45) * lv : 0; // pop al cambiar de expresión
+  const talk = clamp01(props.face?.talk ?? 0) * lv;
+  const beat = talk * Math.max(0, Math.sin(t * 2.7 + ph)); // gesto de mano al hablar
+  const nod = talk * Math.sin(t * 5.6 + ph) * 0.5 + talk * Math.sin(t * 2.3 + ph) * 0.5;
+  const hipShift = 6 * w;
+  /** Brazo en reposo: codo un poco doblado (no cuelga como un palo) + deriva lenta; gesto si habla. */
+  const relax = (angle: number, elbow: number, side: -1 | 1, ik: boolean) => {
+    if (ik) return {angle, elbow};
+    // reposo: brazo un poco abierto y codo doblado hacia fuera (pose "A" de dibujo animado, las manos quedan a los lados)
+    const rest = angle < 40 && Math.abs(elbow) < 24;
+    const e0 = rest ? 12 + 3 * br : elbow;
+    const drift = 3.2 * Math.sin(t * 1.25 + ph + side) * lv + 2 * br;
+    const g = side === 1 ? beat : beat * 0.4;
+    return {angle: angle + drift + 34 * g + (rest ? 5 : 0), elbow: e0 + 4 * Math.sin(t * 1.05 + ph + side * 2) * lv - 70 * g};
+  };
+  const aL = relax(r0.leftArm, r0.leftElbow, -1, !!props.leftHandTarget);
+  const aR = relax(r0.rightArm, r0.rightElbow, 1, !!props.rightHandTarget);
+  const r = {
+    ...r0,
+    leftArm: aL.angle,
+    leftElbow: aL.elbow,
+    rightArm: aR.angle,
+    rightElbow: aR.elbow,
+    lean: r0.lean - 1.6 * w + 2.2 * nod,
+    headTilt: r0.headTilt + 2.4 * wLag + 3 * nod - 5 * pop,
+    sk: {...r0.sk, shoulderY: r0.sk.shoulderY - 3 * br},
+  };
   const {sk, lean} = r;
   const sy = sk.shoulderY;
   const hy = sk.hipY;
   const hipC = {x: 0, y: hy};
-  const LEAN = `rotate(${fx(lean)} 0 ${fx(hy)})`;
+  const LEAN = `translate(${fx(hipShift)} 0) rotate(${fx(lean)} 0 ${fx(hy)})`;
 
   // ── luz ──
   // lado de la luz en coordenadas locales (+1 = hacia +x del personaje)
@@ -189,7 +229,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   // ── cabeza ──
   const HR = 100;
   const head: Pt = {x: profile ? 8 : 4, y: sy - 92};
-  const HT = `${LEAN} rotate(${fx(r.headTilt + tiltBreath)} 0 ${fx(sy - 20)})${props.headScale && props.headScale !== 1 ? ` translate(0 ${fx(sy - 20)}) scale(${props.headScale}) translate(0 ${fx(-(sy - 20))})` : ''}`;
+  const HT = `${LEAN} translate(0 ${fx(-7 * pop - 3 * Math.abs(nod))}) rotate(${fx(r.headTilt + tiltBreath)} 0 ${fx(sy - 20)}) translate(0 ${fx(sy - 20)}) scale(${(1 + 0.045 * pop).toFixed(4)}) translate(0 ${fx(-(sy - 20))})${props.headScale && props.headScale !== 1 ? ` translate(0 ${fx(sy - 20)}) scale(${props.headScale}) translate(0 ${fx(-(sy - 20))})` : ''}`;
   const headD = ellipse(head, HR, HR * 0.97);
 
   // ── torso (judía) ──
@@ -218,7 +258,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   };
   const armL = profile ? pArm(r.leftArm, r.leftElbow) : fArm('left');
   const armR = profile ? pArm(r.rightArm, r.rightElbow) : fArm('right');
-  const resting = (angle: number, elbow: number) => angle < 55 && elbow > -45;
+  // detrás del torso sólo si cuelga casi recto (fuera del torso el orden no se nota); si cruza por delante, delante
+  const resting = (angle: number, elbow: number) => angle < 55 && elbow > -12;
   const leftBehind = profile || resting(r.leftArm, r.leftElbow);
   const rightBehind = !profile && resting(r.rightArm, r.rightElbow);
   const armW = female ? 24 : 27;
@@ -259,7 +300,12 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
         const A = {x: sd * 44 * bx, y: -26};
         return {H, K: {x: (H.x + A.x) / 2, y: (H.y + A.y) / 2}, A};
       })
-    : [legChain({x: profile ? -2 : -28 * bx, y: hy + 10}, sk.legs[0].thigh, sk.legs[0].shin), legChain({x: profile ? 2 : 28 * bx, y: hy + 10}, sk.legs[1].thigh, sk.legs[1].shin)];
+    : [legChain({x: profile ? -2 : -28 * bx, y: hy + 10}, sk.legs[0].thigh, sk.legs[0].shin), legChain({x: profile ? 2 : 28 * bx, y: hy + 10}, sk.legs[1].thigh, sk.legs[1].shin)].map((l) => ({
+        // la cadera sigue el cambio de peso; los pies se quedan plantados
+        H: {x: l.H.x + hipShift, y: l.H.y},
+        K: {x: l.K.x + hipShift * 0.5, y: l.K.y},
+        A: l.A,
+      }));
   const bareLegs = !!look.skirt;
   const legW = bareLegs ? 24 : 34;
   const legPieces: Piece[] = legs.flatMap((l, i) => {
@@ -269,18 +315,30 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     else out.push({k: `shoe${i}`, d: profile ? ellipse({x: l.A.x + 14, y: l.A.y - 4}, 34, 16) : ellipse({x: l.A.x + (i ? 8 : -8), y: l.A.y - 4}, 30, 17), c: look.shoes});
     return out;
   });
-  const kneelSoles: Piece[] = kneelFront ? [-1, 1].map((sd) => ({k: `sole${sd}`, d: ellipse({x: sd * 84 * bx, y: -12}, 26, 13), c: look.shoes})) : [];
+  // De rodillas de frente: las tibias van hacia atrás (se ven asomando por fuera de las rodillas, en escorzo)
+  // con las suelas mirando a cámara: así se lee "de rodillas" y no "en cuclillas".
+  const kneelSoles: Piece[] = kneelFront
+    ? [-1, 1].flatMap((sd) => {
+        const K = {x: sd * 44 * bx, y: -30};
+        const F = {x: sd * 84 * bx, y: -70};
+        return [
+          {k: `shin${sd}`, d: tube(K, {x: (K.x + F.x) / 2, y: (K.y + F.y) / 2 + 4}, F, legW - 2, legW - 8), c: mixHex(bareLegs ? glass : look.bottom, '#2A1E4A', 0.18)},
+          {k: `sole${sd}`, d: ellipse({x: F.x + sd * 6, y: F.y - 4}, 15, 22), c: look.shoes, t: `rotate(${sd * -24} ${fx(F.x + sd * 6)} ${fx(F.y - 4)})`},
+        ];
+      })
+    : [];
 
   // ── ropa ──
   const clothes: Piece[] = [];
   const sw = (n: number) => n * bx;
+  const hem = -9 * wLag; // el bajo va con retraso respecto a la cadera
   if (look.skirt === 'dress') {
     const flare = 58 * bx;
-    clothes.push({k: 'dress', d: `M ${fx(-tw + 10)} ${fx(torsoTop + 10)} Q 0 ${fx(torsoTop - 12)} ${fx(tw - 10)} ${fx(torsoTop + 10)} Q ${fx(tw + 8)} ${fx(hy - 60)} ${fx(tw + flare)} ${fx(hy + 150)} Q 0 ${fx(hy + 172)} ${fx(-tw - flare)} ${fx(hy + 150)} Q ${fx(-tw - 8)} ${fx(hy - 60)} ${fx(-tw + 10)} ${fx(torsoTop + 10)} Z`, c: look.top, t: LEAN});
+    clothes.push({k: 'dress', d: `M ${fx(-tw + 10)} ${fx(torsoTop + 10)} Q 0 ${fx(torsoTop - 12)} ${fx(tw - 10)} ${fx(torsoTop + 10)} Q ${fx(tw + 8)} ${fx(hy - 60)} ${fx(tw + flare + hem)} ${fx(hy + 150)} Q ${fx(hem)} ${fx(hy + 172)} ${fx(-tw - flare + hem)} ${fx(hy + 150)} Q ${fx(-tw - 8)} ${fx(hy - 60)} ${fx(-tw + 10)} ${fx(torsoTop + 10)} Z`, c: look.top, t: LEAN});
   } else {
     clothes.push({k: 'top', d: torsoD, c: look.top, t: LEAN});
     if (look.skirt === 'skirt') {
-      clothes.push({k: 'skirt', d: `M ${fx(-tw + 2)} ${fx(hy - 10)} L ${fx(tw - 2)} ${fx(hy - 10)} Q ${fx(tw + 20)} ${fx(hy + 60)} ${fx(tw + 44)} ${fx(hy + 128)} Q 0 ${fx(hy + 146)} ${fx(-tw - 44)} ${fx(hy + 128)} Q ${fx(-tw - 20)} ${fx(hy + 60)} ${fx(-tw + 2)} ${fx(hy - 10)} Z`, c: look.bottom, t: LEAN});
+      clothes.push({k: 'skirt', d: `M ${fx(-tw + 2)} ${fx(hy - 10)} L ${fx(tw - 2)} ${fx(hy - 10)} Q ${fx(tw + 20)} ${fx(hy + 60)} ${fx(tw + 44 + hem)} ${fx(hy + 128)} Q ${fx(hem)} ${fx(hy + 146)} ${fx(-tw - 44 + hem)} ${fx(hy + 128)} Q ${fx(-tw - 20)} ${fx(hy + 60)} ${fx(-tw + 2)} ${fx(hy - 10)} Z`, c: look.bottom, t: LEAN});
     } else {
       // cadera del pantalón (une torso y piernas)
       clothes.push({k: 'hips', d: `M ${fx(-tw + 4)} ${fx(hy - 24)} L ${fx(tw - 4)} ${fx(hy - 24)} Q ${fx(tw + 4)} ${fx(hy + 20)} ${fx(tw - 10)} ${fx(hy + 34)} L ${fx(-tw + 10)} ${fx(hy + 34)} Q ${fx(-tw - 4)} ${fx(hy + 20)} ${fx(-tw + 4)} ${fx(hy - 24)} Z`, c: look.bottom, t: LEAN, noLine: true});
@@ -301,7 +359,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   }
   if (look.extras.includes('scarf') && !profile) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: LEAN});
-    clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L 34 ${fx(sy + 76)} L 12 ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: LEAN});
+    clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: LEAN});
   }
 
   // ── pelo, capucha y accesorios de cabeza ──
@@ -310,17 +368,18 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const headBack: Piece[] = []; // detrás de la cabeza (encima del cuerpo)
   const headFront: Piece[] = [];
   const hairC = look.hair;
+  const capD = `M ${fx(H.x - HR - 6)} ${fx(H.y - 34)} C ${fx(H.x - HR - 8)} ${fx(H.y - HR - 46)} ${fx(H.x + HR + 12)} ${fx(H.y - HR - 50)} ${fx(H.x + HR + 10)} ${fx(H.y - 44)} L ${fx(H.x + HR + 46)} ${fx(H.y - 38)} Q ${fx(H.x + HR + 34)} ${fx(H.y - 24)} ${fx(H.x + HR - 4)} ${fx(H.y - 32)} Q ${fx(H.x)} ${fx(H.y - 28)} ${fx(H.x - HR - 6)} ${fx(H.y - 34)} Z`;
   if (look.extras.includes('hood')) headBack.push({k: 'hood', d: `M ${fx(H.x - HR - 14)} ${fx(H.y + 20)} Q ${fx(H.x - HR - 20)} ${fx(H.y - HR - 20)} ${fx(H.x)} ${fx(H.y - HR - 22)} Q ${fx(H.x + HR + 20)} ${fx(H.y - HR - 20)} ${fx(H.x + HR + 14)} ${fx(H.y + 20)} Q ${fx(H.x + HR + 10)} ${fx(H.y + HR + 30)} ${fx(H.x)} ${fx(H.y + HR + 36)} Q ${fx(H.x - HR - 10)} ${fx(H.y + HR + 30)} ${fx(H.x - HR - 14)} ${fx(H.y + 20)} Z`, c: mixHex(look.top, '#000000', 0.1), t: HT});
   if (hair === 'long') back.push({k: 'hairBack', d: `M ${fx(H.x - HR - 8)} ${fx(H.y - 10)} Q ${fx(H.x - HR - 30)} ${fx(H.y + 140)} ${fx(H.x - HR + 6)} ${fx(sy + 90)} L ${fx(H.x + HR - 6)} ${fx(sy + 90)} Q ${fx(H.x + HR + 30)} ${fx(H.y + 140)} ${fx(H.x + HR + 8)} ${fx(H.y - 10)} Z`, c: hairC, t: HT});
-  if (hair === 'ponytail') back.push({k: 'tail', d: `M ${fx(H.x - HR + 30)} ${fx(H.y - 40)} Q ${fx(H.x - HR - 60)} ${fx(H.y + 10)} ${fx(H.x - HR - 30)} ${fx(H.y + 150)} Q ${fx(H.x - HR + 4)} ${fx(H.y + 80)} ${fx(H.x - HR + 50)} ${fx(H.y - 20)} Z`, c: hairC, t: HT});
-  if (hair === 'bun') headBack.push({k: 'bun', d: circle({x: H.x - 14, y: H.y - HR - 20}, 40), c: hairC, t: HT});
+  if (hair === 'ponytail') back.push({k: 'tail', d: `M ${fx(H.x - HR + 30)} ${fx(H.y - 40)} Q ${fx(H.x - HR - 60)} ${fx(H.y + 10)} ${fx(H.x - HR - 30)} ${fx(H.y + 150)} Q ${fx(H.x - HR + 4)} ${fx(H.y + 80)} ${fx(H.x - HR + 50)} ${fx(H.y - 20)} Z`, c: hairC, t: `${HT} rotate(${fx(7 * wLag - 4 * pop)} ${fx(H.x - HR + 40)} ${fx(H.y - 30)})`});
+  if (hair === 'bun') headBack.push({k: 'bun', d: circle({x: H.x - 14 + 3 * wLag, y: H.y - HR - 20 + 3 * pop}, 40), c: hairC, t: HT});
   if (hair === 'curly') headBack.push({k: 'curlsBack', d: scallop({x: H.x, y: H.y - 10}, HR + 22, HR + 18, Math.PI * 0.82, Math.PI * 2.18, 13), c: hairC, t: HT});
 
   const fringe = (depth: number) =>
     `M ${fx(H.x - HR - 2)} ${fx(H.y + 10)} C ${fx(H.x - HR - 8)} ${fx(H.y - HR - 18)} ${fx(H.x + HR + 8)} ${fx(H.y - HR - 18)} ${fx(H.x + HR + 2)} ${fx(H.y + 10)} C ${fx(H.x + 70)} ${fx(H.y - depth)} ${fx(H.x + 14)} ${fx(H.y - depth - 12)} ${fx(H.x - 2)} ${fx(H.y - depth + 4)} C ${fx(H.x - 26)} ${fx(H.y - depth - 10)} ${fx(H.x - 74)} ${fx(H.y - depth + 6)} ${fx(H.x - HR - 2)} ${fx(H.y + 10)} Z`;
   if (look.extras.includes('cap')) {
     headFront.push({k: 'hairSide', d: `M ${fx(H.x - HR)} ${fx(H.y + 4)} C ${fx(H.x - HR - 4)} ${fx(H.y - 40)} ${fx(H.x - 60)} ${fx(H.y - 64)} ${fx(H.x - 26)} ${fx(H.y - 58)} L ${fx(H.x - HR + 22)} ${fx(H.y + 2)} Z`, c: hairC, t: HT});
-    headFront.push({k: 'cap', d: `M ${fx(H.x - HR - 6)} ${fx(H.y - 34)} C ${fx(H.x - HR - 8)} ${fx(H.y - HR - 46)} ${fx(H.x + HR + 12)} ${fx(H.y - HR - 50)} ${fx(H.x + HR + 10)} ${fx(H.y - 44)} L ${fx(H.x + HR + 46)} ${fx(H.y - 38)} Q ${fx(H.x + HR + 34)} ${fx(H.y - 24)} ${fx(H.x + HR - 4)} ${fx(H.y - 32)} Q ${fx(H.x)} ${fx(H.y - 28)} ${fx(H.x - HR - 6)} ${fx(H.y - 34)} Z`, c: '#36415E', t: HT});
+    headFront.push({k: 'cap', d: capD, c: '#36415E', t: HT});
   } else if (hair === 'buzz') {
     headFront.push({k: 'buzz', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 18)} C ${fx(H.x - HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR - 2)} ${fx(H.y - 18)} C ${fx(H.x + 60)} ${fx(H.y - 56)} ${fx(H.x - 60)} ${fx(H.y - 56)} ${fx(H.x - HR + 2)} ${fx(H.y - 18)} Z`, c: hairC, t: HT, o: 0.92});
   } else if (hair === 'curly') {
@@ -330,7 +389,14 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   }
   if (look.extras.includes('headband')) headFront.push({k: 'band', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 46)} Q ${fx(H.x)} ${fx(H.y - HR - 26)} ${fx(H.x + HR - 2)} ${fx(H.y - 46)} L ${fx(H.x + HR - 8)} ${fx(H.y - 30)} Q ${fx(H.x)} ${fx(H.y - HR - 8)} ${fx(H.x - HR + 8)} ${fx(H.y - 30)} Z`, c: look.accent, t: HT});
   if (look.extras.includes('clip')) headFront.push({k: 'clip', d: `M ${fx(H.x + 20)} ${fx(H.y - HR - 22)} l 34 -10 l 4 12 l -34 10 Z`, c: look.accent, t: HT, flat: true});
-  if (look.extras.includes('beard')) headFront.push({k: 'beard', d: `M ${fx(H.x - HR + 6)} ${fx(H.y + 10)} Q ${fx(H.x - HR + 14)} ${fx(H.y + HR + 6)} ${fx(H.x + 4)} ${fx(H.y + HR + 10)} Q ${fx(H.x + HR - 10)} ${fx(H.y + HR + 6)} ${fx(H.x + HR - 4)} ${fx(H.y + 10)} Q ${fx(H.x + 74)} ${fx(H.y + 82)} ${fx(H.x + 34)} ${fx(H.y + 80)} Q ${fx(H.x + 4)} ${fx(H.y + 72)} ${fx(H.x - 26)} ${fx(H.y + 80)} Q ${fx(H.x - 70)} ${fx(H.y + 82)} ${fx(H.x - HR + 6)} ${fx(H.y + 10)} Z`, c: hairC, t: HT, o: 0.95});
+  if (look.extras.includes('beard'))
+    headFront.push({
+      k: 'beard',
+      // barba de mandíbula: sigue el borde inferior de la cabeza y deja libre la boca
+      d: `M ${fx(H.x - HR + 4)} ${fx(H.y + 18)} Q ${fx(H.x - HR + 16)} ${fx(H.y + HR + 4)} ${fx(H.x + 2)} ${fx(H.y + HR + 12)} Q ${fx(H.x + HR - 14)} ${fx(H.y + HR + 4)} ${fx(H.x + HR - 4)} ${fx(H.y + 18)} Q ${fx(H.x + HR - 18)} ${fx(H.y + 74)} ${fx(H.x + 40)} ${fx(H.y + 84)} Q ${fx(H.x + 2)} ${fx(H.y + 74)} ${fx(H.x - 36)} ${fx(H.y + 84)} Q ${fx(H.x - HR + 18)} ${fx(H.y + 74)} ${fx(H.x - HR + 4)} ${fx(H.y + 18)} Z`,
+      c: hairC,
+      t: HT,
+    });
 
   // ── orden de pintura ──
   const showArms = layer !== 'body';
@@ -449,6 +515,17 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
             const reveal = clamp01(crack * 1.6 - i * 0.15);
             return reveal > 0 ? <path key={i} d={c} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - reveal} fill="none" stroke="#FFF1F2" strokeWidth={4} strokeLinecap="round" /> : null;
           })}
+        </g>
+      )}
+
+      {/* rayas de la gorra (firma de Mateo): el recorte ya lleva la transformación de la cabeza */}
+      {showBody && look.extras.includes('cap') && (
+        <g clipPath={`url(#${id}-c-cap)`} stroke="#8FA6CF" strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round">
+          <g transform={HT}>
+            {[-66, -40, -14, 12, 38, 64].map((dx) => (
+              <path key={dx} d={`M ${fx(H.x + dx)} ${fx(H.y - HR - 40)} Q ${fx(H.x + dx * 1.12)} ${fx(H.y - 70)} ${fx(H.x + dx * 1.25)} ${fx(H.y - 30)}`} />
+            ))}
+          </g>
         </g>
       )}
 

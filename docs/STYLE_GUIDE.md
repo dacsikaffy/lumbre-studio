@@ -48,6 +48,12 @@ Never a void. Each scene sits in an environment with a sky or wall, a horizon or
     | `dress` | | Sofía (high bun, gold clip, hoops, coral dress, plum cardigan) |
     | `top-skirt` | | Lucía (ponytail, headband, mustard top, teal skirt) |
 
+  - **Liveliness (automatic, `lively: 0` turns it off):** each character runs on its own timing, so two characters never move in sync.
+    - Body: weight shifts from leg to leg (hips move, feet stay planted), breathing.
+    - Arms: a relaxed "A" rest pose that drifts slowly.
+    - Follow-through: hair, bun, ponytail, scarf and hem trail behind the body.
+    - Talking (`face.talk`): head nods and hand gestures.
+    - Expression change: the head pops slightly up and back.
   - **Legacy:** `look: 'glass'` brings back the old neon-glass person (for re-renders of published videos only).
 - **Robed cast** (Bible stories) is unchanged for now: glass robe, hood, gold sash, light within.
 - **Faces (2026-12-01, from the 3D toon references, `docs/REFERENCE_3D_BREAKDOWN.md`):**
