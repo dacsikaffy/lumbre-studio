@@ -23,6 +23,8 @@ export interface Actor3D {
   /** Altura en metros (pies → coronilla). */
   height?: number;
   rig: Omit<RigConfig, 'x' | 'y' | 'scale'>;
+  /** Sostiene un móvil con las dos manos (IK) delante del pecho; su pantalla le ilumina la cara. */
+  phone?: boolean;
 }
 
 export interface Stage3DProps {
@@ -161,12 +163,29 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                 ) : null;
               })}
             </defs>
-            {actors.map(({a, p}, i) => (
-              <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
-                {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
-                <SilhouetteRig {...(a.rig as RigConfig)} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * ((a.rig as RigConfig).visible ?? 1)} />
-              </g>
-            ))}
+            {actors.map(({a, p}, i) => {
+              const rig = a.rig as RigConfig;
+              const flip = rig.flipHorizontal ? -1 : 1;
+              // móvil: delante del pecho (el pecho baja si está sentado); las manos lo agarran por IK
+              const sitting = rig.posture === 'sitting';
+              const ph = {x: p.x + 14 * p.scale * flip, y: p.y - (sitting ? 300 : 400) * p.scale};
+              const hands = a.phone ? {leftHandTarget: {x: ph.x - 18 * p.scale, y: ph.y + 14 * p.scale}, rightHandTarget: {x: ph.x + 18 * p.scale, y: ph.y + 14 * p.scale}} : {};
+              return (
+                <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
+                  {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
+                  <SilhouetteRig {...rig} {...hands} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * (rig.visible ?? 1)} />
+                  {a.phone && (
+                    <g transform={`translate(${ph.x} ${ph.y}) scale(${p.scale}) rotate(${-8 * flip})`}>
+                      <rect x={-26} y={-44} width={52} height={88} rx={9} fill="#1D1530" />
+                      <rect x={-21} y={-38} width={42} height={74} rx={5} fill="#BFE3FF" />
+                      <rect x={-21} y={-38} width={42} height={74} rx={5} fill="#FFFFFF" opacity={0.35} style={{mixBlendMode: 'screen'}} />
+                      {/* resplandor frío de la pantalla hacia la cara */}
+                      <ellipse cx={0} cy={-150} rx={120} ry={150} fill="#9FD0FF" opacity={0.1} style={{mixBlendMode: 'screen'}} />
+                    </g>
+                  )}
+                </g>
+              );
+            })}
           </svg>
         </CastContext.Provider>
       </SceneLightProvider>

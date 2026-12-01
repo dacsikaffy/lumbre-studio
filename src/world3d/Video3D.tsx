@@ -1,0 +1,151 @@
+/**
+ * VIDEO 3D (fase 5): una lista de planos 3D (set + recorrido de cámara + elenco) bajo la MISMA capa del canal
+ * que los videos 2D (RelationshipRulesVideo con `world`): gancho cinético, subtítulos, monedas, re-gancho,
+ * burbuja de comentario, versículo, música con ducking y loop.
+ *
+ * Tiempo: cada plano vive en su <Sequence> → dentro, `t` (cámara, elenco, caras) es LOCAL al inicio del plano.
+ * Transiciones de entrada: 'cut' · 'dissolve' (el plano anterior sigue debajo) · 'flash' (destello cálido) ·
+ * 'whip' (latigazo: barrido lateral con desenfoque de movimiento a ambos lados del corte).
+ * 'memory' = recuerdo: desaturado, frío y con bordes blancos suaves.
+ */
+import React from 'react';
+import {AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {ScriptData} from '../data/types';
+import {RelationshipRulesVideo} from '../scenes/RelationshipRulesVideo';
+import {Stage3D, type Actor3D, type Grade3D} from './Stage3D';
+import type {CamPath} from './camera';
+import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
+import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
+
+export type SetName = 'living' | 'park';
+
+export interface Shot3D {
+  id: string;
+  /** Segundos absolutos del video. */
+  start: number;
+  end: number;
+  set: SetName;
+  /** Recorrido de cámara en tiempo LOCAL (0 = inicio del plano). */
+  path: CamPath;
+  /** Elenco en tiempo LOCAL. */
+  cast: (t: number) => Actor3D[];
+  memory?: boolean;
+  in?: 'cut' | 'dissolve' | 'flash' | 'whip';
+  /** Duración de la transición de entrada (s). */
+  inDur?: number;
+}
+
+const SETS: Record<SetName, {node: () => React.ReactNode; fog: {color: string; near: number; far: number}; light: {pos: [number, number, number]; color: string; ambient: string; intensity?: number}; grade: Grade3D}> = {
+  living: {
+    node: () => <LivingRoomSet />,
+    fog: {color: LIVING_ROOM.fog, near: 7, far: 16},
+    light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient},
+    grade: {},
+  },
+  park: {
+    node: () => <ParkSunsetSet />,
+    fog: {color: PARK_SUNSET.fog, near: 12, far: 70},
+    light: {pos: PARK_SUNSET.sun, color: PARK_SUNSET.sunColor, ambient: PARK_SUNSET.ambient, intensity: 0.95},
+    grade: {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45},
+  },
+};
+
+const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
+  const S = SETS[shot.set];
+  const stage = <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} />;
+  if (!shot.memory) return stage;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{filter: 'saturate(0.55) brightness(1.04) contrast(0.95)'}}>{stage}</AbsoluteFill>
+      <AbsoluteFill style={{background: '#5A7BE0', opacity: 0.22, mixBlendMode: 'color'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 62% at 50% 46%, rgba(255,255,255,0) 60%, rgba(230,236,255,0.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+/** Plano con su transición de entrada (opacidad o barrido) y el destello/latigazo de salida. */
+const ShotLayer: React.FC<{shot: Shot3D; next?: Shot3D}> = ({shot, next}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const dur = shot.end - shot.start;
+  const inDur = shot.inDur ?? (shot.in === 'whip' ? 0.16 : shot.in === 'flash' ? 0.3 : 0.4);
+  let opacity = 1;
+  let dx = 0;
+  let blur = 0;
+  if (shot.in === 'dissolve' && t < inDur) opacity = t / inDur;
+  if (shot.in === 'whip' && t < inDur) {
+    const k = 1 - t / inDur;
+    dx = -1100 * k * k;
+    blur = 60 * k;
+  }
+  const nDur = next?.inDur ?? 0.16;
+  if (next?.in === 'whip' && t > dur - nDur) {
+    const k = (t - (dur - nDur)) / nDur;
+    dx = 1100 * k * k;
+    blur = 60 * k;
+  }
+  // el plano saliente sigue dibujándose debajo durante el fundido del entrante
+  const body = <ShotView shot={shot} />;
+  return (
+    <AbsoluteFill style={{opacity}}>
+      {blur > 0.5 ? (
+        <>
+          <svg width={0} height={0} style={{position: 'absolute'}}>
+            <filter id={`v3d-whip-${shot.id}`} x="-20%" y="-5%" width="140%" height="110%">
+              <feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" />
+            </filter>
+          </svg>
+          <AbsoluteFill style={{transform: `translateX(${dx}px)`, filter: `url(#v3d-whip-${shot.id})`}}>{body}</AbsoluteFill>
+        </>
+      ) : (
+        body
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number}> = ({shots, total, bridgeSeconds}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  // destellos cálidos de las transiciones 'flash' (pico en el corte)
+  let flash = 0;
+  for (const s of shots) {
+    if (s.in !== 'flash') continue;
+    const d = s.inDur ?? 0.3;
+    const x = t - s.start;
+    if (x > -d && x < d) flash = Math.max(flash, 1 - Math.abs(x) / d);
+  }
+  const bridge = Math.max(0, (t - (total - bridgeSeconds)) / bridgeSeconds);
+  return (
+    <AbsoluteFill style={{background: '#0b0a14'}}>
+      {shots.map((s, i) => {
+        const next = shots[i + 1];
+        // si el siguiente entra con fundido, este plano se alarga por debajo
+        const tail = next?.in === 'dissolve' ? (next.inDur ?? 0.4) : 0;
+        const from = Math.round(s.start * fps);
+        const to = Math.round((s.end + tail) * fps);
+        return (
+          <Sequence key={s.id} from={from} durationInFrames={Math.max(1, to - from)} layout="none">
+            <ShotLayer shot={s} next={next} />
+          </Sequence>
+        );
+      })}
+      {flash > 0.01 && <AbsoluteFill style={{background: '#FFF1D6', opacity: flash * flash}} />}
+      {/* loop: en el último tramo vuelve el primer frame del video */}
+      {bridge > 0 && (
+        <AbsoluteFill style={{opacity: bridge * bridge * (3 - 2 * bridge)}}>
+          <Freeze frame={0}>
+            <ShotView shot={shots[0]} />
+          </Freeze>
+        </AbsoluteFill>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/** El video completo: mundo 3D + capa del canal. */
+export const Video3D: React.FC<{script: ScriptData; shots: Shot3D[]; total: number; layers?: 'all' | 'video' | 'audio'; overlays?: boolean}> = ({script, shots, total, layers, overlays}) => (
+  <RelationshipRulesVideo script={script} layers={layers} overlays={overlays} world={<World3D shots={shots} total={total} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />} />
+);

@@ -4,6 +4,7 @@
  *   Thumb-<id>     → su miniatura (carpeta "Miniaturas"; npm run thumb -- <id>)
  * `npm run new-video` añade entradas aquí solo (marcadores @new-video).
  */
+import type React from 'react';
 import type {ScriptData} from '../types';
 import {scriptData, DURATION_IN_FRAMES as V1_FRAMES} from '../scriptData';
 import {godClosesDoorScript, DURATION_IN_FRAMES as GCD_FRAMES} from './godClosesDoor';
@@ -18,6 +19,7 @@ import {personaTresCosas} from './personaTresCosas';
 import {puertaCerradaPorQue} from './puertaCerradaPorQue';
 import {mientrasEsperasCorto} from './mientrasEsperasCorto';
 import {mientrasEsperasLargo} from './mientrasEsperasLargo';
+import {loQueDiosVio} from './loQueDiosVio';
 // @new-video:import
 
 export interface VideoEntry {
@@ -27,6 +29,8 @@ export interface VideoEntry {
   thumbnailAt: number;
   /** Las [palabras] van en la caja azul. */
   thumbnailTitle: string;
+  /** Renderizador propio (videos 3D: src/world3d/Video3D.tsx). Por defecto, el video 2D (RelationshipRulesVideo). */
+  component?: React.FC<{script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean}>;
 }
 
 export const VIDEOS: VideoEntry[] = [
@@ -44,4 +48,5 @@ export const VIDEOS: VideoEntry[] = [
   {id: mientrasEsperasCorto.id, script: mientrasEsperasCorto.script, durationInFrames: mientrasEsperasCorto.durationInFrames, thumbnailAt: mientrasEsperasCorto.thumbnailAt, thumbnailTitle: mientrasEsperasCorto.thumbnailTitle},
   {id: mientrasEsperasLargo.id, script: mientrasEsperasLargo.script, durationInFrames: mientrasEsperasLargo.durationInFrames, thumbnailAt: mientrasEsperasLargo.thumbnailAt, thumbnailTitle: mientrasEsperasLargo.thumbnailTitle},
   // @new-video:entry
+  {id: loQueDiosVio.id, script: loQueDiosVio.script, durationInFrames: loQueDiosVio.durationInFrames, thumbnailAt: loQueDiosVio.thumbnailAt, thumbnailTitle: loQueDiosVio.thumbnailTitle, component: loQueDiosVio.component},
 ];
