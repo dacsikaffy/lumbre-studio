@@ -45,6 +45,14 @@ export const LivingRoomSet: React.FC = () => {
         <planeGeometry args={[10, 4]} />
         <meshToonMaterial color="#C48D70" map={wallTex} gradientMap={ramp} />
       </mesh>
+      <mesh position={[4, 2, 0]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[10, 4]} />
+        <meshToonMaterial color="#C48D70" map={wallTex} gradientMap={ramp} />
+      </mesh>
+      <mesh position={[0, 4, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[12, 10]} />
+        <meshToonMaterial color="#8E5E4C" gradientMap={ramp} />
+      </mesh>
       {/* zócalo */}
       <ToonMesh geometry={G.box} color="#5A3A2A" position={[0, 0.07, -2.97]} scale={[12, 0.14, 0.06]} ramp={ramp} outline={0.012} />
 
