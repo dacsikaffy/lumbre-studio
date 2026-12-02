@@ -22,6 +22,7 @@ import {clamp01, loopPhase, type Point} from '../utils/animation';
 import {useSvgId} from '../utils/svg';
 import {RigFace, faceAt} from './Face';
 import {CHEST_CRACKS, armChain, resolveRig} from './rigCore';
+import {resolvePose} from './poses';
 
 export const TOON_OUTLINE = '#1D1530';
 
@@ -256,8 +257,26 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     const dx = (side === 'left' ? -1 : 1) * (bx - 1) * 62;
     return {S: {x: c.S.x * 0.92 + dx, y: c.S.y + 4}, E: {x: c.E.x + dx, y: c.E.y}, W: {x: c.H.x + dx, y: c.H.y}};
   };
-  const armL = profile ? pArm(r.leftArm, r.leftElbow) : fArm('left');
-  const armR = profile ? pArm(r.rightArm, r.rightElbow) : fArm('right');
+  const armL0 = profile ? pArm(r.leftArm, r.leftElbow) : fArm('left');
+  const armR0 = profile ? pArm(r.rightArm, r.rightElbow) : fArm('right');
+  // Manos a la cara (taparse, secarse una lágrima): la mano va a la cara y el brazo se estira lo justo
+  // (con cabeza grande y brazos cortos no llega con ángulos naturales; así lo hacen los dibujos animados).
+  const poseV = props.pose ? resolvePose(props.pose) : undefined;
+  const fh = clamp01(props.leftHandTarget || props.rightHandTarget ? 0 : poseV?.faceHands ?? 0);
+  const fhR = clamp01(Math.max(fh, props.rightHandTarget ? 0 : poseV?.faceHandR ?? 0));
+  const faceHand = (a: {S: Pt; E: Pt; W: Pt}, side: -1 | 1, k: number) => {
+    if (k <= 0.001) return a;
+    const headY = sy - 92 + 22; // altura de las mejillas
+    const both = fh > 0.5;
+    const T = {x: (profile ? 30 : 0) + side * (profile ? 10 : both ? 26 : 34), y: headY + (both ? 16 : 0)};
+    const W = {x: a.W.x + (T.x - a.W.x) * k, y: a.W.y + (T.y - a.W.y) * k};
+    // codo: entre hombro y mano, empujado hacia fuera y abajo
+    const mid = {x: (a.S.x + W.x) / 2, y: (a.S.y + W.y) / 2};
+    const E2 = {x: mid.x + side * 62 * k, y: mid.y + 58 * k};
+    return {S: a.S, E: {x: a.E.x + (E2.x - a.E.x) * k, y: a.E.y + (E2.y - a.E.y) * k}, W};
+  };
+  const armL = faceHand(armL0, -1, fh);
+  const armR = faceHand(armR0, 1, fhR);
   // detrás del torso sólo si cuelga casi recto (fuera del torso el orden no se nota); si cruza por delante, delante
   const resting = (angle: number, elbow: number) => angle < 55 && elbow > -12;
   const leftBehind = profile || resting(r.leftArm, r.leftElbow);
@@ -293,23 +312,44 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     const A = {x: K.x + Math.sin((a2 * Math.PI) / 180) * 124, y: K.y + Math.cos((a2 * Math.PI) / 180) * 124};
     return {H: hip, K, A};
   };
-  const kneelFront = !profile && r.posture === 'kneeling';
+  // De frente, sentarse y arrodillarse son geometrías propias (muslo en escorzo, rodillas al suelo); con
+  // `sit` / `kneel` continuos se mezclan con las piernas de pie para que la transición no salte.
+  const sitA = profile ? 0 : r.sitAmount;
+  const kneelA = profile ? 0 : r.kneelAmount;
+  const kneelFront = kneelA >= 0.5;
   // Sentado de frente: muslo en escorzo (corto, hacia cámara), rodilla redonda y tibia vertical hasta el suelo.
-  const sitFront = !profile && r.posture === 'sitting';
-  const legs = sitFront
-    ? [-1, 1].map((sd) => ({H: {x: sd * 28 * bx + hipShift, y: hy + 10}, K: {x: sd * 34 * bx, y: hy + 70}, A: {x: sd * 38 * bx, y: -22}}))
-    : kneelFront
-    ? [-1, 1].map((sd) => {
-        const H = {x: sd * 26 * bx, y: hy + 10};
-        const A = {x: sd * 44 * bx, y: -26};
-        return {H, K: {x: (H.x + A.x) / 2, y: (H.y + A.y) / 2}, A};
-      })
+  const sitFront = !kneelFront && sitA >= 0.5;
+  type LegG = {H: Pt; K: Pt; A: Pt};
+  const lerpP = (a: Pt, b: Pt, k: number): Pt => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k});
+  const lerpL = (a: LegG, b: LegG, k: number): LegG => ({H: lerpP(a.H, b.H, k), K: lerpP(a.K, b.K, k), A: lerpP(a.A, b.A, k)});
+  const standG = (sd: number): LegG => {
+    const H = {x: sd * 28 * bx + hipShift, y: hy + 10};
+    const A = {x: sd * 32 * bx, y: -22};
+    return {H, K: {x: (H.x + A.x) / 2 + sd * 4, y: (H.y + A.y) / 2}, A};
+  };
+  const sitG = (sd: number): LegG => ({H: {x: sd * 28 * bx + hipShift, y: hy + 10}, K: {x: sd * 34 * bx, y: hy + 70}, A: {x: sd * 38 * bx, y: -22}});
+  const kneelG = (sd: number): LegG => {
+    const H = {x: sd * 26 * bx, y: hy + 10};
+    const A = {x: sd * 44 * bx, y: -26};
+    return {H, K: {x: (H.x + A.x) / 2, y: (H.y + A.y) / 2}, A};
+  };
+  const blended = sitA > 0.001 || kneelA > 0.001;
+  const legs = blended
+    ? [-1, 1].map((sd) => lerpL(lerpL(standG(sd), sitG(sd), sitA), kneelG(sd), kneelA))
     : [legChain({x: profile ? -2 : -28 * bx, y: hy + 10}, sk.legs[0].thigh, sk.legs[0].shin), legChain({x: profile ? 2 : 28 * bx, y: hy + 10}, sk.legs[1].thigh, sk.legs[1].shin)].map((l) => ({
         // la cadera sigue el cambio de peso; los pies se quedan plantados
         H: {x: l.H.x + hipShift, y: l.H.y},
         K: {x: l.K.x + hipShift * 0.5, y: l.K.y},
         A: l.A,
-      }));
+      }))
+      // caminar de frente: cada pie se levanta por turnos (si no, parece que se desliza)
+      .map((l, i) => {
+        if (profile || r.posture !== 'walking') return l;
+        const ph = Math.sin(((props.walkPhase ?? 0) + i * 0.5) * Math.PI * 2);
+        const lift = Math.max(0, ph);
+        const sd = i ? 1 : -1;
+        return {H: l.H, K: {x: l.K.x + sd * 6 * lift, y: l.K.y - 26 * lift}, A: {x: l.A.x + sd * 4 * lift, y: l.A.y - 34 * lift}};
+      });
   const bareLegs = !!look.skirt;
   const legW = bareLegs ? 24 : 34;
   const legPieces: Piece[] = legs.flatMap((l, i) => {
@@ -428,7 +468,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const pieceEl = (p: Piece, fill: string, extra: React.SVGProps<SVGPathElement> = {}) => <path key={p.k} d={p.d} transform={p.t} fill={fill} {...extra} />;
 
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale * (flipHorizontal ? -1 : 1)} ${scale})`} opacity={visible}>
+    <g transform={`translate(${x} ${y}) scale(${scale * (flipHorizontal ? -1 : 1) * (props.squashX ?? 1)} ${scale})`} opacity={visible}>
       <defs>
         <radialGradient id={`${id}-heart`}>
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity={1} />
@@ -574,6 +614,21 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
             })}
         </g>
       )}
+
+      {/* manos sobre la cara (taparse / secarse una lágrima): por encima de los rasgos */}
+      {showBody &&
+        ([
+          [armL, fh],
+          [armR, fhR],
+        ] as const).map(([a, k], i) =>
+          k > 0.5 ? (
+            <g key={`fh${i}`} transform={LEAN} opacity={Math.min(1, (k - 0.5) * 4)}>
+              <path d={tube(a.E, {x: (a.E.x + a.W.x) / 2, y: (a.E.y + a.W.y) / 2}, a.W, armW + (look.sleeves === 'long' ? 4 : 0), armW - 2)} fill={look.sleeves === 'long' ? look.sleeveColor ?? look.top : glass} stroke={TOON_OUTLINE} strokeWidth={5} strokeLinejoin="round" />
+              <circle cx={a.W.x} cy={a.W.y} r={21} fill={glass} stroke={TOON_OUTLINE} strokeWidth={6} />
+              <circle cx={a.W.x - 6} cy={a.W.y - 7} r={5} fill="#FFFFFF" opacity={0.7} />
+            </g>
+          ) : null,
+        )}
     </g>
   );
 };

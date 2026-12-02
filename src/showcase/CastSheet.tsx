@@ -19,13 +19,13 @@ const CAST: (RigConfig & {label: string})[] = [
 
 const POSES: (RigConfig & {label: string})[] = [
   {role: 'male', x: 0, y: 0, pose: 'kneelPray', label: 'kneelPray', face: {expr: 'pray'}},
-  {role: 'female', x: 0, y: 0, pose: 'praise', label: 'praise', face: {expr: 'joy'}, heartGlow: 1},
-  {role: 'male', x: 0, y: 0, pose: 'think', label: 'think', face: {expr: 'doubt'}},
+  {role: 'female', x: 0, y: 0, pose: 'wipeTear', label: 'wipeTear', face: {expr: 'cry'}},
+  {role: 'male', x: 0, y: 0, pose: 'armsCrossed', label: 'armsCrossed', face: {expr: 'doubt'}},
   {role: 'female', x: 0, y: 0, posture: 'sitting', leftArmAngle: 20, rightArmAngle: 20, leftElbow: -70, rightElbow: -70, label: 'sentada', face: {expr: 'sad'}},
-  {role: 'male', x: 0, y: 0, view: 'profile', posture: 'walking', walkPhase: 0.25, label: 'walk (perfil)', face: {expr: 'determined'}},
+  {role: 'male', x: 0, y: 0, posture: 'walking', walkPhase: 0.25, label: 'walk (frente)', face: {expr: 'determined'}},
   {role: 'female', x: 0, y: 0, view: 'profile', pose: 'kneelPray', label: 'kneelPray (perfil)', face: {expr: 'pray'}},
   {role: 'male', x: 0, y: 0, posture: 'sitting', view: 'profile', label: 'sentado (perfil)', face: {expr: 'neutral'}},
-  {role: 'female', x: 0, y: 0, pose: 'shrug', label: 'shrug', face: {expr: 'worried', fx: [{kind: 'sweat', at: -0.3}]}},
+  {role: 'female', x: 0, y: 0, pose: 'coverFace', label: 'coverFace', face: {expr: 'cry'}},
 ];
 
 export const CastSheet: React.FC<{sheet?: 'cast' | 'poses'; mood?: EnvironmentSpec['mood']}> = ({sheet = 'cast', mood = 'sunset'}) => {

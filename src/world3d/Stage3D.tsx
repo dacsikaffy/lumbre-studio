@@ -25,6 +25,21 @@ export interface Actor3D {
   rig: Omit<RigConfig, 'x' | 'y' | 'scale'>;
   /** Sostiene un móvil con las dos manos (IK) delante del pecho; su pantalla le ilumina la cara. */
   phone?: boolean;
+  /**
+   * Hacia dónde mira/camina en el suelo (walkPath lo da): el escenario elige el lado (flip) según la cámara y,
+   * si camina, la vista (perfil si cruza el plano, de frente si se acerca o se aleja).
+   */
+  facing?: V3;
+  walking?: boolean;
+  /** Nombre para que otros lo toquen (`reach`). */
+  name?: string;
+  /**
+   * Tocar a otro personaje: la mano va (IK) a su hombro, su mano o su espalda.
+   * Abrazo = los dos se tocan la espalda con las dos manos; ir de la mano = 'hand' en los dos.
+   */
+  reach?: {to: string; part: 'shoulder' | 'hand' | 'back' | 'head'; hand?: 'left' | 'right' | 'both'};
+  /** Objeto en la mano (móvil también con `phone`). */
+  holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower';
 }
 
 export interface Stage3DProps {
@@ -38,6 +53,52 @@ export interface Stage3DProps {
   labels?: boolean;
   grade?: Grade3D;
 }
+
+/** Objetos en la mano (dibujo plano con el mismo contorno ciruela). */
+const HeldProp: React.FC<{kind: NonNullable<Actor3D['holding']>; x: number; y: number; s: number}> = ({kind, x, y, s}) => {
+  const O = '#1D1530';
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} stroke={O} strokeWidth={5} strokeLinejoin="round">
+      {kind === 'mug' && (
+        <>
+          <path d="M -24 -30 L 24 -30 L 20 22 Q 0 30 -20 22 Z" fill="#F2EFE8" />
+          <path d="M 22 -18 Q 42 -16 40 2 Q 38 16 20 12" fill="none" />
+          <path d="M -8 -44 q 6 -10 0 -18 M 8 -46 q 6 -10 0 -18" fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.6} />
+        </>
+      )}
+      {kind === 'bible' && (
+        <>
+          <rect x={-34} y={-46} width={68} height={90} rx={6} fill="#3A2A5A" />
+          <path d="M 0 -26 L 0 18 M -14 -12 L 14 -12" stroke="#F2C14E" strokeWidth={6} fill="none" />
+        </>
+      )}
+      {kind === 'letter' && (
+        <>
+          <rect x={-40} y={-28} width={80} height={56} rx={4} fill="#F2EFE8" />
+          <path d="M -40 -28 L 0 6 L 40 -28" fill="none" />
+          <path d="M -8 8 q 8 -10 16 0 q -8 10 -16 0 Z" fill="#E8665A" strokeWidth={3} />
+        </>
+      )}
+      {kind === 'ringBox' && (
+        <>
+          <rect x={-26} y={-14} width={52} height={34} rx={6} fill="#8A2040" />
+          <path d="M -26 -14 L -22 -40 L 22 -40 L 26 -14 Z" fill="#A02A50" />
+          <circle cx={0} cy={-20} r={10} fill="none" stroke="#F2C14E" strokeWidth={5} />
+          <circle cx={0} cy={-30} r={4} fill="#E6F6FF" strokeWidth={2} />
+        </>
+      )}
+      {kind === 'flower' && (
+        <>
+          <path d="M 0 40 Q -4 0 0 -30" fill="none" stroke="#3E8E6E" strokeWidth={6} />
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx={0} cy={-44} rx={9} ry={16} fill="#FF8FA8" transform={`rotate(${a} 0 -30)`} strokeWidth={3} />
+          ))}
+          <circle cx={0} cy={-30} r={8} fill="#F2C14E" strokeWidth={3} />
+        </>
+      )}
+    </g>
+  );
+};
 
 const SHUTTER = 0.5; // fracción de frame con el obturador abierto (180°)
 
@@ -164,16 +225,55 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
               })}
             </defs>
             {actors.map(({a, p}, i) => {
-              const rig = a.rig as RigConfig;
+              let rig = a.rig as RigConfig;
+              // tocar a otro personaje (IK a su hombro / mano / espalda / cabeza, en coordenadas de pantalla)
+              const reachT: Partial<RigConfig> = {};
+              if (a.reach) {
+                const other = actors.find((x) => x.a.name === a.reach!.to);
+                if (other) {
+                  const o = other.p;
+                  const oFlip = (other.a.rig as RigConfig).flipHorizontal ? -1 : 1;
+                  const sy = o.y - (((other.a.rig as RigConfig).sit ?? ((other.a.rig as RigConfig).posture === 'sitting' ? 1 : 0)) > 0.5 ? 450 : 550) * o.scale;
+                  const towardMe = Math.sign(p.x - o.x) || 1;
+                  const pt =
+                    a.reach.part === 'shoulder'
+                      ? {x: o.x + towardMe * 52 * o.scale, y: sy + 10 * o.scale}
+                      : a.reach.part === 'head'
+                        ? {x: o.x + towardMe * 30 * o.scale, y: sy - 150 * o.scale}
+                        : a.reach.part === 'back'
+                          ? {x: o.x + towardMe * 14 * o.scale, y: sy + 95 * o.scale}
+                          : {x: (o.x + p.x) / 2, y: o.y - 300 * o.scale};
+                  void oFlip;
+                  const which = a.reach.hand ?? (a.reach.part === 'back' ? 'both' : 'right');
+                  const myFlip = (rig.flipHorizontal ?? false) ? -1 : 1;
+                  // 'right' = la mano del lado hacia el que mira el personaje
+                  const near = myFlip === 1 ? 'rightHandTarget' : 'leftHandTarget';
+                  const far = myFlip === 1 ? 'leftHandTarget' : 'rightHandTarget';
+                  if (which === 'both') {
+                    reachT[near] = {x: pt.x + 30 * o.scale, y: pt.y};
+                    reachT[far] = {x: pt.x - 30 * o.scale, y: pt.y + 20 * o.scale};
+                  } else reachT[which === 'right' ? near : far] = pt;
+                }
+              }
+              if (a.facing) {
+                const ahead: V3 = [a.at[0] + a.facing[0] * 0.4, a.at[1], a.at[2] + a.facing[2] * 0.4];
+                const q = projectRig(cam, ahead, W, H, a.height ?? 1.75);
+                const dx = q.x - p.x;
+                // cuánto cruza el plano: px laterales por 0.4 m de avance, en "alturas de cuerpo" (≈0.23 si va de lado)
+                const lateral = Math.abs(dx) / Math.max(1, p.scale * 742);
+                rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : ('front' as const)} : {})};
+              }
               const flip = rig.flipHorizontal ? -1 : 1;
               // móvil: delante del pecho (el pecho baja si está sentado); las manos lo agarran por IK
               const sitting = rig.posture === 'sitting';
               const ph = {x: p.x + 14 * p.scale * flip, y: p.y - (sitting ? 300 : 400) * p.scale};
-              const hands = a.phone ? {leftHandTarget: {x: ph.x - 18 * p.scale, y: ph.y + 14 * p.scale}, rightHandTarget: {x: ph.x + 18 * p.scale, y: ph.y + 14 * p.scale}} : {};
+              const hands = a.phone ? {leftHandTarget: {x: ph.x - 18 * p.scale, y: ph.y + 14 * p.scale}, rightHandTarget: {x: ph.x + 18 * p.scale, y: ph.y + 14 * p.scale}} : a.holding ? {rightHandTarget: {x: ph.x + 30 * p.scale * flip, y: ph.y + 40 * p.scale}} : {};
+              Object.assign(hands, reachT);
               return (
                 <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
                   {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
                   <SilhouetteRig {...rig} {...hands} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * (rig.visible ?? 1)} />
+                  {a.holding && <HeldProp kind={a.holding} x={ph.x + 30 * p.scale * flip} y={ph.y + 40 * p.scale} s={p.scale} />}
                   {a.phone && (
                     <g transform={`translate(${ph.x} ${ph.y}) scale(${p.scale}) rotate(${-8 * flip})`}>
                       <rect x={-26} y={-44} width={52} height={88} rx={9} fill="#1D1530" />

@@ -17,13 +17,17 @@ export interface PoseValues {
   torsoLean: number;
   headTilt: number;
   crouch: number;
+  /** 0..1 las dos manos a la cara (Toon Glass: los brazos se estiran un poco, como en dibujos animados). */
+  faceHands: number;
+  /** 0..1 la mano derecha a la mejilla / ojo (secarse una lágrima, pensar). */
+  faceHandR: number;
 }
 
 export interface Pose extends Partial<PoseValues> {
   posture?: Posture;
 }
 
-const BASE: PoseValues = {leftArmAngle: 10, rightArmAngle: 10, leftElbow: 8, rightElbow: 8, torsoLean: 0, headTilt: 0, crouch: 0};
+const BASE: PoseValues = {leftArmAngle: 10, rightArmAngle: 10, leftElbow: 8, rightElbow: 8, torsoLean: 0, headTilt: 0, crouch: 0, faceHands: 0, faceHandR: 0};
 
 export const POSES = {
   idle: {},
@@ -63,6 +67,20 @@ export const POSES = {
   lookUp: {headTilt: -20, torsoLean: -4},
   /** Reverencia. */
   bow: {torsoLean: 24, headTilt: 20, leftArmAngle: 6, rightArmAngle: 6},
+  /** Se tapa la cara con las dos manos (llanto, vergüenza). */
+  coverFace: {leftArmAngle: 30, rightArmAngle: 30, leftElbow: -120, rightElbow: -120, headTilt: 14, torsoLean: 8, faceHands: 1},
+  /** Se seca una lágrima con la mano derecha. */
+  wipeTear: {rightArmAngle: 30, rightElbow: -120, leftArmAngle: 8, leftElbow: 6, headTilt: 10, torsoLean: 3, faceHandR: 1},
+  /** Brazos cruzados (a la defensiva, dolida). */
+  armsCrossed: {leftArmAngle: 28, rightArmAngle: 28, leftElbow: -112, rightElbow: -112, headTilt: -4, torsoLean: -2},
+  /** Manos en la cintura (decidida, molesta). */
+  handsHips: {leftArmAngle: 44, rightArmAngle: 44, leftElbow: -96, rightElbow: -96, torsoLean: -3},
+  /** Mano en el corazón. */
+  handHeart: {rightArmAngle: 26, rightElbow: -118, leftArmAngle: 10, leftElbow: 8, headTilt: 6},
+  /** Se inclina hacia la otra persona para escuchar. */
+  leanIn: {torsoLean: 12, headTilt: 8, leftArmAngle: 12, rightArmAngle: 16, rightElbow: -30},
+  /** Suspiro: hombros caídos, cabeza baja. */
+  slump: {torsoLean: 8, headTilt: 18, leftArmAngle: 6, rightArmAngle: 6, leftElbow: 4, rightElbow: 4, crouch: 0.08},
 } satisfies Record<string, Pose>;
 
 export type PoseName = keyof typeof POSES;
