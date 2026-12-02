@@ -8,6 +8,8 @@ import React from 'react';
 import {AbsoluteFill, Composition, Folder, Still, interpolate, useCurrentFrame} from 'remotion';
 import {CastLineup} from './CastLineup';
 import {StyleFrame} from './StyleFrame';
+import {HSVideoFromData, videoFrames} from './video';
+import {HS_VIDEOS} from './videos';
 import {WalkSheet} from './dev/WalkSheet';
 import {REEL_FRAMES, Reel} from './dev/Reel';
 import {SIT_FRAMES, SitTest} from './dev/SitTest';
@@ -27,8 +29,16 @@ const Slate: React.FC = () => {
   );
 };
 
+/** One component per registered video (props stay out of Remotion's serialised defaultProps). */
+const VIDEO_COMPS = HS_VIDEOS.map((v) => ({v, C: () => <HSVideoFromData v={v} />}));
+
 export const HauteSaintCompositions: React.FC = () => (
   <Folder name="HauteSaint">
+    <Folder name="HS-Videos">
+      {VIDEO_COMPS.map(({v, C}) => (
+        <Composition key={v.id} id={`HS-${v.id}`} component={C} durationInFrames={videoFrames(v)} fps={60} width={1080} height={1920} />
+      ))}
+    </Folder>
     <Still id="HS-CastLineup" component={CastLineup} width={1920} height={1080} />
     <Still id="HS-StyleFrame" component={StyleFrame} width={1080} height={1920} />
     <Folder name="HS-Scenes">

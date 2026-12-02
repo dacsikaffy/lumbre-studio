@@ -14,7 +14,7 @@
  */
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Captions, type CapWord, type CaptionStyle} from './captions';
+import {Captions, emphasize, type CapWord, type CaptionStyle} from './captions';
 import {easeIn, easeInOut, easeOut} from './characters/motion';
 import {PaperFinish} from './finish';
 import {HS} from './style';
@@ -98,7 +98,7 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
         const start = starts[i];
         const next = shots[i + 1];
         const tOut = next?.in?.kind && next.in.kind !== 'cut' ? tdur(next.in) : 0;
-        const end = start + s.dur + tOut;
+        const end = i === shots.length - 1 ? Infinity : start + s.dur + tOut;
         if (frame < start || frame >= end) return null;
         // this shot as the incoming one
         const tin = s.in && s.in.kind !== 'cut' ? tdur(s.in) : 0;
@@ -139,4 +139,36 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
       <PaperFinish {...(shots[active]?.finish ?? {})} />
     </AbsoluteFill>
   );
+};
+
+/* ───────────── a produced video: narration + script + shot list ───────────── */
+
+/** Narration analysis (`src/data/narration/hs-<slug>.json`, written by `npm run hs:prep`). */
+export interface NarrationData {
+  durationSec: number;
+  words: CapWord[];
+  speech?: Array<{start: number; end: number}>;
+  /** True when Whisper was unavailable and the words were spread over the speech segments (approximate). */
+  approxWords?: boolean;
+}
+
+export interface HSVideoData {
+  /** PascalCase id; the composition is `HS-<id>`. */
+  id: string;
+  slug: string;
+  /** Tightened narration under public/ (e.g. `hautesaint/<slug>.mp3`). */
+  audio: string;
+  narration: NarrationData;
+  /** The script as written, with `*emphasis*` marks. */
+  script: string;
+  shots: ShotDef[];
+  captionDefault?: CaptionStyle;
+}
+
+/** The film runs exactly as long as the tightened narration. */
+export const videoFrames = (v: HSVideoData, fps = 60) => Math.max(1, Math.ceil(v.narration.durationSec * fps));
+
+export const HSVideoFromData: React.FC<{v: HSVideoData}> = ({v}) => {
+  const words = React.useMemo(() => emphasize(v.narration.words, v.script), [v]);
+  return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} />;
 };
