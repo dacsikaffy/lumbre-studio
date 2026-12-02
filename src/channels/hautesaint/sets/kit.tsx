@@ -50,7 +50,8 @@ export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: nu
  * Doorway into a dark room: moulded casing (lit right edge, shadow left), obsidian depth,
  * the near reveal catching a little light. `ajar` opens a warm cognac sliver (a lamp inside).
  */
-export const Doorway: React.FC<{x: number; w?: number; h?: number; ajar?: boolean; id: string}> = ({x, w = 470, h = 1200, ajar, id}) => {
+/** `shut` 0 → 1 swings an ajar door closed (the warm sliver narrows to nothing, the leaf fills the opening). */
+export const Doorway: React.FC<{x: number; w?: number; h?: number; ajar?: boolean; shut?: number; id: string}> = ({x, w = 470, h = 1200, ajar, shut = 0, id}) => {
   const c = 46;
   return (
     <g>
@@ -70,12 +71,25 @@ export const Doorway: React.FC<{x: number; w?: number; h?: number; ajar?: boolea
         <path d={poly([v(x, -h), v(x + 54, -h + 40), v(x + 54, 0), v(x, 0)])} fill={HS.espresso} />
         <path d={poly([v(x, -h), v(x + w, -h), v(x + w - 6, -h + 40), v(x + 54, -h + 40)])} fill={HS.roomLit} />
         {ajar ? (
-          <g>
-            {/* door leaf swung in, its edge just catching a lamp somewhere inside */}
-            <path d={poly([v(x + w * 0.56, -h + 40), v(x + w, -h + 6), v(x + w, 0), v(x + w * 0.56, -6)])} fill={HS.espresso} />
-            <path d={poly([v(x + w * 0.56 - 16, -h + 44), v(x + w * 0.56, -h + 40), v(x + w * 0.56, -6), v(x + w * 0.56 - 16, -8)])} fill={HS.cognac} />
-            <path d={poly([v(x + w * 0.56 + 40, -540), v(x + w * 0.56 + 62, -542), v(x + w * 0.56 + 62, -528), v(x + w * 0.56 + 40, -526)])} fill={HS.brass} />
-          </g>
+          (() => {
+            // the leaf is hinged on the right jamb; its free edge travels from 56 % across to the left jamb
+            const e = x + w * 0.56 * (1 - shut) - 2 * shut;
+            const sliver = 16 * (1 - shut);
+            return (
+              <g>
+                <path d={poly([v(e, -h + 40 * (1 - shut)), v(x + w, -h + 6), v(x + w, 0), v(e, -6 * (1 - shut))])} fill={HS.espresso} />
+                {/* panel mouldings appear as the leaf faces us */}
+                {shut > 0.4 ? (
+                  <g opacity={Math.min(1, (shut - 0.4) / 0.4)}>
+                    <path d={poly([v(e + 40, -h + 90), v(x + w - 40, -h + 70), v(x + w - 40, -h + 560), v(e + 40, -h + 570)])} fill={HS.obsidian} />
+                    <path d={poly([v(e + 40, -h + 640), v(x + w - 40, -h + 630), v(x + w - 40, -60), v(e + 40, -60)])} fill={HS.obsidian} />
+                  </g>
+                ) : null}
+                {sliver > 0.5 ? <path d={poly([v(e - sliver, -h + 44), v(e, -h + 40), v(e, -6), v(e - sliver, -8)])} fill={HS.cognac} /> : null}
+                <path d={poly([v(e + 40, -540), v(e + 62, -542), v(e + 62, -528), v(e + 40, -526)])} fill={HS.brass} />
+              </g>
+            );
+          })()
         ) : null}
       </g>
     </g>

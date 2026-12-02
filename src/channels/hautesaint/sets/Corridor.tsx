@@ -33,7 +33,7 @@ export const corridorSunOnCast = (c: Cam, frame: number): V[][] => {
   return PATCHES.flatMap((px, i) => PATCH(px, i, sunShift(frame)).map((q) => q.map(m)));
 };
 
-const Wall: React.FC<{frame: number}> = ({frame}) => {
+const Wall: React.FC<{frame: number; shut?: number}> = ({frame, shut = 0}) => {
   // the sun creeps: bands slide a few px per second along the light
   const shift = sunShift(frame);
   return (
@@ -59,7 +59,7 @@ const Wall: React.FC<{frame: number}> = ({frame}) => {
       ))}
       <Console x={CORRIDOR.console} />
       {CORRIDOR.doors.map((d, i) => (
-        <Doorway key={i} id={`cor-door-${i}`} x={d.x} ajar={d.ajar} />
+        <Doorway key={i} id={`cor-door-${i}`} x={d.x} ajar={d.ajar} shut={d.ajar ? shut : 0} />
       ))}
       {/* sunlight also falls across the dark doorways: a dim echo of the bands on the obsidian */}
       {CORRIDOR.doors.map((d, i) => (
@@ -110,10 +110,11 @@ const Floor: React.FC<{frame: number}> = ({frame}) => {
   );
 };
 
-export const CorridorBack: React.FC<{frame: number}> = ({frame}) => (
+/** `shut` closes the ajar door (0 → 1). */
+export const CorridorBack: React.FC<{frame: number; shut?: number}> = ({frame, shut}) => (
   <>
     <Layer d={WALL_D}>
-      <Wall frame={frame} />
+      <Wall frame={frame} shut={shut} />
     </Layer>
     <Floor frame={frame} />
   </>

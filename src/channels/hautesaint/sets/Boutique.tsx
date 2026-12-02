@@ -27,7 +27,7 @@ export const boutiqueSunOnCast = (c: Cam, frame: number): V[][] => {
 };
 
 /** One handbag on a plinth inside a niche. */
-const Bag: React.FC<{x: number; y: number; s?: number; tone?: string}> = ({x, y, s = 1, tone = HS.cognac}) => {
+export const Bag: React.FC<{x: number; y: number; s?: number; tone?: string}> = ({x, y, s = 1, tone = HS.cognac}) => {
   const P = (dx: number, dy: number) => v(x + dx * s, y + dy * s);
   return (
     <g>

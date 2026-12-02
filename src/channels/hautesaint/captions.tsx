@@ -11,7 +11,7 @@ import {loadFont} from '@remotion/google-fonts/PlayfairDisplay';
 import {easeInOut, easeOut} from './characters/motion';
 import {HS} from './style';
 
-const {fontFamily: PLAYFAIR} = loadFont('normal', {weights: ['500', '600'], subsets: ['latin']});
+export const {fontFamily: PLAYFAIR} = loadFont('normal', {weights: ['500', '600'], subsets: ['latin']});
 loadFont('italic', {weights: ['500', '600'], subsets: ['latin']});
 
 export type CapWord = {text: string; start: number; end: number; emph?: boolean};

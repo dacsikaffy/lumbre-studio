@@ -13,6 +13,7 @@ import {HS_VIDEOS} from './videos';
 import {WalkSheet} from './dev/WalkSheet';
 import {REEL_FRAMES, Reel} from './dev/Reel';
 import {SIT_FRAMES, SitTest} from './dev/SitTest';
+import {BookShot, BoxShot, PriceCardShot, PriceTagShot} from './scenes/Inserts';
 import {CORRIDOR_SCENE_FRAMES, CorridorScene} from './scenes/CorridorScene';
 import {LOUNGE_SCENE_FRAMES, LoungeScene} from './scenes/LoungeScene';
 import {BOUTIQUE_SCENE_FRAMES, BoutiqueScene} from './scenes/BoutiqueScene';
@@ -46,6 +47,12 @@ export const HauteSaintCompositions: React.FC = () => (
       <Composition id="HS-Scene-Boutique" component={BoutiqueScene} durationInFrames={BOUTIQUE_SCENE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="HS-Scene-Lounge" component={LoungeScene} durationInFrames={LOUNGE_SCENE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="HS-Scene-Corridor" component={CorridorScene} durationInFrames={CORRIDOR_SCENE_FRAMES} fps={60} width={1080} height={1920} />
+    </Folder>
+    <Folder name="HS-Shots">
+      <Composition id="HS-Shot-PriceTag" component={PriceTagShot} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Shot-PriceCard" component={PriceCardShot} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Shot-Box" component={BoxShot} durationInFrames={240} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Shot-Book" component={BookShot} durationInFrames={360} fps={60} width={1080} height={1920} />
     </Folder>
     <Folder name="HS-Dev">
       <Composition id="HS-Dev-Reel" component={Reel} durationInFrames={REEL_FRAMES} fps={60} width={1080} height={1920} />
