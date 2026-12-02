@@ -296,7 +296,7 @@ export const SEATED: Archetype = {
     front: 'L',
     armL: {toT: [156, SP_B.torso - 152], bend: -1, k: 0.78},
     // far hand rests on the far half's outer edge
-    armR: {toT: [92, SP_B.torso - 146], bend: -1, k: 0.86},
+    armR: {toT: [104, SP_B.torso - 150], bend: -1, k: 0.86},
     head: 15,
   },
   draw: (R, id, st = {}) => {
@@ -339,7 +339,9 @@ export const SEATED: Archetype = {
         {/* near armrest of the chair, in front of the hip */}
         <Cut id={`${id}-arm`} pts={c.arm} fill={HS.cognac} planes={c.armShade} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.oxblood} shade={HS.obsidian} dropOn={clip} />
+        {/* far arm and hand behind the far half (fingers on its outside); they show only when rising over the top edge */}
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.oxblood} shade={HS.obsidian} dropOn={clip} />
+        <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} kind="fist" fill={HS.skin} />
         {/* far half: printed inside, toward his face */}
         <path d={poly(tr(far))} fill={HS.obsidian} />
         <path d={poly(far)} fill={HS.cream} />
@@ -357,11 +359,13 @@ export const SEATED: Archetype = {
           <g>
             <path d={poly(tr(leaf))} fill={HS.obsidian} />
             <path d={poly(leaf)} fill={e < 0.5 ? HS.cream : HS.ivory} />
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const Ql = quad(lT, ST, SB, lB);
+              return <path key={i} d={poly([Ql(0.14, 0.3 + i * 0.1), Ql(0.7, 0.3 + i * 0.1), Ql(0.7, 0.318 + i * 0.1), Ql(0.14, 0.318 + i * 0.1)])} fill={HS.espresso} opacity={0.55} />;
+            })}
             <path d={poly([ST, lerpV(ST, lT, 0.16), lerpV(SB, lB, 0.16), SB])} fill={HS.obsidian} opacity={0.85} />
           </g>
         ) : null}
-        {/* far hand: thumb on the inside edge, so it reads in front of the page */}
-        <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} kind="fist" fill={HS.skin} />
         {/* near half, nearly edge-on: its outside back page, crease at the spine */}
         <path d={poly(tr(near))} fill={HS.obsidian} />
         <path d={poly(near)} fill={HS.ivory} />

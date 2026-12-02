@@ -65,8 +65,8 @@ export const hatTip = (at = 0, base: Pose = OBSERVER.pose): Clip => {
 export const pageTurn = (at = 0, base: Pose = SEATED.pose): Clip => {
   const t = SEATED.build.torso;
   // the far hand rises over the top edge to take the leaf at its outer corner, carries it across, settles back
-  const take: Pose = {...base, head: (base.head ?? 0) + 2, armR: {toT: [92, t - 62], bend: -1, k: 0.86}};
-  const carry: Pose = {...base, head: (base.head ?? 0) + 4, armR: {toT: [150, t - 84], bend: -1, k: 0.86}};
+  const take: Pose = {...base, head: (base.head ?? 0) + 2, armR: {toT: [100, t - 40], bend: -1, k: 0.86}};
+  const carry: Pose = {...base, head: (base.head ?? 0) + 4, armR: {toT: [146, t - 58], bend: -1, k: 0.86}};
   return clip(SEATED, at, [
     k(0, base),
     k(34, take),

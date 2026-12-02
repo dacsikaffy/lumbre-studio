@@ -42,9 +42,15 @@ export const toFK = (B: Build, p: Pose): Pose => {
   return {...p, armL: fk(p.armL, R.armL), armR: fk(p.armR, R.armR), seat: p.seat ?? -R.Pc.y};
 };
 
+/** Angle lerp along the shortest turn (IK can return the same joint as a or a ± 360). */
+export const lerpAngle = (a: number, b: number, t: number) => {
+  const d = ((((b - a) % 360) + 540) % 360) - 180;
+  return a + d * t;
+};
+
 const lerpLimb = (p: Limb, q: Limb, t: number): FKLimb => {
   if ('toT' in p || 'toT' in q) throw new Error('lerpLimb: convert IK arms with toFK first');
-  return {a: lerp(p.a, q.a, t), b: lerp(p.b, q.b, t), ku: lerp(p.ku ?? 1, q.ku ?? 1, t), k: lerp(p.k ?? 1, q.k ?? 1, t)};
+  return {a: lerpAngle(p.a, q.a, t), b: lerpAngle(p.b, q.b, t), ku: lerp(p.ku ?? 1, q.ku ?? 1, t), k: lerp(p.k ?? 1, q.k ?? 1, t)};
 };
 const lerpLeg = (p: Leg, q: Leg, t: number): Leg => {
   const a = legFull(p), b = legFull(q);
