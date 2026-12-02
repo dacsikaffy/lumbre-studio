@@ -71,3 +71,53 @@ export const place = (pts: Pt[], o: V, deg = 0, s = 1, flip = false): Pt[] => {
     return q;
   });
 };
+
+/* ───────────── Straight-edged (cut-paper) helpers ───────────── */
+
+/** Closed straight-edged polygon path. */
+export const poly = (pts: V[]): string => (pts.length ? `M ${pts.map(fmt).join(' L ')} Z` : '');
+export const dot = (a: V, b: V) => a.x * b.x + a.y * b.y;
+
+/** Intersection of lines a1→a2 and b1→b2 (null when parallel). */
+export const lineX = (a1: V, a2: V, b1: V, b2: V): V | null => {
+  const d = (a2.x - a1.x) * (b2.y - b1.y) - (a2.y - a1.y) * (b2.x - b1.x);
+  if (Math.abs(d) < 1e-6) return null;
+  const t = ((b1.x - a1.x) * (b2.y - b1.y) - (b1.y - a1.y) * (b2.x - b1.x)) / d;
+  return {x: a1.x + (a2.x - a1.x) * t, y: a1.y + (a2.y - a1.y) * t};
+};
+
+/** One side of a polyline offset by half-widths `w`, with mitred (sharp) joints. */
+export const offsetSide = (pts: V[], w: number[], side: 1 | -1): V[] => {
+  const n = pts.length;
+  const segN = (i: number) => mul(perp(norm(sub(pts[i + 1], pts[i]))), side);
+  const out: V[] = [];
+  for (let i = 0; i < n; i++) {
+    if (i === 0) out.push(add(pts[0], mul(segN(0), w[0])));
+    else if (i === n - 1) out.push(add(pts[n - 1], mul(segN(n - 2), w[n - 1])));
+    else {
+      const n1 = segN(i - 1), n2 = segN(i);
+      const X = lineX(add(pts[i - 1], mul(n1, w[i - 1])), add(pts[i], mul(n1, w[i])), add(pts[i], mul(n2, w[i])), add(pts[i + 1], mul(n2, w[i + 1])));
+      const avg = add(pts[i], mul(norm(add(n1, n2)), w[i]));
+      out.push(X && len(sub(X, pts[i])) < Math.abs(w[i]) * 3 ? X : avg);
+    }
+  }
+  return out;
+};
+
+/** Angular limb outline (mitred elbows/knees, square ends). */
+export const limbPoly = (pts: V[], w: number[]): V[] => [...offsetSide(pts, w, 1), ...offsetSide(pts, w, -1).reverse()];
+
+/** Local point list → world, rotating so local +y follows screen angle θ (0 = down) and local +x is "forward". */
+export const alongBone = (pts: Array<[number, number]>, o: V, theta: number, s = 1): V[] => {
+  const c = Math.cos(theta * DEG), sn = Math.sin(theta * DEG);
+  return pts.map(([x, y]) => ({x: o.x + (x * c + y * sn) * s, y: o.y + (-x * sn + y * c) * s}));
+};
+
+/** Rotate (degrees, screen-clockwise) and scale local points around an origin. */
+export const xf = (pts: Array<[number, number]>, o: V, deg = 0, s = 1, sx = 1): V[] => {
+  const c = Math.cos(deg * DEG), sn = Math.sin(deg * DEG);
+  return pts.map(([x0, y0]) => {
+    const x = x0 * s * sx, y = y0 * s;
+    return {x: o.x + x * c - y * sn, y: o.y + x * sn + y * c};
+  });
+};

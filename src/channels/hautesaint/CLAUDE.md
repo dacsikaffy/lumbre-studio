@@ -33,8 +33,12 @@ HauteSaint is an **English** channel of **vertical Shorts of about 60 s** (1080Ã
 
 ## Channel decisions (fill in as they are made)
 
-- Visual style: _to be defined_
-- Recurring characters: _to be defined_
-- Sets: _to be defined_
+- Visual style (locked Dec 2026): **Mid-Century Editorial Noir**. Read `docs/hautesaint/STYLE_GUIDE.md` before any visual work. In short:
+  - cut-paper chiaroscuro on warm archival cream paper, with no outlines and no gradients;
+  - the strict palette in `style.ts`, with brass only on tiny status details;
+  - about 9-head figures in 3/4 stances, faces carved only by shadow planes;
+  - one hard floor-shadow polygon per figure.
+- Recurring characters: The Observer, The Insider, The Patron, The Gatekeeper, The Seated Power Figure (`characters/cast.tsx`). Silhouette pass 2 is waiting for the user's approval before any animation.
+- Sets: sunlit hotel lobbies, corridors, private lounges, Parisian boutiques, and leather-and-brass corners with venetian-blind light, broken by obsidian/espresso dark rooms. Not built yet.
 - Voice / narration: _to be defined_
 - Hook, captions, CTA and loop conventions: _to be defined_

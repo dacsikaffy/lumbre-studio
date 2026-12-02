@@ -1,7 +1,7 @@
 # HauteSaint: visual identity and video plan (draft, Dec 2026)
 
-Status: proposal. Nothing here is a channel decision until the user confirms it in
-`src/channels/hautesaint/CLAUDE.md` → "Channel decisions".
+Status: the look is now **locked** in `STYLE_GUIDE.md` (the user's art direction, which replaces section 1 below).
+Character silhouettes are at pass 2 (`hs-cast-lineup-pass2.jpg`) and wait for approval before any animation.
 
 ## 1. The look (from the reference image and video)
 
@@ -16,8 +16,9 @@ Status: proposal. Nothing here is a channel decision until the user confirms it 
 
 ## 2. Where the stills stand
 
-- `hs-compare-lineup.jpg`: reference (top) vs code-drawn cast (bottom).
-- `hs-compare-frame.jpg`: reference video frame (left) vs code-drawn style frame (right).
+- `hs-compare-pass2.jpg`: reference (top) vs the pass-2 code-drawn cast (bottom).
+- `hs-cast-lineup-pass2.jpg`: pass-2 lineup on its own.
+- `hs-styleframe-pass2.jpg`: The Observer in a sunlit corridor (vertical).
 
 **Already close:** palette, paper, silhouettes and costume reads (fedora + overcoat, camel trench + headscarf + sunglasses, flat cap + espresso coat + cup, tuxedo + tray, burgundy sweater + armchair + paper), hard shadows, blind light, composition.
 

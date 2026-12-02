@@ -1,33 +1,25 @@
 /**
- * HauteSaint look: mid-century flat illustration (cream paper, near-black + camel + espresso,
- * one hard light, long cast shadows, venetian-blind light). Values sampled from the reference art.
+ * HauteSaint palette: mid-century editorial noir (locked art direction, docs/hautesaint/STYLE_GUIDE.md).
+ * Strict color world: no gradients, no neon, brass only on tiny status details.
  */
 export const HS = {
-  paper: '#F8EBD2',
-  paperDeep: '#EFDFC2',
-  wall: '#E9DBBF',
-  wallShade: '#D9C7A6',
-  floor: '#F4E6CB',
-  ink: '#0E0C0B', // near-black: coats, tuxedo, cast shadows
-  inkLine: '#2E231D', // seams/lapels on black garments
-  espresso: '#3B2A22',
-  espressoShade: '#2A1D17',
-  camel: '#B58753',
-  camelShade: '#94683C',
-  camelLine: '#6E4B2A',
-  burgundy: '#4E1B1C',
-  burgundyShade: '#3A1214',
-  leather: '#7C3F20',
-  leatherShade: '#5C2C15',
-  gold: '#A9884C',
-  goldLight: '#C9A86A',
-  newsprint: '#D9BD8E',
-  shirt: '#F3EADB',
-  skin: '#D6A274',
-  skinShade: '#B07E55',
-  skinLine: '#7A4E33',
-  lip: '#6A1E1E',
-  shadow: '#120E0C',
+  // primary canvas & light
+  cream: '#F2EDE4',
+  ivory: '#EAE3D5',
+  // ink, shadows & outerwear
+  obsidian: '#0E0E0D',
+  espresso: '#261E19',
+  // tailoring & mid-tones
+  camel: '#B89768',
+  cognac: '#8A5532',
+  // restrained accents
+  oxblood: '#6B1D1D',
+  brass: '#C5A059',
+  // working tones inside those families (lit side of dark cloth, skin, shirt)
+  blackLit: '#1D1A17',
+  espressoLit: '#3A2C23',
+  shirt: '#F7F3EB',
+  skin: '#D2A47B',
 } as const;
 
 export const SERIF = '"Playfair Display", "Bodoni Moda", Didot, Georgia, serif';
