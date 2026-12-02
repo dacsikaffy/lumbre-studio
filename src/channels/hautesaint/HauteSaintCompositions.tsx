@@ -5,7 +5,9 @@
  * Add each new video's <Composition> here (ids prefixed `HS-`, e.g. `HS-FirstVideo`).
  */
 import React from 'react';
-import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Composition, Folder, Still, interpolate, useCurrentFrame} from 'remotion';
+import {CastLineup} from './CastLineup';
+import {StyleFrame} from './StyleFrame';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -20,6 +22,8 @@ const Slate: React.FC = () => {
 
 export const HauteSaintCompositions: React.FC = () => (
   <Folder name="HauteSaint">
+    <Still id="HS-CastLineup" component={CastLineup} width={1920} height={1080} />
+    <Still id="HS-StyleFrame" component={StyleFrame} width={1080} height={1920} />
     <Composition id="HS-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />
   </Folder>
 );
