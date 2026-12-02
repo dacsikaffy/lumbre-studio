@@ -10,6 +10,7 @@ import type {V3} from './core';
 import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
 import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
 import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
+import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -25,6 +26,10 @@ export interface SetSound {
 export interface SetDef {
   variants: readonly string[];
   node: (variant: string) => React.ReactNode;
+  /** Objetos que tapan a los personajes (se dibujan otra vez encima de ellos). */
+  fg?: (variant: string) => React.ReactNode;
+  /** Figurantes (gente al fondo) por variante. */
+  extras?: (variant: string) => (t: number) => import('./Stage3D').Actor3D[];
   look: (variant: string) => SetLook;
   sound: (variant: string) => SetSound;
 }
@@ -57,6 +62,20 @@ export const SETS = {
       v === 'dawn'
         ? {beds: [{src: M('dawn-birds'), vol: 0.3}, {src: M('bed-noche-viento'), vol: 0.08}], steps: WOOD_STEPS, room: 0.32}
         : {beds: [{src: M('reloj-bed'), vol: 0.26}, {src: M('bed-noche-viento'), vol: 0.18}], steps: WOOD_STEPS, room: 0.34},
+  },
+  cafe: {
+    variants: ['day', 'rain'],
+    node: (v: string) => <CafeSet variant={v as CafeVariant} />,
+    fg: (v: string) => <CafeSet variant={v as CafeVariant} layer="fg" />,
+    extras: (v: string) => cafeExtras(v as CafeVariant),
+    look: (v: string) => {
+      const L = CAFE.look[(v as CafeVariant) ?? 'day'] ?? CAFE.look.day;
+      return {fog: {color: L.fog, near: 7, far: 18}, light: L.light, grade: v === 'rain' ? {wash: '#5A6AB0', washOpacity: 0.08, vignette: 0.55} : {wash: '#FFB070', washOpacity: 0.06, vignette: 0.4}};
+    },
+    sound: (v: string) =>
+      v === 'rain'
+        ? {beds: [{src: M('bed-lluvia-suave'), vol: 0.34}, {src: M('bed-multitud'), vol: 0.1}, {src: M('film-cubiertos'), vol: 0.12}], steps: WOOD_STEPS, room: 0.26}
+        : {beds: [{src: M('bed-multitud'), vol: 0.16}, {src: M('film-cubiertos'), vol: 0.16}, {src: M('film-calle-noche'), vol: 0.06}], steps: WOOD_STEPS, room: 0.26},
   },
 } satisfies Record<string, SetDef>;
 

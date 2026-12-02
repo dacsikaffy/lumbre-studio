@@ -1,23 +1,29 @@
-/** Vista previa de un set y su variante (revisión): plano general con órbita lenta y Sofía de pie. */
+/** Vista previa de un set y su variante (revisión): órbita lenta, primer plano, figurantes y personajes opcionales. */
 import React from 'react';
-import {Stage3D} from './Stage3D';
+import {Stage3D, type Actor3D} from './Stage3D';
 import {CamPath} from './camera';
-import {SETS, setVariant, type SetName} from './sets';
+import {SETS, setVariant, type SetDef, type SetName} from './sets';
 import type {V3} from './core';
 
-export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3}> = ({set, variant, cam, actor}) => {
+type PreviewActor = {at: V3; role: 'male' | 'female'; sit?: number; facing?: V3};
+
+export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]}> = ({set, variant, cam, actor, actors}) => {
   const v = setVariant(set, variant);
-  const L = SETS[set].look(v);
+  const def = SETS[set] as SetDef;
+  const L = def.look(v);
   const c = cam ?? {pos: [0.6, 1.5, 3.6] as V3, target: [0, 1.0, -1.0] as V3, fov: 50};
   const path = new CamPath(c).orbit(5, {center: c.target, degrees: 10});
+  const list: PreviewActor[] = actors ?? (actor ? [{at: actor, role: 'female'}] : []);
   return (
     <Stage3D
       path={path}
-      set={SETS[set].node(v)}
+      set={def.node(v)}
+      foreground={def.fg?.(v)}
+      extras={def.extras?.(v)}
       fog={L.fog}
       light={L.light}
       grade={L.grade}
-      cast={() => (actor ? [{at: actor, height: 1.65, rig: {role: 'female', face: {expr: 'neutral'}, heartGlow: 0.5}}] : [])}
+      cast={(): Actor3D[] => list.map((a) => ({at: a.at, facing: a.facing, height: a.role === 'male' ? 1.8 : 1.65, rig: {role: a.role, sit: a.sit, face: {expr: 'smile'}, heartGlow: 0.4}}))}
     />
   );
 };

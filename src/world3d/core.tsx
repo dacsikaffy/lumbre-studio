@@ -166,7 +166,7 @@ const OutlineHull: React.FC<{geometry: THREE.BufferGeometry; width: number}> = (
  *   'stripes' tela tejida a rayas (cobijas, cojines) — los colores salen de `base` + acentos fijos
  *   'stone'   piedra / adoquín irregular (calle)
  */
-export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric' | 'tiles' | 'stripes' | 'stone', base: string, repeat: [number, number] = [1, 1]) =>
+export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric' | 'tiles' | 'stripes' | 'stone' | 'mosaic', base: string, repeat: [number, number] = [1, 1]) =>
   useMemo(() => {
     const c = document.createElement('canvas');
     c.width = 256;
@@ -176,7 +176,44 @@ export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric' | 'tiles' |
     g.fillRect(0, 0, 256, 256);
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    if (kind === 'tiles') {
+    if (kind === 'mosaic') {
+      // mosaico hidráulico: baldosa de cemento con motivo de rombos y flor central (2 colores sobre `base`)
+      const n = 2;
+      const sz = 256 / n;
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < n; j++) {
+          const x = i * sz;
+          const y = j * sz;
+          g.fillStyle = 'rgba(47,90,106,0.55)';
+          g.beginPath();
+          g.moveTo(x + sz / 2, y + 8);
+          g.lineTo(x + sz - 8, y + sz / 2);
+          g.lineTo(x + sz / 2, y + sz - 8);
+          g.lineTo(x + 8, y + sz / 2);
+          g.closePath();
+          g.fill();
+          g.fillStyle = base;
+          g.beginPath();
+          g.arc(x + sz / 2, y + sz / 2, sz * 0.18, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = 'rgba(201,100,62,0.6)';
+          for (const [cx, cy] of [[x, y], [x + sz, y], [x, y + sz], [x + sz, y + sz]]) {
+            g.beginPath();
+            g.arc(cx, cy, sz * 0.14, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+      g.strokeStyle = 'rgba(0,0,0,0.18)';
+      g.lineWidth = 2;
+      for (let i = 0; i <= n; i++) {
+        g.beginPath();
+        g.moveTo(i * sz, 0);
+        g.lineTo(i * sz, 256);
+        g.moveTo(0, i * sz);
+        g.lineTo(256, i * sz);
+        g.stroke();
+      }
+    } else if (kind === 'tiles') {
       const n = 4;
       const sz = 256 / n;
       for (let i = 0; i < n; i++)

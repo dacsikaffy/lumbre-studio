@@ -33,6 +33,8 @@ export interface Shot3D {
   /** Elenco en tiempo LOCAL. */
   cast: (t: number) => Actor3D[];
   memory?: boolean;
+  /** Sin figurantes del set en este plano. */
+  noExtras?: boolean;
   /** Plano de detalle (pantalla del móvil, reloj, anillo, Biblia, manos) sobre el set desenfocado. */
   insert?: InsertSpec;
   in?: 'cut' | 'dissolve' | 'flash' | 'whip';
@@ -42,11 +44,14 @@ export interface Shot3D {
 
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const v = setVariant(shot.set, shot.variant);
-  const S = {...SETS[shot.set].look(v), node: () => SETS[shot.set].node(v)};
+  const def = SETS[shot.set] as import('./sets').SetDef;
+  const S = {...def.look(v), node: () => def.node(v)};
+  const fg = def.fg?.(v);
+  const extras = def.extras?.(v);
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
   ) : (
-    <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} />
+    <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} foreground={fg} extras={shot.noExtras ? undefined : extras} />
   );
   if (!shot.memory) return stage;
   return (

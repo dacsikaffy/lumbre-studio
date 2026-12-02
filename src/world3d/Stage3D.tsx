@@ -52,6 +52,13 @@ export interface Stage3DProps {
   /** Etiqueta DEMO con el nombre del movimiento. */
   labels?: boolean;
   grade?: Grade3D;
+  /**
+   * Objetos del set que tapan a los personajes (borde de la mesa, respaldo del sofá…): se vuelven a dibujar
+   * ENCIMA de la capa de personajes, con la misma cámara, luz y niebla. Deben incluir sus propias luces.
+   */
+  foreground?: React.ReactNode;
+  /** Figurantes del set (gente al fondo): se suman al elenco. */
+  extras?: (t: number) => Actor3D[];
 }
 
 /** Objetos en la mano (dibujo plano con el mismo contorno ciruela). */
@@ -170,7 +177,7 @@ const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
   return {mx, my, radial};
 };
 
-export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}}) => {
+export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras}) => {
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const t = frame / fps;
@@ -193,7 +200,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const worldBlur = defocus(worldDepth);
 
   const lp = projectRig(cam, light.pos, W, H);
-  const actors = cast(t)
+  const actors = [...(extras ? extras(t) : []), ...cast(t)]
     .map((a) => ({a, p: projectRig(cam, a.at, W, H, a.height ?? 1.75)}))
     .filter((x) => x.p.visible)
     .sort((x, y) => y.p.depth - x.p.depth);
@@ -299,6 +306,18 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           </svg>
         </CastContext.Provider>
       </SceneLightProvider>
+      {foreground && (
+        <AbsoluteFill style={{filter: worldBlur > 0.3 ? `blur(${worldBlur.toFixed(2)}px)` : undefined}}>
+          <ThreeCanvas width={W} height={H} linear={false} gl={{antialias: true, alpha: true}} onCreated={({gl}) => {
+            gl.outputColorSpace = THREE.SRGBColorSpace;
+            gl.setClearColor(0x000000, 0);
+          }}>
+            <CameraDriver c={c} />
+            <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
+            {foreground}
+          </ThreeCanvas>
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 
