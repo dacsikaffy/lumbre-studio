@@ -1,7 +1,7 @@
 # HauteSaint: visual identity and video plan (draft, Dec 2026)
 
 Status: the look is now **locked** in `STYLE_GUIDE.md` (the user's art direction, which replaces section 1 below).
-Character silhouettes are approved (pass 2, `hs-cast-lineup-pass2.jpg`).
+Character silhouettes are approved and locked (pass 2, `hs-cast-lineup-pass2.jpg`), with three micro-fixes applied (`hs-cast-lineup-pass2-fixes.jpg`, before/after `hs-compare-pass2-fixes.jpg`): Observer white shirt V + tie, Insider uncluttered chest + bag strap on the wrist, Patron cup and saucer held forward against the paper, Seated figure wider clean crewneck peek.
 
 ## 1. The look (from the reference image and video)
 

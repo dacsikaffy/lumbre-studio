@@ -24,7 +24,7 @@ export const PaperGrain: React.FC<{seed?: number; opacity?: number}> = ({seed = 
 /** Floor-shadow direction shared by every figure in a scene (matches the window light). */
 export const LIGHT_THROW = {dx: -0.4, dy: -0.2};
 
-const SLOTS = [215, 560, 900, 1225, 1585];
+const SLOTS = [215, 560, 870, 1260, 1585];
 
 export const CastLineup: React.FC = () => {
   const floor = 980;

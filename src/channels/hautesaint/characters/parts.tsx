@@ -308,7 +308,8 @@ export type TorsoGeom = ReturnType<typeof torsoGeom>;
 export interface TorsoStyle {
   lit: string;
   shade: string;
-  under: 'shirtTie' | 'shirtBow' | 'turtleneck' | 'crew';
+  /** shirtV: open V of white dress shirt between the lapels, dark tie down the centre (drawn over the lapels' inner edges). */
+  under: 'shirtTie' | 'shirtV' | 'shirtBow' | 'turtleneck' | 'crew';
   lapel?: 'notch' | 'wide' | 'peak' | 'none';
   lapelLit?: string;
   buttons?: string;
@@ -316,6 +317,8 @@ export interface TorsoStyle {
   epaulette?: boolean;
   pocketSlit?: 'far' | 'near';
   flaps?: boolean;
+  /** Uncluttered chest: near lapel as one shadow plane, far lapel lit, no epaulette. */
+  clean?: boolean;
 }
 
 export const Torso: React.FC<{id: string; R: Rig; o: TorsoOpts; s: TorsoStyle; g: TorsoGeom}> = ({id, R, o, s, g}) => {
@@ -378,17 +381,28 @@ export const Torso: React.FC<{id: string; R: Rig; o: TorsoOpts; s: TorsoStyle; g
             <circle cx={lerpV(T(fx * 0.5, t), vb, 0.62).x + 4} cy={lerpV(T(fx * 0.5, t), vb, 0.62).y} r={3.4} />
           </g>
         ) : null}
-        {s.under === 'crew' ? (
-          <Cut id={`${id}-crew`} pts={[T(-22, t + 22), T(-10, t + 2), T(fx + 6, t - 2), T(fx + 24, t + 16), T(fx + 16, t + 22), T(fx + 4, t + 8), T(-6, t + 10), T(-14, t + 24)]} fill={HS.shirt} planes={[[T(-30, t + 30), T(-8, t), T(-2, t + 30)]]} />
-        ) : null}
-        {/* lapels: paper drop first, then the lit lapel */}
+        {/* lapels: paper drop first, then the lit lapel. clean: the near lapel is one flat shadow plane (no drop), the far one a single lit plane */}
         {s.lapel && s.lapel !== 'none' ? (
           <>
-            <path d={poly(tr(lapelNear, DROP))} fill={HS.obsidian} />
-            <path d={poly(lapelNear)} fill={s.lapelLit ?? s.lit} />
+            {s.clean ? null : <path d={poly(tr(lapelNear, DROP))} fill={HS.obsidian} />}
+            <path d={poly(lapelNear)} fill={s.clean ? s.shade : s.lapelLit ?? s.lit} />
             <path d={poly(tr(lapelFar, DROP))} fill={HS.obsidian} />
             <path d={poly(lapelFar)} fill={s.lapelLit ?? s.lit} />
           </>
+        ) : null}
+        {s.under === 'shirtV' ? (
+          (() => {
+            // open dress-shirt V between the lapels; the far lapel throws a sliver of shadow onto it
+            const c = fx * 0.5 + 3;
+            const vS = lerpV(T(c, t + 18), vb, 0.68);
+            const V = [T(-12, t + 20), T(fx + 18, t + 19), vS];
+            return (
+              <Cut id={`${id}-shirtV`} pts={V} fill={HS.shirt} planes={[[T(fx + 18, t + 19), T(fx + 9, t + 19), add(vS, v(1, -6)), add(vS, v(4, 2))]]}>
+                <path d={poly([T(c - 5, t + 3), T(c + 5, t + 3), T(c + 10, t - 66), T(c + 1, t - 110), T(c - 8, t - 66)])} fill={HS.obsidian} />
+                <path d={poly([T(c - 10, t + 18), T(c + 10, t + 18), T(c + 6, t + 2), T(c - 6, t + 2)])} fill={HS.obsidian} />
+              </Cut>
+            );
+          })()
         ) : null}
         {/* front opening: the overlapping panel throws a tapering shadow */}
         {o.kind === 'coat' ? <path d={poly([add(vb, v(-2, 0)), add(vb, v(4, 0)), add(hemFront, v(1, 0)), add(hemFront, v(-9, 0))])} fill={HS.obsidian} /> : null}
@@ -411,7 +425,11 @@ export const Torso: React.FC<{id: string; R: Rig; o: TorsoOpts; s: TorsoStyle; g
           </>
         ) : null}
       </Cut>
-      {s.epaulette ? (
+      {s.under === 'crew' ? (
+        // white crewneck peek: one clean band wrapping the base of the neck, a little wider than the sweater's neckline
+        <path d={poly([T(-26, t + 15), T(-14, t + 19), T(fx + 14, t + 19), T(fx + 28, t + 14), T(fx + 22, t + 7), T(fx * 0.5 + 4, t + 2), T(-18, t + 7)])} fill={HS.shirt} />
+      ) : null}
+      {s.epaulette && !s.clean ? (
         <>
           <path d={poly([T(-sN * 0.42, t + 10), T(-sN + 4, t + 3), T(-sN + 4, t - 6), T(-sN * 0.42, t + 1)])} fill={s.shade} />
         </>

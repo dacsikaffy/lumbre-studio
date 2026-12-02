@@ -54,11 +54,11 @@ Code: `src/channels/hautesaint/style.ts`. The working tones there (lit side of b
 
 | Archetype | Look | Code |
 |---|---|---|
-| **The Observer** | Sharp black tailored overcoat, dark fedora, hand in the coat pocket (visible slit), white collar and dark tie, face half-carved by the brim's shadow | `OBSERVER` |
-| **The Insider** | Belted camel trench (wide lapels, double-breasted), dark silk headscarf tight around the crown and neck, cat-eye sunglasses, oxblood gloves, structured leather handbag hung over a bent forearm | `INSIDER` |
-| **The Patron** | Distinguished older man; deep espresso wool coat over a dark turtleneck, flat cap; brass espresso cup by the handle at chest height, saucer flat on the other palm | `PATRON` |
+| **The Observer** | Sharp black tailored overcoat, dark fedora, hand in the coat pocket (visible slit), a sharp white dress-shirt V between the lapels with a dark tie, face half-carved by the brim's shadow | `OBSERVER` |
+| **The Insider** | Belted camel trench (wide lapels, double-breasted), dark silk headscarf tight around the crown and neck, cat-eye sunglasses, oxblood gloves, structured leather handbag whose strap hangs from the wrist (chest kept to two planes: near lapel in shadow, far lapel lit) | `INSIDER` |
+| **The Patron** | Distinguished older man; deep espresso wool coat over a dark turtleneck, flat cap; brass espresso cup by the handle, saucer flat on the other palm, both held forward past the coat front so the brass reads against the paper | `PATRON` |
 | **The Gatekeeper** | Razor-sharp tuxedo, bold white shirt V-front, black bow tie, one hand on the waist, flat brass tray balanced on upturned fingertips | `GATEKEEPER` |
-| **The Seated Power Figure** | Leaning back in a low-back mid-century cognac leather armchair (3/4 view, tapered wooden legs), oxblood knit with a white crewneck peek, legs crossed, both hands on a folded paper | `SEATED` |
+| **The Seated Power Figure** | Leaning back in a low-back mid-century cognac leather armchair (3/4 view, tapered wooden legs), oxblood knit with a clean white crewneck band at the neck, legs crossed, both hands on a folded paper | `SEATED` |
 
 Code: `src/channels/hautesaint/characters/cast.tsx`. Lineup still: `HS-CastLineup`.
 

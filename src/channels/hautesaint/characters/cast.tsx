@@ -67,7 +67,7 @@ const Lower: React.FC<{R: Rig; id: string; w: readonly [number, number, number];
 const OBS_B: Build = {...BUILDS.man, head: 0.98, sh: [90, 72], waist: [56, 44]};
 const OBS_HEAD: HeadCfg = {nose: 2, chin: 0, jawX: 3, jawY: 3, crown: 2};
 const OBS_COAT: TorsoOpts = {kind: 'coat', hemH: 236, flare: [22, 14], vDepth: 138};
-const OBS_STYLE: TorsoStyle = {lit: HS.blackLit, shade: HS.obsidian, under: 'shirtTie', lapel: 'notch', lapelLit: HS.espresso, buttons: HS.obsidian, flaps: true, pocketSlit: 'far'};
+const OBS_STYLE: TorsoStyle = {lit: HS.blackLit, shade: HS.obsidian, under: 'shirtV', lapel: 'notch', lapelLit: HS.espresso, buttons: HS.obsidian, flaps: true, pocketSlit: 'far'};
 
 export const OBSERVER: Archetype = {
   name: 'The Observer',
@@ -99,13 +99,14 @@ export const OBSERVER: Archetype = {
 const INS_B: Build = {...BUILDS.woman};
 const INS_HEAD: HeadCfg = {nose: -2.5, chin: -2, jawX: -3, jawY: -3, crown: 0};
 const INS_COAT: TorsoOpts = {kind: 'coat', hemH: 205, flare: [26, 16], vDepth: 104, double: true};
-const INS_STYLE: TorsoStyle = {lit: HS.camel, shade: HS.espresso, under: 'turtleneck', lapel: 'wide', buttons: HS.espresso, belt: true, epaulette: true, flaps: true};
+const INS_STYLE: TorsoStyle = {lit: HS.camel, shade: HS.espresso, under: 'turtleneck', lapel: 'wide', buttons: HS.espresso, belt: true, epaulette: true, flaps: true, clean: true};
 
 const Handbag: React.FC<{id: string; hook: V; clip: string}> = ({id, hook, clip}) => {
-  const top = add(hook, v(4, 40));
+  const top = add(hook, v(0, 46));
   const body = [add(top, v(-46, 0)), add(top, v(44, 0)), add(top, v(52, 78)), add(top, v(-54, 78))];
   const flap = [add(top, v(-47, -1)), add(top, v(45, -1)), add(top, v(38, 34)), add(top, v(-40, 34))];
-  const handle = [add(top, v(-30, 1)), add(hook, v(-8, -8)), add(hook, v(14, -8)), add(top, v(32, 1)), add(top, v(24, 1)), add(hook, v(10, 0)), add(hook, v(-4, 0)), add(top, v(-22, 1))];
+  // a single strap looped over the wrist: two short straight legs down to the bag, nothing crossing the coat
+  const handle = [add(top, v(-24, 1)), add(hook, v(-10, -9)), add(hook, v(10, -9)), add(top, v(24, 1)), add(top, v(16, 1)), add(hook, v(5, -1)), add(hook, v(-5, -1)), add(top, v(-16, 1))];
   return (
     <g>
       <Drop pts={body} clip={clip} />
@@ -124,7 +125,8 @@ export const INSIDER: Archetype = {
   draw: (R, id) => {
     const g = torsoGeom(R, INS_COAT);
     const clip = `${id}-torso-clip`;
-    const hook = lerpV(R.armL.mid, R.armL.end, 0.34);
+    // strap rests on the wrist, just behind the glove
+    const hook = lerpV(R.armL.mid, R.armL.end, 0.86);
     return (
       <g>
         <Lower R={R} id={id} w={R.B.legW} lit={HS.skin} shade={HS.obsidian} bare shoe="stiletto" shoeLit={HS.espresso} />
@@ -134,8 +136,8 @@ export const INSIDER: Archetype = {
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.camel} shade={HS.espresso} dropOn={clip} />
         <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} s={0.84} fill={HS.oxblood} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.camel} shade={HS.espresso} dropOn={clip} />
-        <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} s={0.84} fill={HS.oxblood} />
         <Handbag id={id} hook={hook} clip={clip} />
+        <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} s={0.84} fill={HS.oxblood} />
       </g>
     );
   },
@@ -159,8 +161,9 @@ export const PATRON: Archetype = {
     legL: {a: -2, b: 2, z: 12, fl: 0.84},
     legR: {a: 6, b: -3, z: -8, foot: 6},
     front: 'L',
-    armL: {a: 4, b: 136, k: 0.6},
-    armR: {a: 4, b: -124, k: 0.62},
+    // saucer palm held just past the coat front (forearm foreshortened toward us); the cup hand reaches across, so both sit on the paper
+    armL: {a: 30, b: 70, k: 0.84},
+    armR: {a: 4, b: 132, k: 0.4},
     head: 7,
   },
   draw: (R, id) => {
@@ -168,9 +171,9 @@ export const PATRON: Archetype = {
     const clip = `${id}-torso-clip`;
     const W = wristOf(R.armR, false);
     const C = wristOf(R.armL, false);
-    // saucer hand: flat palm under the saucer (forearm points left, fingers continue left)
-    const palm = [add(W, v(4, -6)), add(W, v(-36, -8)), add(W, v(-46, -3)), add(W, v(-38, 6)), add(W, v(2, 8))];
-    const sc = add(W, v(-10, -12));
+    // saucer hand: flat palm under the saucer (forearm points forward, fingers continue forward)
+    const palm = [add(W, v(-4, -6)), add(W, v(36, -8)), add(W, v(46, -3)), add(W, v(38, 6)), add(W, v(-2, 8))];
+    const sc = add(W, v(16, -12));
     const saucer = [add(sc, v(-40, 0)), add(sc, v(-28, -5)), add(sc, v(28, -5)), add(sc, v(40, 0)), add(sc, v(26, 5)), add(sc, v(-26, 5))];
     // cup held by the handle, sitting just above the saucer
     const cc = add(C, v(-28, -4));
@@ -185,7 +188,7 @@ export const PATRON: Archetype = {
         <Torso id={`${id}-torso`} R={R} o={PAT_COAT} s={PAT_STYLE} g={g} />
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
-        <Cut id={`${id}-palm`} pts={palm} fill={HS.skin} planes={[[add(W, v(10, 2)), add(W, v(-50, 0)), add(W, v(-50, 12)), add(W, v(10, 12))]]} />
+        <Cut id={`${id}-palm`} pts={palm} fill={HS.skin} planes={[[add(W, v(-10, 2)), add(W, v(50, 0)), add(W, v(50, 12)), add(W, v(-10, 12))]]} />
         <Drop pts={saucer} clip={clip} />
         <Cut id={`${id}-saucer`} pts={saucer} fill={HS.brass} planes={[[add(sc, v(-44, 1)), add(sc, v(44, 1)), add(sc, v(44, 8)), add(sc, v(-44, 8))]]} />
         <Cut id={`${id}-cup`} pts={cup} fill={HS.brass} planes={[[add(cc, v(-20, -26)), add(cc, v(-4, -26)), add(cc, v(-6, 6)), add(cc, v(-20, 6))]]} />
