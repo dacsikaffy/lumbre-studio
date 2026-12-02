@@ -309,7 +309,10 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                   } else reachT[which === 'right' ? near : far] = pt;
                   // abrazo / mano en el hombro desde DETRÁS: el otro se dibuja encima y taparía las manos; se
                   // vuelven a pintar sobre él (fase E) para que se lea que lo rodea con los brazos
-                  if (o.depth < p.depth && (a.reach.part === 'back' || a.reach.part === 'shoulder')) {
+                  // …sólo si el de delante nos da la espalda (si mira a cámara, las manos en su espalda no se ven)
+                  const of = other.a.facing;
+                  const backToCam = !!of && of[0] * (c.pos[0] - other.a.at[0]) + of[2] * (c.pos[2] - other.a.at[2]) < 0;
+                  if (o.depth < p.depth && backToCam && (a.reach.part === 'back' || a.reach.part === 'shoulder')) {
                     for (const h of Object.values(reachT)) if (h && typeof h === 'object' && 'x' in h) overHands.push({x: (h as {x: number}).x, y: (h as {y: number}).y, s: p.scale, role: rig.role});
                   }
                 }
