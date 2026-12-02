@@ -112,7 +112,7 @@ export const BloomFilter: React.FC<{id: string; threshold?: number; radius?: num
   return (
     <svg width={0} height={0} style={{position: 'absolute'}}>
       <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feColorMatrix in="SourceGraphic" type="matrix" values={`${k} 0 0 0 ${b}  0 ${k} 0 0 ${b}  0 0 ${k} 0 ${b}  0 0 0 0 1`} result="bright" />
+        <feColorMatrix in="SourceGraphic" type="matrix" values={`${k} 0 0 0 ${b}  0 ${k} 0 0 ${b}  0 0 ${k} 0 ${b}  0 0 0 1 0`} result="bright" />
         <feGaussianBlur in="bright" stdDeviation={radius} result="glow" />
         <feBlend in="SourceGraphic" in2="glow" mode="screen" />
       </filter>

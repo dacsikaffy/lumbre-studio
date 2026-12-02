@@ -41,7 +41,7 @@ export interface Actor3D {
    */
   reach?: {to: string; part: 'shoulder' | 'hand' | 'back' | 'head'; hand?: 'left' | 'right' | 'both'};
   /** Objeto en la mano (móvil también con `phone`). */
-  holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower';
+  holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower' | 'umbrella';
 }
 
 export interface Stage3DProps {
@@ -98,6 +98,13 @@ const HeldProp: React.FC<{kind: NonNullable<Actor3D['holding']>; x: number; y: n
           <path d="M -26 -14 L -22 -40 L 22 -40 L 26 -14 Z" fill="#A02A50" />
           <circle cx={0} cy={-20} r={10} fill="none" stroke="#F2C14E" strokeWidth={5} />
           <circle cx={0} cy={-30} r={4} fill="#E6F6FF" strokeWidth={2} />
+        </>
+      )}
+      {kind === 'umbrella' && (
+        <>
+          <path d="M 0 30 L 0 -330 M 0 30 q 0 22 -18 22" fill="none" stroke={O} strokeWidth={9} />
+          <path d="M -200 -300 Q 0 -470 200 -300 Q 150 -320 100 -300 Q 50 -320 0 -300 Q -50 -320 -100 -300 Q -150 -320 -200 -300 Z" fill="#2F5A6A" />
+          <path d="M 0 -300 Q 0 -400 0 -440 M -100 -300 Q -70 -400 0 -440 M 100 -300 Q 70 -400 0 -440" fill="none" stroke="#24485A" strokeWidth={4} />
         </>
       )}
       {kind === 'flower' && (
@@ -323,7 +330,9 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                 const dx = q.x - p.x;
                 // cuánto cruza el plano: px laterales por 0.4 m de avance, en "alturas de cuerpo" (≈0.23 si va de lado)
                 const lateral = Math.abs(dx) / Math.max(1, p.scale * 742);
-                rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : ('front' as const)} : {})};
+                // caminando de frente: hacia la cámara = de frente; alejándose = de espaldas
+                const away = a.facing[0] * (c.pos[0] - a.at[0]) + a.facing[2] * (c.pos[2] - a.at[2]) < 0;
+                rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : away ? ('back' as const) : ('front' as const)} : {})};
                 // quieto: vista según el ángulo entre hacia dónde mira y la cámara (frente / 3/4 / perfil)
                 if (!a.walking && rig.view === undefined) {
                   const fl = Math.hypot(a.facing[0], a.facing[2]) || 1;

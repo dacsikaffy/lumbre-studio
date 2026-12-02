@@ -18,6 +18,7 @@ import {SETS, setVariant, shadowsOf, type SetName} from './sets';
 import {Sound3D} from './sound3d';
 import {InsertView, type InsertSpec} from './Inserts';
 import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
+import {Bus, LightFx, type BusSpec, type LightFxSpec} from './Bus';
 
 export type {SetName} from './sets';
 
@@ -47,6 +48,12 @@ export interface Shot3D {
   mood?: Mood;
   /** Ajustes de etalonaje de este plano (encima del set y del ánimo), p. ej. `{brightness: 1.15}` en la apertura. */
   grade?: import('./Stage3D').Grade3D;
+  /** Autobús en el plano (posición, cuándo se cierran las puertas y cuándo arranca). */
+  bus?: BusSpec;
+  /** El autobús pasa DELANTE de algún personaje (se redibuja en la capa fg). Por defecto no. */
+  busFront?: boolean;
+  /** Luces que se encienden en el plano (halo + haz), p. ej. una puerta que se abre. */
+  lights?: LightFxSpec[];
   /** Golpe de sonido al empezar el plano (también en el frame 0: el primer plano del video lo debería llevar). */
   hit?: boolean;
 }
@@ -55,10 +62,21 @@ const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const v = setVariant(shot.set, shot.variant);
   const def = SETS[shot.set] as import('./sets').SetDef;
   const L = def.look(v);
-  const S = {...L, grade: {...withMood(L.grade, shot.mood), ...(shot.grade ?? {})}, node: () => (shot.weather ? <>{def.node(v)}<Weather spec={shot.weather} /></> : def.node(v))};
-  // el clima también cae DELANTE de los personajes (la capa fg respeta su profundidad)
+  const extra = (
+    <>
+      {shot.weather && <Weather spec={shot.weather} />}
+      {shot.bus && <Bus spec={shot.bus} />}
+      {(shot.lights ?? []).map((l, i) => (
+        <LightFx key={i} spec={l} />
+      ))}
+    </>
+  );
+  const hasExtra = !!(shot.weather || shot.bus || shot.lights?.length);
+  const S = {...L, grade: {...withMood(L.grade, shot.mood), ...(shot.grade ?? {})}, node: () => (hasExtra ? <>{def.node(v)}{extra}</> : def.node(v))};
+  // clima y autobús también DELANTE de los personajes (la capa fg respeta su profundidad)
   const fgSet = def.fg?.(v);
-  const fg = shot.weather ? <>{fgSet}<Weather spec={shot.weather} /></> : fgSet;
+  const busFg = shot.bus && shot.busFront;
+  const fg = shot.weather || busFg ? <>{fgSet}{shot.weather && <Weather spec={shot.weather} />}{busFg && <Bus spec={shot.bus!} />}{fgSet ? null : def.lightsOnly?.(v) ?? <ambientLight intensity={0.9} />}</> : fgSet;
   const extras = def.extras?.(v);
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />

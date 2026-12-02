@@ -38,6 +38,8 @@ export interface SetDef {
   node: (variant: string) => React.ReactNode;
   /** Objetos que tapan a los personajes (se dibujan otra vez encima de ellos). */
   fg?: (variant: string) => React.ReactNode;
+  /** Sólo las luces del set (para iluminar en la capa fg lo que añade un plano). */
+  lightsOnly?: (variant: string) => React.ReactNode;
   /** Figurantes (gente al fondo) por variante. */
   extras?: (variant: string) => (t: number) => import('./Stage3D').Actor3D[];
   look: (variant: string) => SetLook;
@@ -111,6 +113,8 @@ export const SETS = {
   street: {
     variants: ['night', 'rain', 'dusk'],
     node: (v: string) => <StreetSet variant={v as StreetVariant} />,
+    /** Sólo luces: lo que un plano ponga delante (autobús, clima) se ilumina igual que en el set. */
+    lightsOnly: (v: string) => <StreetSet variant={v as StreetVariant} layer="lights" />,
     look: (v: string) => {
       const L = STREET.look[(v as StreetVariant) ?? 'night'] ?? STREET.look.night;
       return {

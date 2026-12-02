@@ -5,10 +5,11 @@ import {CamPath} from './camera';
 import {SETS, setVariant, shadowsOf, type SetDef, type SetName} from './sets';
 import type {V3} from './core';
 import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
+import {Bus, type BusSpec} from './Bus';
 
 type PreviewActor = {at: V3; role: 'male' | 'female'; sit?: number; kneel?: number; facing?: V3; name?: string; reach?: Actor3D['reach']; pose?: string};
 
-export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]; noFg?: boolean; weather?: WeatherSpec; mood?: Mood; noPolish?: boolean; noBloom?: boolean; noShadows?: boolean}> = ({set, variant, cam, actor, actors, noFg, weather, mood, noPolish, noBloom, noShadows}) => {
+export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]; noFg?: boolean; weather?: WeatherSpec; mood?: Mood; noPolish?: boolean; noBloom?: boolean; noShadows?: boolean; bus?: BusSpec}> = ({set, variant, cam, actor, actors, noFg, weather, mood, noPolish, noBloom, noShadows, bus}) => {
   const v = setVariant(set, variant);
   const def = SETS[set] as SetDef;
   const L = def.look(v);
@@ -18,8 +19,8 @@ export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V
   return (
     <Stage3D
       path={path}
-      set={<>{def.node(v)}{weather && <Weather spec={weather} />}</>}
-      foreground={noFg ? undefined : weather ? <>{def.fg?.(v)}<Weather spec={weather} /></> : def.fg?.(v)}
+      set={<>{def.node(v)}{weather && <Weather spec={weather} />}{bus && <Bus spec={bus} />}</>}
+      foreground={noFg ? undefined : weather || bus ? <>{def.fg?.(v) ?? def.lightsOnly?.(v)}{weather && <Weather spec={weather} />}</> : def.fg?.(v)}
       extras={def.extras?.(v)}
       fog={L.fog}
       light={L.light}
