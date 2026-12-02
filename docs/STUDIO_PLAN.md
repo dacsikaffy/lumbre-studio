@@ -111,5 +111,5 @@ Before/after: `deliveries/2026-12-02-studio/phase-e-before-after.jpg`.
 - **Seated from the front:** foreshortened thighs and knees toward the camera, a shadow under the knees, and a dress or skirt hem that rises to the knees.
 - **Living room** now has a foreground layer (the coffee table covers whoever sits behind it).
 - **Eye shake fix:** the face's gaze and blink seed is the character's identity, never the screen position.
-- **Cost:** about +50 % render time in the cloud (shadows +12 s and bloom +17 s per 120 frames, on a 49 s baseline). Phase F addresses speed.
+- **Cost:** about +60 % render time in the cloud (shadows +12 s and bloom +17 s per 120 frames, on a 49 s baseline). Phase F addresses speed.
 
