@@ -7,6 +7,7 @@ import {clamp01, loopPhase, rotatePoint, type Point} from '../utils/animation';
 import {useSvgId} from '../utils/svg';
 import {GlowFilter} from '../components/GlowFilter';
 import {useSceneLight} from '../environment/lightContext';
+import {RigFace} from './Face';
 import {CHEST_CRACKS, armChain, f, n, resolveRig, taper3, type LegPose} from './rigCore';
 
 /*
@@ -43,7 +44,7 @@ const profileArm = (S: Point, angle: number, elbow: number) => {
 
 export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
   const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const {durationInFrames, fps} = useVideoConfig();
   const {
     role,
     x,
@@ -81,6 +82,7 @@ export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
     crack: useSvgId('pr-crack'),
     shadow: useSvgId('pr-shadow'),
     rim: useSvgId('pr-rim'),
+    face: useSvgId('pr-face'),
   };
   const light = useSceneLight();
   if (visible <= 0.001) return null;
@@ -374,7 +376,9 @@ export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
       : `M ${-hx} ${hc - 10} C ${-hx} ${hc - 58} ${hx} ${hc - 58} ${hx} ${hc - 10} C ${hx - 4} ${hc - 36} ${-hx + 4} ${hc - 36} ${-hx} ${hc - 10} Z`;
   }
   const ears = profile ? `M -6 ${hc - 2} Q 4 ${hc + 6} -4 ${hc + 18}` : `M ${hx - 1} ${hc - 2} Q ${hx + 8} ${hc + 4} ${hx} ${hc + 14} M ${-hx + 1} ${hc - 2} Q ${-hx - 8} ${hc + 4} ${-hx} ${hc + 14}`;
-  const headTransform = `rotate(${lean} 0 ${hy}) rotate(${r.headTilt + tiltBreath} 0 ${sy - 30})`;
+  const hs = props.headScale ?? 1;
+  const headTransform = `rotate(${lean} 0 ${hy}) rotate(${r.headTilt + tiltBreath} 0 ${sy - 30})${hs !== 1 ? ` translate(0 ${sy - 30}) scale(${hs}) translate(0 ${-(sy - 30)})` : ''}`;
+  const faceSpec = props.face && !profile ? props.face : null;
   // El pelo largo cae DETRÁS del cuerpo (si no, en vista frontal parece una bufanda).
   const hairBackGroup = hairBack ? (
     <g transform={headTransform}>
@@ -387,6 +391,8 @@ export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
       <path d={neck} {...glass} />
       <path d={headPath} {...glass} />
       <path d={headPath} {...fres} />
+      {/* placa esmerilada: con cara, la cabeza se aclara para que los rasgos se lean (como las referencias) */}
+      {faceSpec && <path d={headPath} fill={mixHex(cFrom, '#FFFFFF', 0.86)} fillOpacity={0.7} />}
       {!profile && <path d={ears} {...detail} strokeOpacity={0.7} />}
       <path d={hairFront} {...glass} fill={`url(#${ids.grad})`} />
       {profile && <path d={ears} {...detail} strokeOpacity={0.7} />}
@@ -456,6 +462,12 @@ export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
         {showArms && !profile && !farBehind && <g transform={`rotate(${lean} 0 ${hy}) translate(${-armDx} 0)`}>{armNode(arms.far, 'arm-far-front', -1)}</g>}
         {showArms && (profile || !nearBehind) && <g transform={`rotate(${lean} 0 ${hy}) translate(${armDx} 0)`}>{armNode(arms.near, 'arm-near', profile ? 1 : -1)}</g>}
       </g>
+
+      {showBody && faceSpec && (
+        <g transform={headTransform}>
+          <RigFace spec={faceSpec} t={frame / fps} seed={`${role}-${props.outfit ?? ''}`} uid={ids.face} headPath={headPath} cx={0} cy={hc + 2} r={hx} top={hc - 50} bottom={hc + 48} halo={cGlow} />
+        </g>
+      )}
 
       {showBody && (
         <>

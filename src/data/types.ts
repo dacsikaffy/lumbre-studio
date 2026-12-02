@@ -19,7 +19,7 @@ export type {Point} from '../utils/animation';
 
 /* ───────────────────────── Personajes ───────────────────────── */
 
-export type Posture = 'standing' | 'kneeling' | 'walking' | 'protective';
+export type Posture = 'standing' | 'kneeling' | 'walking' | 'protective' | 'sitting';
 
 export interface SilhouetteRigProps {
   role: Role;
@@ -76,11 +76,26 @@ export interface SilhouetteRigProps {
   /** Complexión del elenco moderno. */
   build?: 'slim' | 'regular' | 'broad';
   /** Vista: frente (por defecto) o perfil (ideal para caminar). */
-  view?: 'front' | 'profile';
-  /** Estilo del personaje (por defecto CHARACTER_LOOK = 'glass'). */
+  view?: 'front' | 'threeQuarter' | 'profile' | 'back';
+  /** Elenco bíblico: 'glass' | 'matte'. Elenco moderno: por defecto Toon Glass; 'glass' = rig de cristal neón anterior. */
   look?: 'glass' | 'matte';
   /** 'body' = todo menos brazos, 'arms' = sólo brazos (para abrazar objetos por delante). */
   layer?: 'all' | 'body' | 'arms';
+  /** Cara con expresiones (src/characters/Face.tsx). Sin `face` el personaje no tiene rasgos (como antes). */
+  face?: import('../characters/Face').RigFaceSpec;
+  /** 0..1 sentarse de forma continua (0 = de pie, 1 = sentado): transiciones sin saltos. Tiene prioridad sobre `posture`. */
+  sit?: number;
+  /** 0..1 arrodillarse de forma continua (0 = de pie, 1 = de rodillas). */
+  kneel?: number;
+  /** Escala horizontal momentánea (giro de cuerpo: 1 → 0.15 → −1 con el volteo). */
+  squashX?: number;
+  /** 0..1 animación secundaria automática del elenco Toon Glass (peso, respiración, pelo/falda, gestos al hablar). Por defecto 1. */
+  lively?: number;
+  /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
+  headScale?: number;
+  /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco
+   *  recurrente (Mateo, Sofía…). El `outfit` sólo decide la silueta (falda, chaqueta abierta…). */
+  extra?: number;
 }
 
 /** Configuración de un personaje dentro de una escena (role, x, y obligatorios). */

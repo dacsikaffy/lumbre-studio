@@ -93,6 +93,8 @@ const total = frameCount();
 console.log(`\n▶ ${id}: ${total} frames (${(total / 60).toFixed(1)} s)\n`);
 
 if (flag('--draft')) {
+  // videos 3D: sin desenfoque de movimiento, foco ni grano (Stage3D lee REMOTION_DRAFT) → mucho más rápido
+  process.env.REMOTION_DRAFT = '1';
   remotion('render', 'src/index.ts', id, `out/${kebab}.draft.mp4`, '--scale=0.5', '--jpeg-quality=70');
   console.log(`\n✔ borrador: out/${kebab}.draft.mp4 (${mins()})`);
   process.exit(0);

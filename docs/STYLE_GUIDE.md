@@ -30,15 +30,36 @@ Never a void. Each scene sits in an environment with a sky or wall, a horizon or
 - Heavy blurred bands (clouds, smoke) at the top of the frame, haze near the horizon, vignette.
 - Particles fit the mood: embers in fire, sparkles in miracles, rain in storms, floating dust in interiors.
 
-## 4. Characters (ours, not theirs)
+## 4. Characters
 
-- **Our own identity:** luminous glass silhouettes (translucent gradient body, glowing edges, visible joints). Theirs are matte robes; we deliberately differ.
-- What we take from the references is only **how light from the world touches the characters**: a rim in the scene's light color on the side facing the source, a glow at the feet.
-- Size in frame (one or two figures filling the action zone) is a good composition rule to keep.
-- **Two casts, one material** (decided 2026-11-18 from the user's character references):
-  - **Modern cast** for relationship and Bible-topic videos: real proportions, faceless with hairline and ears, t-shirt and jeans / sleeveless dress, neon cyan (man) and magenta (woman) outlines, hands with fingers, front and profile views.
-  - **Robed cast** for Bible stories: hood, gold sash and hood trim.
-  - Both share the glass fill, neon edges, scene rim light and the **light within** in the chest (the channel's signature).
+- **Modern cast = "Toon Glass" (since 2026-12-01; replaces the neon-glass people for all new work).** Built in `src/characters/ToonPerson.tsx` on the same skeleton as before, so poses, postures, hand IK and `getRigAnchors` all still work. Sheets: `docs/cast/`.
+  - **Build:** big head (about 27% of the height), simple bean body, tube limbs, mitten hands, a thick dark-plum outline (`#1D1530`) and thin lines between pieces.
+  - **Material:** frosted candy glass for skin (cyan for men, pink for women, the channel's colours) with a glossy highlight on the head. Clothes are solid colour blocks. Every piece has ONE hard shadow on the side away from the world light.
+  - **Light:** a rim light in the world's light colour, only on the lit side and inside the outline. There is no neon outline any more.
+  - **Signature:** the **light within** is the only strong glow, and it shines through the clothes.
+  - **Faces always on:** the default expression is `neutral`, and you script `face: {expr: [...]}`. See below.
+  - **Outfit = recurring character with a signature item:**
+
+    | `outfit` | Man | Woman |
+    |---|---|---|
+    | `tshirt-jeans` | Mateo (flat cap, ochre scarf, ink vest) | Ana (red vest, hoops) |
+    | `hoodie-jeans` | Dani (green hood, round glasses, curls) | Noa (lilac hoodie, glasses, bun) |
+    | `jacket-jeans` | Tomás (leather jacket, beard, buzz cut) | Vale (denim jacket, curls, studs) |
+    | `dress` | | Sofía (high bun, gold clip, hoops, coral dress, plum cardigan) |
+    | `top-skirt` | | Lucía (ponytail, headband, mustard top, teal skirt) |
+
+  - **Liveliness (automatic, `lively: 0` turns it off):** each character runs on its own timing, so two characters never move in sync.
+    - Body: weight shifts from leg to leg (hips move, feet stay planted), breathing.
+    - Arms: a relaxed "A" rest pose that drifts slowly.
+    - Follow-through: hair, bun, ponytail, scarf and hem trail behind the body.
+    - Talking (`face.talk`): head nods and hand gestures.
+    - Expression change: the head pops slightly up and back.
+  - **Legacy:** `look: 'glass'` brings back the old neon-glass person (for re-renders of published videos only).
+- **Robed cast** (Bible stories) is unchanged for now: glass robe, hood, gold sash, light within.
+- **Faces (2026-12-01, from the 3D toon references, `docs/REFERENCE_3D_BREAKDOWN.md`):**
+  - Dark-ink brows, lidded eyes and a simple mouth. 16 expressions that change every 0.3–0.6 s, with automatic blinks and eye movements.
+  - Emotion shows as the light within rising through the head in an emotion colour (purple for frustration, gold for peace), plus steam, sweat, sparkles, tears and hearts.
+- From the references we still take how the world's light touches the characters (the rim on the lit side, the contact shadow) and their size in frame: one or two figures filling the action zone.
 
 ## 5. Props
 

@@ -9,6 +9,7 @@ import {metaphorReelScript, metaphorReel2Script, narrativeReelScript} from './da
 import {demoScript} from './data/demoScript';
 import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
+import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {CommunityPopup, PROMO_SECONDS} from './components/CommunityPopup';
@@ -21,6 +22,19 @@ import {FilmThumb, FilmThumbVertical} from './film/FilmThumb';
 import {PaperMax} from './film/PaperMax';
 import {HybridTest} from './film/HybridTest';
 import {PoseSheet} from './film/PoseSheet';
+import {FaceSheet} from './showcase/FaceSheet';
+import {ToonTest} from './showcase/ToonTest';
+import {CastSheet} from './showcase/CastSheet';
+import {MotionTest} from './showcase/MotionTest';
+import {World3DTest} from './world3d/World3DTest';
+import {CameraReel3D, REEL3D_SECONDS} from './world3d/CameraReel3D';
+import {ParkTest} from './world3d/ParkTest';
+import {ActingTest} from './world3d/ActingTest';
+import {ShotsTest, SHOTS_TEST_SECONDS} from './world3d/ShotsTest';
+import {SetPreview} from './world3d/SetPreview';
+import {SetsReel, SETS_REEL_SECONDS} from './world3d/SetsReel';
+import {VIDEO_3D} from './world3d/videos3d';
+import {Showcase, SHOWCASE_FPS, SHOWCASE_SECONDS} from './showcase/Showcase';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
 import {lumi01Long, lumi01Short} from './data/lumi/lumi01';
@@ -45,6 +59,11 @@ const RaceCompositions: React.FC | null = raceCtx.keys().length ? raceCtx(raceCt
 const retentionPreview = buildChosenMan({layout: 'center', hook: {}, rehook: 'La que más importa'});
 import {PREVIEWS, makePreviewScript} from './data/previewScripts';
 import {VIDEO} from './utils/theme';
+
+/** Miniaturas de videos 3D: el renderizador va en el componente (las props se serializan y no llevan funciones). */
+const THUMB_3D = new Map(
+  VIDEOS.filter((v) => v.world3d).map((v) => [v.id, ((p: React.ComponentProps<typeof Thumbnail>) => <Thumbnail {...p} video={VIDEO_3D[v.id]} />) as React.FC<React.ComponentProps<typeof Thumbnail>>]),
+);
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -83,7 +102,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Videos">
       {VIDEOS.map((v) => (
-        <Composition key={v.id} id={v.id} component={RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
+        <Composition key={v.id} id={v.id} component={(v.world3d && VIDEO_3D[v.id]) || RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
       ))}
     </Folder>
     {/* Oraciones largas 16:9 (YouTube / Facebook): src/data/prayers/. */}
@@ -102,6 +121,19 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Brand-Banner-YT" component={BrandBannerYT} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{guides: false}} />
       <Composition id="Brand-Cover-FB" component={BrandCoverFB} durationInFrames={1} fps={30} width={1640} height={856} defaultProps={{guides: false}} />
       <Composition id="Film-Pose-Sheet" component={PoseSheet} durationInFrames={120} fps={30} width={1920} height={1080} />
+      <Composition id="Showcase-2D" component={Showcase} durationInFrames={SHOWCASE_FPS * SHOWCASE_SECONDS} fps={SHOWCASE_FPS} width={1080} height={1920} />
+      <Composition id="Toon-Test" component={ToonTest} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{variant: 'D' as 'A' | 'D'}} />
+      <Composition id="Cast-Sheet" component={CastSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{sheet: 'cast' as 'cast' | 'poses' | 'threeQuarter', mood: 'sunset' as const}} />
+      <Composition id="Toon-Motion-Test" component={MotionTest} durationInFrames={360} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Test" component={World3DTest} durationInFrames={240} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-CameraReel" component={CameraReel3D} durationInFrames={Math.round(REEL3D_SECONDS * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Park-Test" component={ParkTest} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Acting-Test" component={ActingTest} durationInFrames={840} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Shots-Test" component={ShotsTest} durationInFrames={Math.round(SHOTS_TEST_SECONDS * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Sets-Reel" component={SetsReel} durationInFrames={Math.round(SETS_REEL_SECONDS * 60)} fps={60} width={1080} height={1920} />
+      <Composition id="World3D-Set-Preview" component={SetPreview} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{set: 'bedroom' as import('./world3d/sets').SetName, variant: 'night' as string | undefined}} />
+      <Composition id="Face-Sheet" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} />
+      <Composition id="Face-Sheet-Robe" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{robe: true, headScale: 1.2}} />
       <Composition id="Film-Hybrid-Test" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom.webp', tx: 0, ty: 0, s: 1, eyesX: 1560, eyesY: 395, stripX: 1110, stripY: 170}} />
       <Composition id="Film-Hybrid-Flat" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom-flat.webp', tx: 3, ty: 253, s: 0.68, eyesX: 1528, eyesY: 470, stripX: 1040, stripY: 300}} />
       <Composition id="Film-Paper-Max" component={PaperMax} durationInFrames={1} fps={30} width={1920} height={1080} />
@@ -127,7 +159,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Miniaturas">
       {VIDEOS.map((v) => (
-        <Composition key={v.id} id={`Thumb-${v.id}`} component={Thumbnail} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script, at: v.thumbnailAt, title: v.thumbnailTitle}} />
+        <Composition key={v.id} id={`Thumb-${v.id}`} component={v.world3d ? THUMB_3D.get(v.id)! : Thumbnail} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script, at: v.thumbnailAt, title: v.thumbnailTitle}} />
       ))}
     </Folder>
     <Folder name="Revision">
@@ -164,6 +196,8 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     {/* Otro canal (carreras VS / UDM): solo en el PC local; src/race/ no se versiona. */}
     {RaceCompositions ? <RaceCompositions /> : null}
+    {/* Canal HauteSaint (inglés): src/channels/hautesaint/ */}
+    <HauteSaintCompositions />
     <Folder name="Demo">
       <Composition
         id="MainVideo"

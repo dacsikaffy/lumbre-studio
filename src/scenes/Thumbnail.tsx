@@ -19,16 +19,18 @@ export type ThumbnailProps = {
   title: string;
   /** Posición vertical del bloque de título (px desde arriba). */
   titleY?: number;
+  /** Renderizador del video (videos 3D); por defecto el 2D. */
+  video?: React.FC<{script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean}>;
 };
 
-export const Thumbnail: React.FC<ThumbnailProps> = ({script, at, title, titleY = 250}) => {
+export const Thumbnail: React.FC<ThumbnailProps> = ({script, at, title, titleY = 250, video: Video = RelationshipRulesVideo}) => {
   const fps = script.fps;
   const words = parseTitle(title);
   const size = titleSize(title);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Freeze frame={Math.round(at * fps)}>
-        <RelationshipRulesVideo script={script} layers="video" overlays={false} />
+        <Video script={script} layers="video" overlays={false} />
       </Freeze>
       {/* Degradado para que el título se lea sobre cualquier mundo. */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,6,10,0.82) 0%, rgba(4,6,10,0.45) 28%, rgba(4,6,10,0) 45%)'}} />

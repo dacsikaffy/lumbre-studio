@@ -36,6 +36,11 @@ export type RelationshipRulesVideoProps = {
   debugSafeZones?: boolean;
   /** false = sin subtítulos, monedas ni versículo (miniaturas). */
   overlays?: boolean;
+  /**
+   * Mundo propio en lugar de las escenas 2D (videos 3D, src/world3d/Video3D.tsx): se dibuja bajo la misma
+   * capa del canal (gancho, subtítulos, monedas, re-gancho, comentario, versículo) y con la misma mezcla de audio.
+   */
+  world?: React.ReactNode;
 };
 
 /**
@@ -45,14 +50,14 @@ export type RelationshipRulesVideoProps = {
  *   → HUD de monedas → subtítulos Figma → cita bíblica.  +  mezcla de audio multicapa.
  * El último `loop.bridgeSeconds` (45 frames) devuelve cada capa a su estado del frame 0.
  */
-export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({script, layers = 'all', debugSafeZones = false, overlays = true}) => {
+export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({script, layers = 'all', debugSafeZones = false, overlays = true, world}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const t = frame / fps;
   const totalSeconds = durationInFrames / fps;
 
   // Línea de tiempo por eventos: escenas y overlays declaran qué pasa; de ahí salen sonido y cámara.
-  const events = useMemo(() => collectEvents(script, durationInFrames), [script, durationInFrames]);
+  const events = useMemo(() => collectEvents(script, durationInFrames, {world3d: !!world}), [script, durationInFrames, world ? 1 : 0]);
   const cues = useMemo(() => cuesFromEvents(events, fps, durationInFrames), [events, fps, durationInFrames]);
   const shakes = useMemo(() => shakesFromEvents(events), [events]);
   const punches = useMemo(() => punchesFromEvents(events), [events]);
@@ -130,12 +135,16 @@ export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({s
           </>
         }
       >
-        <AmbientDust count={40} />
-        <CastContext.Provider value={script.cast ?? 'robe'}>
-          <CameraRig frame={frame} fps={fps} shakes={shakes} camera={camera}>
-            <SceneLayer scenes={script.scenes} frame={frame} fps={fps} total={durationInFrames} bridgeFrames={bridgeFrames} dollyAmount={0.05} focus={camera.focus} camZoom={1.02 * camera.zoom} />
-          </CameraRig>
-        </CastContext.Provider>
+        {world ?? (
+          <>
+            <AmbientDust count={40} />
+            <CastContext.Provider value={script.cast ?? 'robe'}>
+              <CameraRig frame={frame} fps={fps} shakes={shakes} camera={camera}>
+                <SceneLayer scenes={script.scenes} frame={frame} fps={fps} total={durationInFrames} bridgeFrames={bridgeFrames} dollyAmount={0.05} focus={camera.focus} camZoom={1.02 * camera.zoom} />
+              </CameraRig>
+            </CastContext.Provider>
+          </>
+        )}
       </MainCanvas>
 
       {layers === 'all' && sound}

@@ -37,7 +37,25 @@ export const POSTURE_DEFAULTS: Record<Posture, {l: number; r: number; le: number
   walking: {l: 12, r: 12, le: 16, re: 16, lean: 4},
   kneeling: {l: 18, r: 18, le: 40, re: 40, lean: 8},
   protective: {l: 118, r: 118, le: 48, re: 48, lean: 6},
+  sitting: {l: 14, r: 14, le: -40, re: -40, lean: 2},
 };
+
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+/** Mezcla dos esqueletos (alturas y ángulos de pierna). */
+export const blendSkeleton = (a: Skeleton, b: Skeleton, k: number): Skeleton =>
+  k <= 0
+    ? a
+    : k >= 1
+      ? b
+      : {
+          hipY: mix(a.hipY, b.hipY, k),
+          shoulderY: mix(a.shoulderY, b.shoulderY, k),
+          neckY: mix(a.neckY, b.neckY, k),
+          headCY: mix(a.headCY, b.headCY, k),
+          legs: [0, 1].map((i) => ({hx: mix(a.legs[i].hx, b.legs[i].hx, k), thigh: mix(a.legs[i].thigh, b.legs[i].thigh, k), shin: mix(a.legs[i].shin, b.legs[i].shin, k)})) as [LegPose, LegPose],
+          armSwing: mix(a.armSwing, b.armSwing, k),
+          robeSway: mix(a.robeSway, b.robeSway, k),
+        };
 
 export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, crouch = 0, extraBreath = 0): Skeleton => {
   const b = Math.sin(breathe * Math.PI * 2) * 3;
@@ -68,6 +86,14 @@ export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, cr
     ];
     armSwing = 20 * s;
     robeSway = 10 * s;
+  } else if (posture === 'sitting') {
+    // Sentado (asiento ≈ 0.47 m): de perfil el muslo va horizontal hacia delante y la tibia baja;
+    // de frente el Toon Glass dibuja el muslo en escorzo (rodillas hacia cámara).
+    hipY = -200;
+    legs = [
+      {hx: -24, thigh: 88, shin: -86},
+      {hx: 24, thigh: 86, shin: -84},
+    ];
   } else if (posture === 'protective') {
     hipY = -288;
     legs = [
@@ -76,7 +102,7 @@ export const computeSkeleton = (posture: Posture, walkPhase = 0, breathe = 0, cr
     ];
   }
   // Agachado continuo (0..1): baja la cadera y flexiona rodillas sin cambiar de postura discreta.
-  const c = posture === 'kneeling' ? 0 : clamp01(crouch);
+  const c = posture === 'kneeling' || posture === 'sitting' ? 0 : clamp01(crouch);
   if (c > 0) {
     hipY += 125 * c;
     legs = [
@@ -137,6 +163,9 @@ export interface ResolvedRig {
   lean: number;
   headTilt: number;
   crouch: number;
+  /** 0..1 cuánto está sentado / arrodillado (transiciones continuas). */
+  sitAmount: number;
+  kneelAmount: number;
   leftArm: number;
   rightArm: number;
   leftElbow: number;
@@ -145,10 +174,23 @@ export interface ResolvedRig {
 
 export const resolveRig = (p: RigConfig, extraBreath = 0, breathLean = 0): ResolvedRig => {
   const pose = p.pose ? resolvePose(p.pose) : undefined;
-  const posture: Posture = p.posture ?? pose?.posture ?? 'standing';
-  const d = POSTURE_DEFAULTS[posture];
+  let posture: Posture = p.posture ?? pose?.posture ?? 'standing';
   const crouch = p.crouch ?? pose?.crouch ?? 0;
-  const sk = computeSkeleton(posture, p.walkPhase ?? 0, p.breathe ?? 0, crouch, extraBreath);
+  // Sentarse / arrodillarse continuos: mezcla del esqueleto de pie con el sentado / de rodillas.
+  const sitAmount = clamp01(p.sit ?? (posture === 'sitting' ? 1 : 0));
+  const kneelAmount = clamp01(p.kneel ?? (posture === 'kneeling' ? 1 : 0));
+  let sk: Skeleton;
+  if (p.sit !== undefined || p.kneel !== undefined) {
+    const args = [p.walkPhase ?? 0, p.breathe ?? 0, 0, extraBreath] as const;
+    const stand = computeSkeleton('standing', ...args);
+    const sitS = computeSkeleton('sitting', ...args);
+    const knS = computeSkeleton('kneeling', ...args);
+    sk = blendSkeleton(blendSkeleton(stand, sitS, sitAmount), knS, kneelAmount);
+    posture = kneelAmount >= 0.5 ? 'kneeling' : sitAmount >= 0.5 ? 'sitting' : posture === 'sitting' || posture === 'kneeling' ? 'standing' : posture;
+  } else {
+    sk = computeSkeleton(posture, p.walkPhase ?? 0, p.breathe ?? 0, crouch, extraBreath);
+  }
+  const d = POSTURE_DEFAULTS[posture];
   const lean = (p.torsoLean ?? pose?.torsoLean ?? d.lean) + breathLean;
   let leftArm = (p.leftArmAngle ?? pose?.leftArmAngle ?? d.l) - sk.armSwing;
   let rightArm = (p.rightArmAngle ?? pose?.rightArmAngle ?? d.r) + sk.armSwing;
@@ -163,7 +205,7 @@ export const resolveRig = (p: RigConfig, extraBreath = 0, breathLean = 0): Resol
   };
   if (p.leftHandTarget) ({angle: leftArm, elbow: leftElbow} = solveIK('left', toLocal(p.leftHandTarget), sk));
   if (p.rightHandTarget) ({angle: rightArm, elbow: rightElbow} = solveIK('right', toLocal(p.rightHandTarget), sk));
-  return {posture, sk, lean, headTilt: p.headTilt ?? pose?.headTilt ?? 0, crouch, leftArm, rightArm, leftElbow, rightElbow};
+  return {posture, sk, lean, headTilt: p.headTilt ?? pose?.headTilt ?? 0, crouch, sitAmount, kneelAmount, leftArm, rightArm, leftElbow, rightElbow};
 };
 
 /** Puntos clave del personaje en coordenadas del lienzo (para conectar metáforas). */
