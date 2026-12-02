@@ -33,7 +33,8 @@ check('FAIL', a && a.codec_name === 'aac', 'audio stream', a ? `${a.codec_name} 
 const nar = JSON.parse(readFileSync(`src/data/narration/hs-${slug}.json`, 'utf8'));
 const dur = Number(v?.duration ?? probe.format.duration);
 const want = Math.ceil(nar.durationSec * 60) / 60;
-check('FAIL', Math.abs(dur - want) <= 2 / 60, 'length = narration', `${dur.toFixed(3)} s vs ${want.toFixed(3)} s`);
+// the film may run up to 3 s past the narration (held last image + signature), never shorter
+check('FAIL', dur - want >= -2 / 60 && dur - want <= 3, 'length vs narration', `${dur.toFixed(3)} s vs ${want.toFixed(3)} s${dur - want > 2 / 60 ? ` (+${(dur - want).toFixed(2)} s tail)` : ''}`);
 
 const L = loudness(file);
 check('FAIL', L.lufs != null && Math.abs(L.lufs + 14) <= 1, 'loudness', `${L.lufs?.toFixed(1)} LUFS (target −14)`);

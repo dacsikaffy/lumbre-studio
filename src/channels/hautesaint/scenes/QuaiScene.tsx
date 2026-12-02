@@ -25,7 +25,8 @@ export const QuaiShot: React.FC = () => {
   const st = frame >= PATH.stop + 40 ? stateAt(look, frame) : REST;
   const target = (f: number) => PATH.x[Math.max(0, Math.min(PATH.x.length - 1, f))] + 140;
   const p = easeInOut((frame - PATH.stop) / 240);
-  const cam: Cam = drift({x: follow(target, frame, 54), y: -720 - 30 * p, zoom: 0.92 * (1 + 0.1 * p)}, frame);
+  // pulled back so the lamp head and his hat sit well below the caption band
+  const cam: Cam = drift({x: follow(target, frame, 54), y: -700 - 20 * p, zoom: 0.76 * (1 + 0.08 * p)}, frame);
   return (
     <AbsoluteFill style={{background: HS.espresso}}>
       <Stage cam={cam} bg={HS.espresso}>

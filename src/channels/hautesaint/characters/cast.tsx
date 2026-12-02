@@ -46,6 +46,8 @@ export interface PropState {
   cupTilt?: number;
   /** 0 → 1: the right-hand leaf of the paper turns over. */
   page?: number;
+  /** 1 = The Patron without his cup and saucer (hands empty, at his sides). */
+  emptyHands?: number;
 }
 
 export interface Archetype {
@@ -202,6 +204,13 @@ export const PATRON: Archetype = {
         <Torso id={`${id}-torso`} R={R} o={PAT_COAT} s={PAT_STYLE} g={g} />
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
+        {st.emptyHands ? (
+          <>
+            <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} fill={HS.skin} />
+            <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} fill={HS.skin} />
+          </>
+        ) : (
+          <>
         <Cut id={`${id}-palm`} pts={palm} fill={HS.skin} planes={[[add(W, v(-10, 2)), add(W, v(50, 0)), add(W, v(50, 12)), add(W, v(-10, 12))]]} />
         <Drop pts={saucer} clip={clip} />
         <Cut id={`${id}-saucer`} pts={saucer} fill={HS.brass} planes={[[add(sc, v(-44, 1)), add(sc, v(44, 1)), add(sc, v(44, 8)), add(sc, v(-44, 8))]]} />
@@ -210,6 +219,8 @@ export const PATRON: Archetype = {
           <path d={poly(handle)} fill={HS.brass} />
         </g>
         <Cut id={`${id}-pinch`} pts={pinch} fill={HS.skin} planes={[[add(C, v(-12, 0)), add(C, v(16, -2)), add(C, v(16, 12)), add(C, v(-12, 12))]]} />
+          </>
+        )}
       </g>
     );
   },

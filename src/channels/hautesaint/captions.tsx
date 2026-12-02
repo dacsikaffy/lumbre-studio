@@ -23,6 +23,8 @@ export interface CaptionOpts {
   maxWords?: number;
   /** A pause longer than this (s) always starts a new phrase. */
   gap?: number;
+  /** Number of opening words shown complete on frame 0 (the hook). */
+  hook?: number;
 }
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9$£€%.'’-]/g, '').replace(/[.]+$/, '');
@@ -42,6 +44,11 @@ export const emphasize = (words: CapWord[], script: string): CapWord[] => {
 
 /** Group words into short phrases: punctuation, pauses and length decide the breaks. */
 export const chunkWords = (words: CapWord[], o: CaptionOpts = {}): Chunk[] => {
+  // the hook: the opening words form one phrase, fully lit from frame 0
+  if (o.hook && o.hook > 0 && words.length > o.hook) {
+    const head = words.slice(0, o.hook);
+    return [{words: head, start: 0, end: head[head.length - 1].end}, ...chunkWords(words.slice(o.hook), {...o, hook: 0})];
+  }
   const maxChars = o.maxChars ?? 24, maxWords = o.maxWords ?? 5, gap = o.gap ?? 0.3;
   const out: Chunk[] = [];
   let cur: CapWord[] = [];
@@ -65,6 +72,17 @@ export const chunkWords = (words: CapWord[], o: CaptionOpts = {}): Chunk[] => {
     if (strong || soft || pause) flush();
   });
   flush();
+  // merge fragments: a one- or two-word phrase joins its neighbour (up to two label lines) when no sentence
+  // ends between them and the pause is under a second ("Since | 2016, Chanel's" → "Since 2016, Chanel's")
+  const chars = (c: Chunk) => c.words.reduce((n, w) => n + w.text.length + 1, -1);
+  for (let i = 0; i < out.length - 1; ) {
+    const a = out[i], b = out[i + 1];
+    const endsSentence = /[.?!…]["”’]?$/.test(a.words[a.words.length - 1].text);
+    const small = a.words.length <= 2 || b.words.length <= 2;
+    if (!endsSentence && small && b.start - a.end < 1.0 && chars(a) + 1 + chars(b) <= maxChars * 1.7) {
+      out.splice(i, 2, {words: [...a.words, ...b.words], start: a.start, end: b.end});
+    } else i++;
+  }
   // rebalance: a phrase cut mid-sentence hands its last word on when the next phrase is very short
   // ("to clients with the / right history." → "to clients with / the right history.")
   for (let i = 0; i < out.length - 1; i++) {
@@ -72,6 +90,17 @@ export const chunkWords = (words: CapWord[], o: CaptionOpts = {}): Chunk[] => {
     const cut = !/[.?!…,;:—–]["”’]?$/.test(a.words[a.words.length - 1].text);
     const n = a.words.length;
     const unit = n >= 2 && /^[$£€]?[\d.,]+$/.test(a.words[n - 2].text) && /^(thousand|million|billion|trillion|percent|per|times|years?)\b/i.test(a.words[n - 1].text);
+    const last = a.words[n - 1].text, first = b.words[0].text;
+    // never end a phrase on a weak word, never split a name ("called / Thorstein Veblen")
+    const weak = /^(a|an|the|of|to|in|on|by|for|and|or|but|called|with|from|that|its|their|his|her|is|was)$/i.test(last.replace(/[^a-z]/gi, ''));
+    const name = /^[A-Z]/.test(last) && /^[A-Z]/.test(first) && n > 1 && !/[.?!:;,—]$/.test(last);
+    if (cut && !unit && n >= 2 && (weak || name) && b.start - a.end < 0.6) {
+      const w = a.words.pop() as CapWord;
+      b.words.unshift(w);
+      a.end = a.words[a.words.length - 1].end;
+      b.start = w.start;
+      continue;
+    }
     if (cut && !unit && n >= 4 && b.words.length <= 2 && b.start - a.end < (o.gap ?? 0.3)) {
       const w = a.words.pop() as CapWord;
       b.words.unshift(w);
@@ -105,7 +134,8 @@ export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: C
   const size = st.size ?? 64;
   const nextStart = chunks[i + 1] ? Math.min(chunks[i + 1].start - 0.1, c.end + 1.4) : c.end + 0.9;
   // label wipes in from the left (cut-paper), fades out quickly
-  const wipe = easeOut((t - (c.start - 0.1)) / 0.16);
+  const isHook = (opts?.hook ?? 0) > 0 && i === 0;
+  const wipe = isHook ? 1 : easeOut((t - (c.start - 0.1)) / 0.16);
   const out = 1 - easeInOut((t - (nextStart - 0.1)) / 0.1);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -128,7 +158,7 @@ export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: C
         >
           {c.words.map((w, k) => {
             // unspoken words wait on the label at low opacity, then come up with the voice
-            const a = 0.3 + 0.7 * easeOut((t - (w.start - 0.04)) / 0.16);
+            const a = isHook ? 1 : 0.3 + 0.7 * easeOut((t - (w.start - 0.04)) / 0.16);
             const u = easeOut((t - w.start) / Math.max(0.2, w.end - w.start));
             return (
               <React.Fragment key={k}>

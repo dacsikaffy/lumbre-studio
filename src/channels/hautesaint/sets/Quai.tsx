@@ -17,10 +17,16 @@ export const QUAI = {lamps: [-700, 600, 1900, 3200], car: -300};
 /** Sky: stepped bands, darkest at the top, the sun low and half behind the far bank. */
 const Sky: React.FC = () => (
   <Layer d={0.22}>
+    {/* seven gentle steps instead of four hard bands: each step a half-tone between its neighbours */}
     <Rect x={-9000} y={-12000} w={18000} h={12000} fill={HS.espresso} />
-    <Rect x={-9000} y={-4600} w={18000} h={1300} fill={HS.cognac} />
-    <Rect x={-9000} y={-3300} w={18000} h={900} fill={HS.camel} />
-    <Rect x={-9000} y={-2400} w={18000} h={2400} fill={HS.ivory} />
+    <Rect x={-9000} y={-5200} w={18000} h={700} fill={HS.cognac} opacity={0.5} />
+    <Rect x={-9000} y={-4500} w={18000} h={800} fill={HS.cognac} />
+    <Rect x={-9000} y={-3700} w={18000} h={500} fill={HS.camel} opacity={0.55} />
+    <Rect x={-9000} y={-3700} w={18000} h={500} fill={HS.cognac} opacity={0.45} />
+    <Rect x={-9000} y={-3200} w={18000} h={700} fill={HS.camel} />
+    <Rect x={-9000} y={-2500} w={18000} h={500} fill={HS.ivory} opacity={0.5} />
+    <Rect x={-9000} y={-2500} w={18000} h={500} fill={HS.camel} opacity={0.5} />
+    <Rect x={-9000} y={-2000} w={18000} h={2000} fill={HS.ivory} />
     <circle cx={900} cy={-2300} r={760} fill={HS.cream} />
   </Layer>
 );

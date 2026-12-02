@@ -181,13 +181,14 @@ export const BoxShot: React.FC<{slideAt?: number}> = ({slideAt = 30}) => {
 /** A cloth-bound book on the lounge side table, the lamp's pool of light on its cover. */
 export const BookShot: React.FC<{title?: [string, string]; author?: string; year?: string}> = ({title = ['THE THEORY OF', 'THE LEISURE CLASS'], author = 'THORSTEIN VEBLEN', year = '1899'}) => {
   const frame = useCurrentFrame();
-  const cam: Cam = drift({x: 20 + 30 * easeInOut(frame / 420), y: -250, zoom: 1.2 * (1 + 0.1 * easeInOut(frame / 420))}, frame, 0.5);
+  const cam: Cam = drift({x: 20 + 30 * easeInOut(frame / 420), y: -330, zoom: 1.15 * (1 + 0.08 * easeInOut(frame / 420))}, frame, 0.5);
   const shift = (frame * 0.2) % 90;
   // cover in light perspective (lying on the table, seen from above at an angle)
-  const A = v(-330, -330), B = v(360, -350), C = v(420, -40), D = v(-380, -30);
+  // lifted up the table so there is air between the book and the dark lower band
+  const A = v(-310, -400), B = v(350, -418), C = v(400, -130), D = v(-360, -120);
   const Q = (u: number, w: number) => v(lerp(lerp(A.x, B.x, u), lerp(D.x, C.x, u), w), lerp(lerp(A.y, B.y, u), lerp(D.y, C.y, u), w));
   const line = (u0: number, u1: number, w0: number, w1: number) => [Q(u0, w0), Q(u1, w0), Q(u1, w1), Q(u0, w1)];
-  const tc = Q(0.54, 0.22);
+  const tc = Q(0.54, 0.17);
   return (
     <AbsoluteFill style={{background: HS.espresso}}>
       <Stage cam={cam} bg={HS.espresso}>

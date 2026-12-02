@@ -33,8 +33,8 @@ const Room: React.FC<{frame: number}> = ({frame}) => {
     <Layer d={0.82}>
       <Rect x={X0} y={-3600} w={X1 - X0} h={3600} fill={HS.obsidian} />
       {/* brick courses */}
-      {Array.from({length: 38}, (_, i) => (
-        <Rect key={i} x={X0} y={-3600 + i * 95} w={X1 - X0} h={4} fill={HS.espresso} />
+      {Array.from({length: 19}, (_, i) => (
+        <Rect key={i} x={X0} y={-3600 + i * 190} w={X1 - X0} h={3} fill={HS.espresso} opacity={0.6} />
       ))}
       {/* racks of boxes on the left */}
       {[-560, -1060, -1560, -2060].map((sy, r) => (

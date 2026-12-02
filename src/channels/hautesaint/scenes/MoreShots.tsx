@@ -21,7 +21,8 @@ import {Actor, SHADOW} from './Actor';
 
 export const FurnaceShot: React.FC = () => {
   const frame = useCurrentFrame();
-  const pat = useMemo(() => keys(PATRON.build, [{f: 0, pose: {...PATRON.pose, head: 4}}])[0].pose, []);
+  // composed: arms at his sides, hands empty, chin a touch down toward the fire
+  const pat = useMemo(() => keys(PATRON.build, [{f: 0, pose: {...PATRON.pose, head: 6, armL: {a: -5, b: 6, k: 1}, armR: {a: 3, b: 8, k: 1}}}])[0].pose, []);
   const p = easeInOut(frame / 480);
   const cam: Cam = drift({x: 330 + 60 * p, y: -700 + 30 * p, zoom: 0.86 * (1 + 0.14 * p)}, frame);
   return (
@@ -29,7 +30,7 @@ export const FurnaceShot: React.FC = () => {
       <Stage cam={cam} bg={HS.obsidian}>
         <FurnaceBack frame={frame} />
         <Layer d={1}>
-          <Actor a={PATRON} id="pat-f" x={-80} pose={breathe(pat, frame, 60, 0.4, 0.7)} backlit={{depth: 0.62, rim: 7, side: 'right'}} />
+          <Actor a={PATRON} id="pat-f" x={-80} pose={breathe(pat, frame, 60, 0.4, 0.7)} st={{emptyHands: 1}} backlit={{depth: 0.62, rim: 7, side: 'right'}} />
         </Layer>
       </Stage>
     </AbsoluteFill>

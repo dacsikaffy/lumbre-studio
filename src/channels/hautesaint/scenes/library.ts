@@ -14,11 +14,11 @@ export const SHOT_LIBRARY = {
   /** Sunlit corridor: The Observer walks, stops by the ajar door, looks back, tips his hat to The Gatekeeper. */
   corridor: {comp: CorridorShot, frames: CORRIDOR_SCENE_FRAMES, caption: {} as CaptionStyle, finish: {seed: 5}},
   /** Dark lounge: The Seated Power Figure turns pages; The Patron sips against the window. */
-  lounge: {comp: LoungeShot, frames: LOUNGE_SCENE_FRAMES, caption: {plate: 'paper', y: 1470} as CaptionStyle, finish: {seed: 9, grain: 0.13, ink: 0.08}},
+  lounge: {comp: LoungeShot, frames: LOUNGE_SCENE_FRAMES, caption: {plate: 'paper', y: 1470} as CaptionStyle, finish: {seed: 9, grain: 0.12, ink: 0.025}},
   /** Parisian boutique: The Insider walks in to the counter; The Gatekeeper nods. */
   boutique: {comp: BoutiqueShot, frames: BOUTIQUE_SCENE_FRAMES, caption: {} as CaptionStyle, finish: {seed: 6}},
   /** Quai at dusk: The Observer walks against the low sun, stops under a lamp, looks back. */
-  quai: {comp: QuaiShot, frames: QUAI_SCENE_FRAMES, caption: {} as CaptionStyle, finish: {seed: 11, grain: 0.13, ink: 0.07}},
+  quai: {comp: QuaiShot, frames: QUAI_SCENE_FRAMES, caption: {} as CaptionStyle, finish: {seed: 11, grain: 0.12, ink: 0.025}},
 };
 export type ShotName = keyof typeof SHOT_LIBRARY;
 

@@ -14,7 +14,7 @@
  */
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Captions, emphasize, type CapWord, type CaptionStyle} from './captions';
+import {Captions, emphasize, PLAYFAIR, type CaptionOpts, type CapWord, type CaptionStyle} from './captions';
 import {easeIn, easeInOut, easeOut} from './characters/motion';
 import {PaperFinish} from './finish';
 import {HS} from './style';
@@ -80,7 +80,7 @@ const Pillar: React.FC<{u: number}> = ({u}) => {
   );
 };
 
-export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: string; captionDefault?: CaptionStyle}> = ({shots, words, audio, captionDefault}) => {
+export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: string; captionDefault?: CaptionStyle; captionOpts?: CaptionOpts; signatureAt?: number}> = ({shots, words, audio, captionDefault, captionOpts, signatureAt}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {starts} = layout(shots);
@@ -137,8 +137,28 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
         return null;
       })}
       {audio ? <Audio src={staticFile(audio)} /> : null}
-      {words ? <Captions words={words} style={capStyle} /> : null}
+      {words ? <Captions words={words} style={capStyle} opts={captionOpts} /> : null}
+      {signatureAt != null && frame >= signatureAt ? <Signature f={frame - signatureAt} /> : null}
       <PaperFinish {...(shots[active]?.finish ?? {})} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * The closing signature: the last image settles under a veil of ink, then a restrained letterspaced
+ * HAUTESAINT and a short brass rule. Not an end card: no call to action, no logo animation.
+ */
+const Signature: React.FC<{f: number}> = ({f}) => {
+  const veil = easeInOut(Math.min(1, f / 36)) * 0.84;
+  const word = easeOut(Math.max(0, Math.min(1, (f - 14) / 30)));
+  const rule = easeInOut(Math.max(0, Math.min(1, (f - 26) / 30)));
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: HS.obsidian, opacity: veil}} />
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+        <div style={{opacity: word, transform: `translateY(${(1 - word) * 10}px)`, fontFamily: PLAYFAIR, fontWeight: 500, fontSize: 46, letterSpacing: '0.46em', paddingLeft: '0.46em', color: HS.cream}}>HAUTESAINT</div>
+        <div style={{marginTop: 26, width: 140 * rule, height: 2, background: HS.brass}} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -165,14 +185,21 @@ export interface HSVideoData {
   script: string;
   shots: ShotDef[];
   captionDefault?: CaptionStyle;
+  /** Opening words shown complete on frame 0 (the hook phrase). */
+  hook?: number;
+  /** Seconds the film runs past the narration: a held last image, then the signature. */
+  tailSec?: number;
+  /** Close on the HAUTESAINT signature (starts 0.5 s after the last word). */
+  signature?: boolean;
 }
 
 /** The film runs exactly as long as the tightened narration. */
-export const videoFrames = (v: HSVideoData, fps = 60) => Math.max(1, Math.ceil(v.narration.durationSec * fps));
+export const videoFrames = (v: HSVideoData, fps = 60) => Math.max(1, Math.ceil((v.narration.durationSec + (v.tailSec ?? 0)) * fps));
 
 export const HSVideoFromData: React.FC<{v: HSVideoData}> = ({v}) => {
   const words = React.useMemo(() => emphasize(v.narration.words, v.script), [v]);
-  return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} />;
+  const sig = v.signature ? Math.round((v.narration.durationSec + 0.5) * 60) : undefined;
+  return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} captionOpts={v.hook ? {hook: v.hook} : undefined} signatureAt={sig} />;
 };
 
 /* ───────────── shots anchored to words ───────────── */

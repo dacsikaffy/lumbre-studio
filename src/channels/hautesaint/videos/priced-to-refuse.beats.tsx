@@ -11,7 +11,7 @@ import type {Beat} from '../video';
 
 const L = SHOT_LIBRARY;
 const DARK = {plate: 'paper' as const};
-const darkFinish = {seed: 9, grain: 0.13, ink: 0.08};
+const darkFinish = {seed: 9, grain: 0.12, ink: 0.02};
 
 export const BEATS: Beat[] = [
   // "That price isn't for you. That's the point." — the tag turns face-down on "That's"

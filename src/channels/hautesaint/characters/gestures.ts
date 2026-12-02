@@ -10,7 +10,7 @@ import {easeInOut, easeOut, keys, type Key} from './motion';
 import {solve, type Pose, type Rig} from './rig';
 
 export type Clip = Key<Required<PropState>>[];
-export const REST: Required<PropState> = {hatLift: 0, hatTip: 0, turn: 0, cupTilt: 0, page: 0};
+export const REST: Required<PropState> = {hatLift: 0, hatTip: 0, turn: 0, cupTilt: 0, page: 0, emptyHands: 0};
 
 /** World point → torso-frame [x across, h above the pelvis] (for IK arm targets). */
 export const worldToT = (R: Rig, p: V): [number, number] => {
