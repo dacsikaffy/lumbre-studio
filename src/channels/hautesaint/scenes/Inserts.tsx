@@ -13,50 +13,8 @@ import {PLAYFAIR} from '../captions';
 import {poly, v} from '../characters/geom';
 import {clamp01, easeInOut, easeOut, lerp} from '../characters/motion';
 import {BlindPatch, Motes, Rect} from '../sets/kit';
+import {HeroBag} from '../sets/Boutique';
 import {HS} from '../style';
-
-/* ───────────── the hero bag (close-up scale) ───────────── */
-
-/**
- * A structured top-handle bag drawn for close-ups: tapered body, a flap with straps and a turn-lock,
- * an arched handle, the near side in shade, a lit edge toward the window. Origin = bottom centre.
- */
-export const HeroBag: React.FC<{x?: number; s?: number; tone?: string; shade?: string}> = ({x = 0, s = 1, tone = HS.cognac, shade = HS.espresso}) => {
-  const P = (dx: number, dy: number) => v(x + dx * s, dy * s);
-  const W = 230, H = 300, T = 30;
-  const arch = (r: number, cy: number, th: number) => {
-    const pts = [];
-    for (let k = 0; k <= 12; k++) {
-      const a = Math.PI + (Math.PI * k) / 12;
-      pts.push(P(r * Math.cos(a), cy + r * 0.9 * Math.sin(a)));
-    }
-    for (let k = 12; k >= 0; k--) {
-      const a = Math.PI + (Math.PI * k) / 12;
-      pts.push(P((r - th) * Math.cos(a), cy + (r - th) * 0.9 * Math.sin(a)));
-    }
-    return pts;
-  };
-  return (
-    <g>
-      <path d={poly(arch(118, -H + 4, 22))} fill={shade} />
-      <path d={poly([P(-122, -H + 4), P(-96, -H + 4), P(-96, -H - 14), P(-122, -H - 14)])} fill={HS.obsidian} />
-      <path d={poly([P(96, -H + 4), P(122, -H + 4), P(122, -H - 14), P(96, -H - 14)])} fill={HS.obsidian} />
-      <path d={poly([P(-W + T, -H), P(W - T, -H), P(W, 0), P(-W, 0)])} fill={tone} />
-      <path d={poly([P(-W + T, -H), P(-W + T + 70, -H), P(-W + 60, 0), P(-W, 0)])} fill={shade} />
-      <path d={poly([P(-W, -14), P(W, -14), P(W, 0), P(-W, 0)])} fill={shade} />
-      <path d={poly([P(W - T - 8, -H), P(W - T, -H), P(W, 0), P(W - 8, 0)])} fill={HS.camel} />
-      <path d={poly([P(-W + T - 6, -H + 10), P(W - T + 6, -H + 10), P(W - T + 16, -H + 132), P(-W + T - 16, -H + 132)].map((q) => v(q.x - 5, q.y + 7)))} fill={HS.obsidian} opacity={0.6} />
-      <path d={poly([P(-W + T - 6, -H - 2), P(W - T + 6, -H - 2), P(W - T + 16, -H + 126), P(-W + T - 16, -H + 126)])} fill={tone} />
-      <path d={poly([P(-W + T - 6, -H - 2), P(-W + T + 60, -H - 2), P(-W + T + 50, -H + 126), P(-W + T - 16, -H + 126)])} fill={shade} />
-      <path d={poly([P(-72, -H + 40), P(-48, -H + 40), P(-48, -H + 160), P(-72, -H + 160)])} fill={shade} />
-      <path d={poly([P(48, -H + 40), P(72, -H + 40), P(72, -H + 160), P(48, -H + 160)])} fill={shade} />
-      <path d={poly([P(-90, -H + 118), P(90, -H + 118), P(90, -H + 136), P(-90, -H + 136)])} fill={shade} />
-      <path d={poly([P(-22, -H + 108), P(22, -H + 108), P(22, -H + 148), P(-22, -H + 148)])} fill={HS.brass} />
-      <path d={poly([P(-6, -H + 116), P(6, -H + 116), P(6, -H + 140), P(-6, -H + 140)])} fill={HS.obsidian} />
-      <path d={poly([P(-W + T - 2, -H + 112), P(W - T + 2, -H + 112), P(W - T + 3, -H + 115), P(-W + T - 3, -H + 115)])} fill={shade} opacity={0.7} />
-    </g>
-  );
-};
 
 /* ───────────── the counter close-up (shared) ───────────── */
 

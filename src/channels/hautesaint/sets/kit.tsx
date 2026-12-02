@@ -8,7 +8,7 @@ import {poly, v, type V} from '../characters/geom';
 import {HS} from '../style';
 
 const rect = (x: number, y: number, w: number, h: number): V[] => [v(x, y), v(x + w, y), v(x + w, y + h), v(x, y + h)];
-export const Rect: React.FC<{x: number; y: number; w: number; h: number; fill: string}> = ({x, y, w, h, fill}) => <path d={poly(rect(x, y, w, h))} fill={fill} />;
+export const Rect: React.FC<{x: number; y: number; w: number; h: number; fill: string; opacity?: number}> = ({x, y, w, h, fill, opacity}) => <path d={poly(rect(x, y, w, h))} fill={fill} opacity={opacity} />;
 
 /** Hash → [0, 1) for deterministic scatter. */
 export const rnd = (i: number, s = 0) => {

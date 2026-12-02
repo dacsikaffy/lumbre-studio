@@ -90,7 +90,8 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
     let i = 0;
     // a shot owns the captions from the middle of its incoming transition
     // (2 frames of tolerance: a phrase that opens on the cut belongs to the incoming shot)
-    for (let k = 0; k < shots.length; k++) if (f + 2 >= starts[k] + tdur(shots[k].in) / 2) i = k;
+    // (from the first frame of its transition: a phrase starting under a wipe belongs to the incoming shot)
+    for (let k = 0; k < shots.length; k++) if (f + 2 >= starts[k]) i = k;
     return {...captionDefault, ...shots[i].caption};
   };
   return (
@@ -172,4 +173,47 @@ export const videoFrames = (v: HSVideoData, fps = 60) => Math.max(1, Math.ceil(v
 export const HSVideoFromData: React.FC<{v: HSVideoData}> = ({v}) => {
   const words = React.useMemo(() => emphasize(v.narration.words, v.script), [v]);
   return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} />;
+};
+
+/* ───────────── shots anchored to words ───────────── */
+
+export interface BeatCtx {
+  /** Frame (relative to this shot's start) at which the next occurrence of `word` (after the beat's own word) starts. */
+  wordAt: (word: string) => number;
+}
+export interface Beat {
+  /** The script word the shot cuts in on (matched in order, case and punctuation ignored). */
+  at: string;
+  make: (ctx: BeatCtx) => Omit<ShotDef, 'dur'>;
+}
+
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * Turn word-anchored beats into a shot list: each shot starts a few frames before its word is spoken,
+ * so re-timing the narration re-times the edit. The last shot runs to `totalFrames`.
+ */
+export const shotsFromBeats = (words: CapWord[], beats: Beat[], totalFrames: number, fps = 60, lead = 4): ShotDef[] => {
+  let wi = 0;
+  const starts: Array<{f: number; wi: number}> = beats.map((b, k) => {
+    if (k === 0) return {f: 0, wi: 0};
+    const target = norm(b.at);
+    let j = wi;
+    while (j < words.length && norm(words[j].text) !== target) j++;
+    if (j >= words.length) throw new Error(`beat "${b.at}" not found after word ${wi}`);
+    wi = j + 1;
+    return {f: Math.max(0, Math.floor(words[j].start * fps) - lead), wi: j};
+  });
+  return beats.map((b, k) => {
+    const f0 = starts[k].f;
+    const f1 = k + 1 < beats.length ? starts[k + 1].f : totalFrames;
+    const ctx: BeatCtx = {
+      wordAt: (word) => {
+        const t = norm(word);
+        for (let j = starts[k].wi; j < words.length; j++) if (norm(words[j].text) === t) return Math.floor(words[j].start * fps) - f0;
+        return 0;
+      },
+    };
+    return {...b.make(ctx), dur: f1 - f0};
+  });
 };
