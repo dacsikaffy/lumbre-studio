@@ -312,3 +312,52 @@ export const sitStand = (B: Build, stand: Pose, t: number, o: SitOpts = {}): {po
     dx,
   };
 };
+
+/* ───────────── walk paths ───────────── */
+
+export interface WalkPath {
+  /** World x per frame. */
+  x: number[];
+  /** Gait phase per frame. */
+  phase: number[];
+  /** Stride per frame (shortens as the figure slows). */
+  stride: number[];
+  /** Frame the figure comes to rest. */
+  stop: number;
+}
+
+/**
+ * Walk from `x0` at a measured pace, easing to a stop over [decel0, decel1]. Integrated per frame so the
+ * planted foot holds still even while slowing (the stride shortens with the speed).
+ */
+export const walkPath = (frames: number, x0: number, decel: [number, number], o: {stride?: number; cyclesPerSec?: number; phase0?: number; fps?: number} = {}): WalkPath => {
+  const S = o.stride ?? 300;
+  const v0 = (S * (o.cyclesPerSec ?? 0.46)) / (o.fps ?? 60);
+  const speed = (f: number) => (f < decel[0] ? v0 : f >= decel[1] ? 0 : v0 * (1 - easeInOut((f - decel[0]) / (decel[1] - decel[0]))));
+  const x: number[] = [], phase: number[] = [], stride: number[] = [];
+  let px = x0, p = o.phase0 ?? 0.12;
+  for (let f = 0; f <= frames; f++) {
+    const s = speed(f);
+    const st = S * (0.55 + 0.45 * (s / v0));
+    x.push(px);
+    phase.push(p);
+    stride.push(st);
+    px += s;
+    p += s / st;
+  }
+  return {x, phase, stride, stop: decel[1]};
+};
+
+/**
+ * Pose for a figure on a walk path: walking, then settling into `rest` over `settle` frames after the stop,
+ * then whatever `after(frame)` returns (gestures, breathing).
+ */
+export const walkPose = (B: Build, base: Pose, path: WalkPath, frame: number, o: WalkOpts, after: (f: number) => Pose, settle = 40): Pose => {
+  const fi = Math.max(0, Math.min(path.x.length - 1, frame));
+  if (frame < path.stop) return walk(B, base, path.phase[fi], {...o, stride: path.stride[fi]});
+  if (frame < path.stop + settle) {
+    const last = walk(B, base, path.phase[path.stop], {...o, stride: path.stride[path.stop]});
+    return lerpPose(toFK(B, last), toFK(B, after(path.stop + settle)), easeInOut((frame - path.stop) / settle));
+  }
+  return after(frame);
+};

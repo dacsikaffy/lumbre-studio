@@ -13,6 +13,7 @@ import {REEL_FRAMES, Reel} from './dev/Reel';
 import {SIT_FRAMES, SitTest} from './dev/SitTest';
 import {CORRIDOR_SCENE_FRAMES, CorridorScene} from './scenes/CorridorScene';
 import {LOUNGE_SCENE_FRAMES, LoungeScene} from './scenes/LoungeScene';
+import {BOUTIQUE_SCENE_FRAMES, BoutiqueScene} from './scenes/BoutiqueScene';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -30,6 +31,7 @@ export const HauteSaintCompositions: React.FC = () => (
     <Still id="HS-CastLineup" component={CastLineup} width={1920} height={1080} />
     <Still id="HS-StyleFrame" component={StyleFrame} width={1080} height={1920} />
     <Folder name="HS-Scenes">
+      <Composition id="HS-Scene-Boutique" component={BoutiqueScene} durationInFrames={BOUTIQUE_SCENE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="HS-Scene-Lounge" component={LoungeScene} durationInFrames={LOUNGE_SCENE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="HS-Scene-Corridor" component={CorridorScene} durationInFrames={CORRIDOR_SCENE_FRAMES} fps={60} width={1080} height={1920} />
     </Folder>
