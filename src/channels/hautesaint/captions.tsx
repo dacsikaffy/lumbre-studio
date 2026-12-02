@@ -99,7 +99,8 @@ export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: C
   const i = chunks.findIndex((c, k) => t >= c.start - 0.1 && t < (chunks[k + 1] ? Math.min(chunks[k + 1].start - 0.1, c.end + 1.4) : c.end + 0.9));
   if (i < 0) return null;
   const c = chunks[i];
-  const st = typeof style === 'function' ? style(t) : style ?? {};
+  // a phrase keeps the placement it started with, even if the shot changes under it
+  const st = typeof style === 'function' ? style(c.start) : style ?? {};
   const ink = (st.plate ?? 'ink') === 'ink';
   const size = st.size ?? 64;
   const nextStart = chunks[i + 1] ? Math.min(chunks[i + 1].start - 0.1, c.end + 1.4) : c.end + 0.9;

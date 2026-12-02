@@ -19,7 +19,8 @@ export const LOUNGE_SCENE_FRAMES = 600;
 /** Placeholder line until the narration exists (evenly paced, not Whisper). */
 const CAPTION_PREVIEW = previewWords('A Birkin is never simply sold. It is *allocated* — to clients with the right history.', 0.8, 2.5);
 
-export const LoungeScene: React.FC = () => {
+/** The shot itself (set, cast, camera): no captions or print finish, so a video can sequence it. */
+export const LoungeShot: React.FC = () => {
   const frame = useCurrentFrame();
   const seatTrack = useMemo(() => track(pageTurn(70), pageTurn(400)), []);
   const patTrack = useMemo(() => sip(170), []);
@@ -40,8 +41,15 @@ export const LoungeScene: React.FC = () => {
         </Layer>
         <LoungeFront x={-40} />
       </Stage>
-      <Captions words={CAPTION_PREVIEW} style={{plate: 'paper', y: 1470}} />
-      <PaperFinish seed={9} grain={0.13} ink={0.08} />
     </AbsoluteFill>
   );
 };
+
+/** Standalone preview: the shot with placeholder captions and the print finish. */
+export const LoungeScene: React.FC = () => (
+  <AbsoluteFill>
+    <LoungeShot />
+    <Captions words={CAPTION_PREVIEW} style={{plate: 'paper', y: 1470}} />
+    <PaperFinish seed={9} grain={0.13} ink={0.08} />
+  </AbsoluteFill>
+);

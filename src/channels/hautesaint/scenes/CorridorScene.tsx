@@ -44,7 +44,8 @@ const integ = (() => {
   return {xs, ph, st};
 })();
 
-export const CorridorScene: React.FC = () => {
+/** The shot itself (set, cast, camera): no captions or print finish, so a video can sequence it. */
+export const CorridorShot: React.FC = () => {
   const frame = useCurrentFrame();
   const stopF = DECEL[1];
   const obsBase = useMemo(() => toFK(OBSERVER.build, OBSERVER.pose), []);
@@ -94,8 +95,15 @@ export const CorridorScene: React.FC = () => {
         </Layer>
         <CorridorFront frame={frame} />
       </Stage>
-      <Captions words={CAPTION_PREVIEW} />
-      <PaperFinish seed={5} />
     </AbsoluteFill>
   );
 };
+
+/** Standalone preview: the shot with placeholder captions and the print finish. */
+export const CorridorScene: React.FC = () => (
+  <AbsoluteFill>
+    <CorridorShot />
+    <Captions words={CAPTION_PREVIEW} />
+    <PaperFinish seed={5} />
+  </AbsoluteFill>
+);

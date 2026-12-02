@@ -1,0 +1,142 @@
+/**
+ * HauteSaint video assembly (character videos): a list of shots cut to the narration, joined by
+ * house transitions, with captions and the print finish laid over the whole film.
+ *
+ * A shot is any component that draws a full frame from its own clock (`useCurrentFrame()` starts at 0):
+ * the `*Shot` components in `scenes/`. `from` starts it partway into its own timeline.
+ *
+ * Transitions (the incoming shot's `in`), all in the channel's cut-paper language:
+ * - cut: the default; most cuts should be hard cuts on a word.
+ * - blinds: obsidian venetian slats close over the outgoing shot and open on the next.
+ * - pillar: an obsidian pillar passes close to the lens and reveals the next shot behind it.
+ * - fade: a slow cross-dissolve (sparingly: time passing).
+ * - dip: down to ink and back up (a chapter break).
+ */
+import React from 'react';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Captions, type CapWord, type CaptionStyle} from './captions';
+import {easeIn, easeInOut, easeOut} from './characters/motion';
+import {PaperFinish} from './finish';
+import {HS} from './style';
+
+export type Transition = {kind: 'cut' | 'blinds' | 'pillar' | 'fade' | 'dip'; dur?: number};
+
+export interface ShotDef {
+  comp: React.FC;
+  /** Frames on screen (until the next shot's transition starts). */
+  dur: number;
+  /** Start this many frames into the shot's own timeline. */
+  from?: number;
+  /** Caption placement and label for this shot. */
+  caption?: CaptionStyle;
+  /** How this shot comes in. */
+  in?: Transition;
+  /** Print finish for this shot (dark rooms take a little less grain, a little more ink fibre). */
+  finish?: {seed?: number; grain?: number; ink?: number};
+}
+
+const T_DEFAULT: Record<Transition['kind'], number> = {cut: 0, blinds: 28, pillar: 34, fade: 40, dip: 36};
+const tdur = (t?: Transition) => (t ? (t.dur ?? T_DEFAULT[t.kind]) : 0);
+
+/** Start frame of each shot and the total length. */
+export const layout = (shots: ShotDef[]) => {
+  const starts: number[] = [];
+  let f = 0;
+  shots.forEach((s) => {
+    starts.push(f);
+    f += s.dur;
+  });
+  // the last shot's transition window never extends the film
+  return {starts, total: f};
+};
+export const videoLength = (shots: ShotDef[]) => layout(shots).total;
+
+const W = 1080, H = 1920;
+
+/** Venetian slats: `c` = 0 open … 1 closed. Top slats lead slightly, like a blind drawn by its cord. */
+const Slats: React.FC<{c: number}> = ({c}) => {
+  const n = 16, gap = H / n;
+  return (
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {Array.from({length: n}, (_, i) => {
+        const k = Math.max(0, Math.min(1, c * 1.25 - (i / n) * 0.25));
+        const h = gap * k;
+        return <rect key={i} x={0} y={i * gap + (gap - h) / 2} width={W} height={h + 0.5} fill={HS.obsidian} />;
+      })}
+    </svg>
+  );
+};
+
+/** A near-lens pillar crossing right → left; returns its left x so the incoming shot can be revealed behind it. */
+const PILLAR_W = 300;
+const pillarX = (u: number) => W - easeInOut(u) * (W + PILLAR_W);
+const Pillar: React.FC<{u: number}> = ({u}) => {
+  const x = pillarX(u);
+  return (
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      <rect x={x} y={0} width={PILLAR_W} height={H} fill={HS.obsidian} />
+      <rect x={x + PILLAR_W - 18} y={0} width={18} height={H} fill={HS.espresso} />
+    </svg>
+  );
+};
+
+export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: string; captionDefault?: CaptionStyle}> = ({shots, words, audio, captionDefault}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const {starts} = layout(shots);
+  const active = Math.max(0, starts.findIndex((s, i) => frame >= s && (i === shots.length - 1 || frame < starts[i + 1])));
+  const capStyle = (t: number): CaptionStyle => {
+    const f = t * fps;
+    let i = 0;
+    // a shot owns the captions from the middle of its incoming transition
+    for (let k = 0; k < shots.length; k++) if (f >= starts[k] + tdur(shots[k].in) / 2) i = k;
+    return {...captionDefault, ...shots[i].caption};
+  };
+  return (
+    <AbsoluteFill style={{background: HS.obsidian}}>
+      {shots.map((s, i) => {
+        const start = starts[i];
+        const next = shots[i + 1];
+        const tOut = next?.in?.kind && next.in.kind !== 'cut' ? tdur(next.in) : 0;
+        const end = start + s.dur + tOut;
+        if (frame < start || frame >= end) return null;
+        // this shot as the incoming one
+        const tin = s.in && s.in.kind !== 'cut' ? tdur(s.in) : 0;
+        const uIn = tin ? (frame - start) / tin : 1;
+        // this shot as the outgoing one
+        const uOut = tOut ? (frame - (start + s.dur)) / tOut : -1;
+        let style: React.CSSProperties = {};
+        if (uIn < 1 && s.in) {
+          if (s.in.kind === 'fade') style = {opacity: easeInOut(uIn)};
+          if (s.in.kind === 'blinds' || s.in.kind === 'dip') style = uIn < 0.5 ? {display: 'none'} : {};
+          if (s.in.kind === 'pillar') {
+            const x = pillarX(uIn) + PILLAR_W;
+            style = {clipPath: `inset(0 0 0 ${Math.max(0, x)}px)`};
+          }
+        }
+        if (uOut >= 0 && next?.in && (next.in.kind === 'blinds' || next.in.kind === 'dip') && uOut >= 0.5) style = {display: 'none'};
+        return (
+          <AbsoluteFill key={i} style={style}>
+            <Sequence from={start - (s.from ?? 0)} layout="none">
+              <s.comp />
+            </Sequence>
+          </AbsoluteFill>
+        );
+      })}
+      {/* transition overlays */}
+      {shots.map((s, i) => {
+        if (!s.in || s.in.kind === 'cut' || i === 0) return null;
+        const T = tdur(s.in);
+        const u = (frame - starts[i]) / T;
+        if (u < 0 || u >= 1) return null;
+        if (s.in.kind === 'blinds') return <Slats key={i} c={u < 0.5 ? easeIn(u * 2) : 1 - easeOut(u * 2 - 1)} />;
+        if (s.in.kind === 'pillar') return <Pillar key={i} u={u} />;
+        if (s.in.kind === 'dip') return <AbsoluteFill key={i} style={{background: HS.obsidian, opacity: u < 0.5 ? easeInOut(u * 2) : 1 - easeInOut(u * 2 - 1)}} />;
+        return null;
+      })}
+      {audio ? <Audio src={staticFile(audio)} /> : null}
+      {words ? <Captions words={words} style={capStyle} /> : null}
+      <PaperFinish {...(shots[active]?.finish ?? {})} />
+    </AbsoluteFill>
+  );
+};
