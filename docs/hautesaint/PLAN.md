@@ -1,7 +1,7 @@
 # HauteSaint: visual identity and video plan (draft, Dec 2026)
 
 Status: the look is now **locked** in `STYLE_GUIDE.md` (the user's art direction, which replaces section 1 below).
-Character silhouettes are at pass 2 (`hs-cast-lineup-pass2.jpg`) and wait for approval before any animation.
+Character silhouettes are approved (pass 2, `hs-cast-lineup-pass2.jpg`).
 
 ## 1. The look (from the reference image and video)
 

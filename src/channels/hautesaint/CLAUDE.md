@@ -38,7 +38,7 @@ HauteSaint is an **English** channel of **vertical Shorts of about 60 s** (1080Ã
   - the strict palette in `style.ts`, with brass only on tiny status details;
   - about 9-head figures in 3/4 stances, faces carved only by shadow planes;
   - one hard floor-shadow polygon per figure.
-- Recurring characters: The Observer, The Insider, The Patron, The Gatekeeper, The Seated Power Figure (`characters/cast.tsx`). Silhouette pass 2 is waiting for the user's approval before any animation.
+- Recurring characters: The Observer, The Insider, The Patron, The Gatekeeper, The Seated Power Figure (`characters/cast.tsx`). Silhouettes approved by the user (pass 2, Dec 2026). Faces: brow, nose and jaw shadows only, no cheekbone or sideburn planes.
 - Sets: sunlit hotel lobbies, corridors, private lounges, Parisian boutiques, and leather-and-brass corners with venetian-blind light, broken by obsidian/espresso dark rooms. Not built yet.
 - Voice / narration: _to be defined_
 - Hook, captions, CTA and loop conventions: _to be defined_

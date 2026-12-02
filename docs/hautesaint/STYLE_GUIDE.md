@@ -39,7 +39,7 @@ Code: `src/channels/hautesaint/style.ts`. The working tones there (lit side of b
 - **Cut-paper chiaroscuro, zero outlines:** bold angular flat shapes. Faces, hands and garment folds are carved from sharp two-tone planes: lit warm skin or fabric against hard obsidian or espresso shadow. No clip-art fills, no realistic anatomy, no timid mid-tone patches.
 - **Faces:** ultra-minimal, detached, mysterious.
   - No drawn eyes, brows or mouth lines.
-  - Stark shadow planes carve the face: under the hat brim, across the bridge of the nose, under the cheekbone, beneath the jaw. Sunglasses or a brim can hide the eyes.
+  - Stark shadow planes carve the face: under the hat brim, the brow socket, under the nose, beneath the jaw. No cheekbone wedge and no sideburn (user decision, Dec 2026). Sunglasses or a brim can hide the eyes.
   - Never cartoonish or expressive. Power comes from stillness, posture and what stays unseen.
 - **Stance:** torsos and shoulders in a confident three-quarter view, heads turned toward profile.
   - Natural weight shift: hip angled, front foot planted forward, back heel offset.

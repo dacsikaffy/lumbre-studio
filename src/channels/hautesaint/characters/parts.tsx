@@ -161,9 +161,6 @@ export const headOutline = (c: HeadCfg): Array<[number, number]> => {
 export const headXf = (R: Rig, pts: Array<[number, number]>) => xf(pts, R.headC, R.headTilt, R.B.head);
 
 const FACE_PLANES: Array<Array<[number, number]>> = [
-  // hollow under the cheekbone: a diagonal plane from the cheekbone to the corner of the jaw
-  // (joins the jaw shadow; no vertical band in front of the ear, so it never reads as a sideburn)
-  [[2, 12], [27, 11], [19, 16], [2, 38], [-8, 38]],
   // eye socket under the brow
   [[20, -13], [39, -11], [35, -4], [24, -2]],
   // under the nose
