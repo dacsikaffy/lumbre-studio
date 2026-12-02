@@ -129,11 +129,6 @@ export interface VideoDef {
   reframe?: false;
   /** Llamada a comentar: burbuja de comentario que se escribe sola (p. ej. 'Confío') desde la palabra `at`. */
   comment?: {text: string; at: string; until?: string};
-  /**
-   * Pop-up de la comunidad de WhatsApp (por defecto: ~2 s después de que empieza el primer punto, cuando aún
-   * mira la mayoría). `{at: 'palabra'}` lo mueve; `false` = sin pop-up (las versiones por plataforma salen igual).
-   */
-  promo?: false | {at?: string};
 }
 
 /* ── Valores por plantilla ── */
@@ -494,20 +489,6 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     comment = {text: def.comment.text, at: r3(w.start), ...(u ? {until: r3(u.start)} : {})};
   }
 
-  // Pop-up de la comunidad: tras el primer punto (la moneda ya viajó al HUD), lejos del re-gancho y del cierre.
-  let promo: ScriptData['promo'];
-  if (def.promo !== false) {
-    let t: number;
-    const pAt = def.promo?.at;
-    if (pAt) {
-      const w = words.find((x) => fold(x.text).includes(fold(pAt)));
-      if (!w) throw new Error(`[${def.id}] promo.at "${pAt}" no aparece en la locución`);
-      t = w.start;
-    } else t = points.length ? firstAt[points[0].s.id] + 2.0 : end * 0.3;
-    if (rehookAt !== undefined && t + 3.4 > rehookAt - 1.2 && t < rehookAt + 2) t = Math.max(3.5, rehookAt - 4.8);
-    if (t + 3.4 <= end - 3) promo = {at: r3(t)};
-  }
-
   const script: ScriptData = {
     title: def.title,
     fps: 60,
@@ -521,7 +502,6 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     ...(hook ? {hook} : {}),
     ...(rehook ? {rehook} : {}),
     ...(comment ? {comment} : {}),
-    ...(promo ? {promo} : {}),
     ...(beats.length ? {beats} : {}),
     ...(def.captionAccent ? {captionAccent: def.captionAccent} : {}),
     verses,

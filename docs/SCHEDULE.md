@@ -7,9 +7,9 @@ Horas en **hora de Ciudad de México / Honduras (CST)**. Audiencia: 40 % México
 | Hora (CST) | Qué | Dónde |
 |---|---|---|
 | **5:30 am** (programado la noche antes) | Oración de la mañana (larga, 16:9) | YouTube + Facebook |
-| **12:00 pm** | Reel del día (experimento #N) | Facebook (`.fb.mp4`) + Instagram (`.ig.mp4`) |
+| **12:00 pm** | Reel del día (experimento #N) | Facebook + Instagram (`<id>.master.mp4`) |
 | **2:00 pm** | Mismo reel | YouTube Shorts (`.master.mp4`) |
-| **7:00 pm** | Mismo reel | TikTok (`.tt.mp4`) + comentario fijado con el enlace del perfil |
+| **7:00 pm** | Mismo reel | TikTok (`<id>.master.mp4`) |
 | **8:30 pm** | Oración de la noche (larga, 16:9) | YouTube + Facebook |
 | **9:00–9:30 pm** | 20 min respondiendo comentarios del reel y de las oraciones | todas |
 

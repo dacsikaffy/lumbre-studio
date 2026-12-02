@@ -12,7 +12,6 @@ import {VIDEOS} from './data/videos';
 import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
-import {CommunityPopup, PROMO_SECONDS} from './components/CommunityPopup';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
 import {PrayerThumb} from './prayer/PrayerThumb';
 import {PrayerThumbBright} from './prayer/PrayerThumbBright';
@@ -149,12 +148,6 @@ export const RemotionRoot: React.FC = () => (
       {/* Miniatura oscura anterior (0.7 % de clics en YouTube): solo como referencia. */}
       {PRAYERS.map((p) => (
         <Composition key={`thumbdark-${p.id}`} id={`ThumbDark-${p.id}`} component={PrayerThumb} durationInFrames={1} fps={PRAYER_FPS} width={1280} height={720} defaultProps={{def: p}} />
-      ))}
-    </Folder>
-    {/* Pop-up de la comunidad (transparente): npm run make lo superpone por plataforma. */}
-    <Folder name="Promo">
-      {(['fb', 'tt', 'ig'] as const).map((p) => (
-        <Composition key={p} id={`Promo-${p}`} component={CommunityPopup} durationInFrames={Math.round(PROMO_SECONDS * 60)} fps={60} width={VIDEO.width} height={VIDEO.height} defaultProps={{platform: p}} />
       ))}
     </Folder>
     <Folder name="Miniaturas">

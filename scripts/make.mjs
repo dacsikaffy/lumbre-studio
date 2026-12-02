@@ -7,12 +7,7 @@
  *   npm run make -- GodClosesDoor --lowmem     → render por tramos (si Chrome se queda sin memoria)
  *   npm run thumb -- GodClosesDoor             → solo la miniatura
  *
- * Versiones por plataforma (pop-up de la comunidad de WhatsApp superpuesto con ffmpeg, sin re-render):
- *   out/<id>.fb.mp4 ("Enlace en el primer comentario"), .tt.mp4 y .ig.mp4 ("Enlace en mi perfil").
- *   --platforms fb,tt   → solo esas      --no-promo → sin versiones
- *   npm run make -- GodClosesDoor --promo-only  → solo las versiones, sobre el master que ya existe
- * El pop-up se renderiza una vez (transparente) en out/promo/<plataforma>.mov y se reutiliza;
- * se vuelve a renderizar si cambia src/components/CommunityPopup.tsx.
+ * Un solo archivo para todas las plataformas (dic. 2026: se quitó el pop-up de WhatsApp / enlace en la bio).
  */
 import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, statSync} from 'node:fs';
@@ -52,38 +47,6 @@ const thumb = () => {
   console.log(`✔ miniatura: out/thumbs/${id}.png`);
 };
 
-const PROMO_SRC = 'src/components/CommunityPopup.tsx';
-const platformVersions = async (master) => {
-  if (flag('--no-promo')) return;
-  const pi = args.indexOf('--platforms');
-  const platforms = (pi >= 0 ? args[pi + 1] : 'fb,tt,ig').split(',').map((p) => p.trim()).filter(Boolean);
-  const script = await loadVideoScript(id);
-  if (!script.promo) {
-    console.log('• sin pop-up de comunidad (promo: false o el video es demasiado corto)');
-    return;
-  }
-  mkdirSync('out/promo', {recursive: true});
-  for (const p of platforms) {
-    const overlay = `out/promo/${p}.mov`;
-    if (!existsSync(overlay) || statSync(overlay).mtimeMs < statSync(PROMO_SRC).mtimeMs) {
-      remotion('render', 'src/index.ts', `Promo-${p}`, overlay, '--codec=prores', '--prores-profile=4444', '--pixel-format=yuva444p10le', '--image-format=png', '--log=error');
-    }
-    const out = `out/${kebab}.${p}.mp4`;
-    const T = script.promo.at.toFixed(3);
-    runFfmpeg([
-      '-y', '-i', master, '-i', overlay,
-      '-filter_complex', `[1:v]format=yuva420p,setpts=PTS-STARTPTS+${T}/TB[p];[0:v][p]overlay=0:0:eof_action=pass,format=yuv420p[v]`,
-      '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-c:a', 'copy', '-movflags', '+faststart', out,
-    ]);
-    console.log(`✔ ${p}: ${out} (pop-up a los ${T} s)`);
-  }
-};
-
-if (flag('--promo-only')) {
-  await platformVersions(`out/${kebab}.master.mp4`);
-  process.exit(0);
-}
-
 if (flag('--thumb-only')) {
   thumb();
   process.exit(0);
@@ -108,5 +71,4 @@ console.log(`\n✔ render (${mins()})`);
 run(process.execPath, ['scripts/master.mjs', raw, master]);
 run(process.execPath, ['scripts/qa.mjs', master, 'src/data/videos/index.ts', id]);
 thumb();
-await platformVersions(master);
 console.log(`\n✔ ${id} listo en ${mins()}: ${master}`);

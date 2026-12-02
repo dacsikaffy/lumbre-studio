@@ -219,8 +219,6 @@ export interface ScriptData {
   rehook?: {text: string; at: number; until: number};
   /** Llamada a comentar: burbuja de comentario que se escribe sola desde `at` (s). */
   comment?: {text: string; at: number; until?: number};
-  /** Pop-up de la comunidad (WhatsApp): segundo en que entra. Lo superpone `npm run make` por plataforma. */
-  promo?: {at: number};
   /** true = sin camas de ambiente automáticas (room tone) por mundo. */
   noAmbience?: boolean;
   /** Golpes sueltos de la línea de tiempo (sonido + cámara), en segundos absolutos. */

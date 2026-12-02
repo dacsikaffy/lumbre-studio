@@ -2,7 +2,7 @@
 
 Embudo:
 - **Video** → "comenta **FE**" → DM automático con el enlace de la tienda (Shopify, PDF de $4.99)
-- **Video** → pop-up "Únete a la comunidad Lumbre" → canal de WhatsApp (enlace en el primer comentario en FB, en el perfil en TikTok/IG)
+- La comunidad de WhatsApp va solo en el DM y en la bio, **nunca dentro del video** (dic. 2026: el pop-up se quitó de todos los videos).
 
 ## 1. En el guion (lo revisa `npm run check-script`)
 
@@ -18,17 +18,9 @@ Fórmulalo como **oferta** ("si quieres… te la envío"), nunca como reacción 
 
 En el archivo del video: `comment: {text: 'FE', at: 'comenta'}` → la burbuja escribe "FE" sola.
 
-## 2. En el render (automático)
+## 2. En el render
 
-`npm run make -- <Id>` crea además:
-- `out/<id>.fb.mp4`: pop-up "Enlace en el primer comentario ↓"
-- `out/<id>.tt.mp4` y `out/<id>.ig.mp4`: "Enlace en mi perfil ↑"
-
-El pop-up entra ~2 s después del primer punto (aún mira la mayoría) y dura 3.4 s; nunca encima del re-gancho ni en los últimos 3 s.
-`promo: {at: 'palabra'}` lo mueve; `promo: false` lo quita. Videos ya renderizados: `npm run make -- <Id> --promo-only`.
-Texto del pop-up: `src/components/CommunityPopup.tsx` (`PROMO_TITLE`, `PROMO_WHERE`). Al cambiarlo, los overlays se vuelven a renderizar solos.
-
-**Sube a cada red SU versión**: .fb a Facebook, .tt a TikTok, .ig a Instagram.
+`npm run make -- <Id>` produce **un solo archivo** (`out/<id>.master.mp4`) para todas las redes. Sin pop-up de WhatsApp ni "enlace en la bio" dentro del video.
 
 ## 3. La automatización (la configuras tú; Claude no entra en tus cuentas)
 
