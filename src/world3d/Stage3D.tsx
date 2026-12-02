@@ -11,6 +11,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {SilhouetteRig} from '../components/SilhouetteRig';
+import {TOON_OUTLINE, TOON_SKIN} from '../characters/ToonPerson';
 import {SceneLightProvider} from '../environment/Environment';
 import {CastContext} from '../characters/castContext';
 import type {RigConfig} from '../data/types';
@@ -226,6 +227,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
     .filter((x) => x.p.visible)
     .sort((x, y) => y.p.depth - x.p.depth);
 
+  const overHands: {x: number; y: number; s: number; role: string}[] = [];
   const content = (
     <AbsoluteFill>
       {useBloom && <BloomFilter id={bloomId} {...(bloom || {})} />}
@@ -305,6 +307,11 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                     reachT[near] = {x: pt.x + 30 * o.scale, y: pt.y};
                     reachT[far] = {x: pt.x - 30 * o.scale, y: pt.y + 20 * o.scale};
                   } else reachT[which === 'right' ? near : far] = pt;
+                  // abrazo / mano en el hombro desde DETRÁS: el otro se dibuja encima y taparía las manos; se
+                  // vuelven a pintar sobre él (fase E) para que se lea que lo rodea con los brazos
+                  if (o.depth < p.depth && (a.reach.part === 'back' || a.reach.part === 'shoulder')) {
+                    for (const h of Object.values(reachT)) if (h && typeof h === 'object' && 'x' in h) overHands.push({x: (h as {x: number}).x, y: (h as {y: number}).y, s: p.scale, role: rig.role});
+                  }
                 }
               }
               if (a.facing) {
@@ -346,6 +353,9 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                 </g>
               );
             })}
+            {overHands.map((h, k) => (
+              <circle key={`oh${k}`} cx={h.x} cy={h.y} r={19 * h.s} fill={(TOON_SKIN[h.role] ?? TOON_SKIN.male).glass} stroke={TOON_OUTLINE} strokeWidth={5 * h.s} />
+            ))}
           </svg>
         </CastContext.Provider>
       </SceneLightProvider>

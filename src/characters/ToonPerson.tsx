@@ -102,7 +102,7 @@ const extraLook = (seed: number, sex: 'male' | 'female', base: Look): Look => {
 };
 
 /** Piel de cristal por rol (conserva el cian / magenta del canal) y color de la luz interior. */
-const SKIN: Record<string, {glass: string; glow: string}> = {
+export const TOON_SKIN: Record<string, {glass: string; glow: string}> = {
   male: {glass: '#CDEFF4', glow: '#22D3EE'},
   female: {glass: '#FBE0EE', glow: '#EE4FD2'},
   shadow: {glass: '#5A5470', glow: '#EF4444'},
@@ -193,7 +193,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const baseLook = LOOKS[sex][outfit] ?? LOOKS[sex][female ? 'dress' : 'tshirt-jeans']!;
   const look = props.extra !== undefined ? extraLook(props.extra, sex, baseLook) : baseLook;
   const hair: Hair = props.hair ?? look.defaultHair;
-  const skin = SKIN[role] ?? SKIN.male;
+  const skin = TOON_SKIN[role] ?? TOON_SKIN.male;
   const profile = props.view === 'profile';
   // 3/4: el cuerpo girado ~45° hacia +x. Los detalles de frente (cara, abertura de la ropa, bufanda, pelo) se
   // desplazan hacia el lado cercano y el hombro/brazo lejano queda detrás del torso.

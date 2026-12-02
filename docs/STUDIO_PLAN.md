@@ -10,7 +10,7 @@ We build all the phases before the next video.
 | B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | ✅ done (2026-12-02) |
 | D | World: 8 sets with variants, background people, weather and light kits | ✅ done (2026-12-02) |
 | E | Polish: real shadows, bloom, grading, seated pose, occlusion, textures | in progress |
-| F | Speed: cheaper blurs in the cloud; GPU render on the PC (PC unavailable until ~2026-12-09) | — |
+| F | Speed: cloud render cost, GPU render on the PC | in progress |
 
 ## Phase C, sound (done)
 
@@ -112,4 +112,27 @@ Before/after: `deliveries/2026-12-02-studio/phase-e-before-after.jpg`.
 - **Living room** now has a foreground layer (the coffee table covers whoever sits behind it).
 - **Eye shake fix:** the face's gaze and blink seed is the character's identity, never the screen position.
 - **Cost:** about +60 % render time in the cloud (shadows +12 s and bloom +17 s per 120 frames, on a 49 s baseline). Phase F addresses speed.
+
+## Phase F, speed (in progress)
+
+Cost per 120 frames (2 s) of a 3D test shot in the cloud (4 cores, software GL), 99 s in total with 14 s of fixed start-up. Savings when each feature is switched off:
+
+| Feature | Cost |
+|---|---|
+| Bloom (SVG filter: the browser copies the WebGL canvas to the CPU every frame) | 28 s |
+| Foreground layer (second canvas: table, pews, dash…) | 17 s |
+| Shadows | 14 s |
+| Edge anti-aliasing (MSAA in software) | 8 s |
+
+Done:
+- Concurrency is automatic on Linux (one Chrome tab per core while there is ~3.5 GB per tab). It used to be 1 unless `RENDER_CONCURRENCY=4` was set by hand, which was 4× slower.
+- `--draft` skips bloom and shadows as well as motion blur, focus blur and grain.
+- Shadow map 512 px (shadows are soft anyway).
+- Bloom filter cut to 3 steps (same look; no measurable speed change, since the cost is the canvas copy, not the steps).
+- Switches to measure each feature in isolation: `REMOTION_PERF_NOAA`, `REMOTION_PERF_NOFG`, `REMOTION_PERF_NOBLOOM`, `REMOTION_PERF_NOSHADOW` (environment variables set to `1`). They are not for production.
+
+Tried and rejected:
+- Bloom inside three.js (`UnrealBloomPass`) was slower in software GL (135 s vs 98 s) and washed the image out.
+
+The big gain is the PC's GPU. `remotion.config.ts` already uses ANGLE (GPU) on Windows, and 3D is exactly the work a GPU takes off the CPU.
 
