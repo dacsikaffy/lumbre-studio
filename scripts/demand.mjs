@@ -20,6 +20,8 @@ const opt = (k, d) => {
 };
 const COUNTRIES = opt('gl', 'MX,US,CO,HN').split(',').map((s) => s.trim().toUpperCase());
 const DEEP = args.includes('--deep');
+// --hl en: English suggestions (HauteSaint). Default stays Spanish for the Spanish channel.
+const HL = opt('hl', 'es');
 const DEFAULT_SEEDS = [
   'oracion para', 'oracion de la mañana', 'oracion de la noche', 'oracion por', 'oracion poderosa', 'oracion contra',
   'salmo', 'salmos para', 'palabra de dios para', 'versiculos para', 'reflexion cristiana', 'mensaje de dios para',
@@ -28,12 +30,12 @@ const DEFAULT_SEEDS = [
   'oracion corta', 'oracion para dormir', 'oracion por mis hijos', 'oracion por mi esposo', 'oracion por mi familia',
 ];
 const seeds = opt('seeds') && existsSync(opt('seeds')) ? readFileSync(opt('seeds'), 'utf8').split(/\n/).map((s) => s.trim()).filter(Boolean) : DEFAULT_SEEDS;
-const suffixes = ['', ...'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => ' ' + c), ...(DEEP ? [' por', ' contra', ' de', ' en', ' cuando', ' que'] : [])];
+const suffixes = ['', ...'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => ' ' + c), ...(DEEP ? (HL === 'en' ? [' for', ' vs', ' of', ' in', ' when', ' why', ' how'] : [' por', ' contra', ' de', ' en', ' cuando', ' que']) : [])];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 const suggest = async (q, gl) => {
-  const url = `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=es&gl=${gl}&q=${encodeURIComponent(q)}`;
+  const url = `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=${HL}&gl=${gl}&q=${encodeURIComponent(q)}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await fetch(url, {headers: {'User-Agent': 'Mozilla/5.0 (demand-map)'}});
