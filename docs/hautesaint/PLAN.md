@@ -45,11 +45,11 @@ Recommendation: **C**. The recurring cast and most shots come from the code rig,
 5. **2D camera + transitions**: tracking pan (as in the reference), slow push, match cuts through doorways and shadows.
 6. **Channel overlay** (`HauteSaintVideo.tsx`): English captions, title card and CTA in a HauteSaint serif style. Conventions are to be decided with you.
 7. **Pipeline**: script → ElevenLabs narration → `tighten-audio` → Whisper → shots timed to words → master −14 LUFS → `.fb/.tt/.ig.mp4`. The shared scripts get a `--channel hautesaint` path, and the Spanish channel stays unchanged.
-8. **First video**: one ~60 s Short end to end, then a template so the next ones are mostly data.
+8. **First video**: one 60 s+ Short end to end, then a template so the next ones are mostly data.
 
 ## 5. Open questions for the user
 
-- What is HauteSaint about: style and etiquette, old-money lessons, faith with refined aesthetics, or stories?
-- Narration voice (male/female, accent) and whether an ElevenLabs key will be available in cloud sessions.
+- ~~Topic~~ Decided: luxury business, wealth mechanics, power psychology; not religious (`BRAND.md`).
+- ~~Voice~~ Decided: understated British voice; the user supplies each narration file.
 - Do you want AI-generated hero clips (option C), or code-drawn only (A)?
 - Should every video loop back to its start, like the Spanish channel's, or not?

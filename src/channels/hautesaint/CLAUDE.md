@@ -1,6 +1,6 @@
 # HauteSaint channel rules
 
-HauteSaint is an **English** channel of **vertical Shorts of about 60 s** (1080×1920, 60 fps). It has **its own visuals, characters and sets**, entirely different from the Spanish channel that shares this repo. The chat with the user is in English.
+HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (1080×1920, 60 fps) about **luxury business, wealth architecture and power psychology**: old money, power, behind the velvet rope. It is **not religious**; nothing about the Bible or faith. Brand brief: `docs/hautesaint/BRAND.md`. It has **its own visuals, characters and sets**, entirely different from the Spanish channel that shares this repo. The chat with the user is in English.
 
 ## What applies here
 
@@ -40,5 +40,6 @@ HauteSaint is an **English** channel of **vertical Shorts of about 60 s** (1080�
   - one hard floor-shadow polygon per figure.
 - Recurring characters: The Observer, The Insider, The Patron, The Gatekeeper, The Seated Power Figure (`characters/cast.tsx`). Silhouettes approved by the user (pass 2, Dec 2026). Faces: brow, nose and jaw shadows only, no cheekbone or sideburn planes.
 - Sets: sunlit hotel lobbies, corridors, private lounges, Parisian boutiques, and leather-and-brass corners with venetian-blind light, broken by obsidian/espresso dark rooms. Not built yet.
-- Voice / narration: _to be defined_
+- Topic, audience and tone (Dec 2026): `docs/hautesaint/BRAND.md`. Investigative dossier, calm and sharp, no hype; three angles: luxury business, hidden wealth mechanics, status and power psychology.
+- Voice / narration: a composed, understated British voice, already chosen. **The user supplies the narration audio for each video** (no ElevenLabs step). Save it as `narration/raw/<id>.mp3`, then tighten it to `public/hautesaint/<id>.mp3` before any timing.
 - Hook, captions, CTA and loop conventions: _to be defined_

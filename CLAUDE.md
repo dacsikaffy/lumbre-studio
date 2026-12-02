@@ -6,7 +6,7 @@ Remotion engine for vertical (1080×1920, 60 fps) Shorts. Keep the chat with the
 
 Two channels share one engine (map of what is shared and what is per channel: `docs/ENGINE.md`):
 - **Spanish channel** (Bible / Christian relationships, Spanish content): every rule in this file applies.
-- **HauteSaint** (English, ~60 s Shorts, its own visuals, characters and sets): follow `src/channels/hautesaint/CLAUDE.md`. From this file only the sections marked **(shared, all channels)** apply to it.
+- **HauteSaint** (English, 60 s+ Shorts on luxury business, wealth and power psychology, not religious, its own visuals, characters and sets): follow `src/channels/hautesaint/CLAUDE.md`. From this file only the sections marked **(shared, all channels)** apply to it.
 
 Before starting, be sure which channel the task is for; if it is unclear, ask. A change to shared engine code must keep the other channel rendering as before.
 
