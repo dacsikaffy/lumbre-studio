@@ -17,6 +17,7 @@ import type {CamPath} from './camera';
 import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
 import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
 import {Sound3D} from './sound3d';
+import {InsertView, type InsertSpec} from './Inserts';
 
 export type SetName = 'living' | 'park';
 
@@ -31,6 +32,8 @@ export interface Shot3D {
   /** Elenco en tiempo LOCAL. */
   cast: (t: number) => Actor3D[];
   memory?: boolean;
+  /** Plano de detalle (pantalla del móvil, reloj, anillo, Biblia, manos) sobre el set desenfocado. */
+  insert?: InsertSpec;
   in?: 'cut' | 'dissolve' | 'flash' | 'whip';
   /** Duración de la transición de entrada (s). */
   inDur?: number;
@@ -53,7 +56,11 @@ const SETS: Record<SetName, {node: () => React.ReactNode; fog: {color: string; n
 
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const S = SETS[shot.set];
-  const stage = <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} />;
+  const stage = shot.insert ? (
+    <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
+  ) : (
+    <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} />
+  );
   if (!shot.memory) return stage;
   return (
     <AbsoluteFill>

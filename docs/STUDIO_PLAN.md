@@ -7,7 +7,7 @@ We build all the phases before the next video.
 |---|---|---|
 | C | Sound design for 3D videos | ✅ done (2026-12-02) |
 | A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | ✅ done (2026-12-02) |
-| B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | — |
+| B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | ✅ done (2026-12-02) |
 | D | World: bedroom, café, street at night with rain, church; set variants; background life | — |
 | E | Polish: real shadows, bloom, occlusion, weather | — |
 | F | Speed: cheaper blurs in the cloud; GPU render on the PC (PC unavailable until ~2026-12-09) | — |
@@ -61,3 +61,16 @@ Demo: `World3D-Acting-Test` (14 s): Mateo walks in, sits down with a mug, stands
 **Known limits:**
 - With both hands on the face, "cover face" reads a bit like binoculars.
 - In a hug, the character behind is mostly hidden, because both are flat billboards with no real 3D overlap. Phase E (occlusion) improves this.
+
+## Phase B, shot language (done)
+
+Demo: `World3D-Shots-Test` (25 s, no narration, with automatic sound). The story is told only through angles and close-ups: establishing shot → phone (message, reply, typing… stops, "Visto") → close-up → 2:00 a.m. clock → high angle (alone) → Bible (Salmo 34:18 underlines itself) → low angle (she gets up, light within) → two-shot → over Mateo's shoulder → final close-up.
+
+- **Shot presets** (`src/world3d/shots.ts`): each one frames itself from the characters' foot positions and always carries a slow move.
+  - `wide`, `twoShot`, `ots(over, on)`, `closeUp`, `lowAngle`, `highAngle`
+  - The over-the-shoulder shot is placed perpendicular to the line between the two characters, opening toward the audience, with focus on the far character.
+- **Object close-ups** (`src/world3d/Inserts.tsx`, `insert` on a shot): full frame over the same set, blurred.
+  - `phoneChat` (incoming and sent messages, "escribiendo…", "Visto ✓✓"), `missedCall` (vibrating), `clock` (2:00), `ring`, `bible` (verse underlined in gold), `letGo` (hands letting go)
+  - Their sounds come automatically: message pop, send swoosh, typing, buzz, clock tick, page turn.
+- **Back view** (`view: 'back'`): the back of the head with hair, no face, closed clothing. `Stage3D` picks it automatically when a character faces away from the camera (> 125°). Front, 3/4 and profile are also automatic.
+- **Draft:** `npm run make -- <Id> --draft` now also skips motion blur, focus blur and grain in 3D videos (`REMOTION_DRAFT=1`), on top of half resolution.

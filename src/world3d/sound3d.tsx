@@ -17,6 +17,7 @@ import {Html5Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 import type {Shot3D, SetName} from './Video3D';
 import type {Actor3D} from './Stage3D';
 import type {FaceKey} from '../characters/Face';
+import {insertSounds} from './Inserts';
 
 interface Bed {
   src: string;
@@ -62,6 +63,11 @@ const FX = {
   shine: ['audio/sfx/mix3d/el-shine-1.mp3', 'audio/sfx/mix3d/el-shine-3.mp3'],
   lightRise: 'audio/sfx/mix3d/film-luz-crece.mp3',
   shock: 'audio/sfx/mix3d/el-reverse-2.mp3',
+  msgIn: 'audio/sfx/mix3d/pop-1.mp3',
+  msgOut: 'audio/sfx/mix3d/el-send-1.mp3',
+  typing: 'audio/sfx/mix3d/el-typing-1.mp3',
+  tick: 'audio/sfx/mix3d/reloj-tictac.mp3',
+  page: 'audio/sfx/mix3d/page.mp3',
 };
 
 export interface Cue3D {
@@ -93,6 +99,20 @@ export const foleyCues = (shots: Shot3D[]): Cue3D[] => {
       cues.push({src: FX.flashLow, at: s.start, vol: 0.45});
     }
     if (s.in === 'dissolve') cues.push({src: FX.dissolve, kind: 'shine', at: s.start - 0.35, vol: 0.12, max: 1.0});
+    // planos de detalle: el sonido del objeto (mensajes, escribir, vibración, reloj, página)
+    if (s.insert) {
+      for (const e of insertSounds(s.insert)) {
+        const at = s.start + e.at;
+        if (e.kind === 'msgIn') cues.push({src: FX.msgIn, at, vol: 0.4});
+        if (e.kind === 'msgOut') cues.push({src: FX.msgOut, at, vol: 0.4});
+        if (e.kind === 'typing') cues.push({src: FX.typing, at, vol: 0.3, max: 1.4});
+        if (e.kind === 'buzz') cues.push({src: FX.phone, at, vol: 0.5}, {src: FX.phone, at: at + 1.0, vol: 0.45});
+        if (e.kind === 'tick') cues.push({src: FX.tick, at, vol: 0.35, max: Math.max(0.5, s.end - s.start - 0.3)});
+        if (e.kind === 'page') cues.push({src: FX.page, at, vol: 0.45});
+        if (e.kind === 'shine') cues.push({src: pick(FX.shine), at, vol: 0.35});
+        if (e.kind === 'cloth') cues.push({src: pick(FX.cloth), at, vol: 0.35, max: 0.9});
+      }
+    }
     // muestreo del elenco
     const steps = SET_SOUND[setKey(s)].steps;
     const prev = new Map<string, {phone: boolean; posture: string; pose: string; step: number; heart: number; fill: number; lastCloth: number}>();

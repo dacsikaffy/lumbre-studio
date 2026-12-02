@@ -101,6 +101,8 @@ const HeldProp: React.FC<{kind: NonNullable<Actor3D['holding']>; x: number; y: n
 };
 
 const SHUTTER = 0.5; // fracción de frame con el obturador abierto (180°)
+/** Borrador (`npm run make -- <Id> --draft` pone REMOTION_DRAFT=1): sin desenfoques ni grano → mucho más rápido. */
+export const DRAFT = typeof process !== 'undefined' && process.env.REMOTION_DRAFT === '1';
 
 /** Grano de película: textura de ruido generada una vez (se desplaza cada frame). */
 let grainURL: string | null = null;
@@ -180,13 +182,13 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const m = screenMotion(cPrev, c, W, H);
   const lin = Math.hypot(m.mx, m.my) * SHUTTER;
   const ang = Math.atan2(m.my, m.mx);
-  const dirBlur = lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
-  const radBlur = m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
+  const dirBlur = !DRAFT && lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
+  const radBlur = !DRAFT && m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
 
   // foco
   const ap = c.aperture ?? 0;
   const focus = c.focus;
-  const defocus = (depth: number) => (focus && ap > 0 ? Math.min(14, ap * Math.abs(1 - focus / Math.max(0.2, depth))) : 0);
+  const defocus = (depth: number) => (!DRAFT && focus && ap > 0 ? Math.min(14, ap * Math.abs(1 - focus / Math.max(0.2, depth))) : 0);
   const worldDepth = Math.hypot(c.target[0] - c.pos[0], c.target[1] - c.pos[1], c.target[2] - c.pos[2]) + 1.8;
   const worldBlur = defocus(worldDepth);
 
@@ -268,7 +270,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                   const tc = [c.pos[0] - a.at[0], c.pos[2] - a.at[2]];
                   const tl = Math.hypot(tc[0], tc[1]) || 1;
                   const ang = (Math.acos(Math.max(-1, Math.min(1, (a.facing[0] * tc[0] + a.facing[2] * tc[1]) / (fl * tl)))) * 180) / Math.PI;
-                  rig = {...rig, view: ang < 28 ? 'front' : ang < 68 ? 'threeQuarter' : 'profile'};
+                  rig = {...rig, view: ang < 28 ? 'front' : ang < 68 ? 'threeQuarter' : ang < 125 ? 'profile' : 'back'};
                 }
               }
               const flip = rig.flipHorizontal ? -1 : 1;
@@ -325,7 +327,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
         style={{
           backgroundImage: `url(${grain()})`,
           backgroundPosition: `${(frame * 97) % 256}px ${(frame * 61) % 256}px`,
-          opacity: grade.grain ?? 0.05,
+          opacity: DRAFT ? 0 : grade.grain ?? 0.05,
           mixBlendMode: 'overlay',
         }}
       />

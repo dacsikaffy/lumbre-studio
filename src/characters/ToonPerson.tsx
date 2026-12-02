@@ -165,6 +165,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   // 3/4: el cuerpo girado ~45° hacia +x. Los detalles de frente (cara, abertura de la ropa, bufanda, pelo) se
   // desplazan hacia el lado cercano y el hombro/brazo lejano queda detrás del torso.
   const tq = props.view === 'threeQuarter';
+  // de espaldas: nuca con pelo, sin cara; la ropa se ve cerrada por detrás
+  const backView = props.view === 'back';
   const fo = tq ? 22 : 0;
   const bx = (profile ? 0.72 : props.build === 'slim' ? 0.88 : props.build === 'broad' ? 1.14 : 1) * (tq ? 0.88 : 1);
 
@@ -394,7 +396,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       clothes.push({k: 'hips', d: `M ${fx(-tw + 4)} ${fx(hy - 24)} L ${fx(tw - 4)} ${fx(hy - 24)} Q ${fx(tw + 4)} ${fx(hy + 20)} ${fx(tw - 10)} ${fx(hy + 34)} L ${fx(-tw + 10)} ${fx(hy + 34)} Q ${fx(-tw - 4)} ${fx(hy + 20)} ${fx(-tw + 4)} ${fx(hy - 24)} Z`, c: look.bottom, t: LEAN, noLine: true});
     }
   }
-  if (look.over && !profile) {
+  if (look.over && !profile && !backView) {
     for (const s of [-1, 1]) {
       const inner = s * 18 + fo * 0.6;
       clothes.push({
@@ -404,10 +406,10 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
         t: LEAN,
       });
     }
-  } else if (look.over && profile) {
+  } else if (look.over && (profile || backView)) {
     clothes.push({k: 'overP', d: torso(tw + 4, torsoTop - 2, hy + 30), c: look.over, t: LEAN, o: 1});
   }
-  if (look.extras.includes('scarf') && !profile) {
+  if (look.extras.includes('scarf') && !profile && !backView) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: `${LEAN} translate(${fo * 0.5} 0)`});
     clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: `${LEAN} translate(${fo * 0.6} 0)`});
   }
@@ -437,6 +439,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   } else {
     headFront.push({k: 'fringe', d: fringe(hair === 'short' ? 44 : 40), c: hairC, t: `${HT} translate(${fo * 0.35} 0)`});
   }
+  if (backView && !look.extras.includes('cap')) headFront.push({k: 'nape', d: `M ${fx(H.x - HR - 4)} ${fx(H.y + 30)} C ${fx(H.x - HR - 10)} ${fx(H.y - HR - 20)} ${fx(H.x + HR + 10)} ${fx(H.y - HR - 20)} ${fx(H.x + HR + 4)} ${fx(H.y + 30)} Q ${fx(H.x)} ${fx(H.y + (hair === 'buzz' ? 40 : 70))} ${fx(H.x - HR - 4)} ${fx(H.y + 30)} Z`, c: hairC, t: HT});
+  if (backView && look.extras.includes('cap')) headFront.push({k: 'napeHair', d: `M ${fx(H.x - HR + 6)} ${fx(H.y - 20)} Q ${fx(H.x)} ${fx(H.y + 34)} ${fx(H.x + HR - 6)} ${fx(H.y - 20)} Z`, c: hairC, t: HT});
   if (look.extras.includes('headband')) headFront.push({k: 'band', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 46)} Q ${fx(H.x)} ${fx(H.y - HR - 26)} ${fx(H.x + HR - 2)} ${fx(H.y - 46)} L ${fx(H.x + HR - 8)} ${fx(H.y - 30)} Q ${fx(H.x)} ${fx(H.y - HR - 8)} ${fx(H.x - HR + 8)} ${fx(H.y - 30)} Z`, c: look.accent, t: `${HT} translate(${fo * 0.35} 0)`});
   if (look.extras.includes('clip')) headFront.push({k: 'clip', d: `M ${fx(H.x + 20)} ${fx(H.y - HR - 22)} l 34 -10 l 4 12 l -34 10 Z`, c: look.accent, t: HT, flat: true});
   if (look.extras.includes('beard'))
@@ -583,7 +587,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       {showBody && (
         <g transform={HT}>
           <ellipse cx={H.x + lightSide * 58} cy={H.y - 4} rx={8} ry={19} fill="#FFFFFF" opacity={0.8} transform={`rotate(${-18 * lightSide} ${fx(H.x + lightSide * 58)} ${fx(H.y - 4)})`} />
-          <RigFace
+          {!backView && <RigFace
             spec={faceSpec}
             t={frame / fps}
             seed={`${role}-${outfit}-${Math.round(x)}`}
@@ -595,8 +599,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
             top={H.y - HR}
             bottom={H.y + HR}
             view={profile || tq ? 'threeQuarter' : 'front'}
-          />
-          {look.extras.includes('glasses') && (
+          />}
+          {look.extras.includes('glasses') && !backView && (
             <g fill="none" stroke={TOON_OUTLINE} strokeWidth={4.5}>
               {(profile ? [-6, 34] : tq ? [6, 44] : [-22, 26]).map((dx, i) => (
                 <g key={i}>

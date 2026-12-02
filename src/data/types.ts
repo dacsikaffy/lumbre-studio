@@ -76,7 +76,7 @@ export interface SilhouetteRigProps {
   /** Complexión del elenco moderno. */
   build?: 'slim' | 'regular' | 'broad';
   /** Vista: frente (por defecto) o perfil (ideal para caminar). */
-  view?: 'front' | 'threeQuarter' | 'profile';
+  view?: 'front' | 'threeQuarter' | 'profile' | 'back';
   /** Elenco bíblico: 'glass' | 'matte'. Elenco moderno: por defecto Toon Glass; 'glass' = rig de cristal neón anterior. */
   look?: 'glass' | 'matte';
   /** 'body' = todo menos brazos, 'arms' = sólo brazos (para abrazar objetos por delante). */
