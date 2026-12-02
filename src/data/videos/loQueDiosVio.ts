@@ -100,8 +100,8 @@ const s2: Shot3D = (() => {
   const SOF: V3 = [0.6, 0, -0.5];
   const path = new CamPath({pos: [0.35, 1.45, 3.4], target: [-0.05, 1.35, -0.4], fov: 40, focus: 3.6, aperture: 0})
     .orbit(L(T.vivia), {center: [-0.05, 1.3, -0.4], degrees: 30, dolly: -0.4})
-    .move(end - T.vivia, {pos: [-0.25, 1.55, 1.35], target: [-0.7, 1.62, -0.3], fov: 34}, E.inOut);
-  path.rack(L(T.vivia) - 0.2, 0.8, {focus: 1.7, aperture: 6});
+    .move(end - T.vivia, {pos: [-0.1, 1.5, 2.1], target: [-0.6, 1.45, -0.3], fov: 37}, E.inOut);
+  path.rack(L(T.vivia) - 0.2, 0.8, {focus: 2.4, aperture: 6});
   return {
     id: 's2',
     start,
@@ -128,7 +128,7 @@ const s3: Shot3D = (() => {
   const path = new CamPath({pos: [0.35, 1.45, 2.2], target: [0, 1.25, -0.6], fov: 38})
     .hold(L(T.pequena) - 0.6, {drift: [0.1, 0, -0.15]})
     .crane(L(T.completa) - L(T.pequena) + 0.3, {up: 1.5, back: 2.4, target: [0, 0.9, -0.6], fov: 44})
-    .pushIn(0.9, {to: {pos: [0.2, 1.45, 1.4], target: [0, 1.38, -0.6], fov: 34}, ease: E.out})
+    .pushIn(0.9, {to: {pos: [0.2, 1.45, 1.85], target: [0, 1.25, -0.6], fov: 38}, ease: E.out})
     .hold(Math.max(0.3, end - start - (L(T.completa) + 0.3 + 0.9)));
   return {
     id: 's3',
@@ -191,7 +191,7 @@ const s5: Shot3D = (() => {
   const start = cut(T.cuatro);
   const end = cut(T.quinta + 0.25);
   const L = (abs: number) => abs - start;
-  const path = new CamPath({pos: [0.85, 1.6, 1.0], target: MOON, fov: 34}).tiltReveal(2.6, {to: [1.2, 1.4, -2.0], drift: [-0.3, -0.15, 0.5], fov: 42}).hold(end - start - 2.6, {drift: [-0.25, 0, -0.2]});
+  const path = new CamPath({pos: [0.85, 1.6, 1.0], target: MOON, fov: 34}).tiltReveal(2.6, {to: [0.65, 1.2, -1.7], drift: [-0.35, -0.1, 1.2], fov: 50}).hold(end - start - 2.6, {drift: [-0.25, 0, -0.2]});
   return {
     id: 's5',
     start,
@@ -199,12 +199,13 @@ const s5: Shot3D = (() => {
     set: 'living',
     path,
     cast: (t) => {
-      const walkT = Math.max(0, t - 1.6);
-      const x = 0.9 - walkT * 0.85;
+      // sale después del tilt, por detrás de ella en el plano medio, hacia la izquierda
+      const walkT = Math.max(0, t - 2.3);
+      const x = 0.75 - walkT * 0.55;
       return [
         sofia({flipHorizontal: true, pose: 'lookUp', heartGlow: 0.25, face: {expr: [k(0, 'sad'), k(L(T.cambiar), 'worried'), k(L(T.llegar), 'sad')], gaze: [-0.3, -0.6]}}, WINDOW_SPOT),
-        ...(x > -3.4
-          ? [tomas({view: 'profile', flipHorizontal: true, posture: 'walking', walkPhase: (walkT * 1.5) % 1, tintColor: '#5A7BE0', tintAmount: 0.7, glowIntensity: 0.3, face: {expr: 'neutral', gaze: [0.6, 0]}}, [x, 0, -0.7] as V3)]
+        ...(x > -2.6
+          ? [tomas({view: 'profile', flipHorizontal: true, posture: 'walking', walkPhase: (walkT * 1.5) % 1, tintColor: '#5A7BE0', tintAmount: 0.7, glowIntensity: 0.3, face: {expr: 'neutral', gaze: [0.6, 0]}}, [x, 0, -0.35] as V3)]
           : []),
       ];
     },
