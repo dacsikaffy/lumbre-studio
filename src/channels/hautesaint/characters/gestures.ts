@@ -63,15 +63,16 @@ export const hatTip = (at = 0, base: Pose = OBSERVER.pose): Clip => {
 /* ───────────── The Seated Power Figure: turn the page (~2.3 s) ───────────── */
 
 export const pageTurn = (at = 0, base: Pose = SEATED.pose): Clip => {
-  const arm = base.armR;
-  const t = 'toT' in arm ? arm.toT : ([212, 0] as [number, number]);
-  const pinch: Pose = {...base, head: (base.head ?? 0) + 3, armR: {...(arm as object), toT: [t[0] - 70, t[1] + 8], bend: -1} as Pose['armR']};
+  const t = SEATED.build.torso;
+  // the far hand rises over the top edge to take the leaf at its outer corner, carries it across, settles back
+  const take: Pose = {...base, head: (base.head ?? 0) + 2, armR: {toT: [92, t - 62], bend: -1, k: 0.86}};
+  const carry: Pose = {...base, head: (base.head ?? 0) + 4, armR: {toT: [150, t - 84], bend: -1, k: 0.86}};
   return clip(SEATED, at, [
     k(0, base),
-    k(30, pinch),
-    k(70, pinch, {page: 1}, easeInOut),
-    k(100, base, {page: 1}),
-    k(140, base, {page: 1}),
+    k(34, take),
+    k(78, carry, {page: 1}, easeInOut),
+    k(116, base, {page: 1}),
+    k(150, base, {page: 1}),
   ]);
 };
 

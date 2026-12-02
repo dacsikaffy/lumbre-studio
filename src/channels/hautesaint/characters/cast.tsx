@@ -8,6 +8,7 @@ import {HS} from '../style';
 import {add, lerpV, mul, norm, poly, sub, v, xf, type V} from './geom';
 
 const tr = (pts: V[], d = v(-6, 6)) => pts.map((p) => add(p, d));
+import {easeInOut} from './motion';
 import {BUILDS, solve, type Build, type Pose, type Rig} from './rig';
 import {
   CollarBack,
@@ -293,8 +294,9 @@ export const SEATED: Archetype = {
     legR: {a: 88, b: -92, ku: 0.78, z: -10},
     legL: {a: 100, b: -66, ku: 0.84, z: 8, foot: 30},
     front: 'L',
-    armL: {toT: [84, SP_B.torso - 150], bend: -1, k: 0.78},
-    armR: {toT: [212, SP_B.torso - 166], bend: -1, k: 0.86},
+    armL: {toT: [156, SP_B.torso - 152], bend: -1, k: 0.78},
+    // far hand rests on the far half's outer edge
+    armR: {toT: [92, SP_B.torso - 146], bend: -1, k: 0.86},
     head: 15,
   },
   draw: (R, id, st = {}) => {
@@ -303,12 +305,25 @@ export const SEATED: Archetype = {
     const {T} = R;
     const t = R.B.torso;
     const c = chairParts();
-    const TL = T(78, t - 70), TR = T(214, t - 88), BR = T(218, t - 236), BL = T(82, t - 222);
-    const mid = (a: V, b: V, k: number) => lerpV(a, b, k);
-    const page = [TL, TR, BR, BL];
-    const fold = [mid(TL, TR, 0.5), mid(TL, TR, 0.54), mid(BL, BR, 0.54), mid(BL, BR, 0.5)];
-    const right = [mid(TL, TR, 0.5), TR, BR, mid(BL, BR, 0.5)];
-    const bar = (k0: number, k1: number, y0: number, y1: number) => [mid(mid(TL, TR, k0), mid(BL, BR, k0), y0), mid(mid(TL, TR, k1), mid(BL, BR, k1), y0), mid(mid(TL, TR, k1), mid(BL, BR, k1), y1), mid(mid(TL, TR, k0), mid(BL, BR, k0), y1)];
+    // Broadsheet held open toward his face, the fold (spine) the far edge. The spread is turned toward
+    // him: its far half opens wide with the printed inside facing him (and obliquely us), the near half
+    // is nearly edge-on and shows its outside back page. Columns converge on the spine.
+    const p = st.page && st.page > 0 && st.page < 1 ? st.page : 0;
+    const flex = Math.sin(Math.PI * p);
+    const ST = T(200, t - 86), SB = T(196, t - 214);
+    const NT = T(158, t - 74), NB = T(154, t - 228);
+    const FT = T(88 + 10 * flex, t - 52), FB = T(84 + 8 * flex, t - 242);
+    const quad = (A: V, B: V, C: V, D: V) => (u: number, w: number) => lerpV(lerpV(A, B, u), lerpV(D, C, u), w);
+    const Qf = quad(FT, ST, SB, FB); // far half: u 0 = outer edge (by his face) → 1 = spine
+    const Qn = quad(NT, ST, SB, NB);
+    const barOn = (Q: (u: number, w: number) => V) => (u0: number, u1: number, w0: number, w1: number) => [Q(u0, w0), Q(u1, w0), Q(u1, w1), Q(u0, w1)];
+    const barF = barOn(Qf), barN = barOn(Qn);
+    const far = [FT, ST, SB, FB];
+    const near = [NT, ST, SB, NB];
+    // a turning leaf: hinged on the spine, its free edge travels from the far half's edge to the near half's, lifting as it goes
+    const e = easeInOut(p);
+    const lT = add(lerpV(FT, NT, e), v(0, -30 * flex)), lB = add(lerpV(FB, NB, e), v(0, -12 * flex));
+    const leaf = [ST, lT, lB, SB];
     const wood = (k: keyof typeof c.legs, fill: string) => <path d={poly(c.legs[k].pts)} fill={fill} />;
     return (
       <g>
@@ -323,41 +338,39 @@ export const SEATED: Archetype = {
         <Torso id={`${id}-torso`} R={R} o={SP_SWEATER} s={SP_STYLE} g={g} />
         {/* near armrest of the chair, in front of the hip */}
         <Cut id={`${id}-arm`} pts={c.arm} fill={HS.cognac} planes={c.armShade} />
-        <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.oxblood} shade={HS.obsidian} dropOn={clip} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.oxblood} shade={HS.obsidian} dropOn={clip} />
-        {/* folded paper held at both edges */}
-        <path d={poly(tr(page))} fill={HS.obsidian} />
-        <path d={poly(page)} fill={HS.ivory} />
-        <path d={poly(right)} fill={HS.cream} />
-        <path d={poly(fold)} fill={HS.obsidian} />
-        <path d={poly(bar(0.58, 0.92, 0.08, 0.15))} fill={HS.obsidian} />
-        <path d={poly(bar(0.58, 0.8, 0.19, 0.22))} fill={HS.espresso} />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path key={i} d={poly(bar(0.58, 0.92, 0.3 + i * 0.09, 0.32 + i * 0.09))} fill={HS.espresso} />
-        ))}
-        {[0, 1, 2, 3].map((i) => (
-          <path key={i} d={poly(bar(0.1, 0.42, 0.12 + i * 0.1, 0.14 + i * 0.1))} fill={HS.espresso} />
-        ))}
-        {st.page && st.page > 0 && st.page < 1
-          ? (() => {
-              // the right leaf swings over the fold: its free edge runs fold → right edge (u > 0) or fold → left edge (u < 0), lifted mid-turn
-              const u = Math.cos(Math.PI * st.page);
-              const lift = v(0, -26 * Math.sin(Math.PI * st.page));
-              const fT = mid(TL, TR, 0.52), fB = mid(BL, BR, 0.52);
-              const eT = add(u >= 0 ? mid(fT, TR, u) : mid(fT, TL, -u), lift);
-              const eB = add(u >= 0 ? mid(fB, BR, u) : mid(fB, BL, -u), mul(lift, 0.6));
-              const leaf = [fT, eT, eB, fB];
-              return (
-                <g>
-                  <path d={poly(tr(leaf))} fill={HS.obsidian} />
-                  <path d={poly(leaf)} fill={u >= 0 ? HS.cream : HS.ivory} />
-                  <path d={poly([fT, mid(fT, eT, 0.18), mid(fB, eB, 0.18), fB])} fill={HS.obsidian} opacity={0.9 * (1 - Math.abs(u))} />
-                </g>
-              );
-            })()
-          : null}
-        <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} kind="fist" fill={HS.skin} />
+        <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.oxblood} shade={HS.obsidian} dropOn={clip} />
+        {/* far half: printed inside, toward his face */}
+        <path d={poly(tr(far))} fill={HS.obsidian} />
+        <path d={poly(far)} fill={HS.cream} />
+        <path d={poly(barF(0.08, 0.8, 0.06, 0.15))} fill={HS.obsidian} />
+        <path d={poly(barF(0.08, 0.5, 0.19, 0.215))} fill={HS.espresso} />
+        {[0, 1].map((col) =>
+          [0, 1, 2, 3, 4, 5, 6].map((i) => {
+            const u0 = 0.08 + col * 0.44;
+            return <path key={`${col}-${i}`} d={poly(barF(u0, u0 + 0.36, 0.28 + i * 0.09, 0.298 + i * 0.09))} fill={HS.espresso} />;
+          }),
+        )}
+        {/* the spine side of the far half falls into the fold's shadow */}
+        <path d={poly(barF(0.86, 1, 0, 1))} fill={HS.ivory} />
+        {p > 0 ? (
+          <g>
+            <path d={poly(tr(leaf))} fill={HS.obsidian} />
+            <path d={poly(leaf)} fill={e < 0.5 ? HS.cream : HS.ivory} />
+            <path d={poly([ST, lerpV(ST, lT, 0.16), lerpV(SB, lB, 0.16), SB])} fill={HS.obsidian} opacity={0.85} />
+          </g>
+        ) : null}
+        {/* far hand: thumb on the inside edge, so it reads in front of the page */}
         <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} kind="fist" fill={HS.skin} />
+        {/* near half, nearly edge-on: its outside back page, crease at the spine */}
+        <path d={poly(tr(near))} fill={HS.obsidian} />
+        <path d={poly(near)} fill={HS.ivory} />
+        <path d={poly(barN(0.12, 0.8, 0.07, 0.15))} fill={HS.espresso} />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path key={i} d={poly(barN(0.12, 0.8, 0.26 + i * 0.1, 0.28 + i * 0.1))} fill={HS.espresso} />
+        ))}
+        <path d={poly(barN(0.9, 1, 0, 1))} fill={HS.obsidian} />
+        <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} kind="fist" fill={HS.skin} />
       </g>
     );
   },
