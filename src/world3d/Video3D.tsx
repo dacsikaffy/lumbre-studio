@@ -16,6 +16,7 @@ import {Stage3D, type Actor3D, type Grade3D} from './Stage3D';
 import type {CamPath} from './camera';
 import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
 import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
+import {Sound3D} from './sound3d';
 
 export type SetName = 'living' | 'park';
 
@@ -105,7 +106,7 @@ const ShotLayer: React.FC<{shot: Shot3D; next?: Shot3D}> = ({shot, next}) => {
   );
 };
 
-export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number}> = ({shots, total, bridgeSeconds}) => {
+export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number; roomTrack?: string; sound?: boolean}> = ({shots, total, bridgeSeconds, roomTrack, sound = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -133,6 +134,7 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
         );
       })}
       {flash > 0.01 && <AbsoluteFill style={{background: '#FFF1D6', opacity: flash * flash}} />}
+      {sound && <Sound3D shots={shots} total={total} roomTrack={roomTrack} />}
       {/* loop: en el último tramo vuelve el primer frame del video */}
       {bridge > 0 && (
         <AbsoluteFill style={{opacity: bridge * bridge * (3 - 2 * bridge)}}>
@@ -146,6 +148,11 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
 };
 
 /** El video completo: mundo 3D + capa del canal. */
-export const Video3D: React.FC<{script: ScriptData; shots: Shot3D[]; total: number; layers?: 'all' | 'video' | 'audio'; overlays?: boolean}> = ({script, shots, total, layers, overlays}) => (
-  <RelationshipRulesVideo script={script} layers={layers} overlays={overlays} world={<World3D shots={shots} total={total} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />} />
+export const Video3D: React.FC<{script: ScriptData; shots: Shot3D[]; total: number; roomTrack?: string; layers?: 'all' | 'video' | 'audio'; overlays?: boolean}> = ({script, shots, total, roomTrack, layers, overlays}) => (
+  <RelationshipRulesVideo
+    script={script}
+    layers={layers}
+    overlays={overlays}
+    world={<World3D shots={shots} total={total} roomTrack={roomTrack} sound={layers !== 'video'} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />}
+  />
 );

@@ -1,0 +1,41 @@
+# Studio plan: Toon Glass + 3D (Dec 2026)
+
+Goal: videos that look like they came from an animation studio. The order and the reasons are in the 2026-12-02 conversation. In short: **acting and shot design first, sets as their fuel, sound as the cheapest big win**.
+We build all the phases before the next video.
+
+| Phase | What | Status |
+|---|---|---|
+| C | Sound design for 3D videos | ✅ done (2026-12-02) |
+| A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | next |
+| B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | — |
+| D | World: bedroom, café, street at night with rain, church; set variants; background life | — |
+| E | Polish: real shadows, bloom, occlusion, weather | — |
+| F | Speed: cheaper blurs in the cloud; GPU render on the PC (PC unavailable until ~2026-12-09) | — |
+
+## Phase C, sound (done)
+
+`src/world3d/sound3d.tsx`, mounted automatically by `Video3D`. Nothing is written by hand; everything comes from the shots:
+- **Ambience per set,** continuous while the set doesn't change, with fades when it does:
+  - living room: a ticking clock + night wind
+  - memory: a low drone + distant laughter
+  - park: birds + breeze
+- **Foley per action,** detected by sampling each shot's cast:
+  - footsteps synced to the walk cycle (wood or gravel, by set)
+  - fabric on pose changes; sofa creak on sitting or standing; a soft thump on kneeling
+  - phone vibration when the phone comes out; breath on sad and crying expressions
+  - shine and light-rise when the light within or the emotion fill rises
+- Character sounds get quieter with distance from the camera. Sounds of the same kind within 0.5 s merge, so they don't stack.
+- **Transitions:** whip → whoosh; flash → shine + low hit; dissolve → soft reverse swell.
+- **Room:** a wet layer of the narration (early reflections, `public/<id>.room.mp3`). Its level depends on the set: strong indoors, very little outdoors, dreamy in memories.
+- **2D scene sounds are switched off in 3D videos** (`collectEvents(..., {world3d: true})`). The 2D scenes aren't shown, so their sounds would have played over the wrong picture.
+- **Levels:** `public/audio/sfx/mix3d/` holds levelled copies: beds at −24 LUFS, effects at −20, short sounds peak-normalised to −4 dBFS. Two library files (`sv-roce-tela`, `sv-respiracion`) peak at −42 and −35 dBFS, which is almost silent, so they're not used.
+- **Result on «Lo que Dios vio»:** pauses are 1.5–4 dB fuller with room tone and effects, the voice is unchanged, QA is all green. See `deliveries/2026-12-02-lo-que-dios-vio/sonido-antes-despues.mp4`.
+- **New sounds made with ffmpeg** in `public/audio/sfx/gen3d/` (no ElevenLabs needed): phone buzz, sofa creak, single footsteps.
+
+**Room layer for a new video:** generate it after tightening the narration:
+```
+ffmpeg -i public/<id>.mp3 -filter_complex "[0]asplit=4[a][b][c][d];[a]adelay=23|23,volume=0.42[a1];[b]adelay=41|41,volume=0.3[b1];[c]adelay=67|67,volume=0.22[c1];[d]adelay=103|103,volume=0.15[d1];[a1][b1][c1][d1]amix=inputs=4:normalize=0,lowpass=f=3200,highpass=f=180" -ac 2 public/<id>.room.mp3
+```
+Then pass it as `roomTrack` in `src/world3d/videos3d.tsx`.
+
+**Fast audio iteration:** `RENDER_CONCURRENCY=4 npx remotion render <Id> out/mix.wav --codec=wav --scale=0.1` takes about 2.5 min, versus 9 at full scale. Mux the result under the existing picture with ffmpeg, then `node scripts/master.mjs`.

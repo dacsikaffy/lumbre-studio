@@ -23,11 +23,15 @@ const stepEvents = (steps: StepsConfig, fps: number): TimelineEvent[] => {
 };
 
 /** Todos los eventos del video: escenas + subtítulos + citas + monedas + loop. */
-export const collectEvents = (script: ScriptData, total: number): TimelineEvent[] => {
+/**
+ * `world3d`: el video dibuja su propio mundo 3D (src/world3d/Video3D.tsx), que trae su sonido (ambiente,
+ * foley por acción, transiciones). Se quitan los sonidos de las escenas 2D (no se ven) y de sus transiciones.
+ */
+export const collectEvents = (script: ScriptData, total: number, opts: {world3d?: boolean} = {}): TimelineEvent[] => {
   const fps = script.fps;
   const events: TimelineEvent[] = [];
 
-  script.scenes.forEach((s, i) => {
+  if (!opts.world3d) script.scenes.forEach((s, i) => {
     const fn = SCENE_EVENTS[s.type];
     if (!fn) return;
     const start = secToFrame(s.start, fps);
@@ -47,7 +51,7 @@ export const collectEvents = (script: ScriptData, total: number): TimelineEvent[
   });
 
   // Transiciones con sonido propio (latigazo → whoosh, barrido de luz → shine)
-  script.scenes.forEach((s, i) => {
+  if (!opts.world3d) script.scenes.forEach((s, i) => {
     const t = i > 0 && s.transition ? TRANSITION_EVENTS[s.transition] : undefined;
     if (t) events.push({type: t, frame: secToFrame(s.start, fps), source: `transition:${s.transition}`});
   });

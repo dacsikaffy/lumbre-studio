@@ -9,8 +9,8 @@ import {LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio} from '../data/videos/loQueDiosVio';
 
 export type VideoRendererProps = {script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean};
 
-const make = (shots: Shot3D[], total: number): React.FC<VideoRendererProps> => (p) => <Video3D {...p} shots={shots} total={total} />;
+const make = (shots: Shot3D[], total: number, roomTrack?: string): React.FC<VideoRendererProps> => (p) => <Video3D {...p} shots={shots} total={total} roomTrack={roomTrack} />;
 
 export const VIDEO_3D: Record<string, React.FC<VideoRendererProps>> = {
-  [loQueDiosVio.id]: make(LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio.durationInFrames / loQueDiosVio.fps),
+  [loQueDiosVio.id]: make(LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio.durationInFrames / loQueDiosVio.fps, 'lo-que-dios-vio.room.mp3'),
 };

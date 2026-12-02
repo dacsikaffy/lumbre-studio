@@ -57,7 +57,7 @@ export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({s
   const totalSeconds = durationInFrames / fps;
 
   // Línea de tiempo por eventos: escenas y overlays declaran qué pasa; de ahí salen sonido y cámara.
-  const events = useMemo(() => collectEvents(script, durationInFrames), [script, durationInFrames]);
+  const events = useMemo(() => collectEvents(script, durationInFrames, {world3d: !!world}), [script, durationInFrames, world ? 1 : 0]);
   const cues = useMemo(() => cuesFromEvents(events, fps, durationInFrames), [events, fps, durationInFrames]);
   const shakes = useMemo(() => shakesFromEvents(events), [events]);
   const punches = useMemo(() => punchesFromEvents(events), [events]);
