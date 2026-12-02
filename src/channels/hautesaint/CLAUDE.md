@@ -58,7 +58,13 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
   - Transitions: `cut` (the default; cut on a word), `blinds`, `pillar`, `fade` and `dip`.
   - Demo: `HS-Dev-Reel`.
 - Formats (Dec 2026): **character videos** (main focus: animated noir vignettes) and **dossier videos** (later, separate). See `docs/hautesaint/BRAND.md`.
-- Character videos: captions only. **No title card, no end card**, no loop trick. Hook and CTA conventions are still to be defined with the user.
+- Character videos: captions, plus the HAUTESAINT signature close. No loop trick.
+- **Episode rules (Dec 2026, from the Episode #1 live test): `docs/hautesaint/EPISODE_RULES.md`. They are mandatory from Episode #2:**
+  - Frame 1 = characters in a social standoff with motion on frame 0. Never a product or object, and no fade-in.
+  - The hook is a large, bold headline, fully visible at 00:00.
+  - Modern stakes in the first 15 s, a loop opened by 0:03, and proof only after 0:20.
+  - The body is 3–5 numbered rules (`I`/`RULE 01` markers), with one screenshot/DM line per script.
+  - End on the sharpest beat, then the signature. The comment prompt goes in the post caption.
 - Captions (`captions.tsx`):
   - Playfair Display with lining numerals, phrases of about 5 words or fewer, each line on a hard-edged label ("ink" obsidian by default, "paper" cream on dark scenes).
   - Words type on with the voice; unspoken words wait at 30%. One `*emphasised*` word from the script gets italic and a brass hairline.
