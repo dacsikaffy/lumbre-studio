@@ -12,6 +12,7 @@ import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
 import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
 import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
 import {STREET, StreetSet, type StreetVariant} from './Street';
+import {CAR, CarSet, type CarVariant} from './Car';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -96,6 +97,19 @@ export const SETS = {
         : v === 'dusk'
           ? {beds: [{src: M('film-calle-noche'), vol: 0.24}, {src: M('dawn-birds'), vol: 0.14}], steps: STONE_STEPS, room: 0.04}
           : {beds: [{src: M('film-calle-noche'), vol: 0.3}, {src: M('bed-noche-viento'), vol: 0.16}], steps: STONE_STEPS, room: 0.04},
+  },
+  car: {
+    variants: ['night', 'day'],
+    node: (v: string) => <CarSet variant={v as CarVariant} />,
+    fg: (v: string) => <CarSet variant={v as CarVariant} layer="fg" />,
+    look: (v: string) => {
+      const L = CAR.look[(v as CarVariant) ?? 'night'] ?? CAR.look.night;
+      return {fog: {color: L.fog, near: 6, far: 22}, light: L.light, grade: v === 'night' ? {wash: '#3A5AB0', washOpacity: 0.1, vignette: 0.6} : {vignette: 0.4}};
+    },
+    sound: (v: string) =>
+      v === 'night'
+        ? {beds: [{src: M('bed-lluvia-suave'), vol: 0.4}, {src: M('low-drone'), vol: 0.16}], steps: WOOD_STEPS, room: 0.18}
+        : {beds: [{src: M('low-drone'), vol: 0.16}, {src: M('film-calle-noche'), vol: 0.1}], steps: WOOD_STEPS, room: 0.18},
   },
 } satisfies Record<string, SetDef>;
 
