@@ -13,17 +13,16 @@ const DARK = {plate: 'paper' as const};
 const darkFinish = {seed: 9, grain: 0.12, ink: 0.02};
 
 /** Frame-0 headline (all of it visible at once) and how many spoken words it stands in for. */
-export const HEADLINE = 'OLD MONEY READS YOU IN 10 SECONDS';
-export const HOOK_WORDS = 7; // "Old money reads you in ten seconds."
+export const HEADLINE = 'THEY\'VE ALREADY READ YOU';
+export const HOOK_WORDS = 12; // "The richest person in the room is rarely the one you notice."
 
 export const MARKERS: Marker[] = [
   {at: 'One', numeral: 'I', name: 'THE SILENCE'},
   {at: 'Two', numeral: 'II', name: 'THE PRICE'},
   {at: 'Three', numeral: 'III', name: 'THE WAITER'},
-  {at: 'Four', numeral: 'IV', name: 'THE EFFORT'},
 ];
-/** The last marker holds until the DM line. */
-export const MARKERS_END = 'Which';
+/** The last marker holds until the re-hook. */
+export const MARKERS_END = 'And';
 
 export const BEATS: Beat[] = [
   // 00:00 two men reading each other: the paper already lowering, the Observer mid-stride into the room
@@ -34,8 +33,8 @@ export const BEATS: Beat[] = [
   {at: 'Two', make: () => ({comp: L.boutique.comp, from: 330, finish: L.boutique.finish})},
   // III. the waiter: the same courtesy for the man with the tray
   {at: 'Three', make: () => ({comp: DiningShot, caption: DARK, finish: darkFinish})},
-  // IV. the effort: unhurried through the blind light
-  {at: 'Four', make: () => ({comp: L.corridor.comp, from: 150, finish: L.corridor.finish})},
+  // re-hook: the effort nobody names, unhurried through the blind light
+  {at: 'And', make: () => ({comp: L.corridor.comp, from: 150, finish: L.corridor.finish})},
   // proof (after 0:20): counter-signalling, at dusk
   {at: 'Economists', make: () => ({comp: L.quai.comp, from: 120, finish: L.quai.finish, in: {kind: 'blinds'}})},
   // the DM line over composure itself: she simply waits

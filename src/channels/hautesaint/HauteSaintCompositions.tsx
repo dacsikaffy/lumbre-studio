@@ -18,6 +18,7 @@ import {FOUR_PREVIEW_FRAMES, FourTestsPreview} from './dev/FourTestsPreview';
 import {BookShot, BoxShot, PriceCardShot, PriceTagShot} from './scenes/Inserts';
 import {DoorShutShot, FurnaceShot, VitrineShot, WaitingShot} from './scenes/MoreShots';
 import {DiningShot, SilenceShot, StandoffCloseShot, StandoffShot} from './scenes/StatusShots';
+import {DiagInversion, DiagMeter, DiagRule, DiagSplitBars, DiagSplitFigures, DiagTimer, DiagTrend} from './dev/DiagramSamples';
 import {CORRIDOR_SCENE_FRAMES, CorridorScene} from './scenes/CorridorScene';
 import {LOUNGE_SCENE_FRAMES, LoungeScene} from './scenes/LoungeScene';
 import {BOUTIQUE_SCENE_FRAMES, BoutiqueScene} from './scenes/BoutiqueScene';
@@ -67,6 +68,15 @@ export const HauteSaintCompositions: React.FC = () => (
       <Composition id="HS-Shot-Silence" component={SilenceShot} durationInFrames={420} fps={60} width={1080} height={1920} />
       <Composition id="HS-Shot-Dining" component={DiningShot} durationInFrames={420} fps={60} width={1080} height={1920} />
       <Composition id="HS-Shot-Book" component={BookShot} durationInFrames={360} fps={60} width={1080} height={1920} />
+    </Folder>
+    <Folder name="HS-Diagrams">
+      <Composition id="HS-Diagram-Timer" component={DiagTimer} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-Meter" component={DiagMeter} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-Inversion" component={DiagInversion} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-SplitFigures" component={DiagSplitFigures} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-SplitBars" component={DiagSplitBars} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-Trend" component={DiagTrend} durationInFrames={300} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Diagram-Rule" component={DiagRule} durationInFrames={300} fps={60} width={1080} height={1920} />
     </Folder>
     <Folder name="HS-Dev">
       <Composition id="HS-Dev-Reel" component={Reel} durationInFrames={REEL_FRAMES} fps={60} width={1080} height={1920} />
