@@ -89,7 +89,8 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
     const f = t * fps;
     let i = 0;
     // a shot owns the captions from the middle of its incoming transition
-    for (let k = 0; k < shots.length; k++) if (f >= starts[k] + tdur(shots[k].in) / 2) i = k;
+    // (2 frames of tolerance: a phrase that opens on the cut belongs to the incoming shot)
+    for (let k = 0; k < shots.length; k++) if (f + 2 >= starts[k] + tdur(shots[k].in) / 2) i = k;
     return {...captionDefault, ...shots[i].caption};
   };
   return (

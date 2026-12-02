@@ -187,7 +187,8 @@ if (!existsSync(file) || flag('force')) {
     const c = ends.filter((e) => e.t >= t + 3.5 && e.t <= t + 9);
     const pick = (c.filter((e) => e.strong).length ? c.filter((e) => e.strong) : c).sort((a, b) => Math.abs(a.t - (t + 6)) - Math.abs(b.t - (t + 6)))[0];
     const next = pick ? pick.t : t + 6;
-    cuts.push(Math.round(next * FPS));
+    // cut on (just before) the word that opens the next sentence
+    cuts.push(Math.floor(next * FPS));
     t = next;
   }
   const bounds = [0, ...cuts, frames];
