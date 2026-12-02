@@ -39,11 +39,23 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
   - about 9-head figures in 3/4 stances, faces carved only by shadow planes;
   - one hard floor-shadow polygon per figure.
 - Recurring characters: The Observer, The Insider, The Patron, The Gatekeeper, The Seated Power Figure (`characters/cast.tsx`). Silhouettes approved by the user (pass 2, Dec 2026). Faces: brow, nose and jaw shadows only, no cheekbone or sideburn planes.
-- Sets: sunlit hotel lobbies, corridors, private lounges, Parisian boutiques, and leather-and-brass corners with venetian-blind light, broken by obsidian/espresso dark rooms. Built (pass 1, Dec 2026): `sets/Corridor.tsx` (sunlit gallery corridor) and `sets/Lounge.tsx` (dark private lounge), from the flat-piece kit in `sets/kit.tsx`. Previews: `HS-Scene-Corridor`, `HS-Scene-Lounge` (`docs/hautesaint/hs-scenes-pass1.jpg`).
-- Motion (pass 1, Dec 2026): `characters/motion.ts` (pose blending, keyframes, planted-foot profile walk, idle breath) and `characters/gestures.ts` (sip, hat tip, page turn, glance back, nod). Scene camera with parallax layers: `camera.tsx`. Print finish on every frame: `finish.tsx`. Every scene uses one shadow direction (`scenes/Actor.tsx` `SHADOW`).
+- Sets: sunlit hotel lobbies, corridors, private lounges, Parisian boutiques, and leather-and-brass corners with venetian-blind light, broken by obsidian/espresso dark rooms. Built (Dec 2026), all from the flat-piece kit in `sets/kit.tsx`:
+  - `sets/Corridor.tsx`: sunlit gallery corridor.
+  - `sets/Lounge.tsx`: dark private lounge.
+  - `sets/Boutique.tsx`: Parisian boutique with niches, mirror, a cabochon floor, and a counter layer that staff stand behind.
+  - `sets/Quai.tsx`: a Paris quai at dusk with a stepped sky, skyline, river, lamps and a parked car. Figures there are backlit.
+  - Previews: `HS-Scene-Corridor`, `-Lounge`, `-Boutique`, `-Quai` (`docs/hautesaint/hs-scenes-pass1.jpg`, `-pass3.jpg`).
+- Motion (Dec 2026):
+  - `characters/motion.ts`: pose blending along the shortest turn, keyframes, the planted-foot profile walk, `walkPath`/`walkPose` (walk and stop), `sitStand` (planted feet both ways), and idle breath.
+  - `characters/gestures.ts`: sip, hat tip, page turn, glance back, nod.
+  - Props: `ArmchairBack`/`ArmchairFront`, so any figure can sit. Scene camera with parallax layers: `camera.tsx`. Print finish on every frame: `finish.tsx`. Every scene uses one shadow direction (`scenes/Actor.tsx` `SHADOW`).
 - Quality bar (the user's brief): it must feel expensive, noir and editorial. Movement stays slow and weighted, the camera always drifts or tracks, compositions leave negative space, brass stays tiny, and nothing bounces or looks like clip-art.
 - Topic, audience and tone (Dec 2026): `docs/hautesaint/BRAND.md`. Investigative dossier, calm and sharp, no hype; three angles: luxury business, hidden wealth mechanics, status and power psychology.
 - Voice / narration: a composed, understated British voice, already chosen. **The user supplies the narration audio for each video** (no ElevenLabs step). Save it as `narration/raw/<id>.mp3`, then tighten it to `public/hautesaint/<id>.mp3` before any timing.
+- Assembling a video (`video.tsx`):
+  - `HSVideo` takes a list of `ShotDef` (a `*Shot` component, `dur`, optional `from`, `caption` and `finish` per shot) plus the narration's words and audio.
+  - Transitions: `cut` (the default; cut on a word), `blinds`, `pillar`, `fade` and `dip`.
+  - Demo: `HS-Dev-Reel`.
 - Formats (Dec 2026): **character videos** (main focus: animated noir vignettes) and **dossier videos** (later, separate). See `docs/hautesaint/BRAND.md`.
 - Character videos: captions only. **No title card, no end card**, no loop trick. Hook and CTA conventions are still to be defined with the user.
 - Captions (`captions.tsx`):
