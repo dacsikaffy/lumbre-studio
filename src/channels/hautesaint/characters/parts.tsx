@@ -138,12 +138,22 @@ export interface HeadCfg {
   back?: number;
 }
 
+/** Rounded back of the skull: elliptical arc from the nape, round the occiput, up to the crown. */
+const skullBack = (bk: number, cr: number): Array<[number, number]> => {
+  const out: Array<[number, number]> = [];
+  for (let i = 0; i <= 12; i++) {
+    const th = ((128 + (i / 12) * (266 - 128)) * Math.PI) / 180;
+    out.push([-5 + (46 + bk) * Math.cos(th), -10 + (46 + cr * 0.5) * Math.sin(th)]);
+  }
+  return out;
+};
+
 export const headOutline = (c: HeadCfg): Array<[number, number]> => {
   const n = c.nose ?? 0, ch = c.chin ?? 0, jx = c.jawX ?? 0, jy = c.jawY ?? 0, cr = c.crown ?? 0, bk = c.back ?? 0;
   return [
-    [4, -56 - cr], [24, -47 - cr], [33, -32], [36, -18], [39, -11], [37, -6], [47 + n, 10 + n * 0.4], [40, 16], [42, 21], [38.5, 25.5],
-    [40.5, 29], [39 + ch, 38], [34 + ch, 47 + jy * 0.3], [10 + jx, 46 + jy], [-4 + jx, 35 + jy], [-14, 30], [-28 - bk * 0.5, 24], [-42 - bk, 12], [-50 - bk, -6],
-    [-51 - bk, -24], [-45 - bk, -40], [-31 - bk, -51 - cr], [-13, -56 - cr],
+    [10, -55 - cr], [24, -47 - cr], [33, -32], [36, -18], [39, -11], [37, -6], [47 + n, 10 + n * 0.4], [40, 16], [42, 21], [38.5, 25.5],
+    [40.5, 29], [39 + ch, 38], [34 + ch, 47 + jy * 0.3], [10 + jx, 46 + jy], [-6 + jx, 36 + jy], [-18, 30],
+    ...skullBack(bk, cr),
   ];
 };
 
@@ -151,14 +161,28 @@ export const headOutline = (c: HeadCfg): Array<[number, number]> => {
 export const headXf = (R: Rig, pts: Array<[number, number]>) => xf(pts, R.headC, R.headTilt, R.B.head);
 
 const FACE_PLANES: Array<Array<[number, number]>> = [
-  // one shadow mass on the far side of the head, carving the cheek hollow under the cheekbone
-  [[-6, -62], [-10, -30], [-2, -12], [-8, 6], [26, 10], [18, 15], [4, 24], [2, 40], [10, 62], [-80, 62], [-80, -70]],
+  // shadow band from the temple, carving the hollow under the cheekbone, down the back of the jaw
+  [[12, -36], [18, -32], [10, -8], [27, 10], [19, 15], [8, 32], [12, 47], [-2, 47], [-6, 32], [0, 2]],
   // eye socket under the brow
   [[20, -13], [39, -11], [35, -4], [24, -2]],
   // under the nose
   [[37, 16], [46, 13], [40, 19]],
   // under the jaw line
-  [[2, 41], [36, 46], [36, 60], [0, 60]],
+  [[-8, 37], [36, 46], [36, 62], [-8, 62]],
+];
+
+/** Ear: lit shape with a hard inner shadow. */
+const EAR: Array<[number, number]> = [[-17, -6], [-6, -8], [-3, 4], [-6, 18], [-13, 21], [-18, 10]];
+const EAR_IN: Array<[number, number]> = [[-13, 0], [-9, 1], [-10, 11]];
+
+/** Short hair: cap over the crown, a clean nape line, round the ear, sideburn in front of it. */
+const HAIR_SLICK: Array<[number, number]> = [
+  [36, -33], [28, -48], [12, -58], [-8, -60], [-28, -55], [-43, -42], [-52, -24], [-53, -6], [-47, 10], [-38, 22], [-28, 24], [-22, 14], [-19, 0], [-14, -11],
+  [-5, -13], [0, -4], [1, 8], [6, 8], [7, -12], [12, -26], [30, -31],
+];
+/** Hair showing below a hat brim at the back and the temple. */
+const HAIR_UNDER_HAT: Array<[number, number]> = [
+  [-46, -26], [-52, -10], [-48, 8], [-38, 22], [-28, 24], [-22, 14], [-19, 0], [-14, -11], [-5, -13], [0, -4], [1, 8], [6, 8], [7, -14], [8, -26],
 ];
 
 export type HeadWear =
@@ -174,8 +198,8 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
     wear.kind === 'fedora' ? [[-80, -44], [90, -48], [90, -4], [-80, 0]] : wear.kind === 'cap' ? [[-80, -36], [90, -40], [90, -9], [-80, -6]] : null;
   // neck: mostly in the jaw's shadow, a lit sliver on the light side
   const nb = R.neckBase;
-  const neck = [H([[-10, 24]])[0], H([[24, 42]])[0], add(nb, v(18, 8)), add(nb, v(-20, 8))];
-  const neckShade = [H([[-10, 24]])[0], H([[26, 44]])[0], add(nb, v(-4, 8)), add(nb, v(-20, 8))];
+  const neck = [H([[-30, 20]])[0], H([[16, 44]])[0], add(nb, v(20, 10)), add(nb, v(-26, 10))];
+  const neckShade = [H([[-30, 20]])[0], H([[-4, 36]])[0], H([[18, 46]])[0], add(nb, v(0, 10)), add(nb, v(-26, 10))];
   return (
     <g>
       <path d={poly(neck)} fill={skin} />
@@ -195,13 +219,19 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
           <path d={poly(H([[16, -15], [16, -11], [-4, -8], [-4, -12]]))} />
         </g>
       ) : null}
-      {wear.kind === 'slick' ? (
+      {wear.kind !== 'scarf' ? (
         <g>
-          <path d={poly(H([[36, -33], [27, -49], [6, -60], [-14, -60], [-33, -54], [-48, -41], [-55, -22], [-54, -4], [-46, 12], [-34, 18], [-22, 12], [-12, 2], [-4, -16], [10, -28], [30, -31]]))} fill={HS.obsidian} />
-          <path d={poly(H([[27, -48], [6, -58], [-14, -58], [-30, -52], [-12, -52], [8, -50], [20, -44]]))} fill={HS.espressoLit} />
+          <path d={poly(H(EAR))} fill={skin} />
+          <path d={poly(H(EAR_IN))} fill={HS.obsidian} />
         </g>
       ) : null}
-      {greyHair ? <path d={poly(H([[-49, -10], [-32, -14], [-26, 6], [-34, 18], [-46, 12]]))} fill={HS.ivory} /> : null}
+      {wear.kind === 'slick' ? (
+        <g>
+          <path d={poly(H(HAIR_SLICK))} fill={HS.obsidian} />
+          <path d={poly(H([[28, -47], [12, -56], [-8, -58], [-26, -53], [-10, -52], [8, -50], [20, -44]]))} fill={HS.espressoLit} />
+        </g>
+      ) : null}
+      {wear.kind === 'fedora' || wear.kind === 'cap' ? <path d={poly(H(HAIR_UNDER_HAT))} fill={HS.obsidian} /> : null}
       {wear.kind === 'scarf' ? <ScarfFront R={R} lit={wear.lit} /> : null}
       {wear.kind === 'fedora' ? (
         <g>

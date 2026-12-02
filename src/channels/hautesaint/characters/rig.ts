@@ -120,7 +120,7 @@ export const solve = (B: Build, p: Pose) => {
     return chain(S, L.a, L.b, l1, l2);
   };
   const neckBase = T(B.front * 0.5, B.torso + 4);
-  const headC = add(neckBase, mul(dir(180 - lean - 5), B.neck + 50 * B.head));
+  const headC = add(add(neckBase, mul(dir(180 - lean - 2), B.neck + 48 * B.head)), v(4 * B.head, 0));
   return {
     B,
     lean,
