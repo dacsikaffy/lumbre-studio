@@ -14,6 +14,7 @@ import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
 import {STREET, StreetSet, type StreetVariant} from './Street';
 import {CAR, CarSet, type CarVariant} from './Car';
 import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
+import {KITCHEN, KitchenSet, type KitchenVariant} from './Kitchen';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -132,6 +133,19 @@ export const SETS = {
         : v === 'wedding'
           ? {beds: [{src: M('bed-multitud'), vol: 0.1}, {src: M('dawn-birds'), vol: 0.08}], steps: STONE_STEPS, room: 0.45}
           : {beds: [{src: M('dawn-birds'), vol: 0.12}, {src: M('bed-noche-viento'), vol: 0.06}], steps: STONE_STEPS, room: 0.5},
+  },
+  kitchen: {
+    variants: ['morning', 'evening'],
+    node: (v: string) => <KitchenSet variant={v as KitchenVariant} />,
+    fg: (v: string) => <KitchenSet variant={v as KitchenVariant} layer="fg" />,
+    look: (v: string) => {
+      const L = KITCHEN.look[(v as KitchenVariant) ?? 'morning'] ?? KITCHEN.look.morning;
+      return {fog: {color: L.fog, near: 7, far: 16}, light: L.light, grade: v === 'morning' ? {wash: '#FFC890', washOpacity: 0.06, vignette: 0.35} : {wash: '#FF9A5A', washOpacity: 0.06, vignette: 0.5}};
+    },
+    sound: (v: string) =>
+      v === 'morning'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.24}, {src: M('film-cubiertos'), vol: 0.1}], steps: STONE_STEPS, room: 0.3}
+        : {beds: [{src: M('reloj-bed'), vol: 0.18}, {src: M('film-cubiertos'), vol: 0.12}, {src: M('bed-noche-viento'), vol: 0.08}], steps: STONE_STEPS, room: 0.3},
   },
 } satisfies Record<string, SetDef>;
 
