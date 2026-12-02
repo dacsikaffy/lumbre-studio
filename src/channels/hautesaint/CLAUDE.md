@@ -44,4 +44,11 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
 - Quality bar (the user's brief): it must feel expensive, noir and editorial. Movement stays slow and weighted, the camera always drifts or tracks, compositions leave negative space, brass stays tiny, and nothing bounces or looks like clip-art.
 - Topic, audience and tone (Dec 2026): `docs/hautesaint/BRAND.md`. Investigative dossier, calm and sharp, no hype; three angles: luxury business, hidden wealth mechanics, status and power psychology.
 - Voice / narration: a composed, understated British voice, already chosen. **The user supplies the narration audio for each video** (no ElevenLabs step). Save it as `narration/raw/<id>.mp3`, then tighten it to `public/hautesaint/<id>.mp3` before any timing.
-- Hook, captions, CTA and loop conventions: _to be defined_
+- Formats (Dec 2026): **character videos** (main focus: animated noir vignettes) and **dossier videos** (later, separate). See `docs/hautesaint/BRAND.md`.
+- Character videos: captions only. **No title card, no end card**, no loop trick. Hook and CTA conventions are still to be defined with the user.
+- Captions (`captions.tsx`):
+  - Playfair Display with lining numerals, phrases of about 5 words or fewer, each line on a hard-edged label ("ink" obsidian by default, "paper" cream on dark scenes).
+  - Words type on with the voice; unspoken words wait at 30%. One `*emphasised*` word from the script gets italic and a brass hairline.
+  - Place captions in the shot's negative space, never over a face or hands: default y 330 (above the heads, below the platforms' top bar); dark scenes with busy walls use the floor area (around y 1470).
+  - Timings always come from Whisper on the tightened narration.
+- Light on figures (`scenes/Actor.tsx`): pass `sun` so blind light stripes a figure walking through it. Figures facing left (`flip`) or standing against a window are `backlit`: a dark front with a rim of light toward the source, never mirrored lit planes.

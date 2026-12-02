@@ -6,10 +6,10 @@
  * Layout in world units (x along the corridor); the wall sits at depth WALL_D, the cast at 1.
  */
 import React from 'react';
-import {project, useCam, Layer} from '../camera';
-import {poly, v} from '../characters/geom';
+import {project, useCam, Layer, type Cam} from '../camera';
+import {poly, v, type V} from '../characters/geom';
 import {HS} from '../style';
-import {Artwork, BlindPatch, Console, Doorway, Motes, Panel, Rect} from './kit';
+import {Artwork, BlindPatch, blindBands, Console, Doorway, Motes, Panel, Rect} from './kit';
 
 export const WALL_D = 0.86;
 const X0 = -2600, X1 = 7200, TOP = -2300;
@@ -20,9 +20,22 @@ export const CORRIDOR = {doors: [{x: -1500}, {x: 1180, ajar: true}, {x: 3900}], 
 /** Sun patches: where the near windows throw blind light on the wall. */
 const PATCHES = [-2200, -200, 2000, 4400];
 
+const sunShift = (frame: number) => (frame * 0.18) % 84;
+const PATCH = (px: number, i: number, shift: number) => blindBands(px, 1500, -1650 + (i % 2) * 60, 13, 84, 40, 0.36, shift);
+
+/**
+ * The same blind light as it falls on the cast plane (depth 1), aligned on screen with the bands on the
+ * wall behind: pass to `<Actor sun>` so a figure walking through the light is striped by it.
+ */
+export const corridorSunOnCast = (c: Cam, frame: number): V[][] => {
+  const k = WALL_D; // wall → cast plane, screen-aligned through the camera
+  const m = (p: V) => v(c.x + (p.x - c.x) * k, c.y + (p.y - c.y) * k);
+  return PATCHES.flatMap((px, i) => PATCH(px, i, sunShift(frame)).map((q) => q.map(m)));
+};
+
 const Wall: React.FC<{frame: number}> = ({frame}) => {
   // the sun creeps: bands slide a few px per second along the light
-  const shift = (frame * 0.18) % 84;
+  const shift = sunShift(frame);
   return (
     <g>
       <Rect x={X0} y={TOP} w={X1 - X0} h={-TOP} fill={HS.wall} />

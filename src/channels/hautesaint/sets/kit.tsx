@@ -21,14 +21,20 @@ export const rnd = (i: number, s = 0) => {
  * inside the sheared window footprint [x, x + w] × [yTop, yBot]. `shift` slides the bands along the
  * light (animate it slowly: the sun moving).
  */
+/** The band polygons of a blind-light patch (see BlindPatch). */
+export const blindBands = (x: number, w: number, yTop: number, n: number, gap: number, thick: number, slope: number, shift = 0): V[][] =>
+  Array.from({length: n}, (_, i) => {
+    const y0 = yTop + i * gap + shift;
+    // the light's footprint is sheared too: each band ends on a slanted window jamb
+    const j = i * gap * 0.18;
+    return [v(x - j, y0), v(x + w - j, y0 - w * slope), v(x + w - j, y0 - w * slope + thick), v(x - j, y0 + thick)];
+  });
+
 export const BlindPatch: React.FC<{x: number; w: number; yTop: number; n: number; gap: number; thick: number; slope: number; shift?: number; fill?: string; clip?: string}> = ({x, w, yTop, n, gap, thick, slope, shift = 0, fill = HS.cream, clip}) => (
   <g fill={fill} clipPath={clip ? `url(#${clip})` : undefined}>
-    {Array.from({length: n}, (_, i) => {
-      const y0 = yTop + i * gap + shift;
-      // the light's footprint is sheared too: each band ends on a slanted window jamb
-      const j = (i * gap * 0.18);
-      return <path key={i} d={poly([v(x - j, y0), v(x + w - j, y0 - w * slope), v(x + w - j, y0 - w * slope + thick), v(x - j, y0 + thick)])} />;
-    })}
+    {blindBands(x, w, yTop, n, gap, thick, slope, shift).map((p, i) => (
+      <path key={i} d={poly(p)} />
+    ))}
   </g>
 );
 

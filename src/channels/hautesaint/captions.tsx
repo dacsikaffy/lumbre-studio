@@ -1,0 +1,163 @@
+/**
+ * HauteSaint captions (character videos): short phrases on hard-edged cut-paper labels, words typed
+ * on with the voice, one emphasised word per phrase at most (italic + brass hairline).
+ *
+ * Input: word timings from `npm run narration` (src/data/narration/<id>.json → words[{text, start, end}]),
+ * analysed on the tightened narration. Emphasis comes from the script (`*word*`) via `emphasize`.
+ */
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {loadFont} from '@remotion/google-fonts/PlayfairDisplay';
+import {easeInOut, easeOut} from './characters/motion';
+import {HS} from './style';
+
+const {fontFamily: PLAYFAIR} = loadFont('normal', {weights: ['500', '600'], subsets: ['latin']});
+loadFont('italic', {weights: ['500', '600'], subsets: ['latin']});
+
+export type CapWord = {text: string; start: number; end: number; emph?: boolean};
+export type Chunk = {words: CapWord[]; start: number; end: number};
+
+export interface CaptionOpts {
+  /** Max characters per phrase (two lines at most on the label). */
+  maxChars?: number;
+  maxWords?: number;
+  /** A pause longer than this (s) always starts a new phrase. */
+  gap?: number;
+}
+
+const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9$£€%.'’-]/g, '').replace(/[.]+$/, '');
+
+/** Mark emphasis on words that match the script's `*starred*` words (in order of appearance). */
+export const emphasize = (words: CapWord[], script: string): CapWord[] => {
+  const keys = [...script.matchAll(/\*([^*]+)\*/g)].flatMap((m) => m[1].split(/\s+/).map(clean));
+  let k = 0;
+  return words.map((w) => {
+    if (k < keys.length && clean(w.text) === keys[k]) {
+      k++;
+      return {...w, emph: true};
+    }
+    return w;
+  });
+};
+
+/** Group words into short phrases: punctuation, pauses and length decide the breaks. */
+export const chunkWords = (words: CapWord[], o: CaptionOpts = {}): Chunk[] => {
+  const maxChars = o.maxChars ?? 24, maxWords = o.maxWords ?? 5, gap = o.gap ?? 0.3;
+  const out: Chunk[] = [];
+  let cur: CapWord[] = [];
+  const flush = () => {
+    if (cur.length) out.push({words: cur, start: cur[0].start, end: cur[cur.length - 1].end});
+    cur = [];
+  };
+  words.forEach((w, i) => {
+    const len = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
+    // never orphan a sentence's last word: it may stretch the phrase by about a third
+    const ends = /[.?!…,;:—]["”’]?$/.test(w.text);
+    const over = len > maxChars && !(ends && len <= maxChars * 1.35);
+    // a figure stays with its unit: "$4.2 billion", "38 percent"
+    const glue = cur.length > 0 && /^[$£€]?[\d.,]+$/.test(cur[cur.length - 1].text) && /^(thousand|million|billion|trillion|percent|per|times|years?)\b/i.test(w.text);
+    if (cur.length && !glue && (over || cur.length >= maxWords + (ends ? 1 : 0))) flush();
+    cur.push(w);
+    const next = words[i + 1];
+    const strong = /[.?!…]["”’]?$/.test(w.text);
+    const soft = /[,;:—–]["”’]?$/.test(w.text) && cur.length >= 2;
+    const pause = next ? next.start - w.end > gap : true;
+    if (strong || soft || pause) flush();
+  });
+  flush();
+  // rebalance: a phrase cut mid-sentence hands its last word on when the next phrase is very short
+  // ("to clients with the / right history." → "to clients with / the right history.")
+  for (let i = 0; i < out.length - 1; i++) {
+    const a = out[i], b = out[i + 1];
+    const cut = !/[.?!…,;:—–]["”’]?$/.test(a.words[a.words.length - 1].text);
+    const n = a.words.length;
+    const unit = n >= 2 && /^[$£€]?[\d.,]+$/.test(a.words[n - 2].text) && /^(thousand|million|billion|trillion|percent|per|times|years?)\b/i.test(a.words[n - 1].text);
+    if (cut && !unit && n >= 4 && b.words.length <= 2 && b.start - a.end < (o.gap ?? 0.3)) {
+      const w = a.words.pop() as CapWord;
+      b.words.unshift(w);
+      a.end = a.words[a.words.length - 1].end;
+      b.start = w.start;
+    }
+  }
+  return out;
+};
+
+export interface CaptionStyle {
+  /** Top of the caption block (px). Default: the negative space above the figures, below the platforms' top bar. */
+  y?: number;
+  /** ink = obsidian label, cream type (default); paper = cream label, obsidian type (for dark scenes). */
+  plate?: 'ink' | 'paper';
+  size?: number;
+}
+
+/** Captions overlay for a whole narration. `offset` shifts the timings (s) if the voice starts later. */
+export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: CaptionStyle | ((t: number) => CaptionStyle); offset?: number}> = ({words, opts, style, offset = 0}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps - offset;
+  const chunks = React.useMemo(() => chunkWords(words, opts), [words, opts]);
+  const i = chunks.findIndex((c, k) => t >= c.start - 0.1 && t < (chunks[k + 1] ? Math.min(chunks[k + 1].start - 0.1, c.end + 1.4) : c.end + 0.9));
+  if (i < 0) return null;
+  const c = chunks[i];
+  const st = typeof style === 'function' ? style(t) : style ?? {};
+  const ink = (st.plate ?? 'ink') === 'ink';
+  const size = st.size ?? 64;
+  const nextStart = chunks[i + 1] ? Math.min(chunks[i + 1].start - 0.1, c.end + 1.4) : c.end + 0.9;
+  // label wipes in from the left (cut-paper), fades out quickly
+  const wipe = easeOut((t - (c.start - 0.1)) / 0.16);
+  const out = 1 - easeInOut((t - (nextStart - 0.1)) / 0.1);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: st.y ?? 330, left: 96, right: 120, textAlign: 'center', opacity: out, clipPath: `inset(-20% ${(1 - wipe) * 100}% -20% -2%)`}}>
+        <span
+          style={{
+            fontFamily: PLAYFAIR,
+            fontWeight: 500,
+            fontSize: size,
+            lineHeight: 1.5,
+            letterSpacing: '0.005em',
+            fontVariantNumeric: 'lining-nums',
+            fontFeatureSettings: '"lnum" 1, "kern" 1',
+            color: ink ? HS.cream : HS.obsidian,
+            background: ink ? HS.obsidian : HS.cream,
+            padding: '0.1em 0.36em 0.14em',
+            boxDecorationBreak: 'clone',
+            WebkitBoxDecorationBreak: 'clone',
+          }}
+        >
+          {c.words.map((w, k) => {
+            // unspoken words wait on the label at low opacity, then come up with the voice
+            const a = 0.3 + 0.7 * easeOut((t - (w.start - 0.04)) / 0.16);
+            const u = easeOut((t - w.start) / Math.max(0.2, w.end - w.start));
+            return (
+              <React.Fragment key={k}>
+                <span style={{display: 'inline-block', position: 'relative', opacity: a, transform: `translateY(${((1 - a) / 0.7) * 0.08}em)`, fontStyle: w.emph ? 'italic' : 'normal', fontWeight: w.emph ? 600 : 500}}>
+                  {w.text}
+                  {w.emph ? <span style={{position: 'absolute', left: '0.04em', right: '0.04em', bottom: '0.06em', height: 3, background: HS.brass, transformOrigin: 'left', transform: `scaleX(${u})`}} /> : null}
+                </span>
+                {k < c.words.length - 1 ? ' ' : null}
+              </React.Fragment>
+            );
+          })}
+        </span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Preview helper only (no narration yet): evenly paced word timings for a line of text,
+ * `*starred*` words emphasised. Real videos use Whisper timings from the tightened narration.
+ */
+export const previewWords = (text: string, start: number, wps = 2.7): CapWord[] => {
+  const toks = text.split(/\s+/).filter(Boolean);
+  let t = start;
+  return toks.map((raw) => {
+    const emph = /^\*.*\*[.,;:?!—]*$/.test(raw);
+    const txt = raw.replace(/\*/g, '');
+    const d = Math.max(0.22, txt.length * 0.055);
+    const w = {text: txt, start: t, end: t + d, emph};
+    t += 1 / wps + (/[.?!]$/.test(txt) ? 0.42 : /[,;:—]$/.test(txt) ? 0.18 : 0);
+    return w;
+  });
+};

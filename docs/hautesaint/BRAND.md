@@ -21,6 +21,13 @@ A high-status editorial media brand. It breaks down the hidden mechanics of **lu
 - **Who:** ambitious, observant English-speaking adults, mainly in the US, UK, Canada and Europe. They are drawn to business strategy, luxury culture, psychology, and how high-stakes systems work behind the scenes.
 - **Mindset:** curious and analytical. They are tired of "hustle bro" advice and flash-wealth content. They want sharp insights to think about, and they share a video when a pattern clicks.
 
+## Two video formats (user decision, Dec 2026)
+
+1. **Character videos (main focus now):** animated noir vignettes with the recurring cast in the sets, cut to the narration. On-screen text is **captions only**: no title card and **no end card**.
+2. **Dossier videos (later, separate):** an editorial document-and-typography format. Not designed yet; don't mix its devices into the character videos.
+
+The user wants the character-video toolkit fully polished before the first video idea is produced.
+
 ## Format and voice
 
 - **Length and platform:** vertical short-form of **60 s or more**, built to hook quickly with high-retention storytelling. It can later grow into longer editorial breakdowns.

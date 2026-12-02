@@ -10,11 +10,15 @@ import {GATEKEEPER, OBSERVER} from '../characters/cast';
 import {glanceBack, hatTip, nod, REST, track} from '../characters/gestures';
 import {breathe, easeInOut, keys, lerpPose, poseAt, stateAt, toFK, walk, type WalkOpts} from '../characters/motion';
 import {PaperFinish} from '../finish';
-import {CorridorBack, CorridorFront} from '../sets/Corridor';
+import {CorridorBack, CorridorFront, corridorSunOnCast} from '../sets/Corridor';
+import {Captions, previewWords} from '../captions';
 import {HS} from '../style';
 import {Actor} from './Actor';
 
 export const CORRIDOR_SCENE_FRAMES = 660;
+
+/** Placeholder line until the narration exists (evenly paced, not Whisper). */
+const CAPTION_PREVIEW = previewWords('Old money never announces itself. It is *recognised* — quietly, by the people who already belong.', 0.9, 2.5);
 
 const WALK: WalkOpts = {stride: 300, holdArms: ['R'], swing: 12};
 const V0 = (300 * 0.46) / 60; // units per frame (0.46 cycles/s: a slow, measured stride)
@@ -79,16 +83,18 @@ export const CorridorScene: React.FC = () => {
   const p3 = easeInOut((frame - (stopF + 230)) / 300);
   const cam: Cam = drift({x: follow(target, frame, 48) - 60 * p3, y: -660 + 30 * t2 - 60 * p3, zoom: (1.02 - 0.16 * t2) * (1 + 0.12 * p3)}, frame);
 
+  const sun = corridorSunOnCast(cam, frame);
   return (
     <AbsoluteFill style={{background: HS.cream}}>
       <Stage cam={cam} bg={HS.cream}>
         <CorridorBack frame={frame} />
         <Layer d={1}>
-          <Actor a={GATEKEEPER} id="gk" x={gx} pose={gpose} flip />
-          <Actor a={OBSERVER} id="obs" x={ox} pose={pose} st={ost} />
+          <Actor a={GATEKEEPER} id="gk" x={gx} pose={gpose} flip sun={sun} />
+          <Actor a={OBSERVER} id="obs" x={ox} pose={pose} st={ost} sun={sun} />
         </Layer>
         <CorridorFront frame={frame} />
       </Stage>
+      <Captions words={CAPTION_PREVIEW} />
       <PaperFinish seed={5} />
     </AbsoluteFill>
   );

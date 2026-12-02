@@ -10,10 +10,14 @@ import {pageTurn, sip, track} from '../characters/gestures';
 import {breathe, easeInOut, poseAt, stateAt} from '../characters/motion';
 import {PaperFinish} from '../finish';
 import {LoungeBack, LoungeFront, SideTable} from '../sets/Lounge';
+import {Captions, previewWords} from '../captions';
 import {HS} from '../style';
 import {Actor} from './Actor';
 
 export const LOUNGE_SCENE_FRAMES = 600;
+
+/** Placeholder line until the narration exists (evenly paced, not Whisper). */
+const CAPTION_PREVIEW = previewWords('A Birkin is never simply sold. It is *allocated* — to clients with the right history.', 0.8, 2.5);
 
 export const LoungeScene: React.FC = () => {
   const frame = useCurrentFrame();
@@ -32,10 +36,11 @@ export const LoungeScene: React.FC = () => {
             <SideTable x={0} />
           </g>
           <Actor a={SEATED} id="sp" x={40} pose={sp} st={stateAt(seatTrack, frame)} />
-          <Actor a={PATRON} id="pat" x={860} pose={pp} st={stateAt(patTrack, frame)} />
+          <Actor a={PATRON} id="pat" x={860} pose={pp} st={stateAt(patTrack, frame)} backlit={{depth: 0.5, rim: 6, side: 'right'}} />
         </Layer>
         <LoungeFront x={-40} />
       </Stage>
+      <Captions words={CAPTION_PREVIEW} style={{plate: 'paper', y: 1470}} />
       <PaperFinish seed={9} grain={0.13} ink={0.08} />
     </AbsoluteFill>
   );
