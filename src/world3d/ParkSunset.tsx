@@ -15,11 +15,8 @@ export const PARK_SUNSET = {
   fog: '#F0A070',
 };
 
-/** Altura del terreno: cima suave en el origen que cae hacia los lados. */
-export const parkHeight = (x: number, z: number) => {
-  const r2 = x * x + z * z * 0.8;
-  return -0.018 * r2 + 0.05 * Math.sin(x * 0.9) * Math.cos(z * 0.7);
-};
+export {parkHeight} from './terrain';
+import {parkHeight} from './terrain';
 
 const useSkyTexture = () =>
   useMemo(() => {

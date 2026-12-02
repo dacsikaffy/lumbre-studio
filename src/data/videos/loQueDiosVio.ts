@@ -15,16 +15,14 @@
  *   S8 rescue+cta  destello → parque al atardecer: llanto → paz → alegría; luz dorada que sube; grúa atrás;
  *                al final mira a cámara (burbuja "Confío") y el loop vuelve al salón
  */
-import React from 'react';
 import analysis from '../narration/lo-que-dios-vio.json';
 import type {NarrationAnalysis} from '../../engine/narration';
 import {defineVideo} from '../../templates/defineVideo';
-import type {ScriptData} from '../types';
-import {Video3D, type Shot3D} from '../../world3d/Video3D';
+import type {Shot3D} from '../../world3d/Video3D';
 import {CamPath, E} from '../../world3d/camera';
 import type {Actor3D} from '../../world3d/Stage3D';
 import type {V3} from '../../world3d/core';
-import {parkHeight} from '../../world3d/ParkSunset';
+import {parkHeight} from '../../world3d/terrain';
 import {poseAt} from '../../characters/poses';
 import type {FaceExpr, FaceKey} from '../../characters/Face';
 
@@ -292,7 +290,7 @@ const s8: Shot3D = (() => {
   };
 })();
 
-const SHOTS: Shot3D[] = [s1, s2, s3, s4, s5, s6, s7, s8];
+export const LO_QUE_DIOS_VIO_SHOTS: Shot3D[] = [s1, s2, s3, s4, s5, s6, s7, s8];
 
 /* ── Capa del canal (gancho, subtítulos, monedas, re-gancho, comentario, música) ── */
 
@@ -335,10 +333,8 @@ const built = defineVideo({
   ],
 });
 
-type VideoProps = {script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean};
 export const loQueDiosVio = {
   ...built,
   // miniatura: sentada con el móvil, de noche (p5) — plano estable, cara triste, título arriba
   thumbnailAt: 44,
-  component: ((p: VideoProps) => <Video3D {...p} shots={SHOTS} total={built.durationInFrames / built.fps} />) as React.FC<VideoProps>,
 };

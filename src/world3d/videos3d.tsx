@@ -1,0 +1,16 @@
+/**
+ * Renderizadores de los videos 3D, por id del registro (src/data/videos/index.ts marca `world3d: true`).
+ * Aparte del registro para que los scripts de Node (QA, versiones por plataforma) no carguen three.js.
+ */
+import React from 'react';
+import type {ScriptData} from '../data/types';
+import {Video3D, type Shot3D} from './Video3D';
+import {LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio} from '../data/videos/loQueDiosVio';
+
+export type VideoRendererProps = {script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean};
+
+const make = (shots: Shot3D[], total: number): React.FC<VideoRendererProps> => (p) => <Video3D {...p} shots={shots} total={total} />;
+
+export const VIDEO_3D: Record<string, React.FC<VideoRendererProps>> = {
+  [loQueDiosVio.id]: make(LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio.durationInFrames / loQueDiosVio.fps),
+};

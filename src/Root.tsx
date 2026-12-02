@@ -28,6 +28,7 @@ import {MotionTest} from './showcase/MotionTest';
 import {World3DTest} from './world3d/World3DTest';
 import {CameraReel3D, REEL3D_SECONDS} from './world3d/CameraReel3D';
 import {ParkTest} from './world3d/ParkTest';
+import {VIDEO_3D} from './world3d/videos3d';
 import {Showcase, SHOWCASE_FPS, SHOWCASE_SECONDS} from './showcase/Showcase';
 import {LumiStillA, LumiStillB} from './lumi/LumiStill';
 import {LumiVideo, LUMI_FPS, lumiTimeline} from './lumi/LumiVideo';
@@ -56,7 +57,7 @@ import {VIDEO} from './utils/theme';
 
 /** Miniaturas de videos 3D: el renderizador va en el componente (las props se serializan y no llevan funciones). */
 const THUMB_3D = new Map(
-  VIDEOS.filter((v) => v.component).map((v) => [v.id, ((p: React.ComponentProps<typeof Thumbnail>) => <Thumbnail {...p} video={v.component} />) as React.FC<React.ComponentProps<typeof Thumbnail>>]),
+  VIDEOS.filter((v) => v.world3d).map((v) => [v.id, ((p: React.ComponentProps<typeof Thumbnail>) => <Thumbnail {...p} video={VIDEO_3D[v.id]} />) as React.FC<React.ComponentProps<typeof Thumbnail>>]),
 );
 
 export const RemotionRoot: React.FC = () => (
@@ -96,7 +97,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Videos">
       {VIDEOS.map((v) => (
-        <Composition key={v.id} id={v.id} component={v.component ?? RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
+        <Composition key={v.id} id={v.id} component={(v.world3d && VIDEO_3D[v.id]) || RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
       ))}
     </Folder>
     {/* Oraciones largas 16:9 (YouTube / Facebook): src/data/prayers/. */}
@@ -149,7 +150,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Folder name="Miniaturas">
       {VIDEOS.map((v) => (
-        <Composition key={v.id} id={`Thumb-${v.id}`} component={v.component ? THUMB_3D.get(v.id)! : Thumbnail} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script, at: v.thumbnailAt, title: v.thumbnailTitle}} />
+        <Composition key={v.id} id={`Thumb-${v.id}`} component={v.world3d ? THUMB_3D.get(v.id)! : Thumbnail} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script, at: v.thumbnailAt, title: v.thumbnailTitle}} />
       ))}
     </Folder>
     <Folder name="Revision">
