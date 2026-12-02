@@ -144,6 +144,13 @@ export interface Grade3D {
   washOpacity?: number;
   vignette?: number;
   grain?: number;
+  /** Contraste (1 = igual). */
+  contrast?: number;
+  /** Saturación (1 = igual). */
+  saturation?: number;
+  /** Negros levantados y teñidos (look de cine): color + cuánto (0..0.2). */
+  lift?: string;
+  liftOpacity?: number;
 }
 
 /** Velocidad en pantalla (px/frame): traslación media + componente radial (zoom). */
@@ -362,7 +369,8 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   );
 
   const iris = c.iris ?? 0;
-  const shown = content;
+  const cs = [grade.contrast && grade.contrast !== 1 ? `contrast(${grade.contrast})` : '', grade.saturation && grade.saturation !== 1 ? `saturate(${grade.saturation})` : ''].join(' ').trim();
+  const shown = cs ? <AbsoluteFill style={{filter: cs}}>{content}</AbsoluteFill> : content;
   return (
     <AbsoluteFill style={{background: fog.color, overflow: 'hidden'}}>
       {dirBlur > 0 || radBlur > 0 ? (
@@ -380,6 +388,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
       ) : (
         shown
       )}
+      {grade.lift && <AbsoluteFill style={{background: grade.lift, opacity: grade.liftOpacity ?? 0.08, mixBlendMode: 'screen'}} />}
       {/* etalonaje: lavado de color, viñeta y grano */}
       <AbsoluteFill style={{background: grade.wash ?? '#FF9A5A', opacity: grade.washOpacity ?? 0.07, mixBlendMode: 'soft-light'}} />
       <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(10,4,20,${grade.vignette ?? 0.55}) 100%)`}} />

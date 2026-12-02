@@ -123,20 +123,20 @@ export const weatherBeds = (w?: WeatherSpec): {src: string; vol: number}[] =>
 
 /** Ánimo de luz: etalonaje que se mezcla encima del del set. */
 export const MOODS = {
-  /** hora dorada: cálido, viñeta suave */
-  golden: {wash: '#FFB060', washOpacity: 0.12, vignette: 0.45},
-  /** hora azul: frío, melancólico */
-  blue: {wash: '#4A6AC8', washOpacity: 0.14, vignette: 0.55},
+  /** hora dorada: cálido, viñeta suave, color rico */
+  golden: {wash: '#FFB060', washOpacity: 0.12, vignette: 0.45, saturation: 1.08, lift: '#5A2A10', liftOpacity: 0.06},
+  /** hora azul: frío, melancólico, menos saturado */
+  blue: {wash: '#4A6AC8', washOpacity: 0.14, vignette: 0.55, saturation: 0.88, lift: '#1A2A5A', liftOpacity: 0.1},
   /** nublado: apagado, sin contraste */
-  overcast: {wash: '#9AA0B0', washOpacity: 0.14, vignette: 0.35},
-  /** tensión: viñeta cerrada, verdoso */
-  tense: {wash: '#5A7A6A', washOpacity: 0.1, vignette: 0.75},
-  /** esperanza / revelación: lavado claro y cálido, viñeta abierta */
-  hope: {wash: '#FFE0B0', washOpacity: 0.1, vignette: 0.25},
+  overcast: {wash: '#9AA0B0', washOpacity: 0.14, vignette: 0.35, saturation: 0.8, contrast: 0.94},
+  /** tensión: viñeta cerrada, verdoso, más contraste */
+  tense: {wash: '#5A7A6A', washOpacity: 0.1, vignette: 0.75, contrast: 1.1, saturation: 0.85, lift: '#0A2A20', liftOpacity: 0.08},
+  /** esperanza / revelación: lavado claro y cálido, viñeta abierta, negros levantados */
+  hope: {wash: '#FFE0B0', washOpacity: 0.1, vignette: 0.25, saturation: 1.05, lift: '#FFD8A8', liftOpacity: 0.05},
   /** íntimo: cálido y cerrado */
-  intimate: {wash: '#FF9A6A', washOpacity: 0.08, vignette: 0.65},
+  intimate: {wash: '#FF9A6A', washOpacity: 0.08, vignette: 0.65, contrast: 1.04, lift: '#3A1020', liftOpacity: 0.06},
 } satisfies Record<string, Grade3D>;
 export type Mood = keyof typeof MOODS;
 
 /** Etalonaje final del plano: el del set con el ánimo encima (el ánimo manda en lavado y viñeta). */
-export const withMood = (g: Grade3D, mood?: Mood): Grade3D => (mood ? {...g, ...MOODS[mood], grain: g.grain} : g);
+export const withMood = (g: Grade3D, mood?: Mood): Grade3D => (mood ? {...g, ...(MOODS[mood] as Grade3D), grain: g.grain} : g);
