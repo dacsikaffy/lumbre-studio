@@ -161,8 +161,9 @@ export const headOutline = (c: HeadCfg): Array<[number, number]> => {
 export const headXf = (R: Rig, pts: Array<[number, number]>) => xf(pts, R.headC, R.headTilt, R.B.head);
 
 const FACE_PLANES: Array<Array<[number, number]>> = [
-  // shadow band from the temple, carving the hollow under the cheekbone, down the back of the jaw
-  [[12, -36], [18, -32], [10, -8], [27, 10], [19, 15], [8, 32], [12, 47], [-2, 47], [-6, 32], [0, 2]],
+  // hollow under the cheekbone: a diagonal plane from the cheekbone to the corner of the jaw
+  // (joins the jaw shadow; no vertical band in front of the ear, so it never reads as a sideburn)
+  [[2, 12], [27, 11], [19, 16], [2, 38], [-8, 38]],
   // eye socket under the brow
   [[20, -13], [39, -11], [35, -4], [24, -2]],
   // under the nose
@@ -175,14 +176,15 @@ const FACE_PLANES: Array<Array<[number, number]>> = [
 const EAR: Array<[number, number]> = [[-17, -6], [-6, -8], [-3, 4], [-6, 18], [-13, 21], [-18, 10]];
 const EAR_IN: Array<[number, number]> = [[-13, 0], [-9, 1], [-10, 11]];
 
-/** Short hair: cap over the crown, a clean nape line, round the ear, sideburn in front of it. */
+/** Short hair: cap over the crown, a clean nape line, round the ear, ending at the temple (no sideburn). */
 const HAIR_SLICK: Array<[number, number]> = [
   [36, -33], [28, -48], [12, -58], [-8, -60], [-28, -55], [-43, -42], [-52, -24], [-53, -6], [-47, 10], [-38, 22], [-28, 24], [-22, 14], [-19, 0], [-14, -11],
-  [-5, -13], [0, -4], [1, 8], [6, 8], [7, -12], [12, -26], [30, -31],
+  [-6, -17], [2, -23], [12, -29], [30, -31],
 ];
 /** Hair showing below a hat brim at the back and the temple. */
+/** (Hairline stops at the temple, above the ear: no sideburn.) */
 const HAIR_UNDER_HAT: Array<[number, number]> = [
-  [-46, -26], [-52, -10], [-48, 8], [-38, 22], [-28, 24], [-22, 14], [-19, 0], [-14, -11], [-5, -13], [0, -4], [1, 8], [6, 8], [7, -14], [8, -26],
+  [-46, -26], [-52, -10], [-48, 8], [-38, 22], [-28, 24], [-22, 14], [-19, 0], [-14, -11], [-6, -17], [2, -23], [6, -27],
 ];
 
 export type HeadWear =
