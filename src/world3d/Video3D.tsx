@@ -14,7 +14,7 @@ import type {ScriptData} from '../data/types';
 import {RelationshipRulesVideo} from '../scenes/RelationshipRulesVideo';
 import {Stage3D, type Actor3D} from './Stage3D';
 import type {CamPath} from './camera';
-import {SETS, setVariant, type SetName} from './sets';
+import {SETS, setVariant, shadowsOf, type SetName} from './sets';
 import {Sound3D} from './sound3d';
 import {InsertView, type InsertSpec} from './Inserts';
 import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
@@ -59,7 +59,7 @@ const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
   ) : (
-    <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} foreground={fg} extras={shot.noExtras ? undefined : extras} />
+    <Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={shot.cast} grade={S.grade} foreground={fg} extras={shot.noExtras ? undefined : extras} shadows={shadowsOf(L)} bloom={L.bloom} />
   );
   if (!shot.memory) return stage;
   return (

@@ -20,7 +20,13 @@ export interface SetLook {
   fog: {color: string; near: number; far: number};
   light: {pos: V3; color: string; ambient: string; intensity?: number};
   grade: Grade3D;
+  /** Sombras reales (fase E). Por defecto encendidas con suelo en y = 0; false donde el suelo no es plano. */
+  shadows?: import('./polish').ShadowSpec | false;
+  /** Bloom propio del set (cielos muy claros: umbral más alto). */
+  bloom?: false | {threshold?: number; radius?: number; strength?: number};
 }
+/** Sombras efectivas de un set: las suyas o las de por defecto. */
+export const shadowsOf = (L: SetLook) => (L.shadows === false ? undefined : (L.shadows ?? {}));
 export interface SetSound {
   beds: {src: string; vol: number}[];
   steps: string[];
@@ -49,7 +55,7 @@ export const SETS = {
     node: (v: string) => <LivingRoomSet variant={v as LivingVariant} />,
     look: (v: string) =>
       v === 'day'
-        ? {fog: {color: LIVING_ROOM.day.fog, near: 7, far: 16}, light: LIVING_ROOM.day.light, grade: {wash: '#FFC890', washOpacity: 0.05, vignette: 0.35}}
+        ? {fog: {color: LIVING_ROOM.day.fog, near: 7, far: 16}, light: LIVING_ROOM.day.light, grade: {wash: '#FFC890', washOpacity: 0.05, vignette: 0.35}, bloom: {threshold: 0.8}}
         : {fog: {color: LIVING_ROOM.fog, near: 7, far: 16}, light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient}, grade: {}},
     sound: (v: string) =>
       v === 'day'
@@ -65,6 +71,9 @@ export const SETS = {
         fog: {color: L.fog, near: 12, far: v === 'stars' ? 55 : 70},
         light: L.light,
         grade: v === 'stars' ? {wash: '#3A4AA0', washOpacity: 0.08, vignette: 0.6} : v === 'dawn' ? {wash: '#FFC8C0', washOpacity: 0.06, vignette: 0.35} : {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45},
+        // el cielo claro del amanecer no debe velar todo
+        bloom: v === 'dawn' ? {threshold: 0.86} : undefined,
+        shadows: {size: 10},
       };
     },
     sound: (v: string) =>
@@ -91,7 +100,7 @@ export const SETS = {
     extras: (v: string) => cafeExtras(v as CafeVariant),
     look: (v: string) => {
       const L = CAFE.look[(v as CafeVariant) ?? 'day'] ?? CAFE.look.day;
-      return {fog: {color: L.fog, near: 7, far: 18}, light: L.light, grade: v === 'rain' ? {wash: '#5A6AB0', washOpacity: 0.08, vignette: 0.55} : {wash: '#FFB070', washOpacity: 0.06, vignette: 0.4}};
+      return {fog: {color: L.fog, near: 7, far: 18}, light: L.light, grade: v === 'rain' ? {wash: '#5A6AB0', washOpacity: 0.08, vignette: 0.55} : {wash: '#FFB070', washOpacity: 0.06, vignette: 0.4}, bloom: v === 'rain' ? undefined : {threshold: 0.8}};
     },
     sound: (v: string) =>
       v === 'rain'
@@ -122,7 +131,7 @@ export const SETS = {
     fg: (v: string) => <CarSet variant={v as CarVariant} layer="fg" />,
     look: (v: string) => {
       const L = CAR.look[(v as CarVariant) ?? 'night'] ?? CAR.look.night;
-      return {fog: {color: L.fog, near: 6, far: 22}, light: L.light, grade: v === 'night' ? {wash: '#3A5AB0', washOpacity: 0.1, vignette: 0.6} : {vignette: 0.4}};
+      return {fog: {color: L.fog, near: 6, far: 22}, light: L.light, grade: v === 'night' ? {wash: '#3A5AB0', washOpacity: 0.1, vignette: 0.6} : {vignette: 0.4}, shadows: false};
     },
     sound: (v: string) =>
       v === 'night'
@@ -141,6 +150,7 @@ export const SETS = {
         fog: {color: L.fog, near: 9, far: 24},
         light: L.light,
         grade: v === 'weekday' ? {wash: '#FFB070', washOpacity: 0.04, vignette: 0.45} : v === 'wedding' ? {wash: '#FFC8A0', washOpacity: 0.08, vignette: 0.4} : {vignette: 0.35},
+        bloom: {threshold: 0.76},
       };
     },
     sound: (v: string) =>
@@ -156,7 +166,7 @@ export const SETS = {
     fg: (v: string) => <KitchenSet variant={v as KitchenVariant} layer="fg" />,
     look: (v: string) => {
       const L = KITCHEN.look[(v as KitchenVariant) ?? 'morning'] ?? KITCHEN.look.morning;
-      return {fog: {color: L.fog, near: 7, far: 16}, light: L.light, grade: v === 'morning' ? {wash: '#FFC890', washOpacity: 0.06, vignette: 0.35} : {wash: '#FF9A5A', washOpacity: 0.06, vignette: 0.5}};
+      return {fog: {color: L.fog, near: 7, far: 16}, light: L.light, grade: v === 'morning' ? {wash: '#FFC890', washOpacity: 0.06, vignette: 0.35} : {wash: '#FF9A5A', washOpacity: 0.06, vignette: 0.5}, bloom: v === 'morning' ? {threshold: 0.8} : undefined};
     },
     sound: (v: string) =>
       v === 'morning'

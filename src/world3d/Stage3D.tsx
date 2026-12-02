@@ -15,6 +15,7 @@ import {SceneLightProvider} from '../environment/Environment';
 import {CastContext} from '../characters/castContext';
 import type {RigConfig} from '../data/types';
 import {CameraDriver, makeCamera, projectRig, type V3} from './core';
+import {BloomFilter, Shadows, type ShadowSpec} from './polish';
 import type {CamPath, CamState} from './camera';
 
 export interface Actor3D {
@@ -59,6 +60,10 @@ export interface Stage3DProps {
   foreground?: React.ReactNode;
   /** Figurantes del set (gente al fondo): se suman al elenco. */
   extras?: (t: number) => Actor3D[];
+  /** Sombras reales suaves en el suelo (muebles + personajes). Sin esto, sólo la mancha bajo los pies. */
+  shadows?: ShadowSpec;
+  /** Bloom: lo muy brillante (lámparas, velas, la luz de dentro) se difumina alrededor. false = apagado. */
+  bloom?: false | {threshold?: number; radius?: number; strength?: number};
 }
 
 /** Objetos en la mano (dibujo plano con el mismo contorno ciruela). */
@@ -177,7 +182,8 @@ const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
   return {mx, my, radial};
 };
 
-export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras}) => {
+export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras, shadows, bloom}) => {
+  const bloomId = `s3d-bloom-${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const t = frame / fps;
@@ -200,6 +206,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const worldBlur = defocus(worldDepth);
 
   const lp = projectRig(cam, light.pos, W, H);
+  const useBloom = bloom !== false && !DRAFT;
   const actors = [...(extras ? extras(t) : []), ...cast(t)]
     .map((a) => ({a, p: projectRig(cam, a.at, W, H, a.height ?? 1.75)}))
     .filter((x) => x.p.visible)
@@ -207,11 +214,33 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
 
   const content = (
     <AbsoluteFill>
-      <AbsoluteFill style={{filter: worldBlur > 0.3 ? `blur(${worldBlur.toFixed(2)}px)` : undefined}}>
-        <ThreeCanvas width={W} height={H} linear={false} gl={{antialias: true}} onCreated={({gl}) => (gl.outputColorSpace = THREE.SRGBColorSpace)}>
+      {useBloom && <BloomFilter id={bloomId} {...(bloom || {})} />}
+      {/* bloom sólo en el set (lámparas, velas, cielo): las caras de cristal son claras y no deben brillar */}
+      <AbsoluteFill style={{filter: [useBloom ? `url(#${bloomId})` : '', worldBlur > 0.3 ? `blur(${worldBlur.toFixed(2)}px)` : ''].join(' ').trim() || undefined}}>
+        <ThreeCanvas
+          width={W}
+          height={H}
+          linear={false}
+          gl={{antialias: true}}
+          shadows={shadows ? 'soft' : false}
+          onCreated={({gl}) => {
+            gl.outputColorSpace = THREE.SRGBColorSpace;
+          }}
+        >
           <CameraDriver c={c} />
           <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
           {set}
+          {shadows && (
+            <Shadows
+              spec={shadows}
+              lightPos={light.pos}
+              target={c.target}
+              casters={actors.map(({a}) => {
+                const r = a.rig as RigConfig;
+                return {at: a.at, height: a.height ?? 1.75, sitting: r.sit ?? (r.posture === 'sitting' ? 1 : 0), kneeling: r.kneel ?? (r.posture === 'kneeling' ? 1 : 0)};
+              })}
+            />
+          )}
           {actors.map(({a}, i) => (
             <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[a.at[0], 0.012, a.at[2]]}>
               <circleGeometry args={[0.32 * ((a.height ?? 1.75) / 1.75), 32]} />
@@ -333,6 +362,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   );
 
   const iris = c.iris ?? 0;
+  const shown = content;
   return (
     <AbsoluteFill style={{background: fog.color, overflow: 'hidden'}}>
       {dirBlur > 0 || radBlur > 0 ? (
@@ -344,11 +374,11 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           </svg>
           {/* el filtro difumina en el eje x LOCAL: se gira el contenedor a la dirección del movimiento y se desgira el contenido */}
           <AbsoluteFill style={{transform: `rotate(${ang}rad)`, filter: 'url(#s3d-mb)'}}>
-            <AbsoluteFill style={{transform: `rotate(${-ang}rad)`}}>{content}</AbsoluteFill>
+            <AbsoluteFill style={{transform: `rotate(${-ang}rad)`}}>{shown}</AbsoluteFill>
           </AbsoluteFill>
         </>
       ) : (
-        content
+        shown
       )}
       {/* etalonaje: lavado de color, viñeta y grano */}
       <AbsoluteFill style={{background: grade.wash ?? '#FF9A5A', opacity: grade.washOpacity ?? 0.07, mixBlendMode: 'soft-light'}} />
