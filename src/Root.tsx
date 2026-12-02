@@ -128,7 +128,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="World3D-Park-Test" component={ParkTest} durationInFrames={300} fps={60} width={1080} height={1920} />
       <Composition id="World3D-Acting-Test" component={ActingTest} durationInFrames={840} fps={60} width={1080} height={1920} />
       <Composition id="World3D-Shots-Test" component={ShotsTest} durationInFrames={Math.round(SHOTS_TEST_SECONDS * 60)} fps={60} width={1080} height={1920} />
-      <Composition id="World3D-Set-Preview" component={SetPreview} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{set: 'bedroom' as 'bedroom' | 'cafe' | 'living' | 'park', variant: 'night' as string | undefined}} />
+      <Composition id="World3D-Set-Preview" component={SetPreview} durationInFrames={300} fps={60} width={1080} height={1920} defaultProps={{set: 'bedroom' as import('./world3d/sets').SetName, variant: 'night' as string | undefined}} />
       <Composition id="Face-Sheet" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} />
       <Composition id="Face-Sheet-Robe" component={FaceSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{robe: true, headScale: 1.2}} />
       <Composition id="Film-Hybrid-Test" component={HybridTest} durationInFrames={210} fps={30} width={1920} height={1080} defaultProps={{plate: 'film/plate-bedroom.webp', tx: 0, ty: 0, s: 1, eyesX: 1560, eyesY: 395, stripX: 1110, stripY: 170}} />

@@ -11,6 +11,7 @@ import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
 import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
 import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
 import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
+import {STREET, StreetSet, type StreetVariant} from './Street';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -37,6 +38,7 @@ export interface SetDef {
 const M = (f: string) => `audio/sfx/mix3d/${f}.mp3`;
 const WOOD_STEPS = [M('paso-madera-1'), M('paso-madera-2'), M('paso-madera-3')];
 const GRAVEL_STEPS = [M('paso-grava-1'), M('paso-grava-2'), M('paso-grava-3')];
+const STONE_STEPS = [M('paso-piedra-1'), M('paso-piedra-2'), M('paso-piedra-3')];
 
 export const SETS = {
   living: {
@@ -76,6 +78,24 @@ export const SETS = {
       v === 'rain'
         ? {beds: [{src: M('bed-lluvia-suave'), vol: 0.34}, {src: M('bed-multitud'), vol: 0.1}, {src: M('film-cubiertos'), vol: 0.12}], steps: WOOD_STEPS, room: 0.26}
         : {beds: [{src: M('bed-multitud'), vol: 0.16}, {src: M('film-cubiertos'), vol: 0.16}, {src: M('film-calle-noche'), vol: 0.06}], steps: WOOD_STEPS, room: 0.26},
+  },
+  street: {
+    variants: ['night', 'rain', 'dusk'],
+    node: (v: string) => <StreetSet variant={v as StreetVariant} />,
+    look: (v: string) => {
+      const L = STREET.look[(v as StreetVariant) ?? 'night'] ?? STREET.look.night;
+      return {
+        fog: {color: L.fog, near: 9, far: 26},
+        light: L.light,
+        grade: v === 'dusk' ? {wash: '#FF9A5A', washOpacity: 0.08, vignette: 0.45} : v === 'rain' ? {wash: '#4A5AA0', washOpacity: 0.1, vignette: 0.6} : {vignette: 0.55},
+      };
+    },
+    sound: (v: string) =>
+      v === 'rain'
+        ? {beds: [{src: M('bed-lluvia-suave'), vol: 0.5}, {src: M('film-calle-noche'), vol: 0.12}], steps: STONE_STEPS, room: 0.04}
+        : v === 'dusk'
+          ? {beds: [{src: M('film-calle-noche'), vol: 0.24}, {src: M('dawn-birds'), vol: 0.14}], steps: STONE_STEPS, room: 0.04}
+          : {beds: [{src: M('film-calle-noche'), vol: 0.3}, {src: M('bed-noche-viento'), vol: 0.16}], steps: STONE_STEPS, room: 0.04},
   },
 } satisfies Record<string, SetDef>;
 
