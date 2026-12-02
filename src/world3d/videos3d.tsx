@@ -6,6 +6,7 @@ import React from 'react';
 import type {ScriptData} from '../data/types';
 import {Video3D, type Shot3D} from './Video3D';
 import {LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio} from '../data/videos/loQueDiosVio';
+import {CUALQUIERA_ES_DULCE_SHOTS, cualquieraEsDulce} from '../data/videos/cualquieraEsDulce';
 
 export type VideoRendererProps = {script: ScriptData; layers?: 'all' | 'video' | 'audio'; overlays?: boolean};
 
@@ -13,4 +14,5 @@ const make = (shots: Shot3D[], total: number, roomTrack?: string): React.FC<Vide
 
 export const VIDEO_3D: Record<string, React.FC<VideoRendererProps>> = {
   [loQueDiosVio.id]: make(LO_QUE_DIOS_VIO_SHOTS, loQueDiosVio.durationInFrames / loQueDiosVio.fps, 'lo-que-dios-vio.room.mp3'),
+  [cualquieraEsDulce.id]: make(CUALQUIERA_ES_DULCE_SHOTS, cualquieraEsDulce.durationInFrames / cualquieraEsDulce.fps, 'cualquiera-es-dulce.room.mp3'),
 };
