@@ -9,7 +9,7 @@ We build all the phases before the next video.
 | A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | ✅ done (2026-12-02) |
 | B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | ✅ done (2026-12-02) |
 | D | World: 8 sets with variants, background people, weather and light kits | ✅ done (2026-12-02) |
-| E | Polish: real shadows, bloom, occlusion, weather | — |
+| E | Polish: real shadows, bloom, grading, seated pose, occlusion, textures | in progress |
 | F | Speed: cheaper blurs in the cloud; GPU render on the PC (PC unavailable until ~2026-12-09) | — |
 
 ## Phase C, sound (done)
@@ -100,4 +100,16 @@ Latin American touch kept light: terracotta and hydraulic-tile floors, Talavera 
 **Known limits:**
 - Seated characters seen from the front read mostly as "shorter"; the knees don't come toward the camera yet (Phase E).
 - The vertical frame is narrow: two-shots need the characters within about ±0.4 m of the camera axis at 1.5 m.
+
+## Phase E, polish (in progress)
+
+Before/after: `deliveries/2026-12-02-studio/phase-e-before-after.jpg`.
+
+- **Real soft shadows** (`src/world3d/polish.tsx`, on by default in every set via `SetLook.shadows`): a shadow-only directional light follows the set's key light (minimum 38° elevation); all opaque set objects cast; each character casts through an invisible capsule of their size; a floor "shadow catcher" paints them in translucent plum ink. The toon lighting of the set is unchanged. Off in the car (`shadows: false`); the park uses a 10 m catcher.
+- **Bloom** on the set layer only (lamps, candles, backlit cross, skies). The glass faces are bright and must not bloom, so characters are excluded. Per-set threshold in `SetLook.bloom` (bright day looks use 0.8–0.86). Skipped in `--draft`.
+- **Grade:** `Grade3D` adds `contrast`, `saturation` and a tinted `lift` (raised blacks); the moods (`golden`, `blue`, `overcast`, `tense`, `hope`, `intimate`) use them.
+- **Seated from the front:** foreshortened thighs and knees toward the camera, a shadow under the knees, and a dress or skirt hem that rises to the knees.
+- **Living room** now has a foreground layer (the coffee table covers whoever sits behind it).
+- **Eye shake fix:** the face's gaze and blink seed is the character's identity, never the screen position.
+- **Cost:** about +50 % render time in the cloud (shadows +12 s and bloom +17 s per 120 frames, on a 49 s baseline). Phase F addresses speed.
 
