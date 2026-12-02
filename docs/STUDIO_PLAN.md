@@ -8,7 +8,7 @@ We build all the phases before the next video.
 | C | Sound design for 3D videos | ✅ done (2026-12-02) |
 | A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | ✅ done (2026-12-02) |
 | B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | ✅ done (2026-12-02) |
-| D | World: bedroom, café, street at night with rain, church; set variants; background life | — |
+| D | World: 8 sets with variants, background people, weather and light kits | ✅ done (2026-12-02) |
 | E | Polish: real shadows, bloom, occlusion, weather | — |
 | F | Speed: cheaper blurs in the cloud; GPU render on the PC (PC unavailable until ~2026-12-09) | — |
 
@@ -74,3 +74,30 @@ Demo: `World3D-Shots-Test` (25 s, no narration, with automatic sound). The story
   - Their sounds come automatically: message pop, send swoosh, typing, buzz, clock tick, page turn.
 - **Back view** (`view: 'back'`): the back of the head with hair, no face, closed clothing. `Stage3D` picks it automatically when a character faces away from the camera (> 125°). Front, 3/4 and profile are also automatic.
 - **Draft:** `npm run make -- <Id> --draft` now also skips motion blur, focus blur and grain in 3D videos (`REMOTION_DRAFT=1`), on top of half resolution.
+
+## Phase D, set library (done)
+
+Contact sheet: `deliveries/2026-12-02-studio/sets-contact-sheet.jpg`. Reel: `World3D-Sets-Reel` (one moving shot per set, with ambience).
+Latin American touch kept light: terracotta and hydraulic-tile floors, Talavera tiles, iron window grilles, woven striped fabrics, pastel houses, bougainvillea, plain wooden crosses (no saints).
+
+| Set (`set`) | Variants (`variant`) | Use for | Anchors |
+|---|---|---|---|
+| `living` | `night`, `day` | home, couple on the sofa | sofa `[-0.35, 0, -1.55]` |
+| `bedroom` | `night`, `dawn` | praying, lying awake, phone at night | `BEDROOM.bedEdge`, `.bedside` (kneel) |
+| `cafe` | `day`, `rain` | dates, the honest talk, waiting | `CAFE.seatL`, `.seatR` (table in fg) |
+| `street` | `night`, `rain`, `dusk` | walking home, the front door, goodbyes | `STREET.door`, `.walkZ` |
+| `car` | `night` (rain, wipers, passing lights), `day` | arguments, silences, the drive home | `CAR.driver`, `.passenger` (dash, hood, doors in fg) |
+| `church` | `weekday` (empty, sun shafts), `sunday` (congregation), `wedding` (arch, petals, lights) | church, prayer at the altar, weddings | `CHURCH.altar`, `.front`, `.kneel`, `.seat(row, side, slot)`, `.aisle(z)` |
+| `kitchen` | `morning`, `evening` | breakfast, family dinner, talk at the counter | `KITCHEN.island`, `.islandR`, `.sink`, `.seatL`, `.seatR` |
+| `park` | `sunset`, `dawn` (mist), `stars` (moon, fireflies) | walks, proposals, reflection | path near `[0.5, 0, 0.4]` |
+
+- **Foreground is now depth-aware** (`Stage3D`): every character writes a depth-only stand-in into the foreground canvas, so a foreground object only covers characters it is really in front of (pews, café table, car dash, kitchen island).
+- **Background people kit** (`rig.extra: <seed>`): generic, muted outfits, hair and accessories, never the recurring cast. Café and church extras use it. The Sunday congregation sits in the pews; some raise their hands.
+- **Weather kit** (`Shot3D.weather`): `rain`, `drizzle`, `mist`, `leaves`, `petals`, `fireflies`, with `box` and `amount`. It falls in front of and behind the characters, and adds its own ambience bed (rain, wind).
+- **Light moods** (`Shot3D.mood`): `golden`, `blue`, `overcast`, `tense`, `hope`, `intimate`, blended over the set's grade.
+- **Adding a set:** one `src/world3d/<Set>.tsx` (anchors + look per variant + `<XSet variant layer?>`) and one entry in `sets.tsx`. Preview with `World3D-Set-Preview` (`--props` with `set`, `variant`, `cam`, `actors`, `weather`, `mood`, `noFg`).
+
+**Known limits:**
+- Seated characters seen from the front read mostly as "shorter"; the knees don't come toward the camera yet (Phase E).
+- The vertical frame is narrow: two-shots need the characters within about ±0.4 m of the camera axis at 1.5 m.
+
