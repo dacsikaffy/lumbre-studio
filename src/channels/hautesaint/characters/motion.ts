@@ -361,3 +361,18 @@ export const walkPose = (B: Build, base: Pose, path: WalkPath, frame: number, o:
   }
   return after(frame);
 };
+
+/* ───────────── fidget ───────────── */
+
+/**
+ * Impatience: short bursts of a hand tapping (the forearm flicking a few degrees), then stillness.
+ * The contrast to a figure who sits perfectly still (Episode #2, rule I: whoever fills the silence wants something).
+ */
+export const fidget = (p: Pose, frame: number, side: 'armL' | 'armR' = 'armR', amt = 1, period = 84, burst = 34): Pose => {
+  const A = p[side];
+  if ('toT' in A) return p;
+  const ph = frame % period;
+  const on = ph < burst ? Math.sin((Math.PI * ph) / burst) : 0;
+  const tap = Math.max(0, Math.sin(frame * 1.05)) * 5 * amt * on;
+  return {...p, [side]: {...A, b: A.b - tap, a: A.a + tap * 0.15}};
+};

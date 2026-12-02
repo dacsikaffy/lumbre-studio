@@ -48,6 +48,8 @@ export interface PropState {
   page?: number;
   /** 1 = The Patron without his cup and saucer (hands empty, at his sides). */
   emptyHands?: number;
+  /** 0 → 1: The Seated Power Figure lowers his paper to his lap (to look at someone). */
+  paperDrop?: number;
 }
 
 export interface Archetype {
@@ -296,6 +298,9 @@ const chairParts = (dx = 48) => {
   return {legs, back, backShade, seat, seatShade, arm, armShade};
 };
 
+/** How far the paper travels when lowered (torso units). The arms' targets move by the same amount. */
+export const PAPER_DROP = 150;
+
 export const SEATED: Archetype = {
   name: 'The Seated Power Figure',
   build: SP_B,
@@ -321,9 +326,12 @@ export const SEATED: Archetype = {
     // is nearly edge-on and shows its outside back page. Columns converge on the spine.
     const p = st.page && st.page > 0 && st.page < 1 ? st.page : 0;
     const flex = Math.sin(Math.PI * p);
-    const ST = T(200, t - 86), SB = T(196, t - 214);
-    const NT = T(158, t - 74), NB = T(154, t - 228);
-    const FT = T(88 + 10 * flex, t - 52), FB = T(84 + 8 * flex, t - 242);
+    // lowered paper: the whole spread drops toward the lap and closes a little
+    const drop = st.paperDrop ?? 0;
+    const TP = (x: number, h: number) => T(x - 10 * drop, h - PAPER_DROP * drop);
+    const ST = TP(200 - 24 * drop, t - 86), SB = TP(196 - 24 * drop, t - 214);
+    const NT = TP(158, t - 74), NB = TP(154, t - 228);
+    const FT = TP(88 + 10 * flex + 30 * drop, t - 52), FB = TP(84 + 8 * flex + 30 * drop, t - 242);
     const quad = (A: V, B: V, C: V, D: V) => (u: number, w: number) => lerpV(lerpV(A, B, u), lerpV(D, C, u), w);
     const Qf = quad(FT, ST, SB, FB); // far half: u 0 = outer edge (by his face) → 1 = spine
     const Qn = quad(NT, ST, SB, NB);

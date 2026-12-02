@@ -4,13 +4,13 @@
  * Timings are in frames at 60 fps and deliberately slow (STYLE_GUIDE §5).
  */
 import {headXf} from './parts';
-import {GATEKEEPER, OBSERVER, PATRON, SEATED, type Archetype, type PropState} from './cast';
+import {GATEKEEPER, OBSERVER, PATRON, SEATED, PAPER_DROP, type Archetype, type PropState} from './cast';
 import {add, dot, sub, v, type V} from './geom';
 import {easeInOut, easeOut, keys, type Key} from './motion';
 import {solve, type Pose, type Rig} from './rig';
 
 export type Clip = Key<Required<PropState>>[];
-export const REST: Required<PropState> = {hatLift: 0, hatTip: 0, turn: 0, cupTilt: 0, page: 0, emptyHands: 0};
+export const REST: Required<PropState> = {hatLift: 0, hatTip: 0, turn: 0, cupTilt: 0, page: 0, emptyHands: 0, paperDrop: 0};
 
 /** World point → torso-frame [x across, h above the pelvis] (for IK arm targets). */
 export const worldToT = (R: Rig, p: V): [number, number] => {
@@ -74,6 +74,23 @@ export const pageTurn = (at = 0, base: Pose = SEATED.pose): Clip => {
     k(116, base, {page: 1}),
     k(150, base, {page: 1}),
   ]);
+};
+
+/* ───────────── The Seated Power Figure: lowers the paper, looks up (and raises it again) ───────────── */
+
+/** The paper comes down to the lap and his head lifts toward whoever came in; `hold` frames later it goes back up. */
+export const paperLower = (at = 0, base: Pose = SEATED.pose, hold = 9999, start = 0): Clip => {
+  const t = SEATED.build.torso;
+  const lowered: Pose = {
+    ...base,
+    head: (base.head ?? 0) - 12,
+    lean: (base.lean ?? 0) - 1,
+    armL: {toT: [156, t - 152 - PAPER_DROP], bend: -1, k: 0.78},
+    armR: {toT: [104, t - 150 - PAPER_DROP], bend: -1, k: 0.86},
+  };
+  const K: Clip = [k(0, base, {paperDrop: start}), k(70, lowered, {paperDrop: 1})];
+  if (hold < 9999) K.push(k(70 + hold, lowered, {paperDrop: 1}), k(140 + hold, base, {paperDrop: 0}));
+  return clip(SEATED, at, K);
 };
 
 /* ───────────── anyone: look back over the shoulder (~2.5 s, the flip itself ~0.25 s) ───────────── */

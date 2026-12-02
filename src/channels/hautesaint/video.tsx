@@ -80,7 +80,7 @@ const Pillar: React.FC<{u: number}> = ({u}) => {
   );
 };
 
-export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: string; captionDefault?: CaptionStyle; captionOpts?: CaptionOpts; signatureAt?: number}> = ({shots, words, audio, captionDefault, captionOpts, signatureAt}) => {
+export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: string; captionDefault?: CaptionStyle; captionOpts?: CaptionOpts; signatureAt?: number; markers?: MarkerSpan[]}> = ({shots, words, audio, captionDefault, captionOpts, signatureAt, markers}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {starts} = layout(shots);
@@ -137,9 +137,55 @@ export const HSVideo: React.FC<{shots: ShotDef[]; words?: CapWord[]; audio?: str
         return null;
       })}
       {audio ? <Audio src={staticFile(audio)} /> : null}
+      {markers?.map((m, k) => (frame >= m.f0 && frame < m.f1 ? <RuleMarker key={k} m={m} f={frame - m.f0} out={m.f1 - frame} /> : null))}
       {words ? <Captions words={words} style={capStyle} opts={captionOpts} /> : null}
       {signatureAt != null && frame >= signatureAt ? <Signature f={frame - signatureAt} /> : null}
       <PaperFinish {...(shots[active]?.finish ?? {})} />
+    </AbsoluteFill>
+  );
+};
+
+/* ───────────── numbered rules (Episode rules §3) ───────────── */
+
+export interface Marker {
+  /** The script word the rule begins on (matched in order, like beats). */
+  at: string;
+  numeral: string;
+  name: string;
+}
+export type MarkerSpan = {f0: number; f1: number; numeral: string; name: string};
+
+/** Resolve markers to frame spans: each holds until the next marker (the last one until `endWord`, or ~4 s). */
+export const markerSpans = (words: CapWord[], markers: Marker[], fps = 60, endWord?: string): MarkerSpan[] => {
+  const n = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let wi = 0;
+  const at = (w: string) => {
+    let j = wi;
+    while (j < words.length && n(words[j].text) !== n(w)) j++;
+    if (j >= words.length) throw new Error(`marker word "${w}" not found`);
+    wi = j + 1;
+    return Math.floor(words[j].start * fps) - 2;
+  };
+  const f0s = markers.map((m) => at(m.at));
+  const endF = endWord ? at(endWord) : f0s[f0s.length - 1] + 4 * fps;
+  return markers.map((m, k) => ({f0: f0s[k], f1: k + 1 < markers.length ? f0s[k + 1] : endF, numeral: m.numeral, name: m.name}));
+};
+
+/**
+ * A rule marker above the running captions: a cream plate with the roman numeral, an ink label with the rule's
+ * name in spaced capitals. It wipes in from the left on the rule's first word and holds for the whole rule.
+ */
+const RuleMarker: React.FC<{m: MarkerSpan; f: number; out: number}> = ({m, f, out}) => {
+  const wipe = easeOut(Math.min(1, f / 12));
+  const fade = Math.min(1, out / 8);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: 186, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: fade, clipPath: `inset(-20% ${(1 - wipe) * 100}% -20% -2%)`}}>
+        <div style={{display: 'flex', alignItems: 'stretch', fontFamily: PLAYFAIR}}>
+          <div style={{background: HS.cream, color: HS.obsidian, fontWeight: 600, fontSize: 58, lineHeight: 1, padding: '14px 26px 16px', minWidth: 46, textAlign: 'center'}}>{m.numeral}</div>
+          <div style={{background: HS.obsidian, color: HS.cream, fontWeight: 500, fontSize: 30, letterSpacing: '0.34em', padding: '0 26px 0 30px', display: 'flex', alignItems: 'center'}}>{m.name}</div>
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -191,6 +237,10 @@ export interface HSVideoData {
   tailSec?: number;
   /** Close on the HAUTESAINT signature (starts 0.5 s after the last word). */
   signature?: boolean;
+  /** Bold headline for the hook (shown instead of the spoken hook words). */
+  headline?: string;
+  /** Numbered rule markers. */
+  markers?: MarkerSpan[];
 }
 
 /** The film runs exactly as long as the tightened narration. */
@@ -199,7 +249,7 @@ export const videoFrames = (v: HSVideoData, fps = 60) => Math.max(1, Math.ceil((
 export const HSVideoFromData: React.FC<{v: HSVideoData}> = ({v}) => {
   const words = React.useMemo(() => emphasize(v.narration.words, v.script), [v]);
   const sig = v.signature ? Math.round((v.narration.durationSec + 0.5) * 60) : undefined;
-  return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} captionOpts={v.hook ? {hook: v.hook} : undefined} signatureAt={sig} />;
+  return <HSVideo shots={v.shots} words={words} audio={v.audio} captionDefault={v.captionDefault} captionOpts={v.hook ? {hook: v.hook, headline: v.headline} : undefined} signatureAt={sig} markers={v.markers} />;
 };
 
 /* ───────────── shots anchored to words ───────────── */

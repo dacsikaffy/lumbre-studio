@@ -11,7 +11,7 @@ import {loadFont} from '@remotion/google-fonts/PlayfairDisplay';
 import {easeInOut, easeOut} from './characters/motion';
 import {HS} from './style';
 
-export const {fontFamily: PLAYFAIR} = loadFont('normal', {weights: ['500', '600'], subsets: ['latin']});
+export const {fontFamily: PLAYFAIR} = loadFont('normal', {weights: ['500', '600', '700'], subsets: ['latin']});
 loadFont('italic', {weights: ['500', '600'], subsets: ['latin']});
 
 export type CapWord = {text: string; start: number; end: number; emph?: boolean};
@@ -25,6 +25,8 @@ export interface CaptionOpts {
   gap?: number;
   /** Number of opening words shown complete on frame 0 (the hook). */
   hook?: number;
+  /** Show the hook as a bold editorial headline with this text (e.g. 'OLD MONEY READS YOU IN 10 SECONDS') instead of the spoken words. */
+  headline?: string;
 }
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9$£€%.'’-]/g, '').replace(/[.]+$/, '');
@@ -128,6 +130,7 @@ export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: C
   const i = chunks.findIndex((c, k) => t >= c.start - 0.1 && t < (chunks[k + 1] ? Math.min(chunks[k + 1].start - 0.1, c.end + 1.4) : c.end + 0.9));
   if (i < 0) return null;
   const c = chunks[i];
+  if (i === 0 && opts?.headline && (opts.hook ?? 0) > 0) return <Headline text={opts.headline} until={c.end + 0.25} t={t} />;
   // a phrase keeps the placement it started with, even if the shot changes under it
   const st = typeof style === 'function' ? style(c.start) : style ?? {};
   const ink = (st.plate ?? 'ink') === 'ink';
@@ -171,6 +174,50 @@ export const Captions: React.FC<{words: CapWord[]; opts?: CaptionOpts; style?: C
             );
           })}
         </span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * The hook headline (Episode rules §1): large, bold, high-contrast, fully visible on frame 0 and readable in
+ * half a second. Wide ink labels, cream Playfair Bold in capitals, a brass rule under. Leaves on a quick cut-fade.
+ */
+export const Headline: React.FC<{text: string; until: number; t: number; y?: number}> = ({text, until, t, y = 250}) => {
+  const out = 1 - easeInOut((t - until) / 0.12);
+  if (out <= 0) return null;
+  // break into two balanced lines
+  const ws = text.split(/\s+/);
+  let best = 1, diff = Infinity;
+  for (let k = 1; k < ws.length; k++) {
+    const d = Math.abs(ws.slice(0, k).join(' ').length - ws.slice(k).join(' ').length);
+    if (d < diff) (diff = d), (best = k);
+  }
+  const lines = [ws.slice(0, best).join(' '), ws.slice(best).join(' ')];
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: y, left: 60, right: 60, textAlign: 'center', opacity: out}}>
+        {lines.map((l, k) => (
+          <div key={k} style={{marginBottom: 10}}>
+            <span
+              style={{
+                fontFamily: PLAYFAIR,
+                fontWeight: 600,
+                fontSize: 84,
+                lineHeight: 1.18,
+                letterSpacing: '0.015em',
+                fontVariantNumeric: 'lining-nums',
+                fontFeatureSettings: '"lnum" 1, "kern" 1',
+                color: HS.cream,
+                background: HS.obsidian,
+                padding: '0.04em 0.32em 0.1em',
+              }}
+            >
+              {l}
+            </span>
+          </div>
+        ))}
+        <div style={{margin: '18px auto 0', width: 150, height: 4, background: HS.brass}} />
       </div>
     </AbsoluteFill>
   );
