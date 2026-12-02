@@ -400,3 +400,32 @@ export const Character: React.FC<{a: Archetype; id: string; pose?: Pose; st?: Pr
 export const characterShadow = (a: Archetype, pose?: Pose) => a.shadow(solve(a.build, pose ?? a.pose));
 
 export {armGeom, mul, norm, sub, xf};
+
+/* ───────────── The armchair as a prop (anyone can sit) ───────────── */
+
+/**
+ * The Seated Power Figure's mid-century lounge chair, standalone. Origin = the seated pelvis x on the
+ * floor line, so a figure from `sitStand` lands on it. Draw `ArmchairBack` before the sitter and
+ * `ArmchairFront` (the near armrest) after.
+ */
+export const ArmchairBack: React.FC<{id: string}> = ({id}) => {
+  const c = chairParts();
+  return (
+    <g>
+      <path d={poly(c.legs.farBack.pts)} fill={HS.espresso} />
+      <path d={poly(c.legs.farFront.pts)} fill={HS.espresso} />
+      <Cut id={`${id}-chairback`} pts={c.back} fill={HS.cognac} planes={[c.backShade]} />
+      <Cut id={`${id}-seat`} pts={c.seat} fill={HS.cognac} planes={[c.seatShade]} />
+      <path d={poly(c.legs.nearBack.pts)} fill={HS.obsidian} />
+      <path d={poly(c.legs.nearFront.pts)} fill={HS.obsidian} />
+    </g>
+  );
+};
+export const ArmchairFront: React.FC<{id: string}> = ({id}) => {
+  const c = chairParts();
+  return <Cut id={`${id}-arm`} pts={c.arm} fill={HS.cognac} planes={c.armShade} />;
+};
+export const armchairShadow = () => {
+  const c = chairParts();
+  return [...Object.values(c.legs).map((l) => ({g: l.g, polys: [l.pts]})), {g: 0, polys: [c.seat, c.back, c.arm]}];
+};

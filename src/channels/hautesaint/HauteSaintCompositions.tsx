@@ -10,6 +10,7 @@ import {CastLineup} from './CastLineup';
 import {StyleFrame} from './StyleFrame';
 import {WalkSheet} from './dev/WalkSheet';
 import {REEL_FRAMES, Reel} from './dev/Reel';
+import {SIT_FRAMES, SitTest} from './dev/SitTest';
 import {CORRIDOR_SCENE_FRAMES, CorridorScene} from './scenes/CorridorScene';
 import {LOUNGE_SCENE_FRAMES, LoungeScene} from './scenes/LoungeScene';
 
@@ -34,6 +35,7 @@ export const HauteSaintCompositions: React.FC = () => (
     </Folder>
     <Folder name="HS-Dev">
       <Composition id="HS-Dev-Reel" component={Reel} durationInFrames={REEL_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Dev-Sit" component={SitTest} durationInFrames={SIT_FRAMES} fps={60} width={1080} height={1920} />
       <Still id="HS-Dev-WalkSheet" component={WalkSheet} width={1920} height={2160} />
     </Folder>
     <Composition id="HS-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />

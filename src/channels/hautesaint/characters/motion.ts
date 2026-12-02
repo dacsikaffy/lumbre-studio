@@ -253,3 +253,62 @@ export const walk = (B: Build, base: Pose, phase: number, o: WalkOpts = {}): Pos
 
 /** Rig units the body travels per frame for a walk of `cyclesPerSec` cycles. */
 export const walkSpeed = (o: WalkOpts = {}, cyclesPerSec = 0.5, fps = 60) => ((o.stride ?? 300) * cyclesPerSec) / fps;
+
+/* ───────────── sit down / stand up ───────────── */
+
+export interface SitOpts {
+  /** Pelvis height on the seat. */
+  seat?: number;
+  /** How far the pelvis travels back from the standing spot onto the seat (rig units). */
+  back?: number;
+  /** Thigh foreshortening when seated (the thighs point toward the lens). */
+  thighK?: number;
+  /** Torso lean once seated (− = leaning back into the chair). */
+  seatedLean?: number;
+  /** Extra forward lean at the middle of the move (weight over the feet). */
+  leanPeak?: number;
+  /** Arms once seated (FK); default keeps the standing arms with a small balancing reach mid-move. */
+  seatedArms?: {armL: Limb; armR: Limb};
+  seatedHead?: number;
+}
+
+/**
+ * Sit down (t 0 → 1) or stand up (t 1 → 0) with both feet planted where they stood.
+ * Returns the pose and `dx`, the pelvis offset to add to the figure's world x (it travels back onto the seat).
+ * Place the chair so its seat is under the standing x − `back`.
+ */
+export const sitStand = (B: Build, stand: Pose, t: number, o: SitOpts = {}): {pose: Pose; dx: number} => {
+  const seat = o.seat ?? 262;
+  const back = o.back ?? 180;
+  const s = toFK(B, stand);
+  const Rs = solve(B, s);
+  const Hs = s.seat as number;
+  const u = clamp01(t);
+  // the pelvis starts moving after a beat of weight shift, travels back and down, then settles
+  const m = easeInOut(clamp01((u - 0.1) / 0.78));
+  const dx = -back * m;
+  const H = lerp(Hs, seat, easeInOut(clamp01((u - 0.16) / 0.74)));
+  const lean = lerp(s.lean ?? 0, o.seatedLean ?? -6, easeInOut(clamp01((u - 0.55) / 0.45))) + (o.leanPeak ?? 20) * bump(u, 0.04, 0.9);
+  const ku = lerp(1, o.thighK ?? 0.82, easeInOut(clamp01((u - 0.3) / 0.6)));
+  const pose0: Pose = {...s, seat: H, lean};
+  const R0 = solve(B, pose0);
+  const legAt = (side: 'legL' | 'legR'): Leg => {
+    const L0 = Rs[side];
+    const ankle = {x: L0.end.x - dx, y: L0.end.y}; // planted: fixed in the world, so it moves forward relative to the pelvis
+    const root = R0[side].root;
+    const ik = legIK(root, ankle, B.thigh * ku, B.shin);
+    const base = s[side];
+    return {...base, a: ik.a, b: ik.b, ku, k: 1, foot: lerp(base.foot ?? 0, 0, u)};
+  };
+  const arms = (side: 'armL' | 'armR'): Limb => {
+    const A = s[side] as FKLimb;
+    const Z = o.seatedArms?.[side] as FKLimb | undefined;
+    const reach = 24 * bump(u, 0.15, 0.95);
+    const target = Z ? lerpLimb(A, Z, easeInOut(clamp01((u - 0.35) / 0.65))) : A;
+    return {...target, a: target.a + reach};
+  };
+  return {
+    pose: {...pose0, legL: legAt('legL'), legR: legAt('legR'), armL: arms('armL'), armR: arms('armR'), head: lerp(s.head ?? 0, o.seatedHead ?? s.head ?? 0, easeInOut(u))},
+    dx,
+  };
+};
