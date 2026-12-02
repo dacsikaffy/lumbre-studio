@@ -623,7 +623,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
           {!backView && <RigFace
             spec={faceSpec}
             t={frame / fps}
-            seed={`${role}-${outfit}-${Math.round(x)}`}
+            seed={`${role}-${outfit}-${props.extra ?? ''}`}
             uid={`${id}-face`}
             headPath={headD}
             cx={H.x + (profile ? 22 : tq ? 22 : 2)}

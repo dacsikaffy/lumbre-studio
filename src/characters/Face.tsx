@@ -431,6 +431,8 @@ export interface RigFaceSpec {
 /**
  * Cara + relleno de emoción + efectos, dibujados dentro del grupo de la cabeza del rig.
  * `head` = contorno de la cabeza (para recortar el relleno), centro (cx, cy) y radio `r` (la cara se escala a r/37).
+ * `seed` debe ser estable por personaje (rol, vestuario…), NUNCA la posición en pantalla: si cambia de un frame a
+ * otro, la mirada y el parpadeo se re-sortean y los ojos tiemblan cuando la cámara o el personaje se mueven.
  */
 export const RigFace: React.FC<{
   spec: RigFaceSpec;

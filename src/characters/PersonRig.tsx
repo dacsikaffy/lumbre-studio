@@ -465,7 +465,7 @@ export const PersonRig: React.FC<SilhouetteRigProps> = (props) => {
 
       {showBody && faceSpec && (
         <g transform={headTransform}>
-          <RigFace spec={faceSpec} t={frame / fps} seed={`${role}-${Math.round(x)}`} uid={ids.face} headPath={headPath} cx={0} cy={hc + 2} r={hx} top={hc - 50} bottom={hc + 48} halo={cGlow} />
+          <RigFace spec={faceSpec} t={frame / fps} seed={`${role}-${props.outfit ?? ''}`} uid={ids.face} headPath={headPath} cx={0} cy={hc + 2} r={hx} top={hc - 50} bottom={hc + 48} halo={cGlow} />
         </g>
       )}
 

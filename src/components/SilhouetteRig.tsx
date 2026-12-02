@@ -298,7 +298,7 @@ const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
 
       {showBody && props.face && (
         <g transform={`rotate(${lean} 0 ${hy}) rotate(${r.headTilt + tiltBreath} 0 ${neckY})`}>
-          <RigFace spec={props.face} t={frame / fps} seed={`${role}-robe-${Math.round(x)}`} uid={ids.faceRig} headPath={face} cx={19} cy={hc + 6} r={27} top={hc - 36} bottom={hc + 46} view="threeQuarter" halo={cGlow} />
+          <RigFace spec={props.face} t={frame / fps} seed={`${role}-robe`} uid={ids.faceRig} headPath={face} cx={19} cy={hc + 6} r={27} top={hc - 36} bottom={hc + 46} view="threeQuarter" halo={cGlow} />
         </g>
       )}
 
