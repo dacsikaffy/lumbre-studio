@@ -7,8 +7,8 @@
 import React from 'react';
 import type {Grade3D} from './Stage3D';
 import type {V3} from './core';
-import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
-import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
+import {LIVING_ROOM, LivingRoomSet, type LivingVariant} from './LivingRoom';
+import {PARK_LOOK, ParkSunsetSet, type ParkVariant} from './ParkSunset';
 import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
 import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
 import {STREET, StreetSet, type StreetVariant} from './Street';
@@ -45,16 +45,32 @@ const STONE_STEPS = [M('paso-piedra-1'), M('paso-piedra-2'), M('paso-piedra-3')]
 
 export const SETS = {
   living: {
-    variants: ['night'],
-    node: () => <LivingRoomSet />,
-    look: () => ({fog: {color: LIVING_ROOM.fog, near: 7, far: 16}, light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient}, grade: {}}),
-    sound: () => ({beds: [{src: M('reloj-bed'), vol: 0.32}, {src: M('bed-noche-viento'), vol: 0.22}], steps: WOOD_STEPS, room: 0.3}),
+    variants: ['night', 'day'],
+    node: (v: string) => <LivingRoomSet variant={v as LivingVariant} />,
+    look: (v: string) =>
+      v === 'day'
+        ? {fog: {color: LIVING_ROOM.day.fog, near: 7, far: 16}, light: LIVING_ROOM.day.light, grade: {wash: '#FFC890', washOpacity: 0.05, vignette: 0.35}}
+        : {fog: {color: LIVING_ROOM.fog, near: 7, far: 16}, light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient}, grade: {}},
+    sound: (v: string) =>
+      v === 'day'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.2}, {src: M('reloj-bed'), vol: 0.16}, {src: M('film-calle-noche'), vol: 0.06}], steps: WOOD_STEPS, room: 0.3}
+        : {beds: [{src: M('reloj-bed'), vol: 0.32}, {src: M('bed-noche-viento'), vol: 0.22}], steps: WOOD_STEPS, room: 0.3},
   },
   park: {
-    variants: ['sunset'],
-    node: () => <ParkSunsetSet />,
-    look: () => ({fog: {color: PARK_SUNSET.fog, near: 12, far: 70}, light: {pos: PARK_SUNSET.sun, color: PARK_SUNSET.sunColor, ambient: PARK_SUNSET.ambient, intensity: 0.95}, grade: {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45}}),
-    sound: () => ({beds: [{src: M('dawn-birds'), vol: 0.36}, {src: M('bed-montana-viento'), vol: 0.2}], steps: GRAVEL_STEPS, room: 0.06}),
+    variants: ['sunset', 'dawn', 'stars'],
+    node: (v: string) => <ParkSunsetSet variant={v as ParkVariant} />,
+    look: (v: string) => {
+      const L = PARK_LOOK[(v as ParkVariant) ?? 'sunset'] ?? PARK_LOOK.sunset;
+      return {
+        fog: {color: L.fog, near: 12, far: v === 'stars' ? 55 : 70},
+        light: L.light,
+        grade: v === 'stars' ? {wash: '#3A4AA0', washOpacity: 0.08, vignette: 0.6} : v === 'dawn' ? {wash: '#FFC8C0', washOpacity: 0.06, vignette: 0.35} : {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45},
+      };
+    },
+    sound: (v: string) =>
+      v === 'stars'
+        ? {beds: [{src: M('bed-noche-viento'), vol: 0.26}, {src: M('bed-montana-viento'), vol: 0.1}], steps: GRAVEL_STEPS, room: 0.06}
+        : {beds: [{src: M('dawn-birds'), vol: v === 'dawn' ? 0.44 : 0.36}, {src: M('bed-montana-viento'), vol: 0.2}], steps: GRAVEL_STEPS, room: 0.06},
   },
   bedroom: {
     variants: ['night', 'dawn'],
