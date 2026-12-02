@@ -45,13 +45,17 @@ export interface Shot3D {
   weather?: WeatherSpec;
   /** Ánimo de luz: etalonaje que se mezcla encima del del set (golden, blue, overcast, tense, hope, intimate). */
   mood?: Mood;
+  /** Ajustes de etalonaje de este plano (encima del set y del ánimo), p. ej. `{brightness: 1.15}` en la apertura. */
+  grade?: import('./Stage3D').Grade3D;
+  /** Golpe de sonido al empezar el plano (también en el frame 0: el primer plano del video lo debería llevar). */
+  hit?: boolean;
 }
 
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const v = setVariant(shot.set, shot.variant);
   const def = SETS[shot.set] as import('./sets').SetDef;
   const L = def.look(v);
-  const S = {...L, grade: withMood(L.grade, shot.mood), node: () => (shot.weather ? <>{def.node(v)}<Weather spec={shot.weather} /></> : def.node(v))};
+  const S = {...L, grade: {...withMood(L.grade, shot.mood), ...(shot.grade ?? {})}, node: () => (shot.weather ? <>{def.node(v)}<Weather spec={shot.weather} /></> : def.node(v))};
   // el clima también cae DELANTE de los personajes (la capa fg respeta su profundidad)
   const fgSet = def.fg?.(v);
   const fg = shot.weather ? <>{fgSet}<Weather spec={shot.weather} /></> : fgSet;

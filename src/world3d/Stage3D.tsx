@@ -148,6 +148,8 @@ export interface Grade3D {
   contrast?: number;
   /** Saturación (1 = igual). */
   saturation?: number;
+  /** Exposición (1 = igual): >1 aclara (aperturas, recuerdos luminosos). */
+  brightness?: number;
   /** Negros levantados y teñidos (look de cine): color + cuánto (0..0.2). */
   lift?: string;
   liftOpacity?: number;
@@ -369,7 +371,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   );
 
   const iris = c.iris ?? 0;
-  const cs = [grade.contrast && grade.contrast !== 1 ? `contrast(${grade.contrast})` : '', grade.saturation && grade.saturation !== 1 ? `saturate(${grade.saturation})` : ''].join(' ').trim();
+  const cs = [grade.contrast && grade.contrast !== 1 ? `contrast(${grade.contrast})` : '', grade.saturation && grade.saturation !== 1 ? `saturate(${grade.saturation})` : '', grade.brightness && grade.brightness !== 1 ? `brightness(${grade.brightness})` : ''].join(' ').trim();
   const shown = cs ? <AbsoluteFill style={{filter: cs}}>{content}</AbsoluteFill> : content;
   return (
     <AbsoluteFill style={{background: fog.color, overflow: 'hidden'}}>

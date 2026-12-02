@@ -93,7 +93,7 @@ export const HookTitle: React.FC<{title: string; words?: {text: string; at: numb
   return (
     <div style={{position: 'absolute', top: HOOK_TITLE_TOP, left: 60, right: 60, opacity: o, transform: `translateY(${-x * 30}px) scale(${1 + pulse + 0.06 * x})`, transformOrigin: '50% 30%'}}>
       {/* Fondo oscuro suave: el título se lee sobre cualquier mundo. */}
-      <div style={{position: 'absolute', inset: '-120px -160px', borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(4,6,10,0.7), rgba(4,6,10,0.45) 55%, rgba(4,6,10,0) 100%)'}} />
+      <div style={{position: 'absolute', inset: '-120px -160px', borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(4,6,10,0.42), rgba(4,6,10,0.24) 55%, rgba(4,6,10,0) 100%)'}} />
       {badge && <div style={{position: 'relative'}}><TitleBadge text={badge} /></div>}
       <div
         style={{
