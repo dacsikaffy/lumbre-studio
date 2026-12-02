@@ -4,10 +4,11 @@ import {Stage3D, type Actor3D} from './Stage3D';
 import {CamPath} from './camera';
 import {SETS, setVariant, type SetDef, type SetName} from './sets';
 import type {V3} from './core';
+import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
 
 type PreviewActor = {at: V3; role: 'male' | 'female'; sit?: number; kneel?: number; facing?: V3};
 
-export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]; noFg?: boolean}> = ({set, variant, cam, actor, actors, noFg}) => {
+export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]; noFg?: boolean; weather?: WeatherSpec; mood?: Mood}> = ({set, variant, cam, actor, actors, noFg, weather, mood}) => {
   const v = setVariant(set, variant);
   const def = SETS[set] as SetDef;
   const L = def.look(v);
@@ -17,12 +18,12 @@ export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V
   return (
     <Stage3D
       path={path}
-      set={def.node(v)}
-      foreground={noFg ? undefined : def.fg?.(v)}
+      set={<>{def.node(v)}{weather && <Weather spec={weather} />}</>}
+      foreground={noFg ? undefined : weather ? <>{def.fg?.(v)}<Weather spec={weather} /></> : def.fg?.(v)}
       extras={def.extras?.(v)}
       fog={L.fog}
       light={L.light}
-      grade={L.grade}
+      grade={withMood(L.grade, mood)}
       cast={(): Actor3D[] => list.map((a) => ({at: a.at, facing: a.facing, height: a.role === 'male' ? 1.8 : 1.65, rig: {role: a.role, sit: a.sit, kneel: a.kneel, face: {expr: 'smile'}, heartGlow: 0.4}}))}
     />
   );

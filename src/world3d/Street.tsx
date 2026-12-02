@@ -9,6 +9,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {Glow, LightShaft, ToonMesh, useCanvasTexture, useToonRamp, type V3} from './core';
+import {RainFall} from './kits';
 
 export type StreetVariant = 'night' | 'rain' | 'dusk';
 
@@ -60,30 +61,6 @@ const useSky = (v: StreetVariant) =>
   }, [v]);
 
 /** Lluvia que cae: líneas finas que bajan (deterministas en t). */
-const RainFall: React.FC<{t: number; box: [V3, V3]; count?: number}> = ({t, box, count = 420}) => {
-  const seeds = useMemo(() => {
-    let s = 77;
-    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    return Array.from({length: count}, () => [rnd(), rnd(), rnd(), 0.8 + rnd() * 0.5]);
-  }, [count]);
-  const geo = useMemo(() => new THREE.BufferGeometry(), []);
-  const [a, b] = box;
-  const pos = new Float32Array(count * 6);
-  seeds.forEach(([u, v, w, sp], i) => {
-    const x = a[0] + (b[0] - a[0]) * u;
-    const z = a[2] + (b[2] - a[2]) * w;
-    const h = b[1] - a[1];
-    const y = b[1] - (((v * h + t * 9 * sp) % h) + h) % h;
-    pos.set([x, y, z, x - 0.02, y - 0.28, z], i * 6);
-  });
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  return (
-    <lineSegments geometry={geo}>
-      <lineBasicMaterial color="#D8E4FF" transparent opacity={0.7} depthWrite={false} />
-    </lineSegments>
-  );
-};
-
 export const StreetSet: React.FC<{variant?: StreetVariant}> = ({variant = 'night'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();

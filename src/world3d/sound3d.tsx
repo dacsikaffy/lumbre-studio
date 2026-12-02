@@ -20,9 +20,15 @@ import type {FaceKey} from '../characters/Face';
 import {insertSounds} from './Inserts';
 
 import {MEMORY_SOUND, SETS, setVariant, type SetSound} from './sets';
+import {weatherBeds} from './kits';
 
 /** Sonido del lugar de un plano (recuerdo → zumbido + risas lejanas). */
-const soundOf = (s: Shot3D): SetSound => (s.memory ? MEMORY_SOUND : SETS[s.set].sound(setVariant(s.set, s.variant)));
+const soundOf = (s: Shot3D): SetSound => {
+  if (s.memory) return MEMORY_SOUND;
+  const base = SETS[s.set].sound(setVariant(s.set, s.variant));
+  const extra = weatherBeds(s.weather).filter((w) => !base.beds.some((b) => b.src === w.src));
+  return extra.length ? {...base, beds: [...base.beds, ...extra]} : base;
+};
 
 const FX = {
   whip: ['audio/sfx/mix3d/swoosh-1.mp3', 'audio/sfx/mix3d/swoosh-2.mp3', 'audio/sfx/mix3d/whoosh-corte-1.mp3'],
@@ -55,7 +61,7 @@ export interface Cue3D {
   max?: number;
 }
 
-const setKey = (s: Shot3D): string => (s.memory ? 'memory' : `${s.set}:${setVariant(s.set, s.variant)}`);
+const setKey = (s: Shot3D): string => (s.memory ? 'memory' : `${s.set}:${setVariant(s.set, s.variant)}${s.weather ? `+${s.weather.kind}` : ''}`);
 const poseName = (r: Actor3D['rig']) => (typeof r.pose === 'string' ? r.pose : (r.pose as {to?: string} | undefined)?.to ?? 'idle');
 const actorKey = (a: Actor3D) => `${a.rig.role}-${a.rig.outfit ?? ''}`;
 

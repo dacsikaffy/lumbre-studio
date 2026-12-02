@@ -17,6 +17,7 @@ import type {CamPath} from './camera';
 import {SETS, setVariant, type SetName} from './sets';
 import {Sound3D} from './sound3d';
 import {InsertView, type InsertSpec} from './Inserts';
+import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
 
 export type {SetName} from './sets';
 
@@ -40,13 +41,20 @@ export interface Shot3D {
   in?: 'cut' | 'dissolve' | 'flash' | 'whip';
   /** Duración de la transición de entrada (s). */
   inDur?: number;
+  /** Clima añadido a este plano (lluvia, neblina, hojas, pétalos, luciérnagas), con su sonido. */
+  weather?: WeatherSpec;
+  /** Ánimo de luz: etalonaje que se mezcla encima del del set (golden, blue, overcast, tense, hope, intimate). */
+  mood?: Mood;
 }
 
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const v = setVariant(shot.set, shot.variant);
   const def = SETS[shot.set] as import('./sets').SetDef;
-  const S = {...def.look(v), node: () => def.node(v)};
-  const fg = def.fg?.(v);
+  const L = def.look(v);
+  const S = {...L, grade: withMood(L.grade, shot.mood), node: () => (shot.weather ? <>{def.node(v)}<Weather spec={shot.weather} /></> : def.node(v))};
+  // el clima también cae DELANTE de los personajes (la capa fg respeta su profundidad)
+  const fgSet = def.fg?.(v);
+  const fg = shot.weather ? <>{fgSet}<Weather spec={shot.weather} /></> : fgSet;
   const extras = def.extras?.(v);
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
