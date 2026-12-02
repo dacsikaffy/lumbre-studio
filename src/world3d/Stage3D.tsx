@@ -262,6 +262,14 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                 // cuánto cruza el plano: px laterales por 0.4 m de avance, en "alturas de cuerpo" (≈0.23 si va de lado)
                 const lateral = Math.abs(dx) / Math.max(1, p.scale * 742);
                 rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : ('front' as const)} : {})};
+                // quieto: vista según el ángulo entre hacia dónde mira y la cámara (frente / 3/4 / perfil)
+                if (!a.walking && rig.view === undefined) {
+                  const fl = Math.hypot(a.facing[0], a.facing[2]) || 1;
+                  const tc = [c.pos[0] - a.at[0], c.pos[2] - a.at[2]];
+                  const tl = Math.hypot(tc[0], tc[1]) || 1;
+                  const ang = (Math.acos(Math.max(-1, Math.min(1, (a.facing[0] * tc[0] + a.facing[2] * tc[1]) / (fl * tl)))) * 180) / Math.PI;
+                  rig = {...rig, view: ang < 28 ? 'front' : ang < 68 ? 'threeQuarter' : 'profile'};
+                }
               }
               const flip = rig.flipHorizontal ? -1 : 1;
               // móvil: delante del pecho (el pecho baja si está sentado); las manos lo agarran por IK

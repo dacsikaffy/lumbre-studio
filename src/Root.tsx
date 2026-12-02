@@ -119,7 +119,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Film-Pose-Sheet" component={PoseSheet} durationInFrames={120} fps={30} width={1920} height={1080} />
       <Composition id="Showcase-2D" component={Showcase} durationInFrames={SHOWCASE_FPS * SHOWCASE_SECONDS} fps={SHOWCASE_FPS} width={1080} height={1920} />
       <Composition id="Toon-Test" component={ToonTest} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{variant: 'D' as 'A' | 'D'}} />
-      <Composition id="Cast-Sheet" component={CastSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{sheet: 'cast' as 'cast' | 'poses', mood: 'sunset' as const}} />
+      <Composition id="Cast-Sheet" component={CastSheet} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{sheet: 'cast' as 'cast' | 'poses' | 'threeQuarter', mood: 'sunset' as const}} />
       <Composition id="Toon-Motion-Test" component={MotionTest} durationInFrames={360} fps={60} width={1080} height={1920} />
       <Composition id="World3D-Test" component={World3DTest} durationInFrames={240} fps={60} width={1080} height={1920} />
       <Composition id="World3D-CameraReel" component={CameraReel3D} durationInFrames={Math.round(REEL3D_SECONDS * 60)} fps={60} width={1080} height={1920} />

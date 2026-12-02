@@ -28,8 +28,8 @@ const POSES: (RigConfig & {label: string})[] = [
   {role: 'female', x: 0, y: 0, pose: 'coverFace', label: 'coverFace', face: {expr: 'cry'}},
 ];
 
-export const CastSheet: React.FC<{sheet?: 'cast' | 'poses'; mood?: EnvironmentSpec['mood']}> = ({sheet = 'cast', mood = 'sunset'}) => {
-  const list = sheet === 'cast' ? CAST : POSES;
+export const CastSheet: React.FC<{sheet?: 'cast' | 'poses' | 'threeQuarter'; mood?: EnvironmentSpec['mood']}> = ({sheet = 'cast', mood = 'sunset'}) => {
+  const list = sheet === 'cast' ? CAST : sheet === 'threeQuarter' ? CAST.map((c) => ({...c, view: 'threeQuarter' as const})) : POSES;
   const env: EnvironmentSpec = {mood, particles: 'none'};
   return (
     <AbsoluteFill style={{background: '#000'}}>

@@ -6,7 +6,7 @@ We build all the phases before the next video.
 | Phase | What | Status |
 |---|---|---|
 | C | Sound design for 3D videos | ✅ done (2026-12-02) |
-| A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | 🟡 part 1 done (2026-12-02); 3/4 view next |
+| A | Acting: walking through the world, action library, interactions, props in hand, 3/4 view | ✅ done (2026-12-02) |
 | B | Shot language: object close-ups (phone screen, hands), shot presets, fast draft render | — |
 | D | World: bedroom, café, street at night with rain, church; set variants; background life | — |
 | E | Polish: real shadows, bloom, occlusion, weather | — |
@@ -40,7 +40,7 @@ Then pass it as `roomTrack` in `src/world3d/videos3d.tsx`.
 
 **Fast audio iteration:** `RENDER_CONCURRENCY=4 npx remotion render <Id> out/mix.wav --codec=wav --scale=0.1` takes about 2.5 min, versus 9 at full scale. Mux the result under the existing picture with ffmpeg, then `node scripts/master.mjs`.
 
-## Phase A, acting (part 1 done)
+## Phase A, acting (done)
 
 Demo: `World3D-Acting-Test` (14 s): Mateo walks in, sits down with a mug, stands up, crosses the room, puts a hand on Sofía's shoulder, and they hug. Sofía walks toward the camera, wipes a tear and covers her face.
 
@@ -52,4 +52,12 @@ Demo: `World3D-Acting-Test` (14 s): Mateo walks in, sits down with a mug, stands
 - **Interaction:** `reach: {to, part, hand}` sends a hand (IK) to the other character's shoulder, hand, back or head. A hug is both characters touching the other's back with both hands, plus a lean. Characters need a `name`.
 - **Props in hand:** `holding: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower'`, plus the existing `phone`.
 
-**Next in A:** the 3/4 view (body and head turned partway). This is the hardest piece, and the one that most removes the "puppet" feel.
+- **3/4 view** (`view: 'threeQuarter'`): the body is turned about 45° toward +x.
+  - The face, clothing opening, scarf and hair shift toward the near side.
+  - The far shoulder and arm tuck behind the torso, and only the near earring shows.
+  - Sheet: `Cast-Sheet` with `{"sheet":"threeQuarter"}`.
+- **Automatic view** in `Stage3D`: with `facing` set and the character standing still, the view comes from the angle between where they face and the camera: front (< 28°), 3/4 (< 68°) or profile.
+
+**Known limits:**
+- With both hands on the face, "cover face" reads a bit like binoculars.
+- In a hug, the character behind is mostly hidden, because both are flat billboards with no real 3D overlap. Phase E (occlusion) improves this.

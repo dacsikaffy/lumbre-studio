@@ -1,7 +1,8 @@
 /**
  * Prueba de actuación (fase A), 14 s en el salón:
  *   Mateo entra caminando (pasos sincronizados) y se sienta con una taza; Sofía viene hacia cámara, se seca una
- *   lágrima y se tapa la cara; Mateo se levanta, cruza el salón, le pone la mano en el hombro y se abrazan.
+ *   lágrima y se tapa la cara; Mateo se levanta, cruza el salón, le pone la mano en el hombro y se abrazan
+ *   (de pie el uno junto al otro, el escenario los pone en 3/4 por el ángulo con la cámara).
  */
 import React from 'react';
 import {Stage3D, type Actor3D} from './Stage3D';
@@ -35,7 +36,8 @@ const cast = (t: number): Actor3D[] => {
     {
       name: 'mateo',
       at: m.at,
-      facing: m.walking ? m.facing : t > 9.4 ? [1, 0, 0] : undefined,
+      // de pie junto a ella: girado hacia ella y hacia cámara → vista 3/4 automática
+      facing: m.walking ? m.facing : t > 9.4 ? [1, 0, 0.9] : undefined,
       walking: m.walking,
       height: 1.8,
       holding: t > 3.6 && t < 7.2 ? 'mug' : undefined,
@@ -53,7 +55,7 @@ const cast = (t: number): Actor3D[] => {
     {
       name: 'sofia',
       at: s.at,
-      facing: s.walking ? s.facing : t > 10.8 ? [-1, 0, 0] : undefined,
+      facing: s.walking ? s.facing : t > 10.8 ? [-1, 0, 0.9] : undefined,
       walking: s.walking,
       height: 1.65,
       reach: hug ? {to: 'mateo', part: 'back', hand: 'both'} : undefined,
