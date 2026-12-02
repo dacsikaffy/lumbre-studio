@@ -192,6 +192,8 @@ export interface ScriptData {
   fps: number;
   durationInSeconds: number;
   captions: CaptionBlock[];
+  /** Capa de texto: 'classic' (título, monedas, versículo, sello; videos 2D) o 'cinema' (1–3 palabras bajo las caras; videos 3D). */
+  overlay?: 'classic' | 'cinema';
   verses: VerseCue[];
   steps?: StepsConfig;
   scenes: SceneSpec[];

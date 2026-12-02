@@ -116,6 +116,8 @@ export interface VideoDef {
    * Un texto ('La más importante') añade además el sello. `false` = nada.
    */
   rehook?: false | true | string;
+  /** 'cinema' = capa mínima para videos 3D (ver src/components/CinemaCaption.tsx). Por defecto 'classic'. */
+  overlay?: 'classic' | 'cinema';
   /**
    * Relevo del gancho (por defecto activo con gancho): el primer corte tras el gancho es un latigazo rápido
    * ('whip', si la sección no elige otra transición) con un punch de cámara. En FB todos los reels perdían
@@ -497,6 +499,7 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     audio: {narration: def.narration, music, ...(MUSIC_GAIN[music] ? {musicGain: MUSIC_GAIN[music]} : {}), ...(dyn.length ? {dynamics: dyn} : {}), envelopeDb: def.analysis.envelopeDb},
     loop: {enabled: def.loop ?? true, bridgeSeconds: 0.75},
     captions: N.captions,
+    ...(def.overlay ? {overlay: def.overlay} : {}),
     captionStyle: def.captionStyle ?? D.captionStyle,
     layout: def.layout ?? 'center',
     ...(hook ? {hook} : {}),
