@@ -52,6 +52,7 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
 - Quality bar (the user's brief): it must feel expensive, noir and editorial. Movement stays slow and weighted, the camera always drifts or tracks, compositions leave negative space, brass stays tiny, and nothing bounces or looks like clip-art.
 - Topic, audience and tone (Dec 2026): `docs/hautesaint/BRAND.md`. Investigative dossier, calm and sharp, no hype; three angles: luxury business, hidden wealth mechanics, status and power psychology.
 - Voice / narration: a composed, understated British voice, already chosen. **The user supplies the narration audio for each video** (no ElevenLabs step). Save it as `narration/raw/<id>.mp3`, then tighten it to `public/hautesaint/<id>.mp3` before any timing.
+- **Production (Dec 2026): `docs/hautesaint/PRODUCTION.md`.** `npm run hs:prep -- <slug> <narration> --script <file>` → edit `videos/<slug>.tsx` with the user → `npm run hs:make -- <Id> [--deliver]`. Captions show the script's words timed by Whisper (aligned). Whisper needs `huggingface.co` and `us.aws.cdn.hf.co` allowed in the environment.
 - Assembling a video (`video.tsx`):
   - `HSVideo` takes a list of `ShotDef` (a `*Shot` component, `dur`, optional `from`, `caption` and `finish` per shot) plus the narration's words and audio.
   - Transitions: `cut` (the default; cut on a word), `blinds`, `pillar`, `fade` and `dip`.

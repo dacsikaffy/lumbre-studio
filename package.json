@@ -27,7 +27,9 @@
     "demand": "node scripts/demand.mjs",
     "lambda:site": "remotion lambda sites create src/index.ts --site-name=lm-191102d0e1ca",
     "lambda:render": "remotion lambda render lm-191102d0e1ca",
-    "hs:prep": "node scripts/hautesaint/prep.mjs"
+    "hs:prep": "node scripts/hautesaint/prep.mjs",
+    "hs:make": "node scripts/hautesaint/make.mjs",
+    "hs:qa": "node scripts/hautesaint/qa.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "8.18.0",

@@ -65,6 +65,85 @@ if (scriptPath) {
   script = readFileSync(`guiones/hautesaint/${slug}.txt`, 'utf8').trim();
 }
 
+/**
+ * Captions show the SCRIPT's words (brand names, British spelling, the writer's punctuation), timed by
+ * Whisper: align script tokens to Whisper tokens (global alignment, fuzzy match), take matched times,
+ * interpolate the rest between their matched neighbours by length. Emphasis comes from the script's *marks*.
+ */
+const alignScript = (scriptText, heard) => {
+  const toks = scriptText.split(/\s+/).filter(Boolean).map((raw) => ({text: raw.replace(/\*/g, ''), emph: /^\*.*\*[^*]*$/.test(raw) || /^\*/.test(raw)}));
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/is(e|ed|es|ing)$/, 'iz$1').replace(/our$/, 'or');
+  const lev = (a, b) => {
+    const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  const sim = (a, b) => {
+    const x = norm(a), y = norm(b);
+    if (!x || !y) return 0;
+    if (x === y) return 1;
+    const r = 1 - lev(x, y) / Math.max(x.length, y.length);
+    return r >= 0.6 ? r : 0;
+  };
+  const n = toks.length, m = heard.length, GAP = -0.45;
+  const S = Array.from({length: n + 1}, () => new Float64Array(m + 1));
+  const B = Array.from({length: n + 1}, () => new Int8Array(m + 1));
+  for (let i = 1; i <= n; i++) (S[i][0] = i * GAP), (B[i][0] = 1);
+  for (let j = 1; j <= m; j++) (S[0][j] = j * GAP), (B[0][j] = 2);
+  for (let i = 1; i <= n; i++)
+    for (let j = 1; j <= m; j++) {
+      const s = sim(toks[i - 1].text, heard[j - 1].text);
+      const diag = S[i - 1][j - 1] + (s > 0 ? s : -0.6);
+      const up = S[i - 1][j] + GAP, left = S[i][j - 1] + GAP;
+      if (diag >= up && diag >= left) (S[i][j] = diag), (B[i][j] = s > 0 ? 0 : 3);
+      else if (up >= left) (S[i][j] = up), (B[i][j] = 1);
+      else (S[i][j] = left), (B[i][j] = 2);
+    }
+  const match = new Array(n).fill(-1);
+  for (let i = n, j = m; i > 0 || j > 0; ) {
+    const b = B[i][j];
+    if (b === 0) (match[i - 1] = j - 1), i--, j--;
+    else if (b === 3) i--, j--;
+    else if (b === 1) i--;
+    else j--;
+  }
+  const out = toks.map((t, i) => (match[i] >= 0 ? {text: t.text, start: heard[match[i]].start, end: heard[match[i]].end, emph: t.emph || undefined} : {text: t.text, start: NaN, end: NaN, emph: t.emph || undefined}));
+  // unmatched runs: share the time between the neighbours, weighted by length
+  for (let i = 0; i < n; ) {
+    if (!Number.isNaN(out[i].start)) {
+      i++;
+      continue;
+    }
+    let k = i;
+    while (k < n && Number.isNaN(out[k].start)) k++;
+    const t0 = i > 0 ? out[i - 1].end : heard[0]?.start ?? 0;
+    const t1 = k < n ? out[k].start : heard[m - 1]?.end ?? t0 + 0.4 * (k - i);
+    const w = out.slice(i, k).map((x) => 0.6 + x.text.length);
+    const W = w.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    for (let q = i; q < k; q++) {
+      const a = t0 + ((t1 - t0) * acc) / W;
+      acc += w[q - i];
+      const b = t0 + ((t1 - t0) * acc) / W;
+      out[q].start = +a.toFixed(3);
+      out[q].end = +Math.max(a + 0.06, b - 0.01).toFixed(3);
+    }
+    i = k;
+  }
+  const matched = match.filter((x) => x >= 0).length;
+  return {words: out.map((w) => (w.emph ? w : {text: w.text, start: w.start, end: w.end})), matched, total: n};
+};
+
+if (data.words?.length && script) {
+  const heard = data.words;
+  const r = alignScript(script, heard);
+  data.whisperWords = heard;
+  data.words = r.words;
+  writeFileSync(jsonPath, JSON.stringify(data));
+  console.log(`▶ captions use the script: ${r.matched}/${r.total} words matched to Whisper, the rest timed between neighbours`);
+}
+
 if (!data.words?.length) {
   if (!script) throw new Error('No Whisper word timings and no --script to fall back on. Allow huggingface.co for the model, or pass --script.');
   // spread the script's words over the measured speech segments, weighted by length
