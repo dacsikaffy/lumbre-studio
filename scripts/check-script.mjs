@@ -20,6 +20,8 @@ import {readFileSync} from 'node:fs';
 import {durationSec} from './lib/ffmpeg.mjs';
 
 const argv = process.argv.slice(2);
+// --story: guion de historia como las referencias 3D (dic. 2026): gancho = el momento más raro en acción, sin lista.
+const STORY = argv.includes('--story');
 const file = argv.find((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1] === '--audio'));
 const audioIdx = argv.indexOf('--audio');
 const audio = audioIdx >= 0 ? argv[audioIdx + 1] : null;
@@ -67,7 +69,12 @@ const TEASE = /,\s*(y|pero)\s+(la|el)\s+([uú]ltim|tercer|cuart|segund|quint)[ao
 const hookCore = first.replace(TEASE, '');
 const fw = words(hookCore).length;
 const curious = /\d|\b(un[oa]?|dos|tres|cuatro|cinco|seis|siete)\b|jam[aá]s|nunca|nadie|nada|\bsi\b|por qu[eé]|\?|señal|error|secreto|verdad|mentir/i.test(first);
-if (fw <= 14 && curious) ok('Gancho', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)`);
+// historia: la curiosidad es una paradoja o un giro ("…y no era verdad", "…pero", "sin…") o una acción rara
+const paradox = /\.\.\.|…|\by no\b|\bpero\b|\bsin\b|\bnunca\b|\bjam[aá]s\b|en vez de|aunque/i.test(first);
+if (STORY) {
+  if (fw <= 12 && paradox) ok('Gancho (historia)', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s): el momento más raro, con giro`);
+  else warn('Gancho (historia)', `"${first}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)${fw > 12 ? ', largo' : ''}${paradox ? '' : ', sin giro'}`, 'primera frase ≤ 12 palabras: el momento más extraño de la historia, en acción y con un giro ("Le dijo que lo había perdido todo… y no era verdad")');
+} else if (fw <= 14 && curious) ok('Gancho', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)`);
 else
   warn(
     'Gancho',
@@ -81,7 +88,8 @@ const pointIdx = paragraphs.map((p, i) => (POINT.test(p) ? i : -1)).filter((i) =
 const REHOOK_LINE = /(segund|tercer|cuart|quint|[uú]ltim)[ao]/i;
 const firstPointIdx = paragraphs.findIndex((p) => POINT.test(p));
 const rehookPara = paragraphs.find((p, i) => i > firstPointIdx && firstPointIdx >= 0 && REHOOK_LINE.test(p) && /(la|el|lo) (m[aá]s|que m[aá]s)|peor|presta atenci[oó]n|casi nadie|peligros|duele|importante/i.test(p) && !POINT.test(p));
-if (rehookPara) ok('Re-gancho', `"${rehookPara}"`);
+if (STORY) ok('Re-gancho', 'historia (no aplica)');
+else if (rehookPara) ok('Re-gancho', `"${rehookPara}"`);
 else if (pointIdx.length >= 2) {
   const li = pointIdx[pointIdx.length - 1];
   const prevSentences = sentences(paragraphs[li - 1] ?? '');
@@ -100,12 +108,16 @@ if (!long.length) ok('Ritmo', `${paragraphs.length} párrafos, ninguno de más d
 else for (const x of long) warn('Ritmo', `párrafo de ≈ ${x.s.toFixed(0)} s: "${x.p.slice(0, 60)}…"`, 'pártelo en dos ideas o recórtalo (cada cambio de idea = cambio de escena)');
 
 // 6. Relevo del gancho (0:04): el primer punto debe llegar rápido y, mejor, con un bucle abierto.
-if (pointIdx.length) {
+if (STORY) {
+  // la historia arranca con la segunda frase: el gancho no debe pasar de ~4 s
+  if (est(fw) > 4.2) warn('Arranque (historia)', `el gancho dura ≈ ${est(fw).toFixed(1)} s antes de que empiece la historia`, 'acórtalo: la segunda frase ya debe ser acción o contexto');
+  else ok('Arranque (historia)', `la historia empieza a los ≈ ${est(fw).toFixed(1)} s`);
+} else if (pointIdx.length) {
   const before = paragraphs.slice(0, pointIdx[0]).join(' ');
   const bw = words(before).length;
   const tease = /(la|el) (m[aá]s|que m[aá]s|[uú]ltim[ao])|[uú]ltim[ao]|tercer[ao]|nadie|casi nadie|no te vayas|qu[eé]date|hasta el final|sorprend/i.test(before);
   // con bucle abierto se aceptan ~6 s (gancho ≤ 14 palabras + ≤ 5 de promesa)
-  if (bw / WPS > (tease ? 7 : 5)) warn('Relevo (0:04)', `el primer punto llega a los ≈ ${est(bw).toFixed(1)} s (${bw} palabras antes)`, 'del gancho al "Uno:" en ≤ 5 s: quita la frase de explicación entre el gancho y el primer punto');
+  if (bw / WPS > (tease ? 5.5 : 5)) warn('Relevo (0:04)', `el primer punto llega a los ≈ ${est(bw).toFixed(1)} s (${bw} palabras antes)`, 'del gancho al "Uno:" en ≤ 5 s: quita la frase de explicación entre el gancho y el primer punto');
   else if (!tease) warn('Relevo (0:04)', `el gancho pasa al primer punto sin bucle abierto (≈ ${est(bw).toFixed(1)} s)`, 'cuélgale ≤ 6 palabras al gancho: "…estas 3 cosas, y la última casi nadie la nota." (en pantalla: la fila de monedas)');
   else ok('Relevo (0:04)', `primer punto a los ≈ ${est(bw).toFixed(1)} s, con bucle abierto`);
 }

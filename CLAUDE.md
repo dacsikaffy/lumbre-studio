@@ -43,6 +43,13 @@ Long pauses (0.8–1.5 s) leave the screen still, and that is where viewers swip
 
   Open the script in the action, not with the context. `npm run qa` checks "Primer segundo": sharpness, movement, brightness and contrast of the opening against the rest of the video. It must pass.
 - Text overlay for 3D videos = `overlay: 'cinema'` in `defineVideo` (Dec 2026, the user's decision: the classic layer crowded the faces). It shows captions of 1–3 words at a time, synced to the voice, white with a dark outline, on one line below the faces, with the keyword in gold. There is no title wall, no coin row, no verse pill and no re-hook stamp. A small point number pops for 1 s when each point starts, and the comment bubble stays at the end. The kinetic-title and caption-layout rules above apply to the 2D videos. Preview any 3D video with it in Studio → Cinema-Preview.
+- Story scripts for 3D videos (Dec 2026, from the two reference Shorts). They tell a proven topic as a third-person story instead of a "3 reasons" list:
+  - Line 1 is the strangest moment, in action, with a twist (≤ 12 words): "Le dijo que lo había perdido todo… y no era verdad".
+  - The context comes after the hook, and the story starts by ~4 s.
+  - Use concrete details (days, objects, places), short spoken lines from the characters, and escalation through time.
+  - End with a twist that pays off line 1, then at most one line of lesson, then the short CTA with the loop connector.
+
+  Check with `check-script -- <file> --tiktok-long --story`. List scripts keep the list rules; the first point must arrive by ≤ 5.5 s even with an open loop («Cualquiera es dulce» leaked viewers at 6.9 s).
 - 0:04 handoff and short close (FB, Nov 2026: −15–20 % at 0:04–0:05 and a cliff when the CTA starts): first point ≤ 5 s in, with an open loop on the hook ("…y la última casi nadie la nota"); `defineVideo` whips + punches the first cut automatically. Closing line ≤ 11 words, a declaration, no recap scene; the `cta` section uses `continue: true` and the HUD stays until the loop. `check-script` warns on both.
 - Visual rhythm (Nov 2026): the image should never sit still for more than 2 s. `defineVideo` reframes the camera on each new caption block (`reframe: false` turns it off); `npm run qa` reports the % of time in still stretches (target ≤ 25 %; Nov 2026 videos measured 28–83 %).
 - Monetization (Nov 2026): keyword CTA "comenta FE" → ManyChat DM with the Shopify link. Phrase the CTA as an offer, never as "comment if you agree" (Meta engagement-bait demotion). Full guide and DM copy: `docs/MONETIZATION.md`.
