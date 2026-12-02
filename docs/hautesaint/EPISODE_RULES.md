@@ -1,33 +1,56 @@
-# HauteSaint episode rules (from the Episode #1 live test, Dec 2026)
+# HauteSaint episode blueprint: the 6-Beat Editorial Noir structure (Dec 2026)
 
-Episode #1 ("Priced to refuse") passed on look and tone: strong like rate, and a flat retention tail after 0:15.
-It leaked in three places. These rules fix them for Episode #2 onward. They change scripting, Frame 1 and pacing only.
-The visual identity, palette and character designs stay exactly as they are.
+Every episode from #2 on follows this. It replaces the earlier rules from the Episode #1 test, which it keeps and extends.
+- **Unchanged:** the Pass 2 visual identity (warm archival cream paper, obsidian/espresso shadow planes, muted brass,
+  oxblood, diagonal blind light) and the 5 locked silhouettes (Observer, Insider, Patron, Gatekeeper/Waiter, Seated Figure).
+- **Length:** 70–85 s, 9:16.
 
-## 1. Frame 1 (00:00): characters and human tension, never a product
-- **Open on people, not objects.** Never open on an inanimate product, book or static object: cold viewers read it as an ad and swipe. Frame 1 shows the noir characters in a recognisable social standoff or high-status moment, such as two figures across a counter, a quiet table, or a doorway reveal.
-- **Motion on frame 0.** Something is already moving: a step in progress, a page lowering, the camera pushing. Start shots mid-action with `from`.
-- **No fade-in.** Frame 0 is fully opaque, sharp and lit.
-- **The hook is a headline, not a caption.** It is a larger, bolder, high-contrast editorial headline, all of it visible at 00:00 and readable in under 0.5 s. It states the personal stakes. Use the `headline` caption style, not the thin running-caption label.
+## 1. Frame 0: the 0.5-second muted scroll test
+- **Fully opaque on frame 0.** No fade-in from black.
+- **Open on people.** Never open on an isolated object, book or bag. Open on human character tension, or a stark
+  A-vs-B split contrast with the locked silhouettes, with subtle motion already active on frame 0.
+- **A headline in the upper third.** A bold, high-contrast 2–5 word editorial headline, so a muted scroller grasps the paradox at once.
 
-## 2. 0:03–0:15: modern stakes first, proof second
-- **Modern stakes first.** The first 15 s stay on modern, relatable tension that touches the viewer's social life, money or status. Never open with dates, definitions or academic setup.
-- **Open a clear loop by second 3.** Say what they are staying for, e.g. "four quiet tests… and the last one catches almost everyone".
-- **Proof comes after 0:20.** Historical or economic proof (a study, a date, an economist) comes only once the viewer is hooked.
+## 2. Hybrid visual language: noir characters and archival diagrams
+Alternate every 3–5 s between two modes:
+1. **Character vignettes.** The Pass 2 cast in 2.5D:
+   - push-ins of 1.5–3 %, parallax depth, drifting blind shadows;
+   - restrained micro-motions (head turns, arm arcs, held postures) and zero cartoon bounce.
+2. **Editorial micro-diagrams.** Pure-code archival graphics that show the point: vertical split-screen comparisons,
+   muted-brass meters, roman-numeral rule headers, intersecting trend lines, minimalist brass timers.
 
-## 3. Built for shares, saves and comments (not a museum piece)
-- **Personal status stakes in every episode:** an unspoken rule, a hidden test or a psychological edge the viewer can use or recognise in real life. Not abstract economics.
-- **Numbered frameworks.** The body is 3–5 crisp, visually distinct beats with clean serif rule markers (`I`, `II`, `III` / `RULE 01`). Numbers drive saves (reference value) and shares ("watch #3").
-- **One screenshot/DM line per script.** It should be razor-sharp, slightly provocative, and accurate enough to send to a friend or argue about.
-- **Deliberate payoff.** End on the sharpest rule or twist with a short, composed beat, then the clean HAUTESAINT close. Never trail off into a summary.
-- **The comment prompt goes in the post caption, not the voice-over.** For example: "Which test caught you: I, II, III or IV?"
+**Labels over clutter:**
+- Use bold 1–3 word labels built into the frame design (`VISIBILITY ≠ ACCESS`, `I · THE ENTRANCE`, `00:03`).
+- Keep spoken captions minimal and clean, strictly in the safe zone: above the bottom 25 % (platform UI) and clear of faces.
+
+## 3. The 6-beat retention architecture (70–85 s)
+| # | Beat | Time | Job |
+|---|---|---|---|
+| 1 | Paradox / identity hook | 0:00–0:08 | A sharp counterintuitive claim or A-vs-B contrast aimed at the viewer's social intuition. |
+| 2 | Validate the common myth | 0:08–0:18 | Why almost everyone gets this wrong, to lower resistance. No history or dates in the first 20 s. |
+| 3 | The one-sentence reframe | 0:18–0:27 | Flip the mental model with a sharp visual inversion: a cut from cream paper to obsidian. |
+| 4 | Concrete A-vs-B / numbered proof | 0:27–0:50 | Three crisp everyday scenarios (`I`, `II`, `III`) with the cast, built to be saved. |
+| 5 | Mid-video re-hook | 0:50–1:03 | An explicit verbal pattern interrupt ("And here is the part almost nobody notices…"), with a slow push-in or a clean graph. |
+| 6 | Screenshot inversion close | 1:03–1:16 | Drop the score for ~0.5 s of near-silence, then a razor-sharp quotable closer, then the subtle `HS · HAUTESAINT` sign-off, ready to loop. |
+
+## 4. Audio and tone
+- **Voice-over:** an understated, observant British documentary narrator at ~145–150 WPM (≈ 175–205 words for 70–85 s).
+  Calm authority: never motivational, never hustle, never an academic lecture.
+- **Sound design (DEFERRED: the user said no music for now, Dec 2026; don't add any until they ask):** pulsing cello/string
+  tension under the voice, subtle paper wipes on diagram cuts, soft mechanical clock/latch foley, and deliberate silence before
+  the final inversion. Mixed under the voice; the master stays at −14 LUFS. For now the narration already pauses before the closer.
+
+## 5. Carried over from the Episode #1 test
+- The comment prompt goes in the post caption, not the voice-over.
+- One screenshot/DM line per script.
+- Proof (studies, economists, dates) only after 0:20.
 
 ## Checklist before narration
-- [ ] Frame 1 = characters in tension, motion on frame 0, no object opening.
-- [ ] Headline hook ≤ 8 words, stakes obvious in 0.5 s.
-- [ ] Loop opened by 0:03.
-- [ ] Nothing historical or academic before 0:20.
-- [ ] 3–5 numbered beats.
+- [ ] Frame 0: people or an A-vs-B split, motion active, headline of 2–5 words.
+- [ ] All six beats present and inside their windows at ~150 WPM.
+- [ ] Nothing historical before 0:20.
+- [ ] Three numbered scenarios.
+- [ ] The re-hook line written out explicitly.
+- [ ] A ~0.5 s silence before the closer.
 - [ ] One DM line.
-- [ ] Ends on the sharpest beat, then HAUTESAINT.
-- [ ] 60–75 s at the narrator's pace (~2.5 words/s after tightening → 150–185 words).
+- [ ] 175–205 words.

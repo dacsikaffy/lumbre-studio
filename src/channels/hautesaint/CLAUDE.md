@@ -59,12 +59,17 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
   - Demo: `HS-Dev-Reel`.
 - Formats (Dec 2026): **character videos** (main focus: animated noir vignettes) and **dossier videos** (later, separate). See `docs/hautesaint/BRAND.md`.
 - Character videos: captions, plus the HAUTESAINT signature close. No loop trick.
-- **Episode rules (Dec 2026, from the Episode #1 live test): `docs/hautesaint/EPISODE_RULES.md`. They are mandatory from Episode #2:**
-  - Frame 1 = characters in a social standoff with motion on frame 0. Never a product or object, and no fade-in.
-  - The hook is a large, bold headline, fully visible at 00:00.
-  - Modern stakes in the first 15 s, a loop opened by 0:03, and proof only after 0:20.
-  - The body is 3–5 numbered rules (`I`/`RULE 01` markers), with one screenshot/DM line per script.
-  - End on the sharpest beat, then the signature. The comment prompt goes in the post caption.
+- **Episode blueprint (Dec 2026), mandatory from Episode #2: the 6-Beat Editorial Noir structure, `docs/hautesaint/EPISODE_RULES.md`.**
+  - **Length and frame 0:** 70–85 s. Frame 0 is opaque, with people in tension or an A-vs-B split, motion active, and a bold 2–5 word headline in the upper third.
+  - **Six beats:**
+    1. Paradox hook (0:00–0:08).
+    2. Myth (0:08–0:18).
+    3. Reframe, with a cut from cream to obsidian (0:18–0:27).
+    4. Three numbered scenarios I–III (0:27–0:50).
+    5. Explicit re-hook (0:50–1:03).
+    6. ~0.5 s silence, the quotable closer, then `HS · HAUTESAINT` (1:03–1:16).
+  - **Visuals:** alternate character vignettes and pure-code archival micro-diagrams every 3–5 s, with bold 1–3 word labels. Spoken captions stay minimal and out of the bottom 25 %.
+  - **Sound:** a cello/string tension bed, paper wipes and clock/latch foley under the voice, and silence before the closer. **Deferred: no music or SFX until the user asks.**
 - Captions (`captions.tsx`):
   - Playfair Display with lining numerals, phrases of about 5 words or fewer, each line on a hard-edged label ("ink" obsidian by default, "paper" cream on dark scenes).
   - Words type on with the voice; unspoken words wait at 30%. One `*emphasised*` word from the script gets italic and a brass hairline.
