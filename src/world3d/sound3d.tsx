@@ -14,41 +14,15 @@
  */
 import React, {useMemo} from 'react';
 import {Html5Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
-import type {Shot3D, SetName} from './Video3D';
+import type {Shot3D} from './Video3D';
 import type {Actor3D} from './Stage3D';
 import type {FaceKey} from '../characters/Face';
 import {insertSounds} from './Inserts';
 
-interface Bed {
-  src: string;
-  vol: number;
-}
-const SET_SOUND: Record<SetName | 'memory', {beds: Bed[]; steps: string[]; room: number}> = {
-  living: {
-    beds: [
-      {src: 'audio/sfx/mix3d/reloj-bed.mp3', vol: 0.32},
-      {src: 'audio/sfx/mix3d/bed-noche-viento.mp3', vol: 0.22},
-    ],
-    steps: ['audio/sfx/mix3d/paso-madera-1.mp3', 'audio/sfx/mix3d/paso-madera-2.mp3', 'audio/sfx/mix3d/paso-madera-3.mp3'],
-    room: 0.3,
-  },
-  memory: {
-    beds: [
-      {src: 'audio/sfx/mix3d/low-drone.mp3', vol: 0.3},
-      {src: 'audio/sfx/mix3d/film-risas-lejanas.mp3', vol: 0.22},
-    ],
-    steps: ['audio/sfx/mix3d/paso-madera-1.mp3', 'audio/sfx/mix3d/paso-madera-2.mp3', 'audio/sfx/mix3d/paso-madera-3.mp3'],
-    room: 0.5,
-  },
-  park: {
-    beds: [
-      {src: 'audio/sfx/mix3d/dawn-birds.mp3', vol: 0.36},
-      {src: 'audio/sfx/mix3d/bed-montana-viento.mp3', vol: 0.2},
-    ],
-    steps: ['audio/sfx/mix3d/paso-grava-1.mp3', 'audio/sfx/mix3d/paso-grava-2.mp3', 'audio/sfx/mix3d/paso-grava-3.mp3'],
-    room: 0.06,
-  },
-};
+import {MEMORY_SOUND, SETS, setVariant, type SetSound} from './sets';
+
+/** Sonido del lugar de un plano (recuerdo → zumbido + risas lejanas). */
+const soundOf = (s: Shot3D): SetSound => (s.memory ? MEMORY_SOUND : SETS[s.set].sound(setVariant(s.set, s.variant)));
 
 const FX = {
   whip: ['audio/sfx/mix3d/swoosh-1.mp3', 'audio/sfx/mix3d/swoosh-2.mp3', 'audio/sfx/mix3d/whoosh-corte-1.mp3'],
@@ -81,7 +55,7 @@ export interface Cue3D {
   max?: number;
 }
 
-const setKey = (s: Shot3D): SetName | 'memory' => (s.memory ? 'memory' : s.set);
+const setKey = (s: Shot3D): string => (s.memory ? 'memory' : `${s.set}:${setVariant(s.set, s.variant)}`);
 const poseName = (r: Actor3D['rig']) => (typeof r.pose === 'string' ? r.pose : (r.pose as {to?: string} | undefined)?.to ?? 'idle');
 const actorKey = (a: Actor3D) => `${a.rig.role}-${a.rig.outfit ?? ''}`;
 
@@ -114,7 +88,7 @@ export const foleyCues = (shots: Shot3D[]): Cue3D[] => {
       }
     }
     // muestreo del elenco
-    const steps = SET_SOUND[setKey(s)].steps;
+    const steps = soundOf(s).steps;
     const prev = new Map<string, {phone: boolean; posture: string; pose: string; step: number; heart: number; fill: number; lastCloth: number}>();
     const seenKeys = new Set<string>();
     const DT = 1 / 30;
@@ -189,12 +163,12 @@ export const foleyCues = (shots: Shot3D[]): Cue3D[] => {
 
 /** Tramos seguidos con el mismo ambiente (el reloj no se reinicia en cada corte). */
 const bedRuns = (shots: Shot3D[]) => {
-  const runs: {key: SetName | 'memory'; start: number; end: number}[] = [];
+  const runs: {key: string; sound: SetSound; start: number; end: number}[] = [];
   for (const s of shots) {
     const key = setKey(s);
     const last = runs[runs.length - 1];
     if (last && last.key === key) last.end = s.end;
-    else runs.push({key, start: s.start, end: s.end});
+    else runs.push({key, sound: soundOf(s), start: s.start, end: s.end});
   }
   return runs;
 };
@@ -209,14 +183,14 @@ export const Sound3D: React.FC<{shots: Shot3D[]; total: number; roomTrack?: stri
   const roomAt = (f: number) => {
     const t = f / fps;
     const s = shots.find((x) => t >= x.start && t < x.end) ?? shots[shots.length - 1];
-    return SET_SOUND[setKey(s)].room;
+    return soundOf(s).room;
   };
   return (
     <>
       {runs.map((r, i) => {
         const from = F(r.start);
         const dur = Math.max(1, Math.min(F(total), F(r.end) + fade) - from);
-        return SET_SOUND[r.key].beds.map((b, j) => (
+        return r.sound.beds.map((b, j) => (
           <Sequence key={`bed-${i}-${j}`} from={from} durationInFrames={dur} layout="none" name={`Ambiente ${r.key}`}>
             <Html5Audio
               src={staticFile(b.src)}

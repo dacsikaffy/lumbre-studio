@@ -1,0 +1,68 @@
+/**
+ * REGISTRO DE SETS 3D (fase D). Cada set declara sus variantes (hora, clima, ocasión) y, por variante:
+ * el nodo 3D, la niebla, la luz que reciben los personajes, el etalonaje y el sonido (camas de ambiente,
+ * pasos, sala de la narración). Un plano elige `set` + `variant`; Video3D y sound3d leen todo de aquí.
+ * Añadir un set = un archivo de set + una entrada aquí.
+ */
+import React from 'react';
+import type {Grade3D} from './Stage3D';
+import type {V3} from './core';
+import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
+import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
+import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
+
+export interface SetLook {
+  fog: {color: string; near: number; far: number};
+  light: {pos: V3; color: string; ambient: string; intensity?: number};
+  grade: Grade3D;
+}
+export interface SetSound {
+  beds: {src: string; vol: number}[];
+  steps: string[];
+  /** Nivel de la capa de sala de la narración (0 = exterior). */
+  room: number;
+}
+export interface SetDef {
+  variants: readonly string[];
+  node: (variant: string) => React.ReactNode;
+  look: (variant: string) => SetLook;
+  sound: (variant: string) => SetSound;
+}
+
+const M = (f: string) => `audio/sfx/mix3d/${f}.mp3`;
+const WOOD_STEPS = [M('paso-madera-1'), M('paso-madera-2'), M('paso-madera-3')];
+const GRAVEL_STEPS = [M('paso-grava-1'), M('paso-grava-2'), M('paso-grava-3')];
+
+export const SETS = {
+  living: {
+    variants: ['night'],
+    node: () => <LivingRoomSet />,
+    look: () => ({fog: {color: LIVING_ROOM.fog, near: 7, far: 16}, light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient}, grade: {}}),
+    sound: () => ({beds: [{src: M('reloj-bed'), vol: 0.32}, {src: M('bed-noche-viento'), vol: 0.22}], steps: WOOD_STEPS, room: 0.3}),
+  },
+  park: {
+    variants: ['sunset'],
+    node: () => <ParkSunsetSet />,
+    look: () => ({fog: {color: PARK_SUNSET.fog, near: 12, far: 70}, light: {pos: PARK_SUNSET.sun, color: PARK_SUNSET.sunColor, ambient: PARK_SUNSET.ambient, intensity: 0.95}, grade: {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45}}),
+    sound: () => ({beds: [{src: M('dawn-birds'), vol: 0.36}, {src: M('bed-montana-viento'), vol: 0.2}], steps: GRAVEL_STEPS, room: 0.06}),
+  },
+  bedroom: {
+    variants: ['night', 'dawn'],
+    node: (v: string) => <BedroomSet variant={v as BedroomVariant} />,
+    look: (v: string) => {
+      const L = BEDROOM.look[(v as BedroomVariant) ?? 'night'] ?? BEDROOM.look.night;
+      return {fog: {color: L.fog, near: 6, far: 14}, light: L.light, grade: v === 'dawn' ? {wash: '#FFB070', washOpacity: 0.1, vignette: 0.4} : {}};
+    },
+    sound: (v: string) =>
+      v === 'dawn'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.3}, {src: M('bed-noche-viento'), vol: 0.08}], steps: WOOD_STEPS, room: 0.32}
+        : {beds: [{src: M('reloj-bed'), vol: 0.26}, {src: M('bed-noche-viento'), vol: 0.18}], steps: WOOD_STEPS, room: 0.34},
+  },
+} satisfies Record<string, SetDef>;
+
+export type SetName = keyof typeof SETS;
+
+/** Sonido de los recuerdos (cualquier set con `memory`). */
+export const MEMORY_SOUND: SetSound = {beds: [{src: M('low-drone'), vol: 0.3}, {src: M('film-risas-lejanas'), vol: 0.22}], steps: WOOD_STEPS, room: 0.5};
+
+export const setVariant = (set: SetName, variant?: string) => variant ?? SETS[set].variants[0];

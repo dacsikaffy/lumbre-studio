@@ -160,7 +160,13 @@ const OutlineHull: React.FC<{geometry: THREE.BufferGeometry; width: number}> = (
 };
 
 /** Textura procedural (canvas): vetas de madera / yeso / tela, para que los planos no se vean lisos. */
-export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric', base: string, repeat: [number, number] = [1, 1]) =>
+/**
+ * Textura procedural (canvas). Además de madera / yeso / tela:
+ *   'tiles'   baldosas de barro (terracota) con junta clara y variación de tono por pieza
+ *   'stripes' tela tejida a rayas (cobijas, cojines) — los colores salen de `base` + acentos fijos
+ *   'stone'   piedra / adoquín irregular (calle)
+ */
+export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric' | 'tiles' | 'stripes' | 'stone', base: string, repeat: [number, number] = [1, 1]) =>
   useMemo(() => {
     const c = document.createElement('canvas');
     c.width = 256;
@@ -170,7 +176,52 @@ export const useCanvasTexture = (kind: 'wood' | 'plaster' | 'fabric', base: stri
     g.fillRect(0, 0, 256, 256);
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    if (kind === 'wood') {
+    if (kind === 'tiles') {
+      const n = 4;
+      const sz = 256 / n;
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < n; j++) {
+          const v = 0.86 + rnd() * 0.22;
+          g.fillStyle = `rgba(${v > 1 ? '255,255,255' : '0,0,0'},${Math.abs(v - 1) * 0.6})`;
+          g.fillRect(i * sz, j * sz, sz, sz);
+        }
+      g.strokeStyle = 'rgba(255,240,220,0.35)';
+      g.lineWidth = 3;
+      for (let i = 0; i <= n; i++) {
+        g.beginPath();
+        g.moveTo(i * sz, 0);
+        g.lineTo(i * sz, 256);
+        g.moveTo(0, i * sz);
+        g.lineTo(256, i * sz);
+        g.stroke();
+      }
+    } else if (kind === 'stripes') {
+      const cols = [base, '#E8665A', '#F2C14E', '#2F8C8C', base, '#6A3B7A', '#F2EFE8'];
+      let y = 0;
+      for (let i = 0; y < 256; i++) {
+        const h = 10 + ((i * 7) % 5) * 8;
+        g.fillStyle = cols[i % cols.length];
+        g.fillRect(0, y, 256, h);
+        y += h;
+      }
+      for (let i = 0; i < 600; i++) {
+        g.fillStyle = `rgba(0,0,0,${0.03 + rnd() * 0.04})`;
+        g.fillRect(rnd() * 256, rnd() * 256, 3, 1);
+      }
+    } else if (kind === 'stone') {
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * 256;
+        const y = rnd() * 256;
+        const r = 14 + rnd() * 18;
+        g.fillStyle = `rgba(${rnd() > 0.5 ? '255,255,255' : '0,0,0'},${0.05 + rnd() * 0.07})`;
+        g.beginPath();
+        g.ellipse(x, y, r, r * 0.7, rnd() * 3, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = 'rgba(0,0,0,0.18)';
+        g.lineWidth = 2;
+        g.stroke();
+      }
+    } else if (kind === 'wood') {
       for (let i = 0; i < 9; i++) {
         g.fillStyle = `rgba(0,0,0,${0.05 + rnd() * 0.06})`;
         g.fillRect(0, i * 28.4, 256, 2);

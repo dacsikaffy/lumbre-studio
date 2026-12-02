@@ -12,14 +12,13 @@ import React from 'react';
 import {AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {ScriptData} from '../data/types';
 import {RelationshipRulesVideo} from '../scenes/RelationshipRulesVideo';
-import {Stage3D, type Actor3D, type Grade3D} from './Stage3D';
+import {Stage3D, type Actor3D} from './Stage3D';
 import type {CamPath} from './camera';
-import {LIVING_ROOM, LivingRoomSet} from './LivingRoom';
-import {PARK_SUNSET, ParkSunsetSet} from './ParkSunset';
+import {SETS, setVariant, type SetName} from './sets';
 import {Sound3D} from './sound3d';
 import {InsertView, type InsertSpec} from './Inserts';
 
-export type SetName = 'living' | 'park';
+export type {SetName} from './sets';
 
 export interface Shot3D {
   id: string;
@@ -27,6 +26,8 @@ export interface Shot3D {
   start: number;
   end: number;
   set: SetName;
+  /** Variante del set (hora, clima, ocasión): ver SETS[set].variants. Por defecto la primera. */
+  variant?: string;
   /** Recorrido de cámara en tiempo LOCAL (0 = inicio del plano). */
   path: CamPath;
   /** Elenco en tiempo LOCAL. */
@@ -39,23 +40,9 @@ export interface Shot3D {
   inDur?: number;
 }
 
-const SETS: Record<SetName, {node: () => React.ReactNode; fog: {color: string; near: number; far: number}; light: {pos: [number, number, number]; color: string; ambient: string; intensity?: number}; grade: Grade3D}> = {
-  living: {
-    node: () => <LivingRoomSet />,
-    fog: {color: LIVING_ROOM.fog, near: 7, far: 16},
-    light: {pos: LIVING_ROOM.lamp, color: LIVING_ROOM.lampColor, ambient: LIVING_ROOM.ambient},
-    grade: {},
-  },
-  park: {
-    node: () => <ParkSunsetSet />,
-    fog: {color: PARK_SUNSET.fog, near: 12, far: 70},
-    light: {pos: PARK_SUNSET.sun, color: PARK_SUNSET.sunColor, ambient: PARK_SUNSET.ambient, intensity: 0.95},
-    grade: {wash: '#FF9A5A', washOpacity: 0.1, vignette: 0.45},
-  },
-};
-
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
-  const S = SETS[shot.set];
+  const v = setVariant(shot.set, shot.variant);
+  const S = {...SETS[shot.set].look(v), node: () => SETS[shot.set].node(v)};
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
   ) : (
