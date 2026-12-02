@@ -366,7 +366,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     const A = {x: sd * 32 * bx, y: -22};
     return {H, K: {x: (H.x + A.x) / 2 + sd * 4, y: (H.y + A.y) / 2}, A};
   };
-  const sitG = (sd: number): LegG => ({H: {x: sd * 28 * bx + hipShift, y: hy + 10}, K: {x: sd * 34 * bx, y: hy + 70}, A: {x: sd * 38 * bx, y: -22}});
+  const sitG = (sd: number): LegG => ({H: {x: sd * 28 * bx + hipShift, y: hy + 10}, K: {x: sd * 36 * bx, y: hy + 80}, A: {x: sd * 40 * bx, y: -22}});
   const kneelG = (sd: number): LegG => {
     const H = {x: sd * 26 * bx, y: hy + 10};
     const A = {x: sd * 44 * bx, y: -26};
@@ -393,8 +393,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const legW = bareLegs ? 24 : 34;
   const legPieces: Piece[] = legs.flatMap((l, i) => {
     const out: Piece[] = [{k: `leg${i}`, d: tube(l.H, l.K, l.A, legW + 2, legW - 4), c: bareLegs ? glass : look.bottom}];
-    if (sitFront) out.push({k: `knee${i}`, d: ellipse({x: l.K.x, y: l.K.y - 6}, legW / 2 + 9, legW / 2 + 6), c: bareLegs ? glass : look.bottom});
-    if (sitFront) out.push({k: `shoe${i}`, d: ellipse({x: l.A.x + (i ? 8 : -8), y: l.A.y - 4}, 30, 17), c: look.shoes});
+    if (sitFront) out.push({k: `shoe${i}`, d: ellipse({x: l.A.x + (i ? 10 : -10), y: l.A.y - 2}, 34, 20), c: look.shoes});
     else if (kneelFront) out.push({k: `knee${i}`, d: ellipse({x: l.A.x, y: l.A.y + 4}, legW / 2 + 8, 14), c: bareLegs ? glass : look.bottom});
     else if (profile && r.posture === 'kneeling') out.push({k: `shoe${i}`, d: `M ${fp({x: l.A.x + 10, y: l.A.y - 16})} Q ${fp({x: l.A.x - 6, y: l.A.y - 34})} ${fp({x: l.A.x - 26, y: l.A.y - 24})} L ${fp({x: l.A.x - 32, y: l.A.y + 8})} Q ${fp({x: l.A.x - 12, y: l.A.y + 16})} ${fp({x: l.A.x + 10, y: l.A.y + 8})} Z`, c: look.shoes});
     else out.push({k: `shoe${i}`, d: profile ? ellipse({x: l.A.x + 14, y: l.A.y - 4}, 34, 16) : ellipse({x: l.A.x + (i ? 8 : -8), y: l.A.y - 4}, 30, 17), c: look.shoes});
@@ -417,13 +416,18 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const clothes: Piece[] = [];
   const sw = (n: number) => n * bx;
   const hem = -9 * wLag; // el bajo va con retraso respecto a la cadera
+  // sentada de frente: el bajo sube a las rodillas y se recoge sobre el regazo
+  const sitHem = sitFront ? sitA : 0;
   if (look.skirt === 'dress') {
-    const flare = 58 * bx;
-    clothes.push({k: 'dress', d: `M ${fx(-tw + 10)} ${fx(torsoTop + 10)} Q 0 ${fx(torsoTop - 12)} ${fx(tw - 10)} ${fx(torsoTop + 10)} Q ${fx(tw + 8)} ${fx(hy - 60)} ${fx(tw + flare + hem)} ${fx(hy + 150)} Q ${fx(hem)} ${fx(hy + 172)} ${fx(-tw - flare + hem)} ${fx(hy + 150)} Q ${fx(-tw - 8)} ${fx(hy - 60)} ${fx(-tw + 10)} ${fx(torsoTop + 10)} Z`, c: look.top, t: LEAN});
+    const flare = 58 * bx * (1 - 0.55 * sitHem);
+    const hemY = hy + 150 - 62 * sitHem;
+    clothes.push({k: 'dress', d: `M ${fx(-tw + 10)} ${fx(torsoTop + 10)} Q 0 ${fx(torsoTop - 12)} ${fx(tw - 10)} ${fx(torsoTop + 10)} Q ${fx(tw + 8)} ${fx(hy - 60)} ${fx(tw + flare + hem)} ${fx(hemY)} Q ${fx(hem)} ${fx(hemY + 22 - 12 * sitHem)} ${fx(-tw - flare + hem)} ${fx(hemY)} Q ${fx(-tw - 8)} ${fx(hy - 60)} ${fx(-tw + 10)} ${fx(torsoTop + 10)} Z`, c: look.top, t: LEAN});
   } else {
     clothes.push({k: 'top', d: torsoD, c: look.top, t: LEAN});
     if (look.skirt === 'skirt') {
-      clothes.push({k: 'skirt', d: `M ${fx(-tw + 2)} ${fx(hy - 10)} L ${fx(tw - 2)} ${fx(hy - 10)} Q ${fx(tw + 20)} ${fx(hy + 60)} ${fx(tw + 44 + hem)} ${fx(hy + 128)} Q ${fx(hem)} ${fx(hy + 146)} ${fx(-tw - 44 + hem)} ${fx(hy + 128)} Q ${fx(-tw - 20)} ${fx(hy + 60)} ${fx(-tw + 2)} ${fx(hy - 10)} Z`, c: look.bottom, t: LEAN});
+      const sh = hy + 128 - 40 * sitHem;
+      const sf = 44 * (1 - 0.5 * sitHem);
+      clothes.push({k: 'skirt', d: `M ${fx(-tw + 2)} ${fx(hy - 10)} L ${fx(tw - 2)} ${fx(hy - 10)} Q ${fx(tw + 20)} ${fx(hy + 60)} ${fx(tw + sf + hem)} ${fx(sh)} Q ${fx(hem)} ${fx(sh + 18 - 8 * sitHem)} ${fx(-tw - sf + hem)} ${fx(sh)} Q ${fx(-tw - 20)} ${fx(hy + 60)} ${fx(-tw + 2)} ${fx(hy - 10)} Z`, c: look.bottom, t: LEAN});
     } else {
       // cadera del pantalón (une torso y piernas)
       clothes.push({k: 'hips', d: `M ${fx(-tw + 4)} ${fx(hy - 24)} L ${fx(tw - 4)} ${fx(hy - 24)} Q ${fx(tw + 4)} ${fx(hy + 20)} ${fx(tw - 10)} ${fx(hy + 34)} L ${fx(-tw + 10)} ${fx(hy + 34)} Q ${fx(-tw - 4)} ${fx(hy + 20)} ${fx(-tw + 4)} ${fx(hy - 24)} Z`, c: look.bottom, t: LEAN, noLine: true});
@@ -445,6 +449,24 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   if (look.extras.includes('scarf') && !profile && !backView) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: `${LEAN} translate(${fo * 0.5} 0)`});
     clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: `${LEAN} translate(${fo * 0.6} 0)`});
+  }
+
+  // ── regazo (sentado de frente): muslos en escorzo que reciben la luz desde arriba, rodillas hacia cámara y
+  // una sombra bajo ellas; con vestido/falda son las rodillas que asoman bajo la tela ──
+  const lap: Piece[] = [];
+  if (sitFront && !backView) {
+    const lapC = look.skirt === 'dress' ? look.top : look.skirt === 'skirt' ? look.bottom : look.bottom;
+    for (const [i, l] of legs.entries()) {
+      const kx = l.K.x;
+      const ky = l.K.y;
+      if (!look.skirt) {
+        // muslo: forma corta y ancha de la cadera a la rodilla, con la cara superior iluminada
+        lap.push({k: `thigh${i}`, d: ellipse({x: (l.H.x + kx) / 2, y: (l.H.y + ky) / 2 + 2}, legW / 2 + 7, (ky - l.H.y) / 2 + 8), c: mixHex(lapC, '#FFFFFF', 0.08), noLine: true});
+      }
+      lap.push({k: `knee${i}`, d: ellipse({x: kx, y: ky - 4}, legW / 2 + (look.skirt ? 14 : 7), legW / 2 + (look.skirt ? 9 : 5)), c: mixHex(lapC, '#FFFFFF', 0.12)});
+    }
+    // sombra bajo las rodillas sobre las tibias
+    for (const l of legs) lap.push({k: `kshadow${l.K.x}`, d: ellipse({x: l.K.x, y: l.K.y + legW / 2 + 8}, legW / 2 + 2, 8), c: '#1D1530', o: 0.28, noLine: true});
   }
 
   // ── pelo, capucha y accesorios de cabeza ──
@@ -492,7 +514,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     ...back,
     ...(showArms && leftBehind ? armPieces(armL, 'armL') : []),
     ...(showArms && rightBehind ? armPieces(armR, 'armR') : []),
-    ...(showBody ? [...kneelSoles, ...legPieces, ...clothes, ...headBack, {k: 'head', d: headD, c: glass, t: HT}, ...headFront] : []),
+    ...(showBody ? [...kneelSoles, ...legPieces, ...clothes, ...lap, ...headBack, {k: 'head', d: headD, c: glass, t: HT}, ...headFront] : []),
     ...(showArms && !leftBehind ? armPieces(armL, 'armL') : []),
     ...(showArms && !rightBehind ? armPieces(armR, 'armR') : []),
   ];

@@ -80,7 +80,7 @@ const useMoonTex = () =>
     return tex;
   }, []);
 
-export const LivingRoomSet: React.FC<{variant?: LivingVariant}> = ({variant = 'night'}) => {
+export const LivingRoomSet: React.FC<{variant?: LivingVariant; layer?: 'all' | 'fg'}> = ({variant = 'night', layer = 'all'}) => {
   const day = variant === 'day';
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -102,6 +102,43 @@ export const LivingRoomSet: React.FC<{variant?: LivingVariant}> = ({variant = 'n
     [],
   );
   const WIN: V3 = [1.6, 2.0, -2.96];
+  // mesa baja (también capa fg: tapa a quien está sentado detrás)
+  const table = (
+    <>
+      <ToonMesh geometry={G.cyl} color="#7A4E36" position={[0.25, 0.24, -0.9]} scale={[1.0, 0.06, 0.6]} ramp={hard} />
+      <ToonMesh geometry={G.cyl} color="#5A3A2A" position={[0.25, 0.11, -0.9]} scale={[0.12, 0.22, 0.12]} ramp={hard} outline={0.012} />
+      <ToonMesh geometry={G.cyl} color="#F2EFE8" position={[0.45, 0.33, -0.85]} scale={[0.1, 0.12, 0.1]} ramp={hard} outline={0.01} />
+      <ToonMesh geometry={G.box} color="#C94F5C" position={[0.05, 0.29, -0.95]} scale={[0.26, 0.04, 0.18]} rotation={[0, 0.4, 0]} ramp={hard} outline={0.01} />
+    </>
+  );
+  const lights = (
+    <>
+        {day ? (
+          <>
+            {/* día: sol por la ventana + cielo claro */}
+            <ambientLight color="#FFF0E4" intensity={1.25} />
+            <pointLight color="#FFE8C8" intensity={2.5} distance={7} decay={1.2} position={[0.5, 2.4, -0.5]} />
+            <directionalLight color="#FFE0B0" intensity={1.2} position={[2.4, 3.5, -4]} />
+            <hemisphereLight color="#FFF4E8" groundColor="#A87860" intensity={0.6} />
+          </>
+        ) : (
+          <>
+            {/* luces: lámpara cálida (suave, sin anillos duros en las paredes) + luna fría + ambiente */}
+            <ambientLight color="#7F86D0" intensity={0.85} />
+            <pointLight color="#FFB46B" intensity={6.5} distance={9} decay={1.3} position={[-2.35, 1.6, -1.9]} />
+            <directionalLight color="#A8B6FF" intensity={0.55} position={[2.4, 3, -1]} />
+            <hemisphereLight color="#C9C0FF" groundColor="#3A2A4A" intensity={0.45} />
+          </>
+        )}
+    </>
+  );
+  if (layer === 'fg')
+    return (
+      <group>
+        {table}
+        {lights}
+      </group>
+    );
   const BOOKS = ['#E8665A', '#F0B43C', '#3E8E6E', '#4C6FA8', '#9B7BD1', '#C94F5C', '#F2EFE8'];
   return (
     <group>
@@ -216,10 +253,7 @@ export const LivingRoomSet: React.FC<{variant?: LivingVariant}> = ({variant = 'n
         <ringGeometry args={[1.32, 1.42, 64]} />
         <meshToonMaterial color="#E0A43A" gradientMap={soft} />
       </mesh>
-      <ToonMesh geometry={G.cyl} color="#7A4E36" position={[0.25, 0.24, -0.9]} scale={[1.0, 0.06, 0.6]} ramp={hard} />
-      <ToonMesh geometry={G.cyl} color="#5A3A2A" position={[0.25, 0.11, -0.9]} scale={[0.12, 0.22, 0.12]} ramp={hard} outline={0.012} />
-      <ToonMesh geometry={G.cyl} color="#F2EFE8" position={[0.45, 0.33, -0.85]} scale={[0.1, 0.12, 0.1]} ramp={hard} outline={0.01} />
-      <ToonMesh geometry={G.box} color="#C94F5C" position={[0.05, 0.29, -0.95]} scale={[0.26, 0.04, 0.18]} rotation={[0, 0.4, 0]} ramp={hard} outline={0.01} />
+      {table}
 
       {/* ── lámpara de pie (luz principal) con halo y charco de luz ── */}
       <group position={[-2.35, 0, -2.1]}>
@@ -255,23 +289,7 @@ export const LivingRoomSet: React.FC<{variant?: LivingVariant}> = ({variant = 'n
       {!day && <Dust t={t} box={[[-3.2, 0.4, -2.6], [-1.2, 2.6, -0.8]]} count={45} color="#FFD9A0" />}
       <Dust t={t + 7} box={[[0.6, 0.2, -2.6], [2.2, 2.2, -0.8]]} count={40} color={day ? '#FFE3B0' : '#B8C4FF'} size={0.014} />
 
-      {day ? (
-        <>
-          {/* día: sol por la ventana + cielo claro */}
-          <ambientLight color="#FFF0E4" intensity={1.25} />
-          <pointLight color="#FFE8C8" intensity={2.5} distance={7} decay={1.2} position={[0.5, 2.4, -0.5]} />
-          <directionalLight color="#FFE0B0" intensity={1.2} position={[2.4, 3.5, -4]} />
-          <hemisphereLight color="#FFF4E8" groundColor="#A87860" intensity={0.6} />
-        </>
-      ) : (
-        <>
-          {/* luces: lámpara cálida (suave, sin anillos duros en las paredes) + luna fría + ambiente */}
-          <ambientLight color="#7F86D0" intensity={0.85} />
-          <pointLight color="#FFB46B" intensity={6.5} distance={9} decay={1.3} position={[-2.35, 1.6, -1.9]} />
-          <directionalLight color="#A8B6FF" intensity={0.55} position={[2.4, 3, -1]} />
-          <hemisphereLight color="#C9C0FF" groundColor="#3A2A4A" intensity={0.45} />
-        </>
-      )}
+      {lights}
     </group>
   );
 };

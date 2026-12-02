@@ -53,6 +53,7 @@ export const SETS = {
   living: {
     variants: ['night', 'day'],
     node: (v: string) => <LivingRoomSet variant={v as LivingVariant} />,
+    fg: (v: string) => <LivingRoomSet variant={v as LivingVariant} layer="fg" />,
     look: (v: string) =>
       v === 'day'
         ? {fog: {color: LIVING_ROOM.day.fog, near: 7, far: 16}, light: LIVING_ROOM.day.light, grade: {wash: '#FFC890', washOpacity: 0.05, vignette: 0.35}, bloom: {threshold: 0.8}}
