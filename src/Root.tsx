@@ -9,6 +9,7 @@ import {metaphorReelScript, metaphorReel2Script, narrativeReelScript} from './da
 import {demoScript} from './data/demoScript';
 import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
+import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {CommunityPopup, PROMO_SECONDS} from './components/CommunityPopup';
@@ -195,6 +196,8 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     {/* Otro canal (carreras VS / UDM): solo en el PC local; src/race/ no se versiona. */}
     {RaceCompositions ? <RaceCompositions /> : null}
+    {/* Canal HauteSaint (inglés): src/channels/hautesaint/ */}
+    <HauteSaintCompositions />
     <Folder name="Demo">
       <Composition
         id="MainVideo"

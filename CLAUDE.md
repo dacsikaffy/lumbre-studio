@@ -1,8 +1,16 @@
 # Project rules (YT-animations)
 
-Remotion engine for a vertical (1080×1920, 60 fps) Bible / Christian-relationships channel. Spanish content; keep the chat with the user in English.
+Remotion engine for vertical (1080×1920, 60 fps) Shorts. Keep the chat with the user in English.
 
-## Narration: always tighten before syncing (mandatory)
+## Channels in this repo
+
+Two channels share one engine (map of what is shared and what is per channel: `docs/ENGINE.md`):
+- **Spanish channel** (Bible / Christian relationships, Spanish content): every rule in this file applies.
+- **HauteSaint** (English, ~60 s Shorts, its own visuals, characters and sets): follow `src/channels/hautesaint/CLAUDE.md`. From this file only the sections marked **(shared, all channels)** apply to it.
+
+Before starting, be sure which channel the task is for; if it is unclear, ask. A change to shared engine code must keep the other channel rendering as before.
+
+## Narration: always tighten before syncing (mandatory) (shared, all channels)
 
 Every narration from ElevenLabs goes through `scripts/tighten-audio.mjs` **before** anything is timed to it: Whisper word timings, captions, `durationInFrames`, scene beats, the script data file.
 Long pauses (0.8–1.5 s) leave the screen still, and that is where viewers swipe.
@@ -17,11 +25,11 @@ Long pauses (0.8–1.5 s) leave the screen still, and that is where viewers swip
 - Standalone: `npm run tighten -- narration/raw/<id>.mp3 public/<id>.mp3`. It prints the original vs. new duration, seconds removed and the exact frame count at 60 fps.
 - If a narration is replaced or re-tightened, re-run `npm run narration -- public/<id>.mp3 <id>`. Scenes re-sync by themselves because they are timed from words.
 
-## New video workflow
+## New video workflow (Spanish channel)
 
 `npm run new-video -- <Id> <narration> <script.txt> [listicle|story|contrast|verse]` → edit sections in `src/data/videos/<id>.ts` → `npm run make -- <Id>`. Full guide: `docs/NEW_VIDEO.md`.
 
-## Other standing rules
+## Other standing rules (Spanish channel)
 
 - Loop ending in scripts: the last line ends ONLY on an open connector ("…y envíaselo a esa amiga, porque…"), and the hook completes the sentence when the video restarts. Never repeat the hook's opening words at the end, or the sentence plays twice at the loop. `check-script` warns about it. Fix it in the script text; don't re-cut finished videos unless the user asks.
 - Frame-0 hook = KINETIC short title (default `hook.style: 'kinetic'`): the first clause (≤ 8 words), word by word with the voice, and captions continue below. On YouTube Shorts a full-sentence title wall on frame 0 got 28% "stayed to watch" vs 43–51% for openings with less text. Never put "Parte 2" or other series labels on a video. Multi-word `[keys like this]` are allowed (each word gets the box).
@@ -37,10 +45,10 @@ Long pauses (0.8–1.5 s) leave the screen still, and that is where viewers swip
 - 8 GB RAM PC: if Chrome runs out of memory, use `npm run make -- <Id> --lowmem`.
 - Sound effects: new variants via `npm run sfx:gen` (key in `.env`, never in code or chat), then `npm run sfx:catalog`.
 
-## AWS Lambda rendering
+## AWS Lambda rendering (shared, all channels)
 See `docs/AWS-LAMBDA.md`. Shared AWS account; keys in `.env`; private random site name; waiting on AWS to lift the 512 MB memory cap.
 
-## Cloud sessions (claude.ai/code, from the phone)
+## Cloud sessions (claude.ai/code, from the phone) (shared, all channels)
 The repo is `dacsikaffy/lumbre-studio` (private). Cloud sessions run on Linux with no `.env`, no `tools/`, no `out/`.
 
 - **Setup, once per session:** `bash scripts/cloud-setup.sh` (idempotent: `npm ci`, ffmpeg via apt, whisper.cpp v1.8.2 built in `tools/whisper`, the small model, `npx remotion browser ensure`). Whisper is found at `tools/whisper/build/bin/whisper-cli` on Linux and `tools/whisper/bin/Release/whisper-cli.exe` on Windows (override with `WHISPER_CLI`).
