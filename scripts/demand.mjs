@@ -56,27 +56,32 @@ const scores = new Map(); // query -> {score, hits, countries:Set, seeds:Set, be
 const raw = {};
 const total = seeds.length * suffixes.length * COUNTRIES.length;
 let done = 0;
+// --concurrency N: N lookups in flight at once (default 1 = the original sequential pace)
+const CONC = Math.max(1, Number(opt('concurrency', '1')));
+const tally = (gl, seed, list) =>
+  list.forEach((s, i) => {
+    const k = fold(s);
+    const e = scores.get(k) ?? {q: s, score: 0, hits: 0, countries: new Set(), seeds: new Set(), best: 99};
+    e.score += 1 / (i + 1);
+    e.hits++;
+    e.countries.add(gl);
+    e.seeds.add(seed);
+    e.best = Math.min(e.best, i + 1);
+    scores.set(k, e);
+  });
 for (const gl of COUNTRIES) {
   raw[gl] = {};
-  for (const seed of seeds) {
-    for (const suf of suffixes) {
-      const q = seed + suf;
-      const list = await suggest(q, gl);
-      raw[gl][q] = list;
-      list.forEach((s, i) => {
-        const k = fold(s);
-        const e = scores.get(k) ?? {q: s, score: 0, hits: 0, countries: new Set(), seeds: new Set(), best: 99};
-        e.score += 1 / (i + 1);
-        e.hits++;
-        e.countries.add(gl);
-        e.seeds.add(seed);
-        e.best = Math.min(e.best, i + 1);
-        scores.set(k, e);
-      });
+  const jobs = seeds.flatMap((seed) => suffixes.map((suf) => ({seed, q: seed + suf})));
+  for (let i = 0; i < jobs.length; i += CONC) {
+    const batch = jobs.slice(i, i + CONC);
+    const lists = await Promise.all(batch.map((j) => suggest(j.q, gl)));
+    batch.forEach((j, k) => {
+      raw[gl][j.q] = lists[k];
+      tally(gl, j.seed, lists[k]);
       done++;
       if (done % 50 === 0) process.stdout.write(`  ${done}/${total}\r`);
-      await sleep(120);
-    }
+    });
+    await sleep(120);
   }
 }
 
