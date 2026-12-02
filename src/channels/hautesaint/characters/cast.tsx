@@ -34,11 +34,24 @@ import {
   type TorsoStyle,
 } from './parts';
 
+/** Animated prop state a scene can key alongside the pose (all optional, 0 = rest). */
+export interface PropState {
+  /** Hat lifted off the crown (px) and tipped forward (deg). */
+  hatLift?: number;
+  hatTip?: number;
+  /** 0 → 1: profile turns to look back over the shoulder. */
+  turn?: number;
+  /** Cup tilted toward the lips (deg). */
+  cupTilt?: number;
+  /** 0 → 1: the right-hand leaf of the paper turns over. */
+  page?: number;
+}
+
 export interface Archetype {
   name: string;
   build: Build;
   pose: Pose;
-  draw: (R: Rig, id: string) => React.ReactNode;
+  draw: (R: Rig, id: string, st?: PropState) => React.ReactNode;
   shadow: (R: Rig) => ShadowGroup[];
 }
 
@@ -73,7 +86,7 @@ export const OBSERVER: Archetype = {
   name: 'The Observer',
   build: OBS_B,
   pose: {lean: 3, hipTilt: 3, shTilt: -2, legL: {a: -4, b: 3, z: -8, foot: 7}, legR: {a: 6, b: -4, z: 14, fl: 0.84}, front: 'R', armL: {a: -3, b: 7}, armR: {a: -3, b: -20, k: 0.55}, head: -3},
-  draw: (R, id) => {
+  draw: (R, id, st = {}) => {
     const g = torsoGeom(R, OBS_COAT);
     const clip = `${id}-torso-clip`;
     const P = wristOf(R.armR, false);
@@ -81,7 +94,7 @@ export const OBSERVER: Archetype = {
       <g>
         <Lower R={R} id={id} w={R.B.legW} lit={HS.espresso} shade={HS.obsidian} shoe="oxford" shoeLit={HS.espresso} />
         <CollarBack R={R} lit={HS.blackLit} />
-        <Head id={id} R={R} cfg={OBS_HEAD} wear={{kind: 'fedora', lit: HS.espressoLit}} />
+        <Head id={id} R={R} cfg={OBS_HEAD} wear={{kind: 'fedora', lit: HS.espressoLit}} anim={st} />
         <Torso id={`${id}-torso`} R={R} o={OBS_COAT} s={OBS_STYLE} g={g} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.blackLit} shade={HS.obsidian} cuff={HS.shirt} dropOn={clip} />
         <Hand id={`${id}-handL`} at={wristOf(R.armL)} theta={foreAngle(R.armL)} fill={HS.skin} />
@@ -122,7 +135,7 @@ export const INSIDER: Archetype = {
   name: 'The Insider',
   build: INS_B,
   pose: {lean: 1, hipTilt: -5, shTilt: 3, legL: {a: 2, b: -1, z: -6}, legR: {a: 6, b: -5, z: 12, fl: 0.86}, front: 'R', armL: {a: -7, b: 92, k: 0.74}, armR: {a: 4, b: 5}, head: -4},
-  draw: (R, id) => {
+  draw: (R, id, st = {}) => {
     const g = torsoGeom(R, INS_COAT);
     const clip = `${id}-torso-clip`;
     // strap rests on the wrist, just behind the glove
@@ -131,7 +144,7 @@ export const INSIDER: Archetype = {
       <g>
         <Lower R={R} id={id} w={R.B.legW} lit={HS.skin} shade={HS.obsidian} bare shoe="stiletto" shoeLit={HS.espresso} />
         <CollarBack R={R} lit={HS.camel} />
-        <Head id={id} R={R} cfg={INS_HEAD} wear={{kind: 'scarf', lit: HS.espresso}} shades lips={HS.oxblood} />
+        <Head id={id} R={R} cfg={INS_HEAD} wear={{kind: 'scarf', lit: HS.espresso}} shades lips={HS.oxblood} anim={st} />
         <Torso id={`${id}-torso`} R={R} o={INS_COAT} s={INS_STYLE} g={g} />
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.camel} shade={HS.espresso} dropOn={clip} />
         <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} s={0.84} fill={HS.oxblood} />
@@ -166,7 +179,7 @@ export const PATRON: Archetype = {
     armR: {a: 4, b: 132, k: 0.4},
     head: 7,
   },
-  draw: (R, id) => {
+  draw: (R, id, st = {}) => {
     const g = torsoGeom(R, PAT_COAT);
     const clip = `${id}-torso-clip`;
     const W = wristOf(R.armR, false);
@@ -184,15 +197,17 @@ export const PATRON: Archetype = {
       <g>
         <Lower R={R} id={id} w={R.B.legW} lit={HS.espresso} shade={HS.obsidian} shoe="oxford" shoeLit={HS.espresso} />
         <CollarBack R={R} lit={HS.espressoLit} />
-        <Head id={id} R={R} cfg={PAT_HEAD} wear={{kind: 'cap', lit: HS.espressoLit}} greyHair turtle />
+        <Head id={id} R={R} cfg={PAT_HEAD} wear={{kind: 'cap', lit: HS.espressoLit}} greyHair turtle anim={st} />
         <Torso id={`${id}-torso`} R={R} o={PAT_COAT} s={PAT_STYLE} g={g} />
         <Sleeve id={`${id}-armR`} A={R.armR} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.espressoLit} shade={HS.obsidian} dropOn={clip} />
         <Cut id={`${id}-palm`} pts={palm} fill={HS.skin} planes={[[add(W, v(-10, 2)), add(W, v(50, 0)), add(W, v(50, 12)), add(W, v(-10, 12))]]} />
         <Drop pts={saucer} clip={clip} />
         <Cut id={`${id}-saucer`} pts={saucer} fill={HS.brass} planes={[[add(sc, v(-44, 1)), add(sc, v(44, 1)), add(sc, v(44, 8)), add(sc, v(-44, 8))]]} />
-        <Cut id={`${id}-cup`} pts={cup} fill={HS.brass} planes={[[add(cc, v(-20, -26)), add(cc, v(-4, -26)), add(cc, v(-6, 6)), add(cc, v(-20, 6))]]} />
-        <path d={poly(handle)} fill={HS.brass} />
+        <g transform={st.cupTilt ? `rotate(${-st.cupTilt} ${cc.x} ${cc.y})` : undefined}>
+          <Cut id={`${id}-cup`} pts={cup} fill={HS.brass} planes={[[add(cc, v(-20, -26)), add(cc, v(-4, -26)), add(cc, v(-6, 6)), add(cc, v(-20, 6))]]} />
+          <path d={poly(handle)} fill={HS.brass} />
+        </g>
         <Cut id={`${id}-pinch`} pts={pinch} fill={HS.skin} planes={[[add(C, v(-12, 0)), add(C, v(16, -2)), add(C, v(16, 12)), add(C, v(-12, 12))]]} />
       </g>
     );
@@ -211,7 +226,7 @@ export const GATEKEEPER: Archetype = {
   name: 'The Gatekeeper',
   build: GK_B,
   pose: {lean: 0, hipTilt: 5, shTilt: -3, legL: {a: -2, b: 1, z: -6}, legR: {a: 8, b: -8, z: 12, fl: 0.84}, front: 'R', armL: {toT: [-GK_B.waist[0] + 4, 100], bend: -1, k: 0.96}, armR: {a: 38, b: 126, k: 0.9}, head: -2},
-  draw: (R, id) => {
+  draw: (R, id, st = {}) => {
     const g = torsoGeom(R, GK_JACKET);
     const clip = `${id}-torso-clip`;
     const W = wristOf(R.armR);
@@ -226,7 +241,7 @@ export const GATEKEEPER: Archetype = {
     return (
       <g>
         <Lower R={R} id={id} w={R.B.legW} lit={HS.blackLit} shade={HS.obsidian} shoe="oxford" shoeLit={HS.espresso} pelvis={HS.blackLit} />
-        <Head id={id} R={R} cfg={GK_HEAD} wear={{kind: 'slick'}} />
+        <Head id={id} R={R} cfg={GK_HEAD} wear={{kind: 'slick'}} anim={st} />
         <Torso id={`${id}-torso`} R={R} o={GK_JACKET} s={GK_STYLE} g={g} />
         <Sleeve id={`${id}-armL`} A={R.armL} w={R.B.armW} lit={HS.blackLit} shade={HS.obsidian} cuff={HS.shirt} dropOn={clip} />
         <Hand id={`${id}-handL`} at={wristOf(R.armL)} theta={foreAngle(R.armL)} kind="fist" fill={HS.skin} />
@@ -282,7 +297,7 @@ export const SEATED: Archetype = {
     armR: {toT: [212, SP_B.torso - 166], bend: -1, k: 0.86},
     head: 15,
   },
-  draw: (R, id) => {
+  draw: (R, id, st = {}) => {
     const g = torsoGeom(R, SP_SWEATER);
     const clip = `${id}-torso-clip`;
     const {T} = R;
@@ -304,7 +319,7 @@ export const SEATED: Archetype = {
         {wood('nearBack', HS.obsidian)}
         {wood('nearFront', HS.obsidian)}
         <Lower R={R} id={id} w={R.B.legW} lit={HS.espresso} shade={HS.obsidian} shoe="oxford" shoeLit={HS.espresso} pelvis={HS.espresso} />
-        <Head id={id} R={R} cfg={SP_HEAD} wear={{kind: 'slick'}} />
+        <Head id={id} R={R} cfg={SP_HEAD} wear={{kind: 'slick'}} anim={st} />
         <Torso id={`${id}-torso`} R={R} o={SP_SWEATER} s={SP_STYLE} g={g} />
         {/* near armrest of the chair, in front of the hip */}
         <Cut id={`${id}-arm`} pts={c.arm} fill={HS.cognac} planes={c.armShade} />
@@ -323,6 +338,24 @@ export const SEATED: Archetype = {
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={poly(bar(0.1, 0.42, 0.12 + i * 0.1, 0.14 + i * 0.1))} fill={HS.espresso} />
         ))}
+        {st.page && st.page > 0 && st.page < 1
+          ? (() => {
+              // the right leaf swings over the fold: its free edge runs fold → right edge (u > 0) or fold → left edge (u < 0), lifted mid-turn
+              const u = Math.cos(Math.PI * st.page);
+              const lift = v(0, -26 * Math.sin(Math.PI * st.page));
+              const fT = mid(TL, TR, 0.52), fB = mid(BL, BR, 0.52);
+              const eT = add(u >= 0 ? mid(fT, TR, u) : mid(fT, TL, -u), lift);
+              const eB = add(u >= 0 ? mid(fB, BR, u) : mid(fB, BL, -u), mul(lift, 0.6));
+              const leaf = [fT, eT, eB, fB];
+              return (
+                <g>
+                  <path d={poly(tr(leaf))} fill={HS.obsidian} />
+                  <path d={poly(leaf)} fill={u >= 0 ? HS.cream : HS.ivory} />
+                  <path d={poly([fT, mid(fT, eT, 0.18), mid(fB, eB, 0.18), fB])} fill={HS.obsidian} opacity={0.9 * (1 - Math.abs(u))} />
+                </g>
+              );
+            })()
+          : null}
         <Hand id={`${id}-handL`} at={wristOf(R.armL, false)} theta={foreAngle(R.armL)} kind="fist" fill={HS.skin} />
         <Hand id={`${id}-handR`} at={wristOf(R.armR, false)} theta={foreAngle(R.armR)} kind="fist" fill={HS.skin} />
       </g>
@@ -343,9 +376,9 @@ export const SEATED: Archetype = {
 export const CAST = [OBSERVER, INSIDER, PATRON, GATEKEEPER, SEATED];
 
 /** Draw one archetype at its default (or given) pose. */
-export const Character: React.FC<{a: Archetype; id: string; pose?: Pose}> = ({a, id, pose}) => {
+export const Character: React.FC<{a: Archetype; id: string; pose?: Pose; st?: PropState}> = ({a, id, pose, st}) => {
   const R = solve(a.build, pose ?? a.pose);
-  return <>{a.draw(R, id)}</>;
+  return <>{a.draw(R, id, st)}</>;
 };
 export const characterShadow = (a: Archetype, pose?: Pose) => a.shadow(solve(a.build, pose ?? a.pose));
 

@@ -20,6 +20,13 @@ export const HS = {
   espressoLit: '#3A2C23',
   shirt: '#F7F3EB',
   skin: '#D2A47B',
+  // architecture: cream walls and stone in shade (sunlit areas use cream / ivory)
+  wall: '#DDD3C3',
+  wallDeep: '#CBBFAA',
+  stone: '#E3D9C9',
+  stoneDeep: '#D2C5B0',
+  // dark rooms: lit edges inside the obsidian / espresso families
+  roomLit: '#33281F',
 } as const;
 
 export const SERIF = '"Playfair Display", "Bodoni Moda", Didot, Georgia, serif';

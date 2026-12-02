@@ -40,9 +40,9 @@ Recommendation: **C**. The recurring cast and most shots come from the code rig,
 
 1. **Lock the look** (this round): you review the stills; I refine faces, hands, folds and coat drape until the cast reads as "the HauteSaint people".
 2. **Cast bible**: name 4–6 recurring characters with fixed outfits and props, and a turnaround sheet each (`docs/hautesaint/CAST.md`).
-3. **Motion library**: walk cycle (profile), stand ↔ sit, sip, page turn, hat tip, head turn, hand to lapel. All are pose keyframes on `Figure`.
-4. **Sets kit**: blind-light wall, doorway, café/lounge, street with long shadows, staircase, car window. Each is flat layers with a parallax depth.
-5. **2D camera + transitions**: tracking pan (as in the reference), slow push, match cuts through doorways and shadows.
+3. **Motion library** (pass 1 done: `characters/motion.ts`, `characters/gestures.ts`; still to do: stand ↔ sit): walk cycle (profile), stand ↔ sit, sip, page turn, hat tip, head turn, hand to lapel. All are pose keyframes on `Figure`.
+4. **Sets kit** (pass 1 done: corridor and lounge in `sets/`; still to do: boutique, street, staircase, car window): blind-light wall, doorway, café/lounge, street with long shadows, staircase, car window. Each is flat layers with a parallax depth.
+5. **2D camera + transitions** (camera done: `camera.tsx`; still to do: match cuts and transitions): tracking pan (as in the reference), slow push, match cuts through doorways and shadows.
 6. **Channel overlay** (`HauteSaintVideo.tsx`): English captions, title card and CTA in a HauteSaint serif style. Conventions are to be decided with you.
 7. **Pipeline**: script → ElevenLabs narration → `tighten-audio` → Whisper → shots timed to words → master −14 LUFS → `.fb/.tt/.ig.mp4`. The shared scripts get a `--channel hautesaint` path, and the Spanish channel stays unchanged.
 8. **First video**: one 60 s+ Short end to end, then a template so the next ones are mostly data.

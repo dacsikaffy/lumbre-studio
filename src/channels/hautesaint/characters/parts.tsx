@@ -190,7 +190,14 @@ export type HeadWear =
   | {kind: 'slick'}
   | {kind: 'scarf'; lit: string};
 
-export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; shades?: boolean; lips?: string; greyHair?: boolean; turtle?: boolean; skin?: string}> = ({id, R, cfg, wear, shades, lips, greyHair, turtle, skin = HS.skin}) => {
+/** Animated head state: hat lifted off the crown (px) and tipped (deg); `turn` 0 → 1 turns the profile to look back over the shoulder (face falls into shadow). */
+export interface HeadAnim {
+  hatLift?: number;
+  hatTip?: number;
+  turn?: number;
+}
+
+export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; shades?: boolean; lips?: string; greyHair?: boolean; turtle?: boolean; skin?: string; anim?: HeadAnim}> = ({id, R, cfg, wear, shades, lips, greyHair, turtle, skin = HS.skin, anim = {}}) => {
   const H = (pts: Array<[number, number]>) => headXf(R, pts);
   const outline = H(headOutline(cfg));
   const brim: Array<[number, number]> | null =
@@ -199,6 +206,14 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
   const nb = R.neckBase;
   const neck = [H([[-30, 20]])[0], H([[16, 44]])[0], add(nb, v(20, 10)), add(nb, v(-26, 10))];
   const neckShade = [H([[-30, 20]])[0], H([[-4, 36]])[0], H([[18, 46]])[0], add(nb, v(0, 10)), add(nb, v(-26, 10))];
+  // look back: a quick cut-paper flip about the skull's centre (never lingers edge-on)
+  const turn = anim.turn ?? 0;
+  const sx = turn <= 0 ? 1 : turn >= 1 ? -1 : Math.sign(Math.cos(Math.PI * turn)) * Math.max(0.3, Math.abs(Math.cos(Math.PI * turn)));
+  const cx = R.headC.x - 8 * R.B.head;
+  const flipT = sx === 1 ? undefined : `translate(${cx} 0) scale(${sx} 1) translate(${-cx} 0)`;
+  const away = sx < 0;
+  const pivot = H([[52, -24]])[0];
+  const hatT = anim.hatLift || anim.hatTip ? `translate(0 ${-(anim.hatLift ?? 0)}) rotate(${-(anim.hatTip ?? 0)} ${pivot.x} ${pivot.y})` : undefined;
   return (
     <g>
       <path d={poly(neck)} fill={skin} />
@@ -209,8 +224,9 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
           <path d={poly([add(nb, v(14, 10)), add(nb, v(28, 10)), H([[28, 50]])[0], H([[18, 48]])[0]])} fill={HS.espresso} />
         </g>
       ) : null}
+      <g transform={flipT}>
       {wear.kind === 'scarf' ? <ScarfBack R={R} lit={wear.lit} /> : null}
-      <Cut id={`${id}-face`} pts={outline} fill={skin} planes={[...FACE_PLANES.map(H), ...(brim ? [H(brim)] : [])]} />
+      <Cut id={`${id}-face`} pts={outline} fill={skin} planes={[...FACE_PLANES.map(H), ...(brim ? [H(brim)] : []), ...(away ? [H([[4, -120], [140, -120], [140, 140], [4, 140]])] : [])]} />
       {lips ? <path d={poly(H([[36.5, 21], [42, 22.5], [39, 25.5], [41.5, 28.5], [36.5, 30.5], [35, 26]]))} fill={lips} /> : null}
       {shades ? (
         <g fill={HS.obsidian}>
@@ -233,7 +249,7 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
       {wear.kind === 'fedora' || wear.kind === 'cap' ? <path d={poly(H(HAIR_UNDER_HAT))} fill={HS.obsidian} /> : null}
       {wear.kind === 'scarf' ? <ScarfFront R={R} lit={wear.lit} /> : null}
       {wear.kind === 'fedora' ? (
-        <g>
+        <g transform={hatT}>
           {(() => {
             const rot = (pts: Array<[number, number]>) => H(pts.map(([x, y]) => [x * Math.cos(-0.09) - y * Math.sin(-0.09), x * Math.sin(-0.09) + y * Math.cos(-0.09)] as [number, number]));
             return (
@@ -248,11 +264,12 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
         </g>
       ) : null}
       {wear.kind === 'cap' ? (
-        <g>
+        <g transform={hatT}>
           <Cut id={`${id}-cap`} pts={H([[-55, -12], [-54, -40], [-34, -58], [16, -62], [44, -48], [72, -30], [60, -23], [22, -26], [-14, -20]])} fill={wear.lit} planes={[H([[-66, -8], [-66, -50], [-34, -68], [-8, -68], [-18, -8]])]} />
           <path d={poly(H([[22, -26], [60, -23], [72, -30], [68, -19], [24, -20]]))} fill={HS.obsidian} />
         </g>
       ) : null}
+      </g>
     </g>
   );
 };
@@ -293,6 +310,16 @@ export const torsoGeom = (R: Rig, o: TorsoOpts) => {
     const hy = R.floor - (o.hemH ?? 230);
     const fl = o.flare ?? [18, 12];
     hem = [v(Pc.x - wN - 8 - fl[0], hy + 7), v(Pc.x + fx * 0.8 + (o.double ? 22 : 6), hy + 3), v(Pc.x + wF + 8 + fl[1], hy - 4)];
+    // in a stride the knees push the skirt of the coat: the hem corners follow them (no effect when standing)
+    const kw = B.legW[1] + 12;
+    const kMax = Math.max(R.legL.mid.x, R.legR.mid.x) + kw;
+    const kMin = Math.min(R.legL.mid.x, R.legR.mid.x) - kw;
+    if (kMax > hem[2].x) {
+      const d = kMax - hem[2].x;
+      hem[2] = v(kMax, hem[2].y - d * 0.12);
+      hem[1] = v(hem[1].x + d * 0.55, hem[1].y);
+    }
+    if (kMin < hem[0].x) hem[0] = v(kMin, hem[0].y + (hem[0].x - kMin) * 0.08);
   } else if (o.kind === 'jacket') {
     hem = [T(-wN - 10, -66), T(fx - 14, -58), vb, T(fx + 22, -54), T(wF + 9, -62)];
   } else {

@@ -8,6 +8,9 @@ import React from 'react';
 import {AbsoluteFill, Composition, Folder, Still, interpolate, useCurrentFrame} from 'remotion';
 import {CastLineup} from './CastLineup';
 import {StyleFrame} from './StyleFrame';
+import {WalkSheet} from './dev/WalkSheet';
+import {CORRIDOR_SCENE_FRAMES, CorridorScene} from './scenes/CorridorScene';
+import {LOUNGE_SCENE_FRAMES, LoungeScene} from './scenes/LoungeScene';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -24,6 +27,13 @@ export const HauteSaintCompositions: React.FC = () => (
   <Folder name="HauteSaint">
     <Still id="HS-CastLineup" component={CastLineup} width={1920} height={1080} />
     <Still id="HS-StyleFrame" component={StyleFrame} width={1080} height={1920} />
+    <Folder name="HS-Scenes">
+      <Composition id="HS-Scene-Lounge" component={LoungeScene} durationInFrames={LOUNGE_SCENE_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="HS-Scene-Corridor" component={CorridorScene} durationInFrames={CORRIDOR_SCENE_FRAMES} fps={60} width={1080} height={1920} />
+    </Folder>
+    <Folder name="HS-Dev">
+      <Still id="HS-Dev-WalkSheet" component={WalkSheet} width={1920} height={2160} />
+    </Folder>
     <Composition id="HS-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />
   </Folder>
 );
