@@ -69,6 +69,38 @@ const LOOKS: Record<'male' | 'female', Partial<Record<Outfit, Look>>> = {
   },
 };
 
+/** Kit de figurantes: paletas apagadas (no compiten con el elenco) y accesorios al azar, deterministas por semilla. */
+const EXTRA_TOPS = ['#C8B8A8', '#8FA8B8', '#B8A0C0', '#D8C080', '#A8C0A0', '#C89890', '#E0D8CC', '#7A8AA8', '#B88A6A', '#98B8B0'];
+const EXTRA_BOTTOMS = ['#3A4058', '#4A4A50', '#5A4A40', '#2E3850', '#6A5A70', '#3E5048'];
+const EXTRA_HAIR = ['#2B1E1A', '#3B2A22', '#5A3A28', '#1E1A1A', '#7A5A40', '#8A8580'];
+const extraLook = (seed: number, sex: 'male' | 'female', base: Look): Look => {
+  let s = Math.floor(Math.abs(seed) * 7919 + 17) % 2147483647 || 1;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+  const top = pick(EXTRA_TOPS);
+  const hasOver = !!base.over && rnd() < 0.7;
+  const over = hasOver ? pick(EXTRA_TOPS.filter((c) => c !== top)) : undefined;
+  const hairs: Hair[] = sex === 'female' ? ['long', 'bun', 'ponytail', 'curly', 'short'] : ['short', 'buzz', 'curly', 'short'];
+  const ex: Look['extras'] = [];
+  if (rnd() < 0.18) ex.push('glasses');
+  if (sex === 'male' && rnd() < 0.25) ex.push('beard');
+  if (sex === 'female' && rnd() < 0.3) ex.push('studs');
+  return {
+    name: 'extra',
+    top: base.skirt === 'dress' ? pick(EXTRA_TOPS) : top,
+    over,
+    sleeves: base.sleeves,
+    sleeveColor: base.sleeves === 'none' ? undefined : (over ?? top),
+    bottom: base.skirt === 'dress' ? top : pick(EXTRA_BOTTOMS),
+    skirt: base.skirt,
+    shoes: pick(['#3A2A26', '#2A2A30', '#EDEAE2', '#5A3A2A']),
+    hair: pick(EXTRA_HAIR),
+    defaultHair: pick(hairs),
+    accent: pick(['#E0A43A', '#C8C0B0', '#8AA0B8']),
+    extras: ex,
+  };
+};
+
 /** Piel de cristal por rol (conserva el cian / magenta del canal) y color de la luz interior. */
 const SKIN: Record<string, {glass: string; glow: string}> = {
   male: {glass: '#CDEFF4', glow: '#22D3EE'},
@@ -158,7 +190,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const female = role === 'female';
   const sex: 'male' | 'female' = female ? 'female' : 'male';
   const outfit: Outfit = props.outfit && props.outfit !== 'robe' ? props.outfit : female ? 'dress' : 'tshirt-jeans';
-  const look = LOOKS[sex][outfit] ?? LOOKS[sex][female ? 'dress' : 'tshirt-jeans']!;
+  const baseLook = LOOKS[sex][outfit] ?? LOOKS[sex][female ? 'dress' : 'tshirt-jeans']!;
+  const look = props.extra !== undefined ? extraLook(props.extra, sex, baseLook) : baseLook;
   const hair: Hair = props.hair ?? look.defaultHair;
   const skin = SKIN[role] ?? SKIN.male;
   const profile = props.view === 'profile';

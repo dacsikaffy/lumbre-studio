@@ -311,8 +311,8 @@ export const CafeSet: React.FC<{variant?: CafeVariant; layer?: 'all' | 'fg'}> = 
 
 /** Figurantes: barista detrás de la barra y una pareja charlando en la mesa del fondo. */
 export const cafeExtras = (variant: CafeVariant) => (t: number): Actor3D[] => [
-  {at: [-2.45, 0, -1.6], height: 1.65, facing: [1, 0, 0.6], rig: {role: 'female', outfit: 'hoodie-jeans', lively: 0.8, face: {expr: 'smile', gaze: 'auto'}, pose: 'leanIn'}},
-  {at: [2.0, 0, -2.55], height: 1.75, facing: [1, 0, 0.3], rig: {role: 'male', outfit: 'hoodie-jeans', sit: 1, face: {expr: [{at: 0, expr: 'smile'}, {at: 3, expr: 'laugh'}, {at: 4.2, expr: 'smile'}], talk: Math.sin(t * 0.7) > 0 ? 0.7 : 0}}},
-  {at: [2.65, 0, -2.4], height: 1.65, facing: [-1, 0, 0.3], rig: {role: 'female', outfit: 'top-skirt', sit: 1, face: {expr: [{at: 0, expr: 'joy'}, {at: 2.4, expr: 'smile'}], talk: Math.sin(t * 0.7) > 0 ? 0 : 0.7}}},
+  {at: [-2.45, 0, -1.6], height: 1.65, facing: [1, 0, 0.6], rig: {role: 'female', outfit: 'hoodie-jeans', extra: 1, lively: 0.8, face: {expr: 'smile', gaze: 'auto'}, pose: 'leanIn'}},
+  {at: [2.0, 0, -2.55], height: 1.75, facing: [1, 0, 0.3], rig: {role: 'male', outfit: 'hoodie-jeans', extra: 2, sit: 1, face: {expr: [{at: 0, expr: 'smile'}, {at: 3, expr: 'laugh'}, {at: 4.2, expr: 'smile'}], talk: Math.sin(t * 0.7) > 0 ? 0.7 : 0}}},
+  {at: [2.65, 0, -2.4], height: 1.65, facing: [-1, 0, 0.3], rig: {role: 'female', outfit: 'top-skirt', extra: 3, sit: 1, face: {expr: [{at: 0, expr: 'joy'}, {at: 2.4, expr: 'smile'}], talk: Math.sin(t * 0.7) > 0 ? 0 : 0.7}}},
 ];
 void (0 as unknown as CafeVariant);

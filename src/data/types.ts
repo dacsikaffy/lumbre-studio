@@ -93,6 +93,9 @@ export interface SilhouetteRigProps {
   lively?: number;
   /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
   headScale?: number;
+  /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco
+   *  recurrente (Mateo, Sofía…). El `outfit` sólo decide la silueta (falda, chaqueta abierta…). */
+  extra?: number;
 }
 
 /** Configuración de un personaje dentro de una escena (role, x, y obligatorios). */

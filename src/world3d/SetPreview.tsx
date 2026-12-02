@@ -5,9 +5,9 @@ import {CamPath} from './camera';
 import {SETS, setVariant, type SetDef, type SetName} from './sets';
 import type {V3} from './core';
 
-type PreviewActor = {at: V3; role: 'male' | 'female'; sit?: number; facing?: V3};
+type PreviewActor = {at: V3; role: 'male' | 'female'; sit?: number; kneel?: number; facing?: V3};
 
-export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]}> = ({set, variant, cam, actor, actors}) => {
+export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V3; target: V3; fov: number}; actor?: V3; actors?: PreviewActor[]; noFg?: boolean}> = ({set, variant, cam, actor, actors, noFg}) => {
   const v = setVariant(set, variant);
   const def = SETS[set] as SetDef;
   const L = def.look(v);
@@ -18,12 +18,12 @@ export const SetPreview: React.FC<{set: SetName; variant?: string; cam?: {pos: V
     <Stage3D
       path={path}
       set={def.node(v)}
-      foreground={def.fg?.(v)}
+      foreground={noFg ? undefined : def.fg?.(v)}
       extras={def.extras?.(v)}
       fog={L.fog}
       light={L.light}
       grade={L.grade}
-      cast={(): Actor3D[] => list.map((a) => ({at: a.at, facing: a.facing, height: a.role === 'male' ? 1.8 : 1.65, rig: {role: a.role, sit: a.sit, face: {expr: 'smile'}, heartGlow: 0.4}}))}
+      cast={(): Actor3D[] => list.map((a) => ({at: a.at, facing: a.facing, height: a.role === 'male' ? 1.8 : 1.65, rig: {role: a.role, sit: a.sit, kneel: a.kneel, face: {expr: 'smile'}, heartGlow: 0.4}}))}
     />
   );
 };

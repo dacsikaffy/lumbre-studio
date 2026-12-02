@@ -314,6 +314,17 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           }}>
             <CameraDriver c={c} />
             <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
+            {/* siluetas de profundidad (sólo z): lo que está DETRÁS de un personaje no se repinta encima de él */}
+            {actors.map(({a}, i) => {
+              const r = a.rig as RigConfig;
+              const h = (a.height ?? 1.75) * ((r.sit ?? (r.posture === 'sitting' ? 1 : 0)) > 0.5 ? 0.8 : (r.kneel ?? 0) > 0.5 ? 0.66 : 1);
+              return (
+                <mesh key={i} renderOrder={-10} position={[a.at[0], a.at[1] + h / 2, a.at[2]]} rotation={[0, Math.atan2(c.pos[0] - a.at[0], c.pos[2] - a.at[2]), 0]}>
+                  <planeGeometry args={[(a.height ?? 1.75) * 0.6, h]} />
+                  <meshBasicMaterial colorWrite={false} />
+                </mesh>
+              );
+            })}
             {foreground}
           </ThreeCanvas>
         </AbsoluteFill>

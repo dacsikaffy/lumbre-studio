@@ -13,6 +13,7 @@ import {BEDROOM, BedroomSet, type BedroomVariant} from './Bedroom';
 import {CAFE, CafeSet, cafeExtras, type CafeVariant} from './Cafe';
 import {STREET, StreetSet, type StreetVariant} from './Street';
 import {CAR, CarSet, type CarVariant} from './Car';
+import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -110,6 +111,27 @@ export const SETS = {
       v === 'night'
         ? {beds: [{src: M('bed-lluvia-suave'), vol: 0.4}, {src: M('low-drone'), vol: 0.16}], steps: WOOD_STEPS, room: 0.18}
         : {beds: [{src: M('low-drone'), vol: 0.16}, {src: M('film-calle-noche'), vol: 0.1}], steps: WOOD_STEPS, room: 0.18},
+  },
+  church: {
+    variants: ['weekday', 'sunday', 'wedding'],
+    node: (v: string) => <ChurchSet variant={v as ChurchVariant} />,
+    // las bancas tapan a quien está sentado detrás (la capa fg respeta la profundidad de cada personaje)
+    fg: (v: string) => <ChurchSet variant={v as ChurchVariant} layer="fg" />,
+    extras: (v: string) => churchExtras(v as ChurchVariant),
+    look: (v: string) => {
+      const L = CHURCH.look[(v as ChurchVariant) ?? 'weekday'] ?? CHURCH.look.weekday;
+      return {
+        fog: {color: L.fog, near: 9, far: 24},
+        light: L.light,
+        grade: v === 'weekday' ? {wash: '#FFB070', washOpacity: 0.04, vignette: 0.45} : v === 'wedding' ? {wash: '#FFC8A0', washOpacity: 0.08, vignette: 0.4} : {vignette: 0.35},
+      };
+    },
+    sound: (v: string) =>
+      v === 'sunday'
+        ? {beds: [{src: M('bed-multitud'), vol: 0.14}, {src: M('low-drone'), vol: 0.1}], steps: STONE_STEPS, room: 0.45}
+        : v === 'wedding'
+          ? {beds: [{src: M('bed-multitud'), vol: 0.1}, {src: M('dawn-birds'), vol: 0.08}], steps: STONE_STEPS, room: 0.45}
+          : {beds: [{src: M('dawn-birds'), vol: 0.12}, {src: M('bed-noche-viento'), vol: 0.06}], steps: STONE_STEPS, room: 0.5},
   },
 } satisfies Record<string, SetDef>;
 
