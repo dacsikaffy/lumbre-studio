@@ -141,8 +141,9 @@ export interface HeadCfg {
 export const headOutline = (c: HeadCfg): Array<[number, number]> => {
   const n = c.nose ?? 0, ch = c.chin ?? 0, jx = c.jawX ?? 0, jy = c.jawY ?? 0, cr = c.crown ?? 0, bk = c.back ?? 0;
   return [
-    [-22 - bk, -50 - cr], [4, -55 - cr], [24, -47 - cr], [33, -32], [36, -18], [39, -11], [37, -6], [47 + n, 10 + n * 0.4], [40, 16], [42, 21], [38.5, 25.5],
-    [40.5, 29], [39 + ch, 38], [34 + ch, 47 + jy * 0.3], [10 + jx, 46 + jy], [-4 + jx, 35 + jy], [-12, 20], [-30 - bk, 8], [-40 - bk, -14], [-36 - bk, -36],
+    [4, -56 - cr], [24, -47 - cr], [33, -32], [36, -18], [39, -11], [37, -6], [47 + n, 10 + n * 0.4], [40, 16], [42, 21], [38.5, 25.5],
+    [40.5, 29], [39 + ch, 38], [34 + ch, 47 + jy * 0.3], [10 + jx, 46 + jy], [-4 + jx, 35 + jy], [-14, 30], [-28 - bk * 0.5, 24], [-42 - bk, 12], [-50 - bk, -6],
+    [-51 - bk, -24], [-45 - bk, -40], [-31 - bk, -51 - cr], [-13, -56 - cr],
   ];
 };
 
@@ -196,11 +197,11 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
       ) : null}
       {wear.kind === 'slick' ? (
         <g>
-          <path d={poly(H([[36, -33], [27, -48], [4, -58], [-24, -53], [-42, -34], [-44, -12], [-36, 8], [-22, 12], [-12, 2], [-4, -16], [10, -28], [30, -31]]))} fill={HS.obsidian} />
-          <path d={poly(H([[27, -47], [4, -56], [-20, -52], [-2, -48], [20, -43]]))} fill={HS.espressoLit} />
+          <path d={poly(H([[36, -33], [27, -49], [6, -60], [-14, -60], [-33, -54], [-48, -41], [-55, -22], [-54, -4], [-46, 12], [-34, 18], [-22, 12], [-12, 2], [-4, -16], [10, -28], [30, -31]]))} fill={HS.obsidian} />
+          <path d={poly(H([[27, -48], [6, -58], [-14, -58], [-30, -52], [-12, -52], [8, -50], [20, -44]]))} fill={HS.espressoLit} />
         </g>
       ) : null}
-      {greyHair ? <path d={poly(H([[-40, -8], [-24, -14], [-16, 4], [-24, 16], [-36, 10]]))} fill={HS.ivory} /> : null}
+      {greyHair ? <path d={poly(H([[-49, -10], [-32, -14], [-26, 6], [-34, 18], [-46, 12]]))} fill={HS.ivory} /> : null}
       {wear.kind === 'scarf' ? <ScarfFront R={R} lit={wear.lit} /> : null}
       {wear.kind === 'fedora' ? (
         <g>
@@ -208,8 +209,8 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
             const rot = (pts: Array<[number, number]>) => H(pts.map(([x, y]) => [x * Math.cos(-0.09) - y * Math.sin(-0.09), x * Math.sin(-0.09) + y * Math.cos(-0.09)] as [number, number]));
             return (
               <>
-                <Cut id={`${id}-crown`} pts={rot([[-40, -30], [-36, -64], [-16, -73], [2, -66], [22, -73], [38, -64], [42, -31]])} fill={wear.lit} planes={[rot([[-50, -20], [-46, -70], [-16, -80], [-4, -66], [-8, -20]])]} />
-                <path d={poly(rot([[-40, -30], [42, -31], [42, -41], [-39, -40]]))} fill={HS.obsidian} />
+                <Cut id={`${id}-crown`} pts={rot([[-47, -30], [-42, -64], [-18, -74], [2, -67], [22, -73], [38, -64], [42, -31]])} fill={wear.lit} planes={[rot([[-56, -20], [-52, -72], [-18, -82], [-6, -66], [-10, -20]])]} />
+                <path d={poly(rot([[-47, -30], [42, -31], [42, -41], [-46, -40]]))} fill={HS.obsidian} />
                 <path d={poly(rot([[-64, -23], [-34, -33], [10, -35], [54, -33], [74, -26], [58, -21], [10, -25], [-36, -24], [-60, -18]]))} fill={wear.lit} />
                 <path d={poly(rot([[-60, -18], [-36, -24], [10, -25], [58, -21], [74, -26], [62, -16], [10, -19], [-36, -17]]))} fill={HS.obsidian} />
               </>
@@ -219,7 +220,7 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
       ) : null}
       {wear.kind === 'cap' ? (
         <g>
-          <Cut id={`${id}-cap`} pts={H([[-48, -14], [-48, -42], [-26, -58], [16, -60], [44, -48], [72, -30], [60, -23], [22, -26], [-14, -22]])} fill={wear.lit} planes={[H([[-60, -10], [-60, -50], [-26, -66], [-6, -66], [-16, -10]])]} />
+          <Cut id={`${id}-cap`} pts={H([[-55, -12], [-54, -40], [-34, -58], [16, -62], [44, -48], [72, -30], [60, -23], [22, -26], [-14, -20]])} fill={wear.lit} planes={[H([[-66, -8], [-66, -50], [-34, -68], [-8, -68], [-18, -8]])]} />
           <path d={poly(H([[22, -26], [60, -23], [72, -30], [68, -19], [24, -20]]))} fill={HS.obsidian} />
         </g>
       ) : null}
@@ -229,7 +230,7 @@ export const Head: React.FC<{id: string; R: Rig; cfg: HeadCfg; wear: HeadWear; s
 
 /** Silk scarf: tight over the crown, wrapped close around the neck, a short knot tail at the nape. */
 const SCARF: Array<[number, number]> = [
-  [34, -36], [14, -30], [2, -12], [0, 14], [6, 38], [16, 48], [26, 54], [24, 64], [10, 70], [-12, 70], [-24, 58], [-28, 38], [-40, 16], [-45, -12], [-41, -38], [-24, -58], [2, -61], [24, -52],
+  [34, -36], [14, -30], [2, -12], [0, 14], [6, 38], [16, 48], [26, 54], [24, 64], [10, 70], [-12, 70], [-26, 58], [-32, 40], [-46, 20], [-55, -4], [-55, -26], [-48, -44], [-32, -57], [-12, -63], [6, -62], [24, -52],
 ];
 const ScarfBack: React.FC<{R: Rig; lit: string}> = ({R}) => <path d={poly(headXf(R, [[-24, 52], [-40, 96], [-30, 100], [-16, 62]]))} fill={HS.obsidian} />;
 const ScarfFront: React.FC<{R: Rig; lit: string}> = ({R, lit}) => (

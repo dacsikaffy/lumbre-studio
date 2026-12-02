@@ -43,8 +43,8 @@ export interface Archetype {
 }
 
 const HAT_SIL: Record<'fedora' | 'cap' | 'none', Array<[number, number]>> = {
-  fedora: [[-64, -21], [-40, -30], [-36, -66], [-16, -75], [22, -75], [38, -66], [42, -33], [74, -28], [58, -21]],
-  cap: [[-48, -14], [-48, -42], [-26, -58], [16, -60], [44, -48], [72, -30], [60, -23]],
+  fedora: [[-64, -21], [-47, -30], [-42, -66], [-18, -76], [22, -75], [38, -66], [42, -33], [74, -28], [58, -21]],
+  cap: [[-55, -12], [-54, -40], [-34, -58], [16, -62], [44, -48], [72, -30], [60, -23]],
   none: [[0, 0], [1, 0], [0, 1]],
 };
 const headSil = (R: Rig, cfg: HeadCfg, hat: keyof typeof HAT_SIL) => [headXf(R, headOutline(cfg)), headXf(R, HAT_SIL[hat])];
