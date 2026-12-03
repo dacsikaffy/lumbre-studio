@@ -75,4 +75,9 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - Numbers must be stated exactly as measured, e.g. "videos that opened with a full sentence kept 28 %; few words kept 43–51 %" (different videos, not one before/after).
 - Platform (Dec 2026): the user will rebrand an existing TikTok account (about 20k followers, Spanish personal account, dormant since 2023, old videos private). Judge it after 4–5 videos by the share of For You vs. Following views; if it stalls, start a fresh English account.
 - Profile picture: `UDM-Avatar` → `public/undiamas/avatar.png` (Leo head and shoulders, lime ring, made for TikTok's circle crop).
-- Captions/overlay: _to be decided (own component, see "Where things go")_
+- Captions/overlay (Dec 2026, first used in `UDM-OneSecond`): the kit in `src/channels/undiamas/ff/`.
+  - `kit.tsx`: tokens (graphite surfaces, lime = what works, coral = what lost viewers, gold only on Leo), Inter Tight + JetBrains Mono, the `FRAME 0001` counter top-left (brand device), chapter chips, callouts, phones and the defocused studio `Plate`.
+  - `Captions.tsx`: 1–3 words at a time, Inter Tight 900 88 px, keywords in lime; hidden where the graphic already says the words.
+  - `Beats.tsx`: one idea per graphic (retention cliff, feed wall, text comparison, heartbeat, twist timeline, generic chat prompt, script cut).
+  - `Shots.tsx`: Leo shots in `udm-studio`, with his mouth driven by the narration envelope. `Frames.tsx` (`UDM-Frames`) renders the plate, bad-frame and hero-frame stills.
+- Video pattern: the video practises what it teaches. Frame 0 is Leo's face, close, with the camera already moving and an event before 0.5 s. Every lesson is SHOWN, not just said. Use at most 3 full-frame impacts. The last shot lands on the frame-0 framing for a seamless loop.
