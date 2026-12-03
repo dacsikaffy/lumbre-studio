@@ -780,7 +780,6 @@ const S = (f: string) => `undiamas/sfx/${f}.mp3`;
 const M3 = (f: string) => `audio/sfx/mix3d/${f}.mp3`;
 const SFX: Sfx[] = [
   { at: 0.0, src: S("bass-hit-short"), vol: 0.85 },
-  { at: 0.0, src: S("air-woosh-quick"), vol: 0.35 },
   { at: 0.74, src: S("transition-snap"), vol: 0.35 },
   { at: 0.8, src: S("impact-zoom-quick"), vol: 0.5 },
   { at: 2.56, src: S("clock-tick-single"), vol: 0.55 },
@@ -796,7 +795,7 @@ const SFX: Sfx[] = [
   { at: 11.36, src: M3("film-frotar-tela"), vol: 0.35, dur: 0.8 },
   { at: 12.42, src: S("swoosh-quick"), vol: 0.35 },
   { at: 12.5, src: S("data-scan"), vol: 0.22, dur: 1.4 },
-  { at: 13.86, src: S("impact-cine-big"), vol: 0.55, dur: 2.2 },
+  { at: 13.86, src: S("bass-hit-short"), vol: 0.45 },
   { at: 14.85, src: S("transition-snap"), vol: 0.28 },
   { at: 15.12, src: M3("film-frotar-tela"), vol: 0.35, dur: 0.8 },
   { at: 16.72, src: S("whoosh-fast"), vol: 0.4 },
@@ -840,11 +839,10 @@ const SFX: Sfx[] = [
   { at: 59.5, src: S("cassette-stretch"), vol: 0.5 },
   { at: 61.95, src: S("click-camera"), vol: 0.3 },
   { at: 62.02, src: S("hit-weak"), vol: 0.45 },
-  { at: 64.9, src: S("riser-cine"), vol: 0.2, skip: 2.37 },
-  { at: 64.4, src: S("impact-zoom-quick"), vol: 0.18 },
+  { at: 64.4, src: S("typewriter-hit-soft"), vol: 0.3 },
   { at: 64.85, src: S("marker-pen-line"), vol: 0.4 },
-  { at: 66.5, src: S("sparkle-touch"), vol: 0.4 },
-  { at: 67.39, src: S("impact-cine-big"), vol: 0.6, dur: 2.4 },
+  { at: 66.5, src: S("click-camera"), vol: 0.3 },
+  { at: 67.39, src: S("bass-hit-short"), vol: 0.6 },
   { at: 68.75, src: S("whoosh-fast"), vol: 0.4 },
   { at: 69.14, src: S("switch-tap"), vol: 0.35 },
   { at: 70.26, src: S("keyboard"), vol: 0.32, dur: 2.45 },
@@ -856,7 +854,7 @@ const SFX: Sfx[] = [
   { at: 74.33, src: S("paper-scissors-cut"), vol: 0.3 },
   { at: 75.1, src: S("sparkle-touch"), vol: 0.42 },
   { at: 75.55, src: S("transition-snap"), vol: 0.3 },
-  { at: 77.35, src: S("air-woosh-quick"), vol: 0.3 },
+  { at: 77.45, src: S("whoosh-fast"), vol: 0.22 },
 ];
 
 const MUSIC_A_END = 59.72;
