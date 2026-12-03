@@ -55,6 +55,17 @@
 - Recurring characters (the user's choice: one recurring host; "more money", Dec 2026): the host is an operator at 2 a.m. (`HOST_LOOK`). He wears a navy suit jacket open over a white shirt, a loosened burgundy tie, white cuffs, a gold watch and a gold pocket square, with slicked-back hair, a quiff and stubble. Wolf of Wall Street is a reference for the attitude only: never copy the film's characters, scenes or look. His name is **Leo** (the user's choice, Dec 2026). Actors use `rig: {role: 'male', rigStyle: 'udm-vinyl', ...}`; poses, sitting, IK and faces (`face: {expr, talk}`) work as in the shared engine.
 - Sets: `udm-studio` (`sets/Studio.tsx`), variants `night` / `dawn`. It is a penthouse-style room: a floor-to-ceiling skyline window behind the desk (the money shot: monitors against the city, rain on the glass), a dark wood floor, a charcoal rug with a gold border, a walnut desk, books and a gold plaque, and a whiteboard with a rising chart (no numbers or claims). Anchors live in `STUDIO`: `front` (talk to camera), `chair`, `window`, `monitors`, `neon`. The monitors show a generic chat and an editing timeline: never a copy of the real Claude UI or any logo.
 - Voice / narration: _to be decided_
-- Tone (the user, Dec 2026): punchy and calling the viewer out, a "why your videos flop and how to fix them" teaching style with Wolf-of-Wall-Street attitude. Commanding and direct, but no insults, no profanity and no money promises.
-- Hook, CTA and loop (first script, `guiones/undiamas/tu-video-no-es-malo.txt`): a call-out hook ≤ 14 words; numbered errors, each ending on a bridge; a twist that answers the hook in its own words; then the fix with Claude. The proposed CTA is "Escribe UN DÍA MÁS y mañana lo vuelves a subir, porque…", which loops into the hook. Every number in a script must come from the user's own metrics.
+- Tone (the user, Dec 2026: "more wolf energy… like he's telling his inner circle a secret to sell"):
+  - Leo talks naturally, like an insider letting his people in on how the game really works ("Mira…", "Acércate.", "Hermano…", "Escúchame bien").
+  - Frame each lesson as selling: every video is a sale, and the first second is the pitch.
+  - Commanding and direct, but no insults, no profanity and no money promises.
+- Hook and loop (`guiones/undiamas/tu-video-no-es-malo.txt`):
+  - a call-out hook ≤ 14 words;
+  - numbered errors, each ending on a bridge;
+  - a twist that answers the hook in its own words;
+  - the fix with Claude;
+  - a short last line ending on "porque…", which loops into the hook.
+
+  Every number in a script must come from the user's own metrics.
+- **No comment CTA for now** (the user, Dec 2026: "Escribe UN DÍA MÁS" felt corny for this niche). `check-script`'s "Comentarios" warning is a Lumbre rule; ignore it here.
 - Captions/overlay: _to be decided (own component, see "Where things go")_
