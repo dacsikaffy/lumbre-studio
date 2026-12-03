@@ -69,9 +69,9 @@ const sit = {extra: {sit: 1}, at: ST, facing: [-0.15, 0, 2] as V3};
 const TWIST = 54.24;
 const SHOTS: Shot[] = [
   // A · cold open: eyes down, snap up to us at 0.3 s; camera already pushing; punch cut at 0.75 s
-  {from: 0, to: 2.36, path: coldOpen(F, 2.36, {h: 1.8, side: 1, punch: 0.75, dist: 1.5}), actor: (gt) => gab(gt, {expr: [{at: 0, expr: 'neutral'}, {at: 0.3, expr: 'worried'}], gaze: (gt) => (gt < 0.3 ? [0.35, 0.85] : [0.04, 0])})},
+  {from: 0, to: 2.36, path: coldOpen(F, 2.36, {h: 1.8, side: 1, punch: 0.75, dist: 1.5}), actor: (gt) => gab(gt, {expr: [{at: 0, expr: 'neutral'}, {at: 0.3, expr: 'sad'}], gaze: (gt) => (gt < 0.3 ? [0.35, 0.85] : [0.04, 0])})},
   // B · "y al amanecer, él quería a otra": tighter, other side; the face falls on «otra»
-  {from: 2.36, to: 4.75, path: move(cam(F, -0.35, 1.6, 30, -0.02), cam(F, -0.22, 1.5, 27, -0.03), 2.39), actor: (gt) => gab(gt, {expr: [{at: 2.36, expr: 'worried'}, {at: 3.9, expr: 'sad'}]})},
+  {from: 2.36, to: 4.75, path: move(cam(F, -0.35, 1.6, 30, -0.02), cam(F, -0.22, 1.5, 27, -0.03), 2.39), actor: (gt) => gab(gt, {expr: [{at: 2.36, expr: 'sad'}, {at: 3.9, expr: 'cry'}]})},
   // C · lectern: "y esa noche, su propio padre le cambió a la novia" (eyes on the page, then up on «padre»)
   {
     from: 9.4,
@@ -81,7 +81,7 @@ const SHOTS: Shot[] = [
     actor: (gt) => gab(gt, {at: SANCTUARY.lectern, facing: [0.3, 0, 2], expr: [{at: 9.4, expr: 'neutral'}, {at: 11.0, expr: 'doubt'}], gaze: (gt) => (gt < 10.9 ? [-0.25, 0.55] : [0.06, 0])}),
   },
   // D · DAWN: "Cuando amaneció, Jacob vio su rostro y gritó" — morning light; shock on «gritó»
-  {from: 12.56, to: 14.93, v: 'dawn', path: move(cam(F, 0.45, 2.4, 42, 0.02), cam(F, 0.2, 1.75, 33), 2.37, 0.25, E.out), actor: (gt) => gab(gt, {expr: [{at: 12.56, expr: 'neutral'}, {at: 14.85, expr: 'shock'}]})},
+  {from: 12.56, to: 14.93, v: 'dawn', path: move(cam(F, 0.45, 2.4, 42, 0.02), cam(F, 0.2, 1.75, 33), 2.37, 0.25, E.out), actor: (gt) => gab(gt, {expr: [{at: 12.56, expr: 'sad'}, {at: 14.85, expr: 'shock'}]})},
   // E · "Una semana después, se casó también con Raquel": slow arc from the left
   {from: 17.15, to: 20.2, path: new CamPath(cam(F, -1.0, 2.3, 44, -0.1), 0.2).orbit(3.05, {center: [F[0], HY - 0.1, F[2]], degrees: 9, fov: 40}), actor: (gt) => gab(gt, {expr: [{at: 17.15, expr: 'doubt'}, {at: 18.6, expr: 'sad'}], facing: [-0.3, 0, 2]})},
   // F · stool: "Imagínate vivir así, compartir la casa, la mesa…"
@@ -294,7 +294,7 @@ export const Lea: React.FC = () => {
             events={[
               {at: 31.97, pos: 0, label: 'Rubén', sub: '«ahora me amará»', tone: 'ash', side: 'down'},
               {at: 33.65, pos: 1 / 3, label: 'Simeón', tone: 'ash', side: 'up'},
-              {at: 35.35, pos: 2 / 3, label: 'Leví', sub: '«se unirá a mí»', tone: 'ash', side: 'down'},
+              {at: 35.35, pos: 2 / 3, label: 'Leví', sub: 'se unirá a mí', tone: 'ash', side: 'down'},
             ]}
             span={{from: 0, to: 2 / 3, at: 36.9, label: 'NADA CAMBIÓ'}}
           />
@@ -332,10 +332,10 @@ export const Lea: React.FC = () => {
       <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,4,${0.35 + 0.1 * eInOut(k(t, 46.51, 49.85))}) 100%)`}} />
 
       {/* ── overlay ── */}
-      <RefTag t={t} refs={REFS} hidden={on(0, 0.75) || on(12.56, 14.93) || on(61.42, 67.3)} />
+      <RefTag t={t} refs={REFS} hidden={on(0, 0.75) || on(7.19, 9.4) || on(12.56, 14.93) || on(61.42, 67.3)} />
       <Chapter t={t} a={30.29} b={32.6} n="01" label="LOS HIJOS" />
       <Chapter t={t} a={46.57} b={49.2} n="02" label="LO QUE CASI NADIE NOTA" />
-      <Captions t={t} words={WORDS} keywords={KEYWORDS} accent={L.gold} font={SANS} hide={CAP_HIDE} y={(tt) => (inGraphic && GRAPHIC.some(([a, b]) => tt >= a && tt < b) ? 1580 : 1440)} />
+      <Captions t={t} words={WORDS} keywords={KEYWORDS} accent={L.gold} font={SANS} hide={CAP_HIDE} y={(tt) => (tt < 4.75 || (inGraphic && GRAPHIC.some(([a, b]) => tt >= a && tt < b)) ? 1580 : 1440)} />
       <Declaration t={t} a={64.55} lead="Escribe" word="Confío" top={1400} />
       <SoundTrack />
     </AbsoluteFill>
