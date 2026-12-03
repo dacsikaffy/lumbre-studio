@@ -38,7 +38,7 @@ export const HOST_LOOKS: Record<'a' | 'b' | 'c', Look & {pitch: string}> = {
     hair: '#17110F',
     defaultHair: 'slick',
     accent: '#E8663A',
-    extras: ['stubble', 'quiff', 'watch'],
+    extras: ['stubble', 'quiff'], // no watch: its mesh poked through the sleeve
   },
   // C · ANDRÉS, the teacher: wine knit sweater over a white collar, glasses, salt-and-pepper hair and beard
   c: {

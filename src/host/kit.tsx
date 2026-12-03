@@ -91,7 +91,7 @@ export const RefTag: React.FC<{t: number; refs: {at: number; ref: string}[]; hid
   const p = eOut(k(t, cur.at, cur.at + 0.35));
   const flick = 0.75 + 0.25 * Math.sin(t * 9) * Math.sin(t * 4.3);
   return (
-    <div style={{position: 'absolute', left: 72, top: 168, display: 'flex', alignItems: 'center', gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 3, color: L.text, opacity: 0.85}}>
+    <div style={{position: 'absolute', left: 56, top: 156, display: 'flex', alignItems: 'center', gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 36, letterSpacing: 3, color: L.text, background: 'rgba(16,10,8,0.62)', padding: '10px 20px 10px 16px', borderRadius: 14, backdropFilter: 'blur(6px)'}}>
       <svg width={22} height={30} viewBox="0 0 22 30" style={{opacity: flick}}>
         <path d="M11 1 C 15 8 21 12 21 19 C 21 25 16.5 29 11 29 C 5.5 29 1 25 1 19 C 1 14 5 11 7 6 C 8 10 10 11 11 12 C 12 8 11 4 11 1 Z" fill={L.ember} />
         <path d="M11 14 C 13 17 15 19 15 22 C 15 25 13 27 11 27 C 9 27 7 25 7 22 C 7 19.5 9 18 11 14 Z" fill={L.gold} />
@@ -107,7 +107,7 @@ export const Chapter: React.FC<{t: number; a: number; b: number; n: string; labe
   if (o <= 0) return null;
   const w = eOutExpo(k(t, a, a + 0.5));
   return (
-    <div style={{position: 'absolute', left: 72, top: 236, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 4, color: L.text}}>
+    <div style={{position: 'absolute', left: 56, top: 236, display: 'flex', alignItems: 'center', gap: 18, opacity: o, fontFamily: MONO, fontWeight: 700, fontSize: 36, letterSpacing: 4, color: L.text, background: 'rgba(16,10,8,0.62)', padding: '8px 20px 8px 8px', borderRadius: 14}}>
       <span style={{color: L.bg, background: L.gold, padding: '6px 14px', borderRadius: 8}}>{n}</span>
       <span style={{clipPath: `inset(0 ${100 - 100 * w}% 0 0)`}}>{label}</span>
     </div>

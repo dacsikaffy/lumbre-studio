@@ -30,7 +30,7 @@ import {talkFromEnvelope} from '../talk';
 import '../LumbreHost';
 
 const FPS = 60;
-export const DOS_DIAS_FRAMES = 3737;
+export const DOS_DIAS_FRAMES = 3717;
 const ENV = (narration as {envelopeDb: number[]}).envelopeDb;
 const RAW = (narration as {words: Word[]}).words;
 /** Captions use the script's exact words (Whisper heard «muría»); same 175 words, Whisper's timing. */
@@ -73,7 +73,7 @@ const SHOTS: Shot[] = [
   // D · "Y aun así, no fue.": close, front, slow push; the smile drops
   {from: 12.0, to: 14.0, path: move(cam(F, 0.2, 1.95, 38), cam(F, 0.12, 1.7, 34), 2.0), actor: (gt) => gab(gt, {expr: [{at: 12.0, expr: 'neutral'}, {at: 12.4, expr: 'sad'}]})},
   // E · "Pero lo que pasó después duele más": he leans in, camera meets him
-  {from: 21.55, to: 24.0, path: move(cam(F, 0.45, 2.2, 42), cam(F, 0.25, 1.75, 35), 2.45, 0.25, E.out), actor: (gt) => gab(gt, {expr: [{at: 21.55, expr: 'worried'}], extra: {pose: 'leanIn'}})},
+  {from: 21.55, to: 24.0, path: move(cam(F, 0.3, 2.3, 42), cam(F, 0.12, 1.7, 34), 2.45, 0.25, E.out), actor: (gt) => gab(gt, {expr: [{at: 21.55, expr: 'worried'}]})},
   // F · lectern: "Marta salió a su encuentro… lo mismo que tú le has dicho" (eyes to us on «tú»)
   {
     from: 29.05,
@@ -109,9 +109,9 @@ const SHOTS: Shot[] = [
   // K · dawn: "No te olvidó. Escribe Confío, porque a Jesús también…"
   {
     from: 58.2,
-    to: 62.27,
+    to: 61.95,
     v: 'dawn',
-    path: move(cam(F, -0.3, 2.1, 40), cam(F, -0.14, 1.65, 32), 4.07),
+    path: move(cam(F, -0.3, 2.1, 40), cam(F, -0.14, 1.65, 32), 3.75),
     actor: (gt) => gab(gt, {expr: [{at: 58.2, expr: 'peace'}, {at: 58.9, expr: 'smile'}]}),
   },
 ];
@@ -248,7 +248,7 @@ const CAP_HIDE: [number, number][] = [
   [32.85, 35.45],
   [46.75, 50.1],
   [50.1, 52.65],
-  [59.45, 62.3],
+  [59.45, 62.0],
 ];
 const GRAPHIC: [number, number][] = [
   [4.55, 7.25],
@@ -296,10 +296,10 @@ export const DosDiasMas: React.FC = () => {
             title="BETANIA · ESPERANDO"
             ticks={['AVISO', 'DÍA 1', 'DÍA 2', '']}
             events={[
-              {at: 14.1, pos: 0, label: 'Le avisan', sub: 'Marta espera', tone: 'ash'},
-              {at: 15.67, pos: 0.34, label: 'Un día', tone: 'ash'},
-              {at: 16.58, pos: 0.67, label: 'Dos', tone: 'ash'},
-              {at: 17.45, pos: 0.83, label: 'Lázaro', sub: 'deja de respirar', tone: 'ember'},
+              {at: 14.1, pos: 0, label: 'Le avisan', sub: 'Marta espera', tone: 'ash', side: 'up'},
+              {at: 15.67, pos: 0.34, label: 'Un día', tone: 'ash', side: 'down'},
+              {at: 16.58, pos: 0.67, label: 'Dos', tone: 'ash', side: 'down'},
+              {at: 17.45, pos: 0.02, label: 'Lázaro', sub: 'ya no respira', tone: 'ember', side: 'down'},
             ]}
             span={{from: 0, to: 1, at: 19.35, label: 'TODAVÍA NO LLEGA'}}
           />
@@ -322,7 +322,7 @@ export const DosDiasMas: React.FC = () => {
       {on(26.35, 29.05) && (
         <Drift t={t} a={26.35} b={29.05} amt={0.05}>
           <div style={{position: 'absolute', inset: 0, transform: `scale(${four})`}}>
-            <BigNumber t={t} a={26.35} b={29.05} n={4} unit="DÍAS" sub="en la tumba" refText="Juan 11:17" />
+            <BigNumber t={t} a={26.35} b={29.05} n={4} unit="DÍAS" sub="en la tumba" refText="Juan 11:17" slam />
           </div>
         </Drift>
       )}
@@ -351,13 +351,13 @@ export const DosDiasMas: React.FC = () => {
       {/* the twist: a warm flash that settles (impact #2) */}
       {on(52.65, 53.4) && <AbsoluteFill style={{background: '#FFE6B8', opacity: 0.55 * (1 - eOut(k(t, 52.66, 53.4))), mixBlendMode: 'screen'}} />}
       {/* frame 0 hit: a short white-warm flash (impact #1) */}
-      {on(0, 0.2) && <AbsoluteFill style={{background: '#FFF0DA', opacity: 0.35 * (1 - k(t, 0, 0.2)), mixBlendMode: 'screen'}} />}
+      {on(0, 0.2) && <AbsoluteFill style={{background: '#FFF0DA', opacity: 0.18 * (1 - k(t, 0, 0.2)), mixBlendMode: 'screen'}} />}
 
       {/* soft vignette over everything (one world) */}
       <AbsoluteFill style={{pointerEvents: 'none', background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,4,${0.35 + 0.1 * eInOut(k(t, 44.2, 46.75))}) 100%)`}} />
 
       {/* ── overlay ── */}
-      <RefTag t={t} refs={REFS} hidden={on(0, 0.75)} />
+      <RefTag t={t} refs={REFS} hidden={on(0, 0.75) || on(58.2, 62.3)} />
       <Chapter t={t} a={14.0} b={16.4} n="01" label="LA ESPERA" />
       <Chapter t={t} a={44.26} b={46.6} n="02" label="LO QUE CASI NADIE NOTA" />
       <Captions t={t} words={WORDS} keywords={KEYWORDS} accent={L.gold} font={SANS} hide={CAP_HIDE} y={(tt) => (inGraphic && GRAPHIC.some(([a, b]) => tt >= a && tt < b) ? 1580 : 1440)} />

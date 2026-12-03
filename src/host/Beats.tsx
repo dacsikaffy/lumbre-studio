@@ -58,7 +58,7 @@ export const OriginalWord: React.FC<{t: number; a: number; b: number; script: 'h
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 48, letterSpacing: 4, color: L.text, opacity: eOut(k(t, a + 0.9, a + 1.2))}}>{translit}</div>
       <div style={{position: 'absolute', left: 90, right: 90, top: 940, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 84, lineHeight: 1.1, color: L.text, opacity: eOut(k(t, a + 1.3, a + 1.7)), transform: `translateY(${20 * (1 - eOut(k(t, a + 1.3, a + 1.7)))}px)`}}>“{meaning}”</div>
-      {note && <div style={{position: 'absolute', left: 110, right: 110, top: 1180, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 44, lineHeight: 1.3, color: L.dim, opacity: eOut(k(t, a + 2.0, a + 2.4))}}>{note}</div>}
+      {note && <div style={{position: 'absolute', left: 110, right: 110, top: 1170, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 54, lineHeight: 1.25, color: L.text, opacity: eOut(k(t, a + 1.25, a + 1.55))}}>{note}</div>}
     </div>
   );
 };
@@ -69,7 +69,7 @@ export const StoryTimeline: React.FC<{
   a: number;
   b: number;
   title: string;
-  events: {at: number; pos: number; label: string; sub?: string; tone?: 'gold' | 'ash' | 'ember'}[];
+  events: {at: number; pos: number; label: string; sub?: string; tone?: 'gold' | 'ash' | 'ember'; side?: 'up' | 'down'}[];
   span?: {from: number; to: number; at: number; label: string};
   ticks?: string[];
 }> = ({t, a, b, title, events, span, ticks}) => {
@@ -80,7 +80,7 @@ export const StoryTimeline: React.FC<{
   const xs = (p: number) => X0 + (X1 - X0) * p;
   const line = eInOut(k(t, a + 0.05, a + 0.6));
   const sp = span ? eInOut(k(t, span.at, span.at + 0.9)) : 0;
-  const col = (tone?: string) => (tone === 'gold' ? L.gold : tone === 'ember' ? L.ember : L.ash);
+  const col = (tone?: string) => (tone === 'gold' ? L.gold : tone === 'ember' ? L.ember : '#D2C8C0');
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <Plate t={t} />
@@ -88,7 +88,7 @@ export const StoryTimeline: React.FC<{
       <svg width={W} height={1920} style={{position: 'absolute', inset: 0}}>
         <line x1={X0} y1={Y} x2={X0 + (X1 - X0) * line} y2={Y} stroke={L.text} strokeOpacity={0.35} strokeWidth={5} strokeLinecap="round" />
         {ticks?.map((tk, i) => (
-          <text key={i} x={xs(i / (ticks.length - 1))} y={Y + 70} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={32} textAnchor="middle" opacity={line}>
+          <text key={i} x={xs(i / (ticks.length - 1))} y={Y + 70} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={36} textAnchor="middle" opacity={line}>
             {tk}
           </text>
         ))}
@@ -104,13 +104,13 @@ export const StoryTimeline: React.FC<{
       {events.map((e, i) => {
         const p = eBack(k(t, e.at, e.at + 0.35));
         if (t < e.at) return null;
-        const up = i % 2 === 0;
+        const up = e.side ? e.side === 'up' : i % 2 === 0;
         return (
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: xs(e.pos) - 16, top: Y - 16, width: 32, height: 32, borderRadius: 16, background: col(e.tone), transform: `scale(${p})`, boxShadow: `0 0 24px ${col(e.tone)}`}} />
             <div style={{position: 'absolute', left: Math.min(900, Math.max(180, xs(e.pos))), top: up ? Y - 250 : Y + 110, transform: `translateX(-50%) scale(${0.8 + 0.2 * p})`, opacity: clamp01(p * 1.4), textAlign: 'center', width: 340}}>
-              <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 60, color: col(e.tone), letterSpacing: -1, lineHeight: 1.05}}>{e.label}</div>
-              {e.sub && <div style={{marginTop: 8, fontFamily: MONO, fontWeight: 700, fontSize: 34, letterSpacing: 2, color: L.dim}}>{e.sub}</div>}
+              <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 60, color: col(e.tone), letterSpacing: 0, lineHeight: 1.05}}>{e.label}</div>
+              {e.sub && <div style={{marginTop: 8, fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 1, color: 'rgba(246,239,230,0.78)'}}>{e.sub}</div>}
             </div>
           </React.Fragment>
         );
@@ -156,8 +156,8 @@ export const MapRoute: React.FC<{
           <path d="M 760 420 C 740 560 790 700 770 840 C 750 980 790 1080 780 1160" fill="none" stroke="#3E6A80" strokeWidth={10} strokeLinecap="round" opacity={0.9} />
           <ellipse cx={782} cy={1260} rx={42} ry={110} fill="#2E4E5E" />
           <text x={805} y={640} fill="#6E9AB0" fontFamily={MONO} fontWeight={700} fontSize={32} letterSpacing={3}>JORDÁN</text>
-          <text x={840} y={1270} fill="#6E9AB0" fontFamily={MONO} fontWeight={700} fontSize={28} letterSpacing={2}>MAR</text>
-          <text x={840} y={1302} fill="#6E9AB0" fontFamily={MONO} fontWeight={700} fontSize={28} letterSpacing={2}>MUERTO</text>
+          <text x={840} y={1270} fill="#6E9AB0" fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={2}>MAR</text>
+          <text x={840} y={1308} fill="#6E9AB0" fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={2}>MUERTO</text>
           <path d={path} fill="none" stroke={L.gold} strokeWidth={8} strokeDasharray="2 22" strokeLinecap="round" pathLength={1000} strokeDashoffset={0} style={{clipPath: 'none'}} opacity={0.35} />
           <path d={path} fill="none" stroke={L.gold} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={`${d} 1`} />
         </svg>
@@ -169,7 +169,7 @@ export const MapRoute: React.FC<{
               <div style={{position: 'absolute', left: p.x - 18, top: p.y - 18, width: 36, height: 36, borderRadius: 18, background: p.main ? L.ember : L.gold, transform: `scale(${s})`, boxShadow: `0 0 30px ${p.main ? L.ember : L.gold}`}} />
               <div style={{position: 'absolute', left: p.side === 'left' ? p.x - 36 : p.x, top: p.side === 'left' ? p.y - 30 : p.y + 34, transform: `translateX(${p.side === 'left' ? '-100%' : '-50%'}) scale(${0.8 + 0.2 * s})`, transformOrigin: p.side === 'left' ? 'right center' : 'center top', opacity: clamp01(s) * (p.small ? 0.75 : 1), fontFamily: SANS, fontWeight: 900, fontSize: p.small ? 40 : 56, color: p.main ? L.text : L.text, whiteSpace: 'nowrap', textAlign: 'center', textShadow: '0 4px 18px rgba(0,0,0,0.8)'}}>
                 {p.label}
-                {p.sub && <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 2, color: L.dim}}>{p.sub}</div>}
+                {p.sub && <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 1, color: 'rgba(246,239,230,0.78)'}}>{p.sub}</div>}
               </div>
             </React.Fragment>
           );
@@ -208,8 +208,8 @@ export const FeltVsReal: React.FC<{t: number; a: number; b: number; felt: string
         {dg > 0 && <circle cx={headG[0]} cy={headG[1]} r={16} fill={L.gold} />}
         {xLabels && (
           <>
-            <text x={X0} y={Y1 + 56} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={32}>{xLabels[0]}</text>
-            <text x={X1} y={Y1 + 56} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={32} textAnchor="end">{xLabels[1]}</text>
+            <text x={X0} y={Y1 + 56} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={38}>{xLabels[0]}</text>
+            <text x={X1} y={Y1 + 56} fill={L.dim} fontFamily={MONO} fontWeight={700} fontSize={38} textAnchor="end">{xLabels[1]}</text>
           </>
         )}
       </svg>
@@ -222,7 +222,7 @@ export const FeltVsReal: React.FC<{t: number; a: number; b: number; felt: string
 };
 
 /* ───────────── Big number from the text (days, years, people) ───────────── */
-export const BigNumber: React.FC<{t: number; a: number; b: number; n: number; unit: string; sub: string; refText?: string}> = ({t, a, b, n, unit, sub, refText}) => {
+export const BigNumber: React.FC<{t: number; a: number; b: number; n: number; unit: string; sub: string; refText?: string; slam?: boolean}> = ({t, a, b, n, unit, sub, refText, slam}) => {
   const o = life(t, a, b);
   const p = eBack(k(t, a + 0.05, a + 0.4));
   return (
@@ -230,11 +230,11 @@ export const BigNumber: React.FC<{t: number; a: number; b: number; n: number; un
       <Plate t={t} dim={0.7} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 620, textAlign: 'center'}}>
         <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 460, lineHeight: 0.85, letterSpacing: -16, color: L.ember, transform: `scale(${0.7 + 0.3 * p})`, textShadow: '0 20px 80px rgba(255,122,61,0.35)'}}>
-          <Roll t={t} a={a + 0.05} dur={0.6} to={n} />
+          {slam ? n : <Roll t={t} a={a + 0.05} dur={0.6} to={n} />}
         </div>
         <div style={{marginTop: 20, fontFamily: SANS, fontWeight: 900, fontSize: 120, letterSpacing: -3, color: L.text, opacity: eOut(k(t, a + 0.4, a + 0.7))}}>{unit}</div>
         <div style={{marginTop: 18, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 72, color: L.dim, opacity: eOut(k(t, a + 0.8, a + 1.1))}}>{sub}</div>
-        {refText && <div style={{marginTop: 30, fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 4, color: L.gold, opacity: eOut(k(t, a + 1.1, a + 1.4))}}>{refText.toUpperCase()}</div>}
+        {refText && <div style={{marginTop: 30, fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 4, color: L.gold, opacity: eOut(k(t, a + 1.1, a + 1.4))}}>{refText.toUpperCase()}</div>}
       </div>
     </div>
   );
@@ -266,15 +266,15 @@ export const Declaration: React.FC<{t: number; a: number; lead: string; word: st
 export const NameCard: React.FC<{t: number; a: number; b: number; kicker: string; name: string; sub: string; nameAt: number}> = ({t, a, b, kicker, name, sub, nameAt}) => {
   const o = life(t, a, b);
   const kk = eOut(k(t, a + 0.05, a + 0.4));
-  const n = eOutExpo(k(t, nameAt, nameAt + 0.6));
-  const line = eInOut(k(t, nameAt + 0.2, nameAt + 0.9));
+  const n = 0.14 * eOut(k(t, a + 0.2, a + 0.8)) + 0.86 * eOutExpo(k(t, nameAt, nameAt + 0.5));
+  const line = eInOut(k(t, nameAt + 0.05, nameAt + 0.5));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: o}}>
       <Plate t={t} dim={0.7} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 620, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: L.dim, opacity: kk, transform: `translateY(${14 * (1 - kk)}px)`}}>{kicker}</div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 720, textAlign: 'center', fontFamily: SERIF_UP, fontWeight: 700, fontSize: 230, lineHeight: 1, letterSpacing: 2, color: L.gold, opacity: n, transform: `scale(${0.88 + 0.12 * n})`, textShadow: `0 0 ${40 * n}px rgba(242,193,78,0.35)`}}>{name}</div>
       <div style={{position: 'absolute', left: 540 - 220 * line, width: 440 * line, top: 990, height: 4, borderRadius: 2, background: L.gold, opacity: 0.8}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1030, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 64, color: L.text, opacity: eOut(k(t, nameAt + 0.5, nameAt + 0.9))}}>{sub}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1030, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 64, color: L.text, opacity: eOut(k(t, nameAt + 0.15, nameAt + 0.4))}}>{sub}</div>
     </div>
   );
 };
@@ -301,7 +301,7 @@ export const UnansweredMessage: React.FC<{t: number; a: number; b: number; text:
         <div style={{position: 'absolute', right: 36, top: 300, width: 260, height: 70, borderRadius: 28, background: '#5A3A28', opacity: 0.5}} />
         {/* the message */}
         <div style={{position: 'absolute', right: 36, top: 430, maxWidth: 440, padding: '26px 34px', borderRadius: 34, borderBottomRightRadius: 8, background: L.ember, color: '#1A0E08', fontFamily: SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.15, transform: `scale(${s})`, transformOrigin: 'right bottom', opacity: clamp01(s * 1.5)}}>{text}</div>
-        <div style={{position: 'absolute', right: 44, top: 590, fontFamily: MONO, fontWeight: 700, fontSize: 28, color: L.dim, opacity: eOut(k(t, sentAt + 0.4, sentAt + 0.6))}}>Entregado</div>
+        <div style={{position: 'absolute', right: 44, top: 590, fontFamily: MONO, fontWeight: 700, fontSize: 34, color: L.dim, opacity: eOut(k(t, sentAt + 0.4, sentAt + 0.6))}}>Entregado</div>
         {typing && (
           <div style={{position: 'absolute', left: 36, top: 660, padding: '24px 30px', borderRadius: 30, background: '#2A2220', display: 'flex', gap: 12}}>
             {[0, 1, 2].map((i) => (
