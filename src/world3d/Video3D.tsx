@@ -135,7 +135,10 @@ const ShotLayer: React.FC<{shot: Shot3D; next?: Shot3D}> = ({shot, next}) => {
   );
 };
 
-export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number; roomTrack?: string; sound?: boolean}> = ({shots, total, bridgeSeconds, roomTrack, sound = true}) => {
+/** Envolvente del pico: entra en ~0.07 s y se va en ~0.7 s (como el punch de la cámara 2D). */
+const peakEnv = (dt: number) => (dt < 0 ? 0 : (1 - Math.exp(-dt * 30)) * Math.exp(-dt * 3.2));
+
+export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number; roomTrack?: string; sound?: boolean; peaks?: ScriptData['peaks']}> = ({shots, total, bridgeSeconds, roomTrack, sound = true, peaks = []}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -148,8 +151,23 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
     if (x > -d && x < d) flash = Math.max(flash, 1 - Math.abs(x) / d);
   }
   const bridge = Math.max(0, (t - (total - bridgeSeconds)) / bridgeSeconds);
+  // picos del arco: punch de cámara (zoom rápido que vuelve) + pulso de luz cálida
+  // (pulso frío y neutro en los picos normales —a menudo son frases de dolor—; dorado y cálido en el giro)
+  let pk = 0;
+  let warm = false;
+  for (const p of peaks) {
+    const dt = t - p.at;
+    if (dt >= 0 && dt < 1.6) {
+      const v = p.strength * peakEnv(dt);
+      if (v > pk) {
+        pk = v;
+        warm = p.strength > 1;
+      }
+    }
+  }
   return (
     <AbsoluteFill style={{background: '#0b0a14'}}>
+      <AbsoluteFill style={pk > 0.005 ? {transform: `scale(${1 + 0.055 * pk})`} : undefined}>
       {shots.map((s, i) => {
         const next = shots[i + 1];
         // si el siguiente entra con fundido, este plano se alarga por debajo
@@ -162,6 +180,18 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
           </Sequence>
         );
       })}
+      </AbsoluteFill>
+      {pk > 0.01 && (
+        <AbsoluteFill
+          style={{
+            background: warm
+              ? 'radial-gradient(ellipse 75% 60% at 50% 42%, #FFE3A8 0%, rgba(255,214,150,0.35) 55%, rgba(255,200,140,0) 100%)'
+              : 'radial-gradient(ellipse 80% 65% at 50% 42%, #EEF2FF 0%, rgba(220,228,255,0.25) 55%, rgba(220,228,255,0) 100%)',
+            mixBlendMode: 'screen',
+            opacity: Math.min(0.32, (warm ? 0.2 : 0.12) * pk),
+          }}
+        />
+      )}
       {flash > 0.01 && <AbsoluteFill style={{background: '#FFF1D6', opacity: flash * flash}} />}
       {sound && <Sound3D shots={shots} total={total} roomTrack={roomTrack} />}
       {/* loop: en el último tramo vuelve el primer frame del video */}
@@ -182,6 +212,6 @@ export const Video3D: React.FC<{script: ScriptData; shots: Shot3D[]; total: numb
     script={script}
     layers={layers}
     overlays={overlays}
-    world={<World3D shots={shots} total={total} roomTrack={roomTrack} sound={layers !== 'video'} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />}
+    world={<World3D shots={shots} total={total} roomTrack={roomTrack} sound={layers !== 'video'} peaks={script.peaks} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />}
   />
 );

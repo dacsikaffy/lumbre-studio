@@ -223,6 +223,12 @@ export interface ScriptData {
   comment?: {text: string; at: number; until?: number};
   /** true = sin camas de ambiente automáticas (room tone) por mundo. */
   noAmbience?: boolean;
+  /**
+   * Picos del arco (dic. 2026, "arco moderno"): segundos absolutos de las frases que deben golpear. Cada uno lleva
+   * su sonido y su dinámica de música (ver defineVideo `Section.peak`); los videos 3D añaden un punch de cámara y
+   * un pulso de luz cálida (src/world3d/Video3D.tsx). `strength` 1 = pico normal, 1.4 = el giro que paga el gancho.
+   */
+  peaks?: {at: number; strength: number}[];
   /** Golpes sueltos de la línea de tiempo (sonido + cámara), en segundos absolutos. */
   beats?: {at: number; type: import('../engine/types').EventType; intensity?: number; shake?: number}[];
   /** Elenco por defecto: 'robe' (historias bíblicas) o 'modern' (relaciones y temas). */
