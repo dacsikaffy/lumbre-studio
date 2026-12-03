@@ -14,6 +14,7 @@ import {UnDiaMasCompositions} from './channels/undiamas/UnDiaMasCompositions';
 import {HostOptions} from './host/HostOptions';
 import {HostFrames, KitDemo} from './host/KitDemo';
 import {SetOptions} from './host/SetOptions';
+import {SanctuaryTest} from './host/SanctuaryTest';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
@@ -113,6 +114,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Lumbre-HostOptions" component={HostOptions} durationInFrames={480} fps={60} width={1080} height={1920} />
       <Composition id="Lumbre-HostFrames" component={HostFrames} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{which: 'plate' as const}} />
       <Composition id="Lumbre-SetOptions" component={SetOptions} durationInFrames={810} fps={60} width={1080} height={1920} />
+      <Composition id="Lumbre-Sanctuary" component={SanctuaryTest} durationInFrames={1080} fps={60} width={1080} height={1920} />
       <Composition id="Lumbre-KitDemo" component={KitDemo} durationInFrames={1800} fps={60} width={1080} height={1920} />
     </Folder>
     {/* Vista previa de los videos 3D con la capa 'cinema' (comparar antes de usarla en un video). */}
