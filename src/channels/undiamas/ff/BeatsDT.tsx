@@ -12,11 +12,11 @@ const W = 1080;
 export type Loop = {label: string; open: number; close?: number; flag?: [number, number]; drop?: number};
 
 /** Pills stack top-right. Open loops count up live; paid loops turn lime ✓ with the time they stayed open. */
-export const LoopTracker: React.FC<{t: number; loops: Loop[]; hideFrom?: number; hidden?: [number, number][]}> = ({t, loops, hideFrom = 999, hidden = []}) => {
+export const LoopTracker: React.FC<{t: number; loops: Loop[]; hideFrom?: number; hidden?: [number, number][]; top?: number}> = ({t, loops, hideFrom = 999, hidden = [], top = 152}) => {
   const master = 1 - eOut(k(t, hideFrom, hideFrom + 0.3));
   if (master <= 0 || hidden.some(([a, b]) => t >= a && t < b)) return null;
   const vis = loops.filter((l) => t >= l.open && t < (l.close !== undefined ? l.close + 1.6 : l.drop ?? 999));
-  let y = 152;
+  let y = top;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: master, pointerEvents: 'none'}}>
       {vis.map((l) => {
@@ -65,7 +65,7 @@ export const LoopTracker: React.FC<{t: number; loops: Loop[]; hideFrom?: number;
         );
       })}
       {vis.length > 0 && (
-        <div style={{position: 'absolute', right: 70, top: 116, fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: C.dim, opacity: 0.85}}>OPEN LOOPS</div>
+        <div style={{position: 'absolute', right: 70, top: top - 36, fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: C.dim, opacity: 0.85}}>OPEN LOOPS</div>
       )}
     </div>
   );
