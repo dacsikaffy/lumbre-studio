@@ -28,6 +28,11 @@ export const quartInOut = (x: number) => {
   return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
 };
 export const sine = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(x));
+/** A restrained overshoot (~4 %): elements land and settle, never bounce. */
+export const back = (x: number, s = 1.15) => {
+  const u = clamp01(x) - 1;
+  return 1 + (s + 1) * u * u * u + s * u * u;
+};
 /** Progress of a window [a, a + d] (seconds), eased. */
 export const win = (t: number, a: number, d: number, ease = expo) => ease(clamp01((t - a) / d));
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;

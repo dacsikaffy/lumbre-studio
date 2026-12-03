@@ -9,7 +9,7 @@ import {breathe, toFK} from '../../characters/motion';
 import {Actor} from '../../scenes/Actor';
 import {CorridorBack} from '../../sets/Corridor';
 import {HS} from '../../style';
-import {BlindBands, Canvas, clamp01, expo, Fig, H, lerp, quartInOut, sine, Type, useT, W, win} from './kit';
+import {back, BlindBands, Canvas, clamp01, expo, Fig, H, lerp, quartInOut, sine, Type, useT, W, win} from './kit';
 import {TIMINGS as T} from './timings';
 
 /* ───────────── shots 01–02: the split contrast and the match-cut sweep ───────────── */
@@ -32,6 +32,8 @@ const Split: React.FC<{ts: number; sweep: number; fade: number; fps: number}> = 
   const sx = lerp(690, 590, sweep), ss = lerp(0.62, 0.84, sweep);
   const chin = 3 * win(ts, T.s02.start + 0.6, 1.6);
   const tremble = 0.6 * Math.sin(ts * 38) + 0.3 * Math.sin(ts * 23);
+  // the gauges count up from frame 0 (motion already active), then the left one trembles at the top
+  const g = expo(clamp01((ts - 0.05) / 1.1));
   return (
     <AbsoluteFill style={{background: HS.cream}}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
@@ -53,8 +55,8 @@ const Split: React.FC<{ts: number; sweep: number; fade: number; fps: number}> = 
           </g>
           <g opacity={1 - fade}>
             <rect x={600} y={1326} width={300} height={12} fill={HS.wall} />
-            <rect x={600} y={1326} width={300 * 0.12} height={12} fill={HS.brass} />
-            <Type x={600} y={1372} text="12% EFFORT" size={26} weight={500} spacing={0.24} anchor="start" color={HS.espresso} />
+            <rect x={600} y={1326} width={300 * 0.12 * g} height={12} fill={HS.brass} />
+            <Type x={600} y={1372} text={`${Math.round(12 * g)}% EFFORT`} size={26} weight={500} spacing={0.24} anchor="start" color={HS.espresso} />
           </g>
         </g>
         {/* LEFT: obsidian, a harsh spotlight cone trapping the Patron, standing stiffly */}
@@ -66,8 +68,8 @@ const Split: React.FC<{ts: number; sweep: number; fade: number; fps: number}> = 
             <Fig a={PATRON} id="e2s-pt" x={270} y={1270} s={0.7} pose={breathe(patron, Math.round(ts * 60), 60, 0.3, 0.25)} />
             <g opacity={1 - fade}>
               <rect x={100} y={1326} width={340} height={12} fill={HS.espresso} />
-              <rect x={100} y={1326} width={340 * (0.98 + tremble / 100)} height={12} fill={HS.brass} />
-              <Type x={100} y={1372} text="98% EFFORT" size={26} weight={500} spacing={0.24} anchor="start" color={HS.cream} />
+              <rect x={100} y={1326} width={340 * (0.98 * g + (g > 0.98 ? tremble / 100 : 0))} height={12} fill={HS.brass} />
+              <Type x={100} y={1372} text={`${Math.round(98 * g)}% EFFORT`} size={26} weight={500} spacing={0.24} anchor="start" color={HS.cream} />
             </g>
           </g>
         </g>
@@ -167,7 +169,7 @@ export const S04InspectionStamps: React.FC = () => {
       <Type x={540} y={380} text="HS · FILE 02 · ASSESSMENT" size={28} weight={500} spacing={0.3} color={HS.espresso} />
       {STAMPS.map((label, i) => {
         const at = T.s04.stamps[i] - T.s04.start;
-        const e = win(t, at, 0.35);
+        const e = back(clamp01((t - at) / 0.32));
         const c = win(t, at + 0.18, 0.4);
         const y = 520 + i * 260;
         if (e <= 0) return null;
@@ -192,9 +194,16 @@ export const S05AuditionReveal: React.FC = () => {
   const {t} = useT();
   const flip = T.s05.flip - T.s05.start, aud = T.s05.audition - T.s05.start;
   const slats = clamp01(t / 0.42); // the blinds slam shut into obsidian
-  const strike = win(t, flip, 0.4);
+  const pol = T.s05.polish - T.s05.start, stp = T.s05.stops - T.s05.start, sta = T.s05.starts - T.s05.start;
+  const strike = win(t, stp, 0.4);
   const out = win(t, aud, 0.5);
-  const inn = win(t, aud + 0.08, 0.4);
+  // "flips": the word turns over on its horizontal axis; "over-polishing": a brass sheen crosses it;
+  // "starts": the struck word sinks and dims while the stage light flickers awake beneath it
+  const turn = flip > 0.3 ? Math.cos(Math.PI * 2 * win(t, flip, 0.55, quartInOut)) : 1;
+  const sheen = clamp01((t - pol) / 0.7);
+  const sink = win(t, sta, 1.2, sine);
+  const pre = t > sta && t < aud + 0.12 ? (Math.sin(t * 31) > 0.55 ? 0.05 : 0.015) * sink : 0;
+  const inn = back(clamp01((t - aud - 0.08) / 0.38));
   const cone = t >= aud + 0.12 ? 1 : 0;
   const patron = useMemo(() => toFK(PATRON.build, {...PATRON.pose, lean: 0, head: 2}), []);
   return (
@@ -207,8 +216,22 @@ export const S05AuditionReveal: React.FC = () => {
         : null}
       {slats < 1 ? <rect x={0} y={0} width={W} height={H} fill={HS.cream} opacity={0} /> : null}
       {/* COMPETENCE, then the razor strike, then it slides into the dark */}
-      <g transform={`translate(${-420 * out} 0)`} opacity={(1 - out) * clamp01((t - 0.35) / 0.3)}>
-        <Type x={540} y={900} text="COMPETENCE" size={104} color={HS.cream} />
+      {pre > 0 ? <path d="M 500 470 L 580 470 L 760 1300 L 320 1300 Z" fill={HS.cream} opacity={pre} /> : null}
+      <g transform={`translate(${-420 * out} ${70 * sink})`} opacity={(1 - out) * clamp01((t - 0.35) / 0.3) * (1 - 0.45 * sink)}>
+        <g transform={`translate(0 868) scale(1 ${Math.max(0.02, Math.abs(turn))}) translate(0 -868)`}>
+          <Type x={540} y={900} text="COMPETENCE" size={104} color={turn < 0 ? HS.brass : HS.cream} />
+        </g>
+        {sheen > 0 && sheen < 1 ? (
+          <g>
+            <clipPath id="e2-sheen">
+              <rect x={150} y={790} width={780} height={130} />
+            </clipPath>
+            {(() => {
+              const sx = lerp(80, 1000, quartInOut(sheen));
+              return <path clipPath="url(#e2-sheen)" d={`M ${sx + 40} 780 L ${sx + 86} 780 L ${sx + 46} 930 L ${sx} 930 Z`} fill={HS.brass} opacity={0.55} />;
+            })()}
+          </g>
+        ) : null}
         <path d={`M ${150} ${960} L ${150 + 780 * strike} ${960 - 150 * strike}`} stroke={HS.brass} strokeWidth={10} />
       </g>
       {/* AUDITION in the upper third, and the stage light switching on beneath it */}
@@ -219,7 +242,7 @@ export const S05AuditionReveal: React.FC = () => {
           <Fig a={PATRON} id="e2-pat5" x={540} y={1290} s={0.42} pose={breathe(patron, Math.round(t * 60), 60, 0.5, 0.3)} />
         </g>
       ) : null}
-      <g opacity={inn} transform={`translate(0 ${18 * (1 - inn)})`}>
+      <g opacity={clamp01(inn)} transform={`translate(540 420) scale(${0.9 + 0.1 * inn}) translate(-540 -420)`}>
         <Type x={540} y={420} text="AUDITION" size={120} color={HS.cream} />
       </g>
     </Canvas>

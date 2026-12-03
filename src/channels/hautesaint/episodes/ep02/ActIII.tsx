@@ -6,7 +6,7 @@ import {PLAYFAIR} from '../../captions';
 import {PATRON, SEATED} from '../../characters/cast';
 import {breathe, toFK} from '../../characters/motion';
 import {HS} from '../../style';
-import {Canvas, clamp01, expo, Fig, H, lerp, quartInOut, sine, Type, useT, W, win} from './kit';
+import {back, Canvas, clamp01, expo, Fig, H, lerp, quartInOut, sine, Type, useT, W, win} from './kit';
 import {TIMINGS as T} from './timings';
 
 const f60 = (t: number) => Math.round(t * 60);
@@ -20,12 +20,18 @@ const curveY = (u: number) => BASE_Y - (BASE_Y - APEX_Y) * Math.pow(Math.sin(Mat
 export const S12Blueprint: React.FC = () => {
   const {t} = useT();
   const cv = T.s12.curve - T.s12.start, zm = T.s12.zoom - T.s12.start;
+  const ec = T.s12.econ - T.s12.start, nm = T.s12.named - T.s12.start;
+  // "the mechanic almost nobody names": an unnamed redacted bar; "Economists": the citation; "counter-signaling": the name lands
+  const bar = win(t, 0.15, 0.6);
+  const cite = win(t, ec, 0.45);
+  const name = clamp01(back(clamp01((t - nm) / 0.4)));
+  const unbar = win(t, nm - 0.05, 0.35);
   const base = win(t, 0.2, 1.4, sine);
-  const ticks = [0.9, 1.6, 2.3].map((a) => win(t, a, 0.4));
+  const ticks = [0.7, 1.15, 1.6].map((a) => clamp01(back(clamp01((t - a) / 0.3))));
   const trace = sine((t - cv) / 3.4);
-  const apex = win(t, cv + 1.6, 0.5);
+  const apex = clamp01(back(clamp01((t - cv - 1.5) / 0.35)));
   const zoom = 1 + 0.14 * sine((t - zm) / 3.6);
-  const node = win(t, zm + 1.2, 0.5);
+  const node = clamp01(back(clamp01((t - zm - 0.9) / 0.35)));
   const n = 64;
   const pts = Array.from({length: Math.max(2, Math.floor(n * trace) + 1)}, (_, i) => {
     const u = Math.min(trace, i / n);
@@ -55,8 +61,12 @@ export const S12Blueprint: React.FC = () => {
           <line x1={x} y1={y - 32} x2={x} y2={y + 32} />
         </g>
       ))}
-      <Type x={540} y={420} text="COUNTER-SIGNALING" size={64} color={HS.obsidian} />
-      <rect x={540 - 160 * base} y={448} width={320 * base} height={4} fill={HS.brass} />
+      <rect x={540 - 330 * bar * (1 - unbar)} y={366} width={660 * bar * (1 - unbar)} height={72} fill={HS.obsidian} />
+      <g opacity={name} transform={`translate(540 400) scale(${0.9 + 0.1 * name}) translate(-540 -400)`}>
+        <Type x={540} y={420} text="COUNTER-SIGNALING" size={64} color={HS.obsidian} />
+      </g>
+      <rect x={540 - 160 * name} y={448} width={320 * name} height={4} fill={HS.brass} />
+      <Type x={540} y={512} text="— AS NAMED BY ECONOMISTS —" size={24} weight={600} spacing={0.22} color={HS.espresso} o={cite} />
       {/* 1 · the baseline and its three ticks */}
       <rect x={140} y={BASE_Y} width={800 * base} height={4} fill={HS.obsidian} />
       {[X_B, X_M, X_T].map((x, i) => (
@@ -94,22 +104,29 @@ export const S13Close: React.FC = () => {
   const hair = expo(clamp01((t - hl) / 0.45));
   const half = quartInOut((t - hl - 0.25) / 0.5);
   const line = (txt: string, y: number, o: number) => <Type x={100} y={y} text={txt} size={52} weight={500} color={HS.cream} anchor="start" o={o} />;
-  const o1 = win(t, l1, 0.5) * (t > l2 ? 0.45 : 1);
-  const o2 = win(t, l2, 0.5);
+  const rel = (k: number) => k - T.s13.start;
+  const dim = 1 - 0.55 * win(t, l2 - 0.1, 0.5);
+  const rows1 = [l1, rel(T.s13.uniform), rel(T.s13.someone)].map((a) => win(t, a - 0.05, 0.45) * dim);
+  const rows2 = [l2, rel(T.s13.run), rel(T.s13.longer)].map((a) => win(t, a - 0.05, 0.45));
+  const rise = (o: number) => 18 * (1 - o);
+  const ul1 = win(t, rel(T.s13.graded) - 0.2, 0.6), ul2 = win(t, rel(T.s13.auditioning) - 0.2, 0.6);
+  const gap = lerp(80, 130, win(t, l1, cu - l1, sine)); // the office door keeps easing open
   return (
     <Canvas bg={HS.obsidian}>
       {/* the half-open private office door: one tall shaft of warm light, its spill on the floor */}
       <g opacity={door}>
-        <rect x={680} y={240} width={110} height={1060} fill={HS.cream} opacity={0.9} />
-        <path d="M 680 1300 L 790 1300 L 960 1380 L 520 1380 Z" fill={HS.cream} opacity={0.22} />
+        <rect x={735 - gap / 2} y={240} width={gap} height={1060} fill={HS.cream} opacity={0.9} />
+        <path d={`M ${735 - gap / 2} 1300 L ${735 + gap / 2} 1300 L ${780 + gap * 1.6} 1380 L ${690 - gap * 1.6} 1380 Z`} fill={HS.cream} opacity={0.22} />
         <Fig a={SEATED} id="e2-sp13" x={770} y={1300} s={0.56} pose={breathe(seated, f60(t), 60, 1.1, 0.4)} backlit={{depth: 0.6, rim: 8, side: 'left'}} />
       </g>
-      {line('Perfection is', 450, o1)}
-      {line('the uniform of', 520, o1)}
-      {line('someone being graded.', 590, o1)}
-      {line('The people who', 740, o2)}
-      {line('run the room are no', 810, o2)}
-      {line('longer auditioning.', 880, o2)}
+      {['Perfection is', 'the uniform of', 'someone being graded.'].map((x, i) => (
+        <g key={x} transform={`translate(0 ${rise(rows1[i])})`}>{line(x, 450 + 70 * i, rows1[i])}</g>
+      ))}
+      <rect x={100} y={608} width={520 * ul1} height={3} fill={HS.brass} opacity={dim} />
+      {['The people who', 'run the room are no', 'longer auditioning.'].map((x, i) => (
+        <g key={x} transform={`translate(0 ${rise(rows2[i])})`}>{line(x, 740 + 70 * i, rows2[i])}</g>
+      ))}
+      <rect x={100} y={898} width={440 * ul2} height={3} fill={HS.brass} />
       {/* sign-off: a vertical shadow curtain sweeps across, the brass HS over HAUTESAINT */}
       {curtain > 0 ? (
         <g>
@@ -117,7 +134,7 @@ export const S13Close: React.FC = () => {
           <rect x={(W + 80) * curtain - 44} y={0} width={4} height={H} fill={HS.brass} opacity={curtain < 1 ? 1 : 0} />
         </g>
       ) : null}
-      <g opacity={mono}>
+      <g opacity={mono} transform={`translate(540 930) scale(${0.94 + 0.06 * back(clamp01((t - cu - 0.55) / 0.5))}) translate(-540 -930)`}>
         <text x={540} y={900} textAnchor="middle" fontFamily={PLAYFAIR} fontWeight={600} fontSize={150} letterSpacing={10} fill={HS.brass}>
           HS
         </text>

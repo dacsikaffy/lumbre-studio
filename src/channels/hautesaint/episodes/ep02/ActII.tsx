@@ -2,11 +2,12 @@
  * Episode #2 — ACT II: the three proofs (shots 06–11).
  */
 import React, {useMemo} from 'react';
+import {PLAYFAIR} from '../../captions';
 import {GATEKEEPER, INSIDER, OBSERVER, PAPER_DROP, PATRON, SEATED} from '../../characters/cast';
 import {breathe, lerpPose, toFK, walk} from '../../characters/motion';
 import {rnd} from '../../sets/kit';
 import {HS} from '../../style';
-import {BlindBands, Canvas, clamp01, expo, Fig, H, lerp, sine, Type, useT, W, win} from './kit';
+import {back, BlindBands, Canvas, clamp01, expo, Fig, H, lerp, sine, Type, useT, W, win} from './kit';
 import {TIMINGS as T} from './timings';
 
 const f60 = (t: number) => Math.round(t * 60);
@@ -40,6 +41,7 @@ export const S06ClutteredReply: React.FC = () => {
           );
         })}
       </g>
+      <Type x={910} y={392} text={`PARAGRAPH ${Math.min(4, Math.max(1, Math.ceil(p / 6)))}/4`} size={26} weight={600} spacing={0.24} color={HS.brass} anchor="end" />
       <Type x={540} y={1330} text="MIDDLE TIER" size={34} weight={600} spacing={0.32} color={HS.cream} o={win(t, 0.6, 0.6)} />
     </Canvas>
   );
@@ -53,9 +55,26 @@ export const S07FourWords: React.FC = () => {
   return (
     <Canvas bg={HS.obsidian} scale={1 + 0.01 * sine(t / 4.5)}>
       <rect x={150} y={560} width={780} height={600} fill="none" stroke={HS.brass} strokeWidth={2} />
-      <Type x={540} y={830} text="Thursday works." size={76} weight={500} color={HS.cream} />
-      <Type x={540} y={940} text="Send details." size={76} weight={500} color={HS.cream} />
-      <Type x={540} y={1290} text="LEVERAGE" size={34} weight={600} spacing={0.36} color={HS.brass} />
+      {/* four words, landing one at a time (spaces reserved, so nothing reflows) */}
+      {[
+        ['Thursday', 'works.'],
+        ['Send', 'details.'],
+      ].map((ln, li) => (
+        <text key={li} x={540} y={830 + li * 110} textAnchor="middle" fontFamily={PLAYFAIR} fontWeight={500} fontSize={76} fill={HS.cream}>
+          {ln.map((w, wi) => {
+            const k = clamp01((t - (0.55 + (li * 2 + wi) * 0.32)) / 0.22);
+            return (
+              <tspan key={wi} fillOpacity={k}>
+                {w}
+                {wi === 0 ? ' ' : ''}
+              </tspan>
+            );
+          })}
+        </text>
+      ))}
+      <g opacity={clamp01(back(clamp01((t - 1.95) / 0.3)))}>
+        <Type x={540} y={1290} text="LEVERAGE" size={34} weight={600} spacing={0.36} color={HS.brass} />
+      </g>
       {wipe < 1 ? (
         <g>
           <rect x={W * wipe} y={0} width={W} height={H} fill={HS.cream} />
@@ -76,7 +95,7 @@ export const S08Bluff: React.FC = () => {
   const obs = useMemo(() => toFK(OBSERVER.build, {...OBSERVER.pose, head: 2}), []);
   const nod = (p: ReturnType<typeof toFK>) => ({...p, head: (p.head ?? 0) + 2 * n});
   return (
-    <Canvas bg={HS.espresso} scale={1 + 0.02 * sine(t / 5)}>
+    <Canvas bg={HS.espresso} scale={1 + 0.02 * sine(t / 5) + 0.1 * expo(clamp01((t - nodAt + 0.25) / 0.9))} ox={540} oy={560}>
       <BlindBands x={0} y={0} w={W} h={H} tone={HS.cognac} shift={t * 14} gap={130} thick={26} slope={0.18} o={0.45} />
       <Fig a={PATRON} id="e2-pat8" x={330} y={1720} s={1.5} pose={breathe(nod(pat), f60(t), 60, 0.2, 0.3)} />
       <Fig a={OBSERVER} id="e2-obs8" x={770} y={1720} s={1.5} pose={breathe(nod(obs), f60(t), 60, 1.4, 0.3)} flip />
@@ -87,7 +106,9 @@ export const S08Bluff: React.FC = () => {
       {/* the foreground table edge */}
       <path d={`M 0 1190 L ${W} 1170 L ${W} ${H} L 0 ${H} Z`} fill={HS.obsidian} />
       <path d={`M 0 1190 L ${W} 1170 L ${W} 1176 L 0 1196 Z`} fill={HS.brass} />
-      <Type x={540} y={1300} text="BLUFFING" size={58} color={HS.cream} o={win(t, 0.4, 0.5)} />
+      <g opacity={clamp01(back(clamp01((t - nodAt + 0.1) / 0.3)))}>
+        <Type x={540} y={1300} text="BLUFFING" size={58} color={HS.cream} />
+      </g>
     </Canvas>
   );
 };
@@ -123,9 +144,9 @@ export const S09FreezeRoom: React.FC = () => {
 const GRID_X = Array.from({length: 13}, (_, i) => 108 + i * 72);
 const CRACK_X = GRID_X[7];
 
-const Grid: React.FC<{t: number; o?: number; crack?: number}> = ({t, o = 1, crack = 0}) => (
+const Grid: React.FC<{t: number; o?: number; crack?: number; draw?: boolean}> = ({t, o = 1, crack = 0, draw}) => (
   <g opacity={o}>
-    {GRID_X.map((x) =>
+    {GRID_X.map((x, i) =>
       x === CRACK_X && crack > 0 ? (
         <g key={x}>
           {/* the lower half holds; the upper half tilts toward the diagonal */}
@@ -133,7 +154,7 @@ const Grid: React.FC<{t: number; o?: number; crack?: number}> = ({t, o = 1, crac
           <rect x={x - 1} y={0} width={2} height={810} fill={HS.brass} transform={`rotate(${-55 * crack} ${x} 810)`} />
         </g>
       ) : (
-        <rect key={x} x={x - 1} y={0} width={2} height={H} fill={HS.brass} />
+        <rect key={x} x={x - 1} y={draw ? (H / 2) * (1 - expo(clamp01((t - 0.06 * Math.abs(i - 6)) / 0.55))) : 0} width={2} height={draw ? H * expo(clamp01((t - 0.06 * Math.abs(i - 6)) / 0.55)) : H} fill={HS.brass} />
       ),
     )}
     {/* millimetre edge ticks */}
@@ -160,9 +181,30 @@ export const S10RigidGrid: React.FC = () => {
   return (
     <Canvas bg={HS.wall} dy={glide}>
       <rect x={0} y={1290} width={W} height={800} fill={HS.stone} />
-      <Grid t={t} />
+      <Grid t={t} draw />
       <Fig a={GATEKEEPER} id="e2-gk10" x={500} y={1270} s={0.8} pose={breathe(gk, f60(t), 60, 0.4, 0.2)} />
       <Type x={540} y={420} text="COMPLIANCE" size={58} color={HS.cream} plate={HS.obsidian} o={win(t, 0.5, 0.5)} />
+      {/* "follows every detail": a brass plumb line drops onto him; "to the millimeter": the dimension callout lands */}
+      {(() => {
+        const fo = T.s10.follows - T.s10.start, mm = T.s10.mm - T.s10.start;
+        const plumb = win(t, fo, 0.6);
+        const dim = win(t, mm - 0.15, 0.5);
+        const tag = clamp01(back(clamp01((t - mm) / 0.35)));
+        return (
+          <g>
+            <rect x={498} y={500} width={4} height={770 * plumb} fill={HS.brass} opacity={0.8} />
+            {plumb > 0 ? <path d={`M 492 ${500 + 770 * plumb} L 508 ${500 + 770 * plumb} L 500 ${516 + 770 * plumb} Z`} fill={HS.brass} /> : null}
+            <g stroke={HS.brass} strokeWidth={5} opacity={dim}>
+              <line x1={800} y1={1270 - 800 * dim} x2={800} y2={1270} />
+              <line x1={780} y1={1270} x2={820} y2={1270} />
+              <line x1={780} y1={1270 - 800 * dim} x2={820} y2={1270 - 800 * dim} />
+            </g>
+            <g opacity={tag} transform={`translate(800 880) scale(${0.85 + 0.15 * tag}) translate(-800 -880)`}>
+              <Type x={800} y={892} text="± 0.0 MM" size={34} weight={700} spacing={0.12} color={HS.obsidian} plate={HS.cream} />
+            </g>
+          </g>
+        );
+      })()}
     </Canvas>
   );
 };
