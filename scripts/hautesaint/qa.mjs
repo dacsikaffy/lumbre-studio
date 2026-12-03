@@ -14,8 +14,13 @@ import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {ffprobePath, loudness, runFfmpeg} from '../lib/ffmpeg.mjs';
 
-const slug = process.argv[2];
-const file = process.argv[3] ?? `out/hautesaint/${slug}.mp4`;
+const args = process.argv.slice(2);
+const opt = (n, d) => (args.indexOf(`--${n}`) >= 0 ? Number(args[args.indexOf(`--${n}`) + 1]) : d);
+const pos = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--')));
+// directed episodes (episodes/epNN) set their own frame rate and sign-off tail: --fps 30 --max-tail 3.5
+const FPS_WANT = opt('fps', 60), MAX_TAIL = opt('max-tail', 3);
+const slug = pos[0];
+const file = pos[1] ?? `out/hautesaint/${slug}.mp4`;
 if (!slug || !existsSync(file)) {
   console.error(`Usage: node scripts/hautesaint/qa.mjs <slug> [file]  (missing: ${file})`);
   process.exit(1);
@@ -27,14 +32,14 @@ const probe = JSON.parse(execFileSync(ffprobePath(), ['-v', 'error', '-show_stre
 const v = probe.streams.find((s) => s.codec_type === 'video');
 const a = probe.streams.find((s) => s.codec_type === 'audio');
 const [fn, fd] = (v?.r_frame_rate ?? '0/1').split('/').map(Number);
-check('FAIL', v && v.width === 1080 && v.height === 1920 && Math.abs(fn / fd - 60) < 0.01 && v.codec_name === 'h264', 'format', `${v?.width}×${v?.height} @ ${(fn / fd).toFixed(2)} fps, ${v?.codec_name}`);
+check('FAIL', v && v.width === 1080 && v.height === 1920 && Math.abs(fn / fd - FPS_WANT) < 0.01 && v.codec_name === 'h264', 'format', `${v?.width}×${v?.height} @ ${(fn / fd).toFixed(2)} fps, ${v?.codec_name}`);
 check('FAIL', a && a.codec_name === 'aac', 'audio stream', a ? `${a.codec_name} ${a.sample_rate} Hz` : 'none');
 
 const nar = JSON.parse(readFileSync(`src/data/narration/hs-${slug}.json`, 'utf8'));
 const dur = Number(v?.duration ?? probe.format.duration);
 const want = Math.ceil(nar.durationSec * 60) / 60;
 // the film may run up to 3 s past the narration (held last image + signature), never shorter
-check('FAIL', dur - want >= -2 / 60 && dur - want <= 3, 'length vs narration', `${dur.toFixed(3)} s vs ${want.toFixed(3)} s${dur - want > 2 / 60 ? ` (+${(dur - want).toFixed(2)} s tail)` : ''}`);
+check('FAIL', dur - want >= -2 / 60 && dur - want <= MAX_TAIL, 'length vs narration', `${dur.toFixed(3)} s vs ${want.toFixed(3)} s${dur - want > 2 / 60 ? ` (+${(dur - want).toFixed(2)} s tail)` : ''}`);
 
 const L = loudness(file);
 check('FAIL', L.lufs != null && Math.abs(L.lufs + 14) <= 1, 'loudness', `${L.lufs?.toFixed(1)} LUFS (target −14)`);
