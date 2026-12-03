@@ -7,6 +7,7 @@
 import React from 'react';
 import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'remotion';
 import {LookTest} from './LookTest';
+import {Avatar} from './Avatar';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -22,6 +23,7 @@ const Slate: React.FC = () => {
 export const UnDiaMasCompositions: React.FC = () => (
   <Folder name="UnDiaMas">
     <Composition id="UDM-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Avatar" component={Avatar} durationInFrames={1} fps={60} width={1080} height={1080} />
     <Composition id="UDM-LookTest" component={LookTest} durationInFrames={480} fps={60} width={1080} height={1920} />
   </Folder>
 );

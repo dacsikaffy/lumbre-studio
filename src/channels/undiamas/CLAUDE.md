@@ -1,4 +1,6 @@
-# Un Día Más channel rules
+# First Frame channel rules (code name: Un Día Más / `undiamas`, `UDM-`)
+
+The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids and the `UDM-` prefix keep the old code name.
 
 **Un Día Más** is an **English-language** channel of **vertical videos of 60–90 s** (switched from Spanish in Dec 2026, the user's decision; first scripts in Spanish are kept for reference) (1080×1920, 60 fps). The subject: how to make viral short-form videos with Claude (AI-assisted scripting, editing and production), with some hustle/creator culture ("un día más" of building). It has **its own 3D look and its own characters**, entirely different from the Lumbre channel that shares this repo. The chat with the user is in English.
 
@@ -72,4 +74,5 @@
   - `check-script` only understands Spanish, so mark peaks by hand and check the arc rules from `docs/STORY_ARC.md` yourself.
   - Numbers must be stated exactly as measured, e.g. "videos that opened with a full sentence kept 28 %; few words kept 43–51 %" (different videos, not one before/after).
 - Platform (Dec 2026): the user will rebrand an existing TikTok account (about 20k followers, Spanish personal account, dormant since 2023, old videos private). Judge it after 4–5 videos by the share of For You vs. Following views; if it stalls, start a fresh English account.
+- Profile picture: `UDM-Avatar` → `public/undiamas/avatar.png` (Leo head and shoulders, lime ring, made for TikTok's circle crop).
 - Captions/overlay: _to be decided (own component, see "Where things go")_
