@@ -88,5 +88,10 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - no blink on frame 0 or on the last frames (loop).
   Measured on «The dirty trick»: arm jumps > 3°/frame went from 201 to 14 (only the deliberate hits), max head jump 2.9° → 0.7° per frame.
 - Video pattern: the video practises what it teaches. Frame 0 is Leo's face, close, with the camera already moving and an event before 0.5 s. Every lesson is SHOWN, not just said. Use at most 3 full-frame impacts. The last shot lands on the frame-0 framing for a seamless loop.
+- **Long-form (Dec 2026, the user's decision):** 16:9 YouTube videos of 3–4 min alongside the Shorts, first one «YouTube Automation Doesn't Work (What Actually Does)» (`guiones/undiamas/automation-doesnt-work.en.txt`).
+  - Leo is a character: his stories may be written with creative licence, inspired by the user's real path (no need to be literal). **Numbers stay real** (the rule above still applies).
+  - Long-form ends on a subscribe ask ("if you want to learn what actually works, subscribe"); Shorts keep no CTA.
+  - Shape: 15–20 s cold open with a promise, chapters of 30–45 s (each a mini-arc with a bridge), twist at ~75 %, short close. Lower-third captions and big type on key lines only (not 1–3 word captions throughout).
+  - Render: keep 3D shots to ~40 % (graphics render much faster); a 4-min 16:9 render may need the PC or Lambda.
 - Results log (real metrics, from the user's screenshots; usable in scripts exactly as written):
   - «One second» (YouTube Shorts, new account, Dec 2026). First ~86 min: 403 views, 260 engaged views, 71.8 % "stayed to watch" (28.2 % swiped), +1 subscriber. Views were flat for about an hour, then took off. Retention curve still pending at the time. A little later: 445 views and 2.7 h watch time, about 22 s average per view (~28 % of 78 s; an estimate from rounded figures). The hook held; the middle leaks. At ~107 min: 522 views, 329 engaged, 73.6 % stayed to watch, 3.2 h watch time (~22 s per view), +2 subscribers.
