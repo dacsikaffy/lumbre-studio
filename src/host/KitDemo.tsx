@@ -15,6 +15,7 @@ import {Captions, type Word} from '../channels/undiamas/ff/Captions';
 import {BigNumber, Declaration, FeltVsReal, MapRoute, OriginalWord, StoryTimeline, VerseCard} from './Beats';
 import {Chapter, Drift, L, RefTag, SANS} from './kit';
 import './LumbreHost';
+import {SanctuarySet, sanctuaryLook} from './sets/Sanctuary';
 import {talkFromPhrases} from './talk';
 
 /* ───────────── sample narration (Spanish): phrase timings → per-word timings ───────────── */
@@ -77,16 +78,16 @@ const HostShot: React.FC<{from: number; to: number; path: CamPath; expr: Expr; e
 };
 
 export const HostFrames: React.FC<{which: 'plate'}> = () => {
-  const def = SETS.living as SetDef;
-  const look = def.look('night');
+  // the host's room (El Santuario, night), empty and out of focus: the cross glows soft on the left third
+  const look = sanctuaryLook('night');
   return (
     <Stage3D
-      path={new CamPath({pos: [0.6, 1.45, 1.6], target: [-0.6, 1.3, -2.2], fov: 52, focus: 0.6, aperture: 22}, 0).hold(1, {drift: [0, 0, 0]})}
-      set={def.node('night')}
+      path={new CamPath({pos: [1.3, 1.55, 2.2], target: [0.8, 1.75, -3.0], fov: 50, focus: 0.5, aperture: 24}, 0).hold(1, {drift: [0, 0, 0]})}
+      set={<SanctuarySet variant="night" />}
       fog={look.fog}
       light={look.light}
       grade={look.grade}
-      shadows={shadowsOf(look)}
+      shadows={{}}
       bloom={look.bloom}
       cast={() => []}
     />

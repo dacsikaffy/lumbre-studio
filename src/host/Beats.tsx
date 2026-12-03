@@ -260,4 +260,56 @@ export const Declaration: React.FC<{t: number; a: number; lead: string; word: st
   );
 };
 
-export {eOutExpo};
+
+
+/* ───────────── Name card: a person of the story, big serif name + who they are ───────────── */
+export const NameCard: React.FC<{t: number; a: number; b: number; kicker: string; name: string; sub: string; nameAt: number}> = ({t, a, b, kicker, name, sub, nameAt}) => {
+  const o = life(t, a, b);
+  const kk = eOut(k(t, a + 0.05, a + 0.4));
+  const n = eOutExpo(k(t, nameAt, nameAt + 0.6));
+  const line = eInOut(k(t, nameAt + 0.2, nameAt + 0.9));
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: o}}>
+      <Plate t={t} dim={0.7} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 620, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: L.dim, opacity: kk, transform: `translateY(${14 * (1 - kk)}px)`}}>{kicker}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 720, textAlign: 'center', fontFamily: SERIF_UP, fontWeight: 700, fontSize: 230, lineHeight: 1, letterSpacing: 2, color: L.gold, opacity: n, transform: `scale(${0.88 + 0.12 * n})`, textShadow: `0 0 ${40 * n}px rgba(242,193,78,0.35)`}}>{name}</div>
+      <div style={{position: 'absolute', left: 540 - 220 * line, width: 440 * line, top: 990, height: 4, borderRadius: 2, background: L.gold, opacity: 0.8}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1030, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 64, color: L.text, opacity: eOut(k(t, nameAt + 0.5, nameAt + 0.9))}}>{sub}</div>
+    </div>
+  );
+};
+
+/* ───────────── The message that never got an answer: a sent bubble, "Entregado", typing dots that stop ───────────── */
+export const UnansweredMessage: React.FC<{t: number; a: number; b: number; text: string; sentAt: number; typingAt: number; typingEnd: number}> = ({t, a, b, text, sentAt, typingAt, typingEnd}) => {
+  const o = life(t, a, b);
+  const s = eBack(k(t, sentAt, sentAt + 0.35));
+  const typing = t >= typingAt && t < typingEnd;
+  const tilt = -4 + 2 * eInOut(k(t, a, b));
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: o}}>
+      <Plate t={t} dim={0.75} />
+      <div style={{position: 'absolute', left: 240, top: 430, width: 600, height: 1060, borderRadius: 70, background: '#0E0B0A', border: '10px solid #2A2220', boxShadow: '0 40px 120px rgba(0,0,0,0.6)', transform: `rotate(${tilt}deg) scale(${1 + 0.03 * eInOut(k(t, a, b))})`, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 150, background: '#1A1513', borderBottom: `2px solid ${L.line}`, display: 'flex', alignItems: 'flex-end', padding: '0 40px 24px', gap: 18}}>
+          <div style={{width: 64, height: 64, borderRadius: 32, background: '#4A3A34'}} />
+          <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
+            <div style={{width: 160, height: 18, borderRadius: 9, background: '#6A5A54'}} />
+            <div style={{width: 100, height: 12, borderRadius: 6, background: '#3A302C'}} />
+          </div>
+        </div>
+        {/* older messages, dimmed */}
+        <div style={{position: 'absolute', left: 36, top: 200, width: 300, height: 70, borderRadius: 28, background: '#2A2220', opacity: 0.6}} />
+        <div style={{position: 'absolute', right: 36, top: 300, width: 260, height: 70, borderRadius: 28, background: '#5A3A28', opacity: 0.5}} />
+        {/* the message */}
+        <div style={{position: 'absolute', right: 36, top: 430, maxWidth: 440, padding: '26px 34px', borderRadius: 34, borderBottomRightRadius: 8, background: L.ember, color: '#1A0E08', fontFamily: SANS, fontWeight: 800, fontSize: 46, lineHeight: 1.15, transform: `scale(${s})`, transformOrigin: 'right bottom', opacity: clamp01(s * 1.5)}}>{text}</div>
+        <div style={{position: 'absolute', right: 44, top: 590, fontFamily: MONO, fontWeight: 700, fontSize: 28, color: L.dim, opacity: eOut(k(t, sentAt + 0.4, sentAt + 0.6))}}>Entregado</div>
+        {typing && (
+          <div style={{position: 'absolute', left: 36, top: 660, padding: '24px 30px', borderRadius: 30, background: '#2A2220', display: 'flex', gap: 12}}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{width: 18, height: 18, borderRadius: 9, background: L.ash, opacity: 0.4 + 0.6 * Math.max(0, Math.sin(t * 9 - i * 0.9))}} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
