@@ -3,16 +3,17 @@
 16:9 · 4:00 · 1920×1080 · 60 fps · master −14 LUFS / −1 dBTP
 
 ## Title (pick one)
-1. **YouTube Automation Doesn't Work (What Actually Does)** ← recommended (it's the promise the video pays off)
-2. I Let AI Make My Videos. 70% Left in One Second.
-3. AI Isn't the Skill. Here's What Actually Grows a Channel.
+1. **YouTube Automation Doesn't Work (Here's What Does)** ← recommended: the promise the video pays off, and it starts with the searched phrase
+2. YouTube Automation Is Just Dropshipping (Learn This Instead). Edgier, but only one chapter (0:39–1:14) is about dropshipping; better as that Short's hook.
+3. I Let AI Make My Videos. 70% Left in One Second.
 
 ## Thumbnail
-Two versions for YouTube's **Test & compare** (Upload → Thumbnail → Test & compare):
-- `thumbnail-A.jpg`: "100% AI VIDEO / 70% GONE IN 1 SECOND". The real number, plus Leo looking shocked.
-- `thumbnail-B.jpg`: "AI ISN'T THE SKILL. / AUTOMATION ✕". The thesis, plus Leo looking smug.
+Recommended: **your "$0.00 ESTIMATED REVENUE" design**, if $0.00 is a real figure from your own channel (channel rule: real numbers only). Before uploading:
+- Replace the orange starburst (Claude's logo) with a generic sparkle/chat icon or the word "AI" (channel rule: no Anthropic logo, no implied endorsement).
+- Use the real Leo (as in the video) so the host looks the same on the thumbnail and in the video.
 
-Pair A with title 1, since the number answers the title. If you can upload only one, use A.
+A/B in YouTube's **Test & compare**: "$0.00" vs "THE AI TRAP." (drop the "WHY AUTOMATION FAILS" line; it repeats the title).
+Backups made from the engine: `thumbnail-A.jpg` ("100% AI VIDEO / 70% GONE IN 1 SECOND") and `thumbnail-B.jpg` ("AI ISN'T THE SKILL.").
 
 ## Description
 ```
