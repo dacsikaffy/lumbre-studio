@@ -9,8 +9,8 @@ import {VOICE_END, WORDS} from './words';
 
 export const FPS = 30;
 
-/** Narration file under public/ (null until the full read exists: the cut plays silent). */
-export const AUDIO_SRC: string | null = null;
+/** Narration file under public/ (the tightened, approved read). */
+export const AUDIO_SRC: string | null = 'hautesaint/counter-signaling.mp3';
 
 /** Debug overlay: TikTok / Reels / Shorts UI clearance (safe area y 240–1380, x 80–920). */
 export const SHOW_SAFE_ZONES = false;

@@ -1,7 +1,7 @@
 /**
  * HauteSaint: PREPARE a character video from the user's narration (no ElevenLabs step for this channel).
  *
- *   npm run hs:prep -- <slug> <narration.mp3|wav> [--script guion.txt] [--speed 1] [--paragraph 0.5] [--force]
+ *   npm run hs:prep -- <slug> <narration.mp3|wav> [--script guion.txt] [--speed 1] [--paragraph 0.5] [--force] [--no-scaffold]
  *
  *   1. The original is kept untouched in narration/raw/hs-<slug>.<ext>.
  *   2. Tighten (mandatory, shared rule): public/hautesaint/<slug>.mp3 (no leading silence, pauses > 0.35 s cut,
@@ -174,7 +174,11 @@ if (!data.words?.length) {
   console.log(`⚠ Whisper unavailable: ${data.words.length} script words spread over ${segs.length} speech segments (approximate timings).`);
 }
 
-// 5. scaffold the video file and register it
+// 5. scaffold the video file and register it (skipped with --no-scaffold: directed episodes have their own composition)
+if (flag('no-scaffold')) {
+  console.log(`▶ --no-scaffold: narration ready at public/hautesaint/${slug}.mp3 and ${jsonPath}`);
+  process.exit(0);
+}
 const file = `src/channels/hautesaint/videos/${slug}.tsx`;
 const frames = Math.ceil(data.durationSec * FPS);
 if (!existsSync(file) || flag('force')) {

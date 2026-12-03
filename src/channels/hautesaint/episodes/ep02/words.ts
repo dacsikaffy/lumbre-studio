@@ -1,14 +1,11 @@
 /**
- * The word timings the episode is cut to.
- * - Until the full narration exists: evenly paced placeholder timings at Bradford's measured pace (~3.0 words/s,
- *   from the first 8 s he recorded).
- * - Once it exists: `npm run hs:prep -- counter-signaling <file> --script guiones/hautesaint/counter-signaling.txt`,
- *   then swap the export below for the Whisper-aligned words:
- *     import narration from '../../../../data/narration/hs-counter-signaling.json';
- *     export const WORDS = narration.words; export const VOICE_END = narration.durationSec;
+ * The word timings the episode is cut to: Bradford's approved read (Dec 2026), tightened to
+ * public/hautesaint/counter-signaling.mp3 and Whisper-aligned to the script by
+ * `npm run hs:prep -- counter-signaling <file> --script guiones/hautesaint/counter-signaling.txt --no-scaffold`.
+ * Re-run that after any new read; every shot re-syncs from these words.
  */
-import {previewWords, type CapWord} from '../../captions';
-import {SCRIPT} from './script';
+import type {CapWord} from '../../captions';
+import narration from '../../../../data/narration/hs-counter-signaling.json';
 
-export const WORDS: CapWord[] = previewWords(SCRIPT.replace(/\s+/g, ' ').trim(), 0.03, 3.0);
-export const VOICE_END = WORDS[WORDS.length - 1].end + 0.1;
+export const WORDS: CapWord[] = narration.words;
+export const VOICE_END: number = narration.durationSec;
