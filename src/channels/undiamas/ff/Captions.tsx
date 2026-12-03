@@ -12,7 +12,7 @@ export interface Word {
   end: number;
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9%-]/g, '');
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%-]/g, '');
 
 export const buildChunks = (words: Word[], maxWords = 3, maxGap = 0.32) => {
   const chunks: Word[][] = [];
@@ -37,7 +37,11 @@ export const Captions: React.FC<{
   hide?: [number, number][];
   /** Vertical centre of the caption line (px) at time t. */
   y?: (t: number) => number;
-}> = ({t, words, keywords, hide = [], y = () => 1430}) => {
+  /** Keyword colour (default: First Frame lime). */
+  accent?: string;
+  /** Font family (default: Inter Tight). */
+  font?: string;
+}> = ({t, words, keywords, hide = [], y = () => 1430, accent = C.lime, font = SANS}) => {
   const chunks = React.useMemo(() => buildChunks(words), [words]);
   const keys = React.useMemo(() => new Set(keywords.map(norm)), [keywords]);
   if (hide.some(([a, b]) => t >= a && t < b)) return null;
@@ -47,7 +51,7 @@ export const Captions: React.FC<{
   const since = t - chunk[0].start;
   const pop = eBack(clamp01((since + 0.04) / 0.16));
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top: y(t), transform: `translateY(-50%) scale(${0.92 + 0.08 * pop})`, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 22px', fontFamily: SANS, fontWeight: 900, fontSize: 88, lineHeight: 1.05, letterSpacing: -1.5, textAlign: 'center'}}>
+    <div style={{position: 'absolute', left: 60, right: 60, top: y(t), transform: `translateY(-50%) scale(${0.92 + 0.08 * pop})`, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 22px', fontFamily: font, fontWeight: 900, fontSize: 88, lineHeight: 1.05, letterSpacing: -1.5, textAlign: 'center'}}>
       {chunk.map((w, i) => {
         const on = t >= w.start - 0.04;
         const kw = keys.has(norm(w.text));
@@ -55,7 +59,7 @@ export const Captions: React.FC<{
           <span
             key={i}
             style={{
-              color: kw ? C.lime : C.text,
+              color: kw ? accent : C.text,
               opacity: on ? 1 : 0.0,
               transform: `translateY(${on ? 0 : 12}px)`,
               textShadow: '0 4px 18px rgba(0,0,0,0.75), 0 2px 3px rgba(0,0,0,0.9)',
