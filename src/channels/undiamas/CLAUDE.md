@@ -23,7 +23,7 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - Never use Anthropic's logo or trademarks as channel branding.
   - Never copy Claude's exact interface.
   - Never imply the channel is official or endorsed by Anthropic.
-- **Teach things that work.** Every tip shown must be something the user has actually done or verified. No invented view counts, earnings or "this got 10M views" claims.
+- **No invented numbers.** No made-up view counts, earnings or "this got 10M views" claims.
   - Real numbers only from the user's own metrics.
   - Results and income are never promised.
 - **Hustle without harm.** The hustle tone is about discipline and showing up ("un día más"). Don't glamorize sleep deprivation, burnout or get-rich-quick schemes.
