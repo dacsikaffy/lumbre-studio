@@ -23,7 +23,7 @@ export const STUDIO = {
   /** By the window, looking out. */
   window: [-1.9, 0, -0.9] as V3,
   monitors: [0, 1.25, -2.05] as V3,
-  neon: [1.25, 2.05, -2.57] as V3,
+  neon: [2.05, 1.95, -2.57] as V3,
   look: {
     night: {fog: '#101217', light: {pos: [0, 1.3, -1.8] as V3, color: '#BFD4FF', ambient: '#2A3040', intensity: 0.9}},
     dawn: {fog: '#2A2638', light: {pos: [-3.2, 2.0, -0.9] as V3, color: '#FFB8C8', ambient: '#4A4660', intensity: 0.9}},
@@ -142,6 +142,64 @@ const useCity = (variant: StudioVariant) =>
           g.beginPath();
           g.arc(rnd() * 256, 120 + rnd() * 80, 4 + rnd() * 8, 0, Math.PI * 2);
           g.fill();
+        }
+      }),
+    [variant],
+  );
+
+/** Wide skyline behind the desk: layered towers, lit floors, red aviation lights, a glow on the horizon. */
+const useSkyline = (variant: StudioVariant) =>
+  useMemo(
+    () =>
+      canvasTex(720, 380, (g) => {
+        const night = variant === 'night';
+        const grd = g.createLinearGradient(0, 0, 0, 380);
+        if (night) {
+          grd.addColorStop(0, '#070A18');
+          grd.addColorStop(0.65, '#1A1A40');
+          grd.addColorStop(1, '#4A2E5A');
+        } else {
+          grd.addColorStop(0, '#3E4E98');
+          grd.addColorStop(0.6, '#E8A0B8');
+          grd.addColorStop(1, '#FFD2A0');
+        }
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 720, 380);
+        let s = 23;
+        const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        // three layers: far (hazy), mid, near (tallest, darkest)
+        const layers = [
+          {n: 26, minH: 60, maxH: 150, c: night ? '#1C1E3E' : '#8A7EA8', lit: 0.16},
+          {n: 18, minH: 110, maxH: 240, c: night ? '#121430' : '#6A6090', lit: 0.26},
+          {n: 9, minH: 170, maxH: 330, c: night ? '#0A0B1C' : '#4E4670', lit: 0.34},
+        ];
+        for (const L of layers) {
+          for (let i = 0; i < L.n; i++) {
+            const w = 720 / L.n + rnd() * 30;
+            const x = (i * 720) / L.n - 10 + rnd() * 10;
+            const h = L.minH + rnd() * (L.maxH - L.minH);
+            const top = 380 - h;
+            g.fillStyle = L.c;
+            g.fillRect(x, top, w, h);
+            if (rnd() < 0.35) g.fillRect(x + w / 2 - 1, top - 24, 2, 24); // antenna
+            if (night && rnd() < 0.6) {
+              g.fillStyle = '#FF4A3A';
+              g.fillRect(x + w / 2 - 2, top - (rnd() < 0.35 ? 26 : 3), 4, 4);
+            }
+            for (let yy = top + 8; yy < 376; yy += 9)
+              for (let xx = x + 4; xx < x + w - 4; xx += 7)
+                if (rnd() < (night ? L.lit : L.lit * 0.25)) {
+                  g.fillStyle = rnd() < 0.2 ? '#A8D8FF' : '#FFD9A0';
+                  g.fillRect(xx, yy, 3.5, 4.5);
+                }
+          }
+        }
+        if (night) {
+          const hz = g.createLinearGradient(0, 300, 0, 380);
+          hz.addColorStop(0, 'rgba(255,170,110,0)');
+          hz.addColorStop(1, 'rgba(255,170,110,0.25)');
+          g.fillStyle = hz;
+          g.fillRect(0, 300, 720, 80);
         }
       }),
     [variant],
@@ -266,13 +324,16 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
   const hard = useToonRamp('hard');
   const soft = useToonRamp('soft');
   const wall = useCanvasTexture('plaster', '#2A2D35', [3, 2]);
-  const floorT = useCanvasTexture('stone', '#25272C', [5, 5]);
+  const floorT = useCanvasTexture('wood', '#3A2A22', [4, 6]);
   const desk = useCanvasTexture('wood', '#5A4636', [2, 1]);
   const chat = useChatScreen();
   const edit = useEditScreen();
   const city = useCity(variant);
   const rain = useRainGlass();
   const board = useBoard();
+  const skyline = useSkyline(variant);
+  const glass = useMemo(() => { const t2 = rain.clone(); t2.repeat.set(3, 1.5); t2.needsUpdate = true; return t2; }, [rain]);
+  glass.offset.set(0, -t * 0.3);
   rain.offset.set(0, -t * 0.35);
   const G = useMemo(
     () => ({
@@ -296,7 +357,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
       {/* architecture: concrete floor, graphite plaster walls, low ceiling */}
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[6, 6]} />
-        <meshToonMaterial color="#2A2C32" map={floorT} gradientMap={soft} />
+        <meshToonMaterial color="#4A3428" map={floorT} gradientMap={soft} />
       </mesh>
       <mesh position={[0, 1.5, -2.6]}>
         <planeGeometry args={[6, 3]} />
@@ -312,11 +373,23 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
         <planeGeometry args={[6, 6]} />
         <meshToonMaterial color="#1E2026" gradientMap={soft} />
       </mesh>
-      {/* acoustic panels behind the desk */}
-      {[-1.25, -0.75, 0.75].map((x, i) => (
-        <ToonMesh key={x} geometry={G.box} color={i === 1 ? '#3A3E48' : '#262930'} position={[x, 1.75 + (i % 2) * 0.2, -2.57]} scale={[0.42, 0.42, 0.04]} ramp={soft} outline={O} />
-      ))}
-
+      {/* floor-to-ceiling skyline window behind the desk (the money shot): the monitors sit against the city */}
+      <group position={[-0.4, 1.78, -2.585]}>
+        <mesh>
+          <planeGeometry args={[3.7, 1.95]} />
+          <meshBasicMaterial map={skyline} />
+        </mesh>
+        <mesh position={[0, 0, 0.004]}>
+          <planeGeometry args={[3.7, 1.95]} />
+          <meshBasicMaterial map={glass} transparent opacity={night ? 0.25 : 0.18} depthWrite={false} />
+        </mesh>
+        {[-1.85, -0.62, 0.62, 1.85].map((x) => (
+          <ToonMesh key={x} geometry={G.box} color="#0C0D10" position={[x, 0, 0.02]} scale={[0.05, 1.95, 0.04]} ramp={hard} outline={O} />
+        ))}
+        {[-0.99, 0.99].map((y) => (
+          <ToonMesh key={y} geometry={G.box} color="#0C0D10" position={[0, y, 0.02]} scale={[3.75, 0.05, 0.04]} ramp={hard} outline={O} />
+        ))}
+      </group>
       {/* window with the rainy city */}
       <group position={[-2.56, 1.55, -0.9]} rotation={[0, Math.PI / 2, 0]}>
         <ToonMesh geometry={G.box} color="#15161A" scale={[1.6, 1.3, 0.06]} ramp={hard} outline={O} />
@@ -334,7 +407,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
 
       {/* desk, LED strip, monitors, keyboard, mic arm, lamp, mug, headphones, sticky notes */}
       <group position={[0, 0, -2.05]}>
-        <ToonMesh geometry={G.box} color="#6A5242" map={desk} position={[0, 0.74, 0]} scale={[1.9, 0.05, 0.75]} ramp={hard} outline={O} />
+        <ToonMesh geometry={G.box} color="#4A3226" map={desk} position={[0, 0.74, 0]} scale={[1.9, 0.05, 0.75]} ramp={hard} outline={O} />
         {[-0.88, 0.88].map((x) => (
           <ToonMesh key={x} geometry={G.box} color="#15161A" position={[x, 0.36, 0]} scale={[0.05, 0.72, 0.68]} ramp={hard} outline={O} />
         ))}
@@ -380,7 +453,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
           <meshToonMaterial color="#15161A" gradientMap={hard} />
         </mesh>
         {/* desk lamp (warm, small) */}
-        <ToonMesh geometry={G.cyl} color="#15161A" position={[0.86, 0.95, -0.12]} scale={[0.02, 0.4, 0.02]} ramp={hard} outline={O} />
+        <ToonMesh geometry={G.cyl} color="#B8902E" position={[0.86, 0.95, -0.12]} scale={[0.02, 0.4, 0.02]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.cyl} color="#2A2C32" emissive={night ? UDM.warm : undefined} emissiveIntensity={0.8} position={[0.8, 1.16, -0.06]} scale={[0.1, 0.08, 0.1]} rotation={[0.6, 0, 0.4]} ramp={hard} outline={O} />
         {night && <Glow position={[0.76, 1.1, 0.0]} size={0.8} color={UDM.warm} opacity={0.4} />}
       </group>
@@ -409,7 +482,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
       </group>
 
       {/* shelf: books, a plaque, a plant (left of the desk) */}
-      <group position={[-1.7, 0, -2.4]}>
+      <group position={[-2.42, 0, -2.15]} rotation={[0, Math.PI / 2, 0]}>
         {[0.9, 1.4].map((y) => (
           <ToonMesh key={y} geometry={G.box} color="#3A3E48" position={[0, y, 0]} scale={[0.8, 0.03, 0.3]} ramp={hard} outline={O} />
         ))}
@@ -433,15 +506,17 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
         </mesh>
       </group>
 
-      {/* round rug */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -0.9]} scale={[1, 0.7, 1]}>
-        <circleGeometry args={[1.2, 48]} />
+      {/* rug: charcoal with a thin gold border */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, -0.95]}>
+        <planeGeometry args={[2.6, 1.7]} />
         <meshToonMaterial color="#1E2026" gradientMap={soft} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, -0.9]} scale={[1, 0.7, 1]}>
-        <ringGeometry args={[1.08, 1.13, 64]} />
-        <meshBasicMaterial color={UDM.lime} transparent opacity={0.55} />
-      </mesh>
+      {[[0, 0.78, 2.4, 0.03], [0, -0.78, 2.4, 0.03], [1.18, 0, 0.03, 1.56], [-1.18, 0, 0.03, 1.56]].map(([x, z, w, d], i) => (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.008, -0.95 + z]}>
+          <planeGeometry args={[w, d]} />
+          <meshBasicMaterial color="#B8902E" />
+        </mesh>
+      ))}
 
       <Neon position={STUDIO.neon} on={flick} />
 
@@ -450,7 +525,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
         <>
           <ambientLight color="#4A5470" intensity={1.0} />
           <pointLight color="#BFD4FF" intensity={6} distance={6} decay={1.5} position={[0, 1.3, -1.7]} />
-          <pointLight color={UDM.lime} intensity={2.4 * flick} distance={3.5} decay={1.6} position={[1.25, 2.0, -2.3]} />
+          <pointLight color={UDM.lime} intensity={2.0 * flick} distance={3.0} decay={1.6} position={[2.05, 1.95, -2.3]} />
           <pointLight color={UDM.warm} intensity={1.6} distance={2.5} decay={1.6} position={[0.8, 1.15, -1.95]} />
           <directionalLight color="#8A9AE0" intensity={0.35} position={[-4, 2.4, -0.9]} />
           <hemisphereLight color="#6A76A0" groundColor="#1A1C22" intensity={0.6} />
@@ -460,7 +535,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
           <ambientLight color="#6A6488" intensity={0.8} />
           <directionalLight color="#FFB8C8" intensity={1.3} position={[-4, 2.2, -0.9]} />
           <pointLight color="#BFD4FF" intensity={2.6} distance={4} decay={1.5} position={[0, 1.3, -1.7]} />
-          <pointLight color={UDM.lime} intensity={1.4} distance={3} decay={1.6} position={[1.25, 2.0, -2.3]} />
+          <pointLight color={UDM.lime} intensity={1.2} distance={3} decay={1.6} position={[2.05, 1.95, -2.3]} />
           <hemisphereLight color="#B8A8D0" groundColor="#2A2430" intensity={0.5} />
         </>
       )}

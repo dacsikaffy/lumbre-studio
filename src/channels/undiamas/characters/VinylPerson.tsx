@@ -23,22 +23,24 @@ export const UDM = {
 };
 
 /**
- * The host (Dec 2026, "get after it" direction): white dress shirt with the sleeves rolled up, a loosened
- * dark tie, charcoal trousers, black shoes, gold watch, slicked-back hair, stubble. An operator at 2 a.m.,
- * not a kid's mascot.
+ * The host (Dec 2026, "more money" direction): dark navy suit jacket open over a white shirt with a
+ * loosened tie, white cuffs, gold watch and pocket square, charcoal trousers, black shoes, slicked-back
+ * hair with a quiff, stubble. An operator at 2 a.m., not a kid's mascot.
  */
 export const HOST_LOOK: Look = {
   name: 'host',
-  top: '#E9E7E1',
-  sleeves: 'rolled',
-  sleeveColor: '#E9E7E1',
-  bottom: '#2A2D33',
-  shoes: '#121317',
+  top: '#EDEBE5',
+  over: '#1B2233',
+  sleeves: 'long',
+  sleeveColor: '#1B2233',
+  cuff: '#EDEBE5',
+  bottom: '#1E2128',
+  shoes: '#0E0F12',
   hair: '#17110F',
   defaultHair: 'slick',
   accent: '#D9A93A',
-  accent2: '#1C2230',
-  extras: ['collar', 'tie', 'watch', 'stubble'],
+  accent2: '#2A1418',
+  extras: ['collar', 'tie', 'watch', 'stubble', 'pocketSquare', 'quiff'],
 };
 
 const f = (n: number) => n.toFixed(1);
@@ -55,7 +57,7 @@ const DotFace: ToonStyle['face'] = ({cx, cy, t, view, spec, seed}) => {
   const ex = tq ? [-12, 30] : [-30, 30];
   const ey = cy - 8;
   // always a little hooded: this is what reads "adult, focused" instead of "cute"
-  const lid = Math.min(1, Math.max(blink, 0.12 + p.lidTop * 0.45 - (p.browY < -5 ? 0.12 : 0)));
+  const lid = Math.min(1, Math.max(blink, 0.04 + p.lidTop * 0.28 - (p.browY < -5 ? 0.04 : 0)));
   const open = Math.max(p.mouthOpen, talkOpen(t, spec.talk ?? 0, seed));
   const mw = p.mouthW * 1.7;
   const mx = cx + (tq ? 10 : 2);
@@ -68,7 +70,7 @@ const DotFace: ToonStyle['face'] = ({cx, cy, t, view, spec, seed}) => {
         const x = cx + dx + gaze[0] * 4;
         const y = ey + gaze[1] * 3;
         const rx = tq && i === 0 ? 10 : 13;
-        const ry = 8.5;
+        const ry = 10;
         const side = i === 0 ? -1 : 1;
         const bt = 8 + p.browTilt * 0.9; // inner end lower by default: intensity
         const by = ey - 22 + p.browY * 1.4 - (i === 0 ? p.browAsym * 1.2 : 0);
@@ -109,15 +111,15 @@ export const VINYL_STYLE: ToonStyle = {
   lines: false,
   shade: 0.42,
   shadeColor: UDM.graphite,
-  rim: 0.45,
+  rim: 0.3,
   rimColor: UDM.lime,
-  rimWidth: 5,
+  rimWidth: 3.5,
   innerLight: false,
   specular: false,
   capStripes: false,
   capColor: '#111215',
   face: DotFace,
-  limbs: 1.3,
+  limbs: 1.4,
   chest: 1.18,
   ears: true,
   hairSheen: '#5A4A44',

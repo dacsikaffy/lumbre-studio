@@ -44,7 +44,9 @@ export interface Look {
   accent: string;
   /** Segundo acento (corbata). */
   accent2?: string;
-  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs' | 'tie' | 'watch' | 'stubble' | 'collar')[];
+  /** Puño de camisa que asoma bajo la manga larga (traje). */
+  cuff?: string;
+  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs' | 'tie' | 'watch' | 'stubble' | 'collar' | 'pocketSquare' | 'quiff')[];
 }
 
 const LOOKS: Record<'male' | 'female', Partial<Record<Outfit, Look>>> = {
@@ -372,7 +374,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
     const out: Piece[] = [];
     if (look.sleeves === 'long') {
       out.push({k: `${k}-arm`, d: tube(a.S, a.E, a.W, armW + 4, armW - 1), c: sleeveCol, t: LEAN});
-      out.push({k: `${k}-cuff`, d: circle(a.W, armW / 2 + 2), c: mixHex(sleeveCol, '#000000', 0.12), t: LEAN, noLine: true});
+      out.push({k: `${k}-cuff`, d: circle(a.W, armW / 2 + 2), c: look.cuff ?? mixHex(sleeveCol, '#000000', 0.12), t: LEAN, noLine: true});
     } else {
       out.push({k: `${k}-arm`, d: tube(a.S, a.E, a.W, armW, armW - 4), c: glass, t: LEAN});
       if (look.sleeves === 'rolled') {
@@ -389,7 +391,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
     const dl = Math.hypot(dir.x, dir.y) || 1;
     const hc = {x: a.W.x + (dir.x / dl) * 10, y: a.W.y + (dir.y / dl) * 10};
     if (k === 'armL' && look.extras.includes('watch')) {
-      const wp = {x: a.E.x + (a.W.x - a.E.x) * 0.86, y: a.E.y + (a.W.y - a.E.y) * 0.86};
+      const wp = {x: a.E.x + (a.W.x - a.E.x) * 0.66, y: a.E.y + (a.W.y - a.E.y) * 0.66};
       out.push({k: `${k}-watch`, d: tube({x: wp.x - (dir.x / dl) * 7, y: wp.y - (dir.y / dl) * 7}, wp, {x: wp.x + (dir.x / dl) * 7, y: wp.y + (dir.y / dl) * 7}, armW + 4, armW + 4), c: look.accent, t: LEAN});
     }
     out.push({k: `${k}-hand`, d: circle(hc, 19), c: glass, t: LEAN});
@@ -510,6 +512,12 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
     clothes.push({k: 'tieKnot', d: `M ${fx(tx - 13)} ${fx(ty)} L ${fx(tx + 13)} ${fx(ty)} L ${fx(tx + 8)} ${fx(ty + 22)} L ${fx(tx - 8)} ${fx(ty + 22)} Z`, c: mixHex(look.accent2 ?? '#1F2430', '#000000', 0.1), t: LEAN});
     clothes.push({k: 'tie', d: `M ${fx(tx - 8)} ${fx(ty + 22)} L ${fx(tx + 8)} ${fx(ty + 22)} L ${fx(tx + 20 + 3 * wLag)} ${fx(hy - 40)} L ${fx(tx + 6 + 3 * wLag)} ${fx(hy - 22)} L ${fx(tx - 10 + 3 * wLag)} ${fx(hy - 42)} Z`, c: look.accent2 ?? '#1F2430', t: LEAN});
   }
+  if (look.extras.includes('pocketSquare') && !profile && !backView) {
+    const px = -tw + 34 + fo * 0.3;
+    const py = sy + 62;
+    clothes.push({k: 'pocket', d: `M ${fx(px - 16)} ${fx(py)} L ${fx(px + 16)} ${fx(py)}`, c: look.over ?? look.top, t: LEAN, flat: true});
+    clothes.push({k: 'square', d: `M ${fx(px - 14)} ${fx(py + 2)} L ${fx(px - 8)} ${fx(py - 14)} L ${fx(px - 1)} ${fx(py - 6)} L ${fx(px + 6)} ${fx(py - 16)} L ${fx(px + 14)} ${fx(py + 2)} Z`, c: look.accent, t: LEAN, flat: true});
+  }
   if (look.extras.includes('scarf') && !profile && !backView) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: `${LEAN} translate(${fo * 0.5} 0)`});
     clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: `${LEAN} translate(${fo * 0.6} 0)`});
@@ -556,7 +564,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
   } else if (hair === 'slick') {
     // peinado hacia atrás con volumen arriba y raya al lado: frente despejada
     headFront.push({k: 'slick', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 6)} C ${fx(H.x - HR - 16)} ${fx(H.y - HR - 70)} ${fx(H.x + HR + 30)} ${fx(H.y - HR - 80)} ${fx(H.x + HR - 2)} ${fx(H.y - 8)} C ${fx(H.x + HR - 18)} ${fx(H.y - 52)} ${fx(H.x + 30)} ${fx(H.y - 76)} ${fx(H.x - 20)} ${fx(H.y - 66)} C ${fx(H.x - 60)} ${fx(H.y - 58)} ${fx(H.x - HR + 8)} ${fx(H.y - 40)} ${fx(H.x - HR + 2)} ${fx(H.y - 6)} Z`, c: hairC, t: `${HT} translate(${fo * 0.35} 0)`});
-    if (st?.hairSheen) headFront.push({k: 'slickSheen', d: `M ${fx(H.x - 46)} ${fx(H.y - HR - 6)} C ${fx(H.x - 10)} ${fx(H.y - HR - 30)} ${fx(H.x + 40)} ${fx(H.y - HR - 30)} ${fx(H.x + 70)} ${fx(H.y - HR + 2)} C ${fx(H.x + 30)} ${fx(H.y - HR - 14)} ${fx(H.x - 10)} ${fx(H.y - HR - 14)} ${fx(H.x - 46)} ${fx(H.y - HR - 6)} Z`, c: st.hairSheen, t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true, o: 0.55});
+    if (look.extras.includes('quiff')) headFront.push({k: 'quiff', d: ellipse({x: H.x + 14, y: H.y - HR + 6}, 72, 36), c: hairC, t: `${HT} translate(${fo * 0.35} 0) rotate(-6 ${fx(H.x)} ${fx(H.y - HR)})`, noLine: true});
+    if (st?.hairSheen) headFront.push({k: 'slickSheen', d: `M ${fx(H.x - 46)} ${fx(H.y - HR - 6)} C ${fx(H.x - 10)} ${fx(H.y - HR - 38)} ${fx(H.x + 40)} ${fx(H.y - HR - 38)} ${fx(H.x + 70)} ${fx(H.y - HR - 6)} C ${fx(H.x + 30)} ${fx(H.y - HR - 22)} ${fx(H.x - 10)} ${fx(H.y - HR - 22)} ${fx(H.x - 46)} ${fx(H.y - HR - 6)} Z`, c: st.hairSheen, t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true, o: 0.55});
   } else if (hair === 'buzz') {
     headFront.push({k: 'buzz', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 18)} C ${fx(H.x - HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR - 2)} ${fx(H.y - 18)} C ${fx(H.x + 60)} ${fx(H.y - 56)} ${fx(H.x - 60)} ${fx(H.y - 56)} ${fx(H.x - HR + 2)} ${fx(H.y - 18)} Z`, c: hairC, t: `${HT} translate(${fo * 0.35} 0)`, o: 0.92});
   } else if (hair === 'curly') {
