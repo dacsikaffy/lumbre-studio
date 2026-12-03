@@ -9,6 +9,7 @@ import {AbsoluteFill, Composition, Folder, Still, interpolate, useCurrentFrame} 
 import {CastLineup} from './CastLineup';
 import {StyleFrame} from './StyleFrame';
 import {HSVideoFromData, videoFrames} from './video';
+import {EP02_FPS, EP02_FRAMES, Episode02CounterSignaling} from './episodes/ep02/Episode02';
 import {HS_VIDEOS} from './videos';
 import {WalkSheet} from './dev/WalkSheet';
 import {REEL_FRAMES, Reel} from './dev/Reel';
@@ -40,6 +41,10 @@ const VIDEO_COMPS = HS_VIDEOS.map((v) => ({v, C: () => <HSVideoFromData v={v} />
 
 export const HauteSaintCompositions: React.FC = () => (
   <Folder name="HauteSaint">
+    <Folder name="HS-Episodes">
+      <Composition id="HS-Episode02-CounterSignaling" component={Episode02CounterSignaling} durationInFrames={EP02_FRAMES} fps={EP02_FPS} width={1080} height={1920} />
+      <Composition id="HS-Episode02-SafeZones" component={() => <Episode02CounterSignaling showSafeZones />} durationInFrames={EP02_FRAMES} fps={EP02_FPS} width={1080} height={1920} />
+    </Folder>
     <Folder name="HS-Videos">
       {VIDEO_COMPS.map(({v, C}) => (
         <Composition key={v.id} id={`HS-${v.id}`} component={C} durationInFrames={videoFrames(v)} fps={60} width={1080} height={1920} />

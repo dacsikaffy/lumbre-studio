@@ -70,6 +70,13 @@ HauteSaint is an **English** channel of **vertical Shorts of 60 s or more** (108
     6. ~0.5 s silence, the quotable closer, then `HS · HAUTESAINT` (1:03–1:16).
   - **Visuals:** alternate character vignettes and pure-code archival micro-diagrams every 3–5 s, with bold 1–3 word labels. Spoken captions stay minimal and out of the bottom 25 %.
   - **Sound:** a cello/string tension bed, paper wipes and clock/latch foley under the voice, and silence before the closer. **Deferred: no music or SFX until the user asks.**
+- **Directed episodes (Dec 2026): `episodes/epNN/`.** Each is a self-contained composition (`HS-EpisodeNN-…`) built from modular shot components.
+  - **Timing:** every boundary and sub-beat lives in one `timings.ts` (seconds), so a narration sync is a numbers-only edit.
+  - **Motion:** written in seconds, so it plays correctly at 30 or 60 fps.
+  - **Kit:** `episodes/ep02/kit.tsx` has `useT`, the expo/quart easing, `Fig`, `Type`, `Canvas`, `BlindBands`, `Pill`, the print finish (grain 0.04 + soft vignette) and the `SafeZones` overlay (`SHOW_SAFE_ZONES`, or the `HS-Episode02-SafeZones` composition).
+  - **Safe area:** focal characters and text stay inside x 80–920, y 240–1380. No running karaoke captions: only editorial headlines, pills and 1–3 word labels.
+  - **Episode #2 "Counter-Signaling":** 13 shots, 80 s, 30 fps.
+  - **Archival micro-diagrams** (timer, meter, inversion, split, trend, rule header) are in `scenes/Diagrams.tsx`.
 - Captions (`captions.tsx`):
   - Playfair Display with lining numerals, phrases of about 5 words or fewer, each line on a hard-edged label ("ink" obsidian by default, "paper" cream on dark scenes).
   - Words type on with the voice; unspoken words wait at 30%. One `*emphasised*` word from the script gets italic and a brass hairline.
