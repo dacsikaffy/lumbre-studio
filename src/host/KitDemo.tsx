@@ -15,6 +15,7 @@ import {Captions, type Word} from '../channels/undiamas/ff/Captions';
 import {BigNumber, Declaration, FeltVsReal, MapRoute, OriginalWord, StoryTimeline, VerseCard} from './Beats';
 import {Chapter, Drift, L, RefTag, SANS} from './kit';
 import './LumbreHost';
+import {talkFromPhrases} from './talk';
 
 /* ───────────── sample narration (Spanish): phrase timings → per-word timings ───────────── */
 const PHRASES: [number, number, string][] = [
@@ -41,13 +42,14 @@ const WORDS: Word[] = PHRASES.flatMap(([a, b, s]) => {
   });
 });
 const KEYWORDS = ['dos', 'días', 'propósito', 'Betania', 'cuatro', 'tarde', 'lloró', 'olvidó', 'grande'];
-/** Placeholder lip-sync from the sample timings (real videos use the narration envelope, as in First Frame). */
-const talkAt = (t: number) => (WORDS.some((w) => t >= w.start && t < w.end) ? 0.45 + 0.55 * Math.abs(Math.sin(t * 13)) : 0);
+/** Smooth speech presence from the sample phrases (real videos: talkFromEnvelope on the tightened narration). */
+const talkAt = talkFromPhrases(PHRASES.map(([a, b]) => [a, b]));
 
 /* ───────────── Gabriel in the living room at night (temporary set until his own is built) ───────────── */
 const AT: V3 = [-0.3, 0, -0.9];
 const HY = 1.5;
-const gabriel = (t: number, expr: string, extra: Record<string, unknown> = {}): Actor3D => ({
+type Expr = string | {at: number; expr: string}[];
+const gabriel = (t: number, expr: Expr, extra: Record<string, unknown> = {}): Actor3D => ({
   at: AT,
   height: 1.8,
   facing: [0.2, 0, 2],
@@ -55,7 +57,7 @@ const gabriel = (t: number, expr: string, extra: Record<string, unknown> = {}): 
 });
 const cam = (side: number, dist: number, fov: number, dy = 0): CamState => ({pos: [AT[0] + side, HY + 0.06 + dy, AT[2] + dist], target: [AT[0], HY + 0.02 + dy * 0.5, AT[2]], fov, aperture: 0});
 
-const HostShot: React.FC<{from: number; to: number; path: CamPath; expr: string | ((t: number) => string); extra?: Record<string, unknown>}> = ({from, to, path, expr, extra}) => {
+const HostShot: React.FC<{from: number; to: number; path: CamPath; expr: Expr; extra?: Record<string, unknown>}> = ({from, to, path, expr, extra}) => {
   const def = SETS.living as SetDef;
   const look = def.look('night');
   return (
@@ -68,7 +70,7 @@ const HostShot: React.FC<{from: number; to: number; path: CamPath; expr: string 
         grade={look.grade}
         shadows={shadowsOf(look)}
         bloom={look.bloom}
-        cast={(lt) => [gabriel(lt + from, typeof expr === 'function' ? expr(lt + from) : expr, extra)]}
+        cast={(lt) => [gabriel(lt + from, typeof expr === 'string' ? expr : expr.map((k) => ({at: k.at - from, expr: k.expr})), extra)]}
       />
     </Sequence>
   );
@@ -110,14 +112,14 @@ export const KitDemo: React.FC = () => {
       <HostShot
         from={0}
         to={3.4}
-        expr={(gt) => (gt < 0.4 ? 'neutral' : gt < 1.6 ? 'worried' : 'doubt')}
+        expr={[{at: 0, expr: 'neutral'}, {at: 0.4, expr: 'worried'}, {at: 1.7, expr: 'doubt'}]}
         path={new CamPath(cam(0.55, 1.95, 42, 0.02), 0.25).move(0.7, cam(0.18, 1.75, 37), E.out).hold(2.7, {drift: [0.04, 0, -0.08]})}
       />
       <HostShot from={16.0} to={18.8} expr="sad" path={new CamPath(cam(-0.45, 1.95, 42), 0.3).move(2.8, cam(-0.25, 1.8, 38), E.inOut)} />
       <HostShot
         from={25.5}
         to={30}
-        expr={(gt) => (gt < 27.2 ? 'peace' : 'smile')}
+        expr={[{at: 25.5, expr: 'peace'}, {at: 27.2, expr: 'smile'}]}
         path={new CamPath(cam(0.35, 2.0, 44), 0.25).move(2.0, cam(0.2, 1.75, 38), E.out).hold(2.5, {drift: [0.02, 0, -0.05]})}
       />
 
