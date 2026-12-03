@@ -97,7 +97,7 @@ const WINDOW_CAM: CamState = {pos: [0.9, 1.35, 1.6], target: [-1.6, 1.3, -1.6], 
 const DESK_CAM: CamState = {pos: [0.7, 1.3, 1.0], target: [-0.2, 1.15, -1.2], fov: 44, aperture: 0};
 const mv = (a: CamState, dur: number, b: Partial<CamState>, ease = E.inOut, hh = 0.35) => new CamPath(a, hh).move(dur, b, ease);
 
-const OPEN_GRADE: Grade3D = {brightness: 1.25, vignette: 0.3, contrast: 1.06};
+const OPEN_GRADE: Grade3D = {brightness: 1.5, vignette: 0.18, contrast: 1.04};
 const DARK: Grade3D = {brightness: 0.78, vignette: 0.85, saturation: 0.85};
 const WARM: Grade3D = {wash: '#D9A93A', washOpacity: 0.13, brightness: 1.08};
 
@@ -582,23 +582,23 @@ const SHOTS: Shot[] = [
 ];
 
 /* ───────────── graphic beats (each on a live, defocused studio) ───────────── */
-type Beat = {a: number; b: number; push?: number; dawn?: boolean; dim?: number; node: (t: number) => React.ReactNode};
+type Beat = {a: number; b: number; push?: number; drift?: number; dawn?: boolean; dim?: number; node: (t: number) => React.ReactNode};
 const BEATS: Beat[] = [
   {a: 2.92, b: 5.34, push: 0.05, node: (t) => <AllOfIt t={t} a={2.92} at={[3.19, 4.09, 4.79]} b={5.34} />},
   {a: 18.25, b: 26.9, push: 0.06, node: (t) => <Pitch t={t} a={18.25} nodes={[21.23, 22.29, 23.43, 24.45, 25.37, 26.23]} b={26.9} />},
   {a: 34.0, b: 37.14, push: 0.04, node: (t) => <TruckReveal t={t} a={34.0} biz={34.85} truck={36.13} b={37.14} />},
   {a: 39.79, b: 46.49, push: 0.07, node: (t) => <Route t={t} a={39.79} supplier={42.99} ship={43.62} never={45.39} b={46.49} />},
-  {a: 49.33, b: 57.06, push: 0.06, node: (t) => <Selling t={t} a={49.33} pick={50.7} ad={51.99} why={53.04} stop={54.89} buy={56.01} b={57.06} />},
+  {a: 49.33, b: 57.06, push: 0.13, drift: -50, node: (t) => <Selling t={t} a={49.33} pick={50.7} ad={51.99} why={53.04} stop={54.89} buy={56.01} b={57.06} />},
   {a: 57.06, b: 59.94, push: 0.05, node: (t) => <Doorstep t={t} a={57.06} land={58.51} b={59.94} />},
   {a: 59.94, b: 66.63, push: 0.06, node: (t) => <SameStores t={t} a={59.94} ticks={[61.77, 62.97, 64.17]} never={65.55} b={66.63} />},
   {a: 69.55, b: 73.91, push: 0.06, node: (t) => <AiBox t={t} a={69.55} screen={71.27} swipe={72.75} b={73.91} />},
   {a: 87.12, b: 90.82, push: 0.07, node: (t) => <Cliff16 t={t} a={87.12} drop={88.73} b={90.82} />},
   {a: 90.82, b: 95.06, push: 0.04, node: (t) => <WhichFrame t={t} a={90.82} stops={93.99} b={95.06} />},
-  {a: 96.64, b: 110.71, push: 0.08, node: (t) => <TextCompare16 t={t} a={96.64} type0={98.69} n1={102.59} right={104.02} n2={106.35} wrong={108.57} many={109.59} b={110.71} />},
+  {a: 96.64, b: 110.71, push: 0.16, drift: 60, node: (t) => <TextCompare16 t={t} a={96.64} type0={98.69} n1={102.59} right={104.02} n2={106.35} wrong={108.57} many={109.59} b={110.71} />},
   {a: 112.9, b: 126.95, push: 0.08, node: (t) => <TwoVideos16 t={t} a={112.9} same={114.23} aOn={115.14} bOn={117.99} bars={121.19} n1={122.37} n2={124.59} x14={125.9} b={126.95} />},
   {a: 126.95, b: 132.61, push: 0.07, node: (t) => <SameSame t={t} a={126.95} at={[127.49, 128.57, 129.55]} story={131.75} b={132.61} />},
   {a: 137.85, b: 139.11, push: 0.05, node: (t) => <SkillCard t={t} a={137.85} b={139.11} n="1" title="STORY" line="A QUESTION YOU PROMISE TO ANSWER" />},
-  {a: 139.11, b: 148.19, push: 0.07, node: (t) => <StoryChain t={t} a={139.11} q1={143.03} pay={144.39} q2={145.73} leave={147.61} b={148.19} />},
+  {a: 139.11, b: 148.19, push: 0.15, drift: -60, node: (t) => <StoryChain t={t} a={139.11} q1={143.03} pay={144.39} q2={145.73} leave={147.61} b={148.19} />},
   {a: 155.41, b: 156.81, push: 0.05, node: (t) => <SkillCard t={t} a={155.45} b={156.81} n="2" title="PACING" line="WHEN THE NEXT HIT LANDS" />},
   {a: 156.81, b: 159.21, push: 0.05, node: (t) => <Heartbeat16 t={t} a={156.81} eight={157.71} hit={158.83} b={159.21} />},
   {a: 159.21, b: 165.67, push: 0.06, node: (t) => <Waveform t={t} a={159.21} snap={161.53} feel={164.93} b={165.67} />},
@@ -607,7 +607,7 @@ const BEATS: Beat[] = [
   {a: 182.44, b: 190.21, push: 0.06, node: (t) => <PromptCut t={t} a={182.44} type0={184.76} type1={186.97} answer={187.3} cut={188.21} b={190.21} prompt="If you didn't know me, where would you stop watching?" />},
   {a: 193.31, b: 196.09, push: 0.05, node: (t) => <MakeJudge t={t} a={193.31} judge={194.97} b={196.09} />},
   {a: 203.04, b: 206.86, push: 0.05, dim: 0.78, node: (t) => <WorthMore t={t} a={203.04} worth={205.99} b={206.86} />},
-  {a: 206.86, b: 215.83, push: 0.06, node: (t) => <WithWithout t={t} a={206.86} without={212.31} faster={214.33} b={215.83} />},
+  {a: 206.86, b: 215.83, push: 0.13, drift: 50, node: (t) => <WithWithout t={t} a={206.86} without={212.31} faster={214.33} b={215.83} />},
   {a: 215.83, b: 221.49, push: 0.07, node: (t) => <SameTools t={t} a={215.83} at={[218.77, 219.85, 220.81]} b={221.49} />},
 ];
 
@@ -786,7 +786,7 @@ export const AutomationLong: React.FC = () => {
       ))}
       {BEATS.map((b, i) =>
         on(b.a, b.b) ? (
-          <Push key={`p${i}`} t={t} a={b.a} b={b.b} amt={b.push ?? 0.05}>
+          <Push key={`p${i}`} t={t} a={b.a} b={b.b} amt={b.push ?? 0.05} x={b.drift ?? 0}>
             {b.node(t)}
           </Push>
         ) : null,
