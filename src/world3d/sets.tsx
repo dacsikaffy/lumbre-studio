@@ -15,6 +15,7 @@ import {STREET, StreetSet, type StreetVariant} from './Street';
 import {CAR, CarSet, type CarVariant} from './Car';
 import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
 import {KITCHEN, KitchenSet, type KitchenVariant} from './Kitchen';
+import {STUDIO, StudioSet, type StudioVariant} from '../channels/undiamas/sets/Studio';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -177,6 +178,19 @@ export const SETS = {
       v === 'morning'
         ? {beds: [{src: M('dawn-birds'), vol: 0.24}, {src: M('film-cubiertos'), vol: 0.1}], steps: STONE_STEPS, room: 0.3}
         : {beds: [{src: M('reloj-bed'), vol: 0.18}, {src: M('film-cubiertos'), vol: 0.12}, {src: M('bed-noche-viento'), vol: 0.08}], steps: STONE_STEPS, room: 0.3},
+  },
+  // ── Un Día Más (src/channels/undiamas/): the creator studio at 2 a.m. ──
+  'udm-studio': {
+    variants: ['night', 'dawn'],
+    node: (v: string) => <StudioSet variant={v as StudioVariant} />,
+    look: (v: string) => {
+      const L = STUDIO.look[(v as StudioVariant) ?? 'night'] ?? STUDIO.look.night;
+      return {fog: {color: L.fog, near: 6, far: 15}, light: L.light, grade: v === 'dawn' ? {wash: '#FFB8C8', washOpacity: 0.06, vignette: 0.45} : {wash: '#3A4A80', washOpacity: 0.04, vignette: 0.4}, bloom: {threshold: 0.72}};
+    },
+    sound: (v: string) =>
+      v === 'dawn'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.12}, {src: M('low-drone'), vol: 0.1}], steps: WOOD_STEPS, room: 0.22}
+        : {beds: [{src: M('bed-lluvia-suave'), vol: 0.26}, {src: M('low-drone'), vol: 0.1}], steps: WOOD_STEPS, room: 0.22},
   },
 } satisfies Record<string, SetDef>;
 

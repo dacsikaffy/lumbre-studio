@@ -96,6 +96,8 @@ export interface SilhouetteRigProps {
   /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco
    *  recurrente (Mateo, Sofía…). El `outfit` sólo decide la silueta (falda, chaqueta abierta…). */
   extra?: number;
+  /** Estilo de personaje de otro canal (src/characters/rigStyles.ts), p. ej. 'udm-vinyl'. Sin él: elenco de Lumbre. */
+  rigStyle?: string;
 }
 
 /** Configuración de un personaje dentro de una escena (role, x, y obligatorios). */

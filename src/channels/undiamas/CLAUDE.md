@@ -47,8 +47,11 @@
 
 ## Channel decisions (fill in as they are made)
 
-- Visual style: _to be decided (look test pending)_
-- Recurring characters: _to be decided_
-- Sets: _to be decided_
+- Visual style (Dec 2026, the user's choice: "Night grind studio"; look test `UDM-LookTest`, awaiting approval):
+  - dark graphite creator room at 2 a.m., monitor glow, rainy city window;
+  - one electric accent, lime `#C6FF3D` (palette in `UDM` in `characters/VinylPerson.tsx`);
+  - matte "vinyl toy" characters: no outline, no fine lines, soft two-tone shading, a thin lime rim, big head (`headScale` 1.35), broad build, dot eyes with short brows.
+- Recurring characters (the user's choice: one recurring host): the host wears a charcoal hoodie, a black cap and white sneakers (`HOST_LOOK`). The name is still to be decided. Actors use `rig: {role: 'male', rigStyle: 'udm-vinyl', ...}`; poses, sitting, IK and faces (`face: {expr, talk}`) work as in the shared engine.
+- Sets: `udm-studio` (`sets/Studio.tsx`), variants `night` / `dawn`. Anchors live in `STUDIO`: `front` (talk to camera), `chair`, `window`, `monitors`, `neon`. The monitors show a generic chat and an editing timeline: never a copy of the real Claude UI or any logo.
 - Voice / narration: _to be decided_
 - Hook, captions, CTA and loop conventions: _to be decided_
