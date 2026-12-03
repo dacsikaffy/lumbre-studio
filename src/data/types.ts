@@ -72,7 +72,7 @@ export interface SilhouetteRigProps {
   /** Vestuario: 'robe' (elenco bíblico, por defecto) · 'tshirt-jeans' / 'dress' (elenco moderno). */
   outfit?: 'robe' | 'tshirt-jeans' | 'hoodie-jeans' | 'jacket-jeans' | 'dress' | 'top-skirt';
   /** Peinado del elenco moderno (por defecto: 'short' con tshirt-jeans, 'long' con dress). */
-  hair?: 'short' | 'long' | 'bun' | 'ponytail' | 'curly' | 'buzz';
+  hair?: 'short' | 'long' | 'bun' | 'ponytail' | 'curly' | 'buzz' | 'slick';
   /** Complexión del elenco moderno. */
   build?: 'slim' | 'regular' | 'broad';
   /** Vista: frente (por defecto) o perfil (ideal para caminar). */

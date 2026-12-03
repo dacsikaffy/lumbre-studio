@@ -12,9 +12,9 @@ type Shot = {variant: 'night' | 'dawn'; cam: {pos: V3; target: V3; fov: number};
 
 const SHOTS: Shot[] = [
   {variant: 'night', cam: {pos: [0.5, 1.45, 2.6], target: [0, 1.1, -1.2], fov: 50}, host: {at: STUDIO.front, facing: [0.4, 0, 2]}},
-  {variant: 'night', cam: {pos: [0.25, 1.55, 0.75], target: [0.12, 1.45, -0.6], fov: 40}, host: {at: STUDIO.front, facing: [0.3, 0, 2], rig: {face: {expr: 'smug', talk: 0.8}}}},
+  {variant: 'night', cam: {pos: [0.25, 1.5, 0.85], target: [0.12, 1.42, -0.6], fov: 40}, host: {at: STUDIO.front, facing: [0.3, 0, 2], rig: {face: {expr: 'smug', talk: 0.8}}}},
   {variant: 'night', cam: {pos: [0.9, 1.3, 1.2], target: [-0.05, 1.0, -1.4], fov: 46}, host: {at: [0, 0, -0.75], facing: [0.6, 0, 2], rig: {sit: 1, face: {expr: 'determined'}}}},
-  {variant: 'dawn', cam: {pos: [0.5, 1.45, 2.6], target: [0, 1.1, -1.2], fov: 50}, host: {at: STUDIO.front, facing: [0.4, 0, 2], rig: {face: {expr: 'joy'}}}},
+  {variant: 'dawn', cam: {pos: [0.5, 1.45, 2.6], target: [0, 1.1, -1.2], fov: 50}, host: {at: STUDIO.front, facing: [0.4, 0, 2], rig: {face: {expr: 'determined'}, rightArmAngle: 150, rightElbow: 40}}},
 ];
 
 const ShotView: React.FC<{s: Shot}> = ({s}) => {
@@ -31,7 +31,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
       shadows={shadowsOf(L)}
       bloom={L.bloom}
       cast={(): Actor3D[] => [
-        {...s.host, height: 1.75, rig: {role: 'male', rigStyle: 'udm-vinyl', face: {expr: 'smile'}, ...s.host.rig}},
+        {...s.host, height: 1.75, rig: {role: 'male', rigStyle: 'udm-vinyl', face: {expr: 'smug'}, ...s.host.rig}},
       ]}
     />
   );

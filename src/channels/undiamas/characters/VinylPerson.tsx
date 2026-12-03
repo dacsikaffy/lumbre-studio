@@ -22,64 +22,82 @@ export const UDM = {
   warm: '#FFB86B',
 };
 
-/** The host: charcoal hoodie with lime drawstrings, black cap, white sneakers. One recurring character. */
+/**
+ * The host (Dec 2026, "get after it" direction): white dress shirt with the sleeves rolled up, a loosened
+ * dark tie, charcoal trousers, black shoes, gold watch, slicked-back hair, stubble. An operator at 2 a.m.,
+ * not a kid's mascot.
+ */
 export const HOST_LOOK: Look = {
   name: 'host',
-  top: '#30343C',
-  sleeves: 'long',
-  sleeveColor: '#30343C',
-  bottom: '#1F2228',
-  shoes: '#ECECE6',
-  hair: '#1C1716',
-  defaultHair: 'short',
-  accent: UDM.lime,
-  extras: ['cap'],
+  top: '#E9E7E1',
+  sleeves: 'rolled',
+  sleeveColor: '#E9E7E1',
+  bottom: '#2A2D33',
+  shoes: '#121317',
+  hair: '#17110F',
+  defaultHair: 'slick',
+  accent: '#D9A93A',
+  accent2: '#1C2230',
+  extras: ['collar', 'tie', 'watch', 'stubble'],
 };
 
 const f = (n: number) => n.toFixed(1);
 
-/** Dot eyes + short brows + small mouth. Reads at phone size; uses the shared expression presets. */
+/**
+ * Focused face: dark almond eyes under a heavy upper-lid line (half-lidded, locked in), thick low brows,
+ * a smirk by default. Uses the shared expression presets, so `expr` / `talk` / blinks work as everywhere.
+ */
 const DotFace: ToonStyle['face'] = ({cx, cy, t, view, spec, seed}) => {
-  const {params: p, sinceChange} = faceAt(spec.expr ?? 'neutral', t);
+  const {params: p, sinceChange} = faceAt(spec.expr ?? 'smug', t);
   const blink = spec.blink === false ? 0 : autoBlink(t, seed, sinceChange);
   const gaze = spec.gaze === 'auto' || spec.gaze === undefined ? autoGaze(t, seed) : spec.gaze;
   const tq = view === 'threeQuarter';
-  const ex = tq ? [-14, 30] : [-30, 30];
-  const ey = cy - 10;
-  const lid = Math.max(blink, p.lidTop * 0.6);
+  const ex = tq ? [-12, 30] : [-30, 30];
+  const ey = cy - 8;
+  // always a little hooded: this is what reads "adult, focused" instead of "cute"
+  const lid = Math.min(1, Math.max(blink, 0.12 + p.lidTop * 0.45 - (p.browY < -5 ? 0.12 : 0)));
   const open = Math.max(p.mouthOpen, talkOpen(t, spec.talk ?? 0, seed));
-  const mw = p.mouthW * 1.5;
-  const mx = cx + (tq ? 10 : 0);
-  const my = cy + 30;
-  const curve = p.mouthCurve * 1.6;
+  const mw = p.mouthW * 1.7;
+  const mx = cx + (tq ? 10 : 2);
+  const my = cy + 34;
+  const curve = p.mouthCurve * 1.3;
+  const tilt = p.mouthTilt + 3; // the smirk: one corner higher
   return (
     <g>
       {ex.map((dx, i) => {
-        const x = cx + dx + gaze[0] * 5;
-        const y = ey + gaze[1] * 4;
-        const r = (tq && i === 0 ? 9.5 : 11) * (0.85 + 0.15 * p.pupil);
+        const x = cx + dx + gaze[0] * 4;
+        const y = ey + gaze[1] * 3;
+        const rx = tq && i === 0 ? 10 : 13;
+        const ry = 8.5;
         const side = i === 0 ? -1 : 1;
-        const tilt = p.browTilt * side + (i === 0 ? -p.browAsym : 0) * 0.6;
-        const by = ey - 30 + p.browY * 1.6 - (i === 0 ? p.browAsym * 1.2 : 0);
+        const bt = 8 + p.browTilt * 0.9; // inner end lower by default: intensity
+        const by = ey - 22 + p.browY * 1.4 - (i === 0 ? p.browAsym * 1.2 : 0);
+        const lidY = y - ry + 2 * ry * lid;
         return (
           <g key={i}>
             {p.eyeHappy > 0.5 ? (
-              <path d={`M ${f(x - r)} ${f(y + 3)} Q ${f(x)} ${f(y - r * 1.3)} ${f(x + r)} ${f(y + 3)}`} stroke={UDM.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <path d={`M ${f(x - rx)} ${f(y + 2)} Q ${f(x)} ${f(y - ry * 1.4)} ${f(x + rx)} ${f(y + 2)}`} stroke={UDM.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
             ) : (
-              <ellipse cx={x} cy={y} rx={r} ry={Math.max(1.6, r * 1.15 * (1 - lid))} fill={UDM.ink} />
+              <>
+                <clipPath id={`udm-eye-${seed}-${i}`}>
+                  <rect x={x - rx - 4} y={lidY} width={rx * 2 + 8} height={ry * 3} />
+                </clipPath>
+                <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={UDM.ink} clipPath={`url(#udm-eye-${seed}-${i})`} />
+                {lid < 0.7 && <circle cx={x + 4} cy={Math.max(lidY + 3, y - 2)} r={2.4} fill="#FFFFFF" opacity={0.8} />}
+                <path d={`M ${f(x - rx - 3)} ${f(lidY + 1)} Q ${f(x)} ${f(lidY - 3)} ${f(x + rx + 3)} ${f(lidY + 1)}`} stroke={UDM.ink} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+              </>
             )}
-            {p.eyeHappy <= 0.5 && lid < 0.6 && <circle cx={x + 3.5} cy={y - 4} r={2.6} fill="#FFFFFF" opacity={0.85} />}
-            <path d={`M ${f(x - 13)} ${f(by)} L ${f(x + 13)} ${f(by)}`} transform={`rotate(${f(tilt)} ${f(x)} ${f(by)})`} stroke={UDM.ink} strokeWidth={5.5} strokeLinecap="round" />
+            <path d={`M ${f(x - 16)} ${f(by)} Q ${f(x)} ${f(by - 5)} ${f(x + 16)} ${f(by)}`} transform={`rotate(${f(bt * side)} ${f(x)} ${f(by)})`} stroke={UDM.ink} strokeWidth={8} fill="none" strokeLinecap="round" />
           </g>
         );
       })}
+      {/* nose: a small shadow, adults have noses */}
+      <path d={`M ${f(cx + (tq ? 14 : 4))} ${f(cy + 4)} q 6 10 -2 14`} stroke="#000000" strokeOpacity={0.28} strokeWidth={4} fill="none" strokeLinecap="round" />
       {open > 0.08 ? (
-        <path d={`M ${f(mx - mw / 2)} ${f(my)} Q ${f(mx)} ${f(my + curve)} ${f(mx + mw / 2)} ${f(my)} Q ${f(mx)} ${f(my + curve + 6 + 18 * open)} ${f(mx - mw / 2)} ${f(my)} Z`} fill="#3A1A22" stroke={UDM.ink} strokeWidth={4} strokeLinejoin="round" />
+        <path d={`M ${f(mx - mw / 2)} ${f(my - tilt / 2)} Q ${f(mx)} ${f(my + curve)} ${f(mx + mw / 2)} ${f(my + tilt / 2 - tilt)} Q ${f(mx)} ${f(my + curve + 6 + 16 * open)} ${f(mx - mw / 2)} ${f(my - tilt / 2)} Z`} fill="#3A1A22" stroke={UDM.ink} strokeWidth={4} strokeLinejoin="round" />
       ) : (
-        <path d={`M ${f(mx - mw / 2)} ${f(my - p.mouthTilt)} Q ${f(mx)} ${f(my + curve)} ${f(mx + mw / 2)} ${f(my + p.mouthTilt)}`} stroke={UDM.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d={`M ${f(mx - mw / 2)} ${f(my)} Q ${f(mx)} ${f(my + curve)} ${f(mx + mw / 2)} ${f(my - tilt)}`} stroke={UDM.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
       )}
-      {p.blush > 0.05 &&
-        [-1, 1].map((s) => <ellipse key={s} cx={cx + s * 46 + (tq ? 8 : 0)} cy={cy + 14} rx={13} ry={7} fill="#FF7A6A" opacity={0.35 * p.blush} />)}
     </g>
   );
 };
@@ -91,7 +109,7 @@ export const VINYL_STYLE: ToonStyle = {
   lines: false,
   shade: 0.42,
   shadeColor: UDM.graphite,
-  rim: 0.5,
+  rim: 0.45,
   rimColor: UDM.lime,
   rimWidth: 5,
   innerLight: false,
@@ -99,10 +117,14 @@ export const VINYL_STYLE: ToonStyle = {
   capStripes: false,
   capColor: '#111215',
   face: DotFace,
+  limbs: 1.3,
+  chest: 1.18,
+  ears: true,
+  hairSheen: '#5A4A44',
 };
 
 export const VinylPerson: React.FC<SilhouetteRigProps> = (props) => (
-  <ToonPerson {...props} outfit={props.outfit === 'robe' || !props.outfit ? 'hoodie-jeans' : props.outfit} headScale={props.headScale ?? 1.35} build={props.build ?? 'broad'} toonStyle={VINYL_STYLE} />
+  <ToonPerson {...props} outfit={props.outfit === 'robe' || !props.outfit ? 'jacket-jeans' : props.outfit} headScale={props.headScale ?? 0.86} build={props.build ?? 'broad'} toonStyle={VINYL_STYLE} />
 );
 
 registerRigStyle('udm-vinyl', VinylPerson);

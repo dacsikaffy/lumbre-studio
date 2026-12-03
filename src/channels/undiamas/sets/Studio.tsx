@@ -177,6 +177,54 @@ const useRainGlass = () =>
     return tex;
   }, []);
 
+/** Whiteboard: an axis, a rising line ending in an arrow (lime), and a short checklist. No numbers or claims. */
+const useBoard = () =>
+  useMemo(
+    () =>
+      canvasTex(300, 190, (g) => {
+        g.fillStyle = '#F2F2EE';
+        g.fillRect(0, 0, 300, 190);
+        g.strokeStyle = '#2A2D33';
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(20, 20);
+        g.lineTo(20, 170);
+        g.lineTo(180, 170);
+        g.stroke();
+        g.strokeStyle = '#3F8F1A';
+        g.lineWidth = 6;
+        g.lineJoin = 'round';
+        g.beginPath();
+        [[24, 160], [50, 150], [72, 156], [98, 128], [120, 134], [146, 92], [170, 40]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+        g.beginPath();
+        g.moveTo(170, 40);
+        g.lineTo(152, 46);
+        g.moveTo(170, 40);
+        g.lineTo(166, 58);
+        g.stroke();
+        g.strokeStyle = '#2A2D33';
+        g.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          g.strokeRect(200, 30 + i * 34, 14, 14);
+          g.beginPath();
+          g.moveTo(224, 37 + i * 34);
+          g.lineTo(280 - (i % 2) * 18, 37 + i * 34);
+          g.stroke();
+          if (i < 3) {
+            g.strokeStyle = '#C0392B';
+            g.beginPath();
+            g.moveTo(202, 36 + i * 34);
+            g.lineTo(207, 42 + i * 34);
+            g.lineTo(216, 28 + i * 34);
+            g.stroke();
+            g.strokeStyle = '#2A2D33';
+          }
+        }
+      }),
+    [],
+  );
+
 /** The lime "+1" neon on the back wall. */
 const Neon: React.FC<{position: V3; on: number}> = ({position, on}) => {
   const tube = (from: [number, number], to: [number, number], k: string) => {
@@ -224,6 +272,7 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
   const edit = useEditScreen();
   const city = useCity(variant);
   const rain = useRainGlass();
+  const board = useBoard();
   rain.offset.set(0, -t * 0.35);
   const G = useMemo(
     () => ({
@@ -359,25 +408,29 @@ export const StudioSet: React.FC<{variant?: StudioVariant; layer?: 'all' | 'fg'}
         {night && <Glow position={[0, 1.65, 0.05]} size={1.0} color="#FFF4E0" opacity={0.35} />}
       </group>
 
-      {/* shelf with vinyl figures and a plant (left of the desk) */}
+      {/* shelf: books, a plaque, a plant (left of the desk) */}
       <group position={[-1.7, 0, -2.4]}>
         {[0.9, 1.4].map((y) => (
           <ToonMesh key={y} geometry={G.box} color="#3A3E48" position={[0, y, 0]} scale={[0.8, 0.03, 0.3]} ramp={hard} outline={O} />
         ))}
-        {[
-          [-0.25, 0.98, '#E8665A'],
-          [-0.05, 0.98, UDM.lime],
-          [0.2, 1.48, '#6A7BD8'],
-        ].map(([x, y, c], i) => (
-          <group key={i} position={[x as number, y as number, 0]}>
-            <ToonMesh geometry={G.cyl} color={c as string} position={[0, 0.06, 0]} scale={[0.07, 0.12, 0.07]} ramp={hard} outline={O} />
-            <ToonMesh geometry={G.sphere} color={c as string} position={[0, 0.17, 0]} scale={[0.12, 0.11, 0.12]} ramp={hard} outline={O} />
-          </group>
+        {['#1C2230', '#6A2A2A', '#2A2D33', '#D9A93A', '#ECECE6', '#1C2230'].map((c, i) => (
+          <ToonMesh key={i} geometry={G.box} color={c} position={[-0.32 + i * 0.07, 1.04 + (i % 3) * 0.01, 0]} scale={[0.055, 0.24 + (i % 3) * 0.03, 0.2]} rotation={[0, 0, i === 5 ? -0.25 : 0]} ramp={hard} outline={O} />
         ))}
+        <ToonMesh geometry={G.box} color="#D9A93A" position={[0.2, 1.58, 0]} scale={[0.22, 0.3, 0.03]} ramp={hard} outline={O} />
+        <ToonMesh geometry={G.box} color="#121317" position={[0.2, 1.58, 0.02]} scale={[0.16, 0.22, 0.01]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.cyl} color="#1C1E24" position={[-0.2, 1.52, 0]} scale={[0.12, 0.14, 0.12]} ramp={hard} outline={O} />
         {[0, 1, 2].map((i) => (
           <ToonMesh key={i} geometry={G.sphere} color={i % 2 ? '#3E7A5E' : '#4E9A6E'} position={[-0.2 + (i - 1) * 0.07, 1.66 + (i % 2) * 0.05, 0]} scale={[0.13, 0.1, 0.13]} ramp={hard} outline={O} />
         ))}
+      </group>
+
+      {/* whiteboard with a rising chart and today's list (right wall) */}
+      <group position={[2.56, 1.5, -1.6]} rotation={[0, -Math.PI / 2, 0]}>
+        <ToonMesh geometry={G.box} color="#15161A" scale={[1.3, 0.85, 0.03]} ramp={hard} outline={O} />
+        <mesh position={[0, 0, 0.02]}>
+          <planeGeometry args={[1.22, 0.77]} />
+          <meshBasicMaterial map={board} color={new THREE.Color(night ? 0.55 : 0.8, night ? 0.57 : 0.8, night ? 0.62 : 0.84)} />
+        </mesh>
       </group>
 
       {/* round rug */}

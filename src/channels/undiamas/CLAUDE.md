@@ -50,8 +50,9 @@
 - Visual style (Dec 2026, the user's choice: "Night grind studio"; look test `UDM-LookTest`, awaiting approval):
   - dark graphite creator room at 2 a.m., monitor glow, rainy city window;
   - one electric accent, lime `#C6FF3D` (palette in `UDM` in `characters/VinylPerson.tsx`);
-  - matte "vinyl toy" characters: no outline, no fine lines, soft two-tone shading, a thin lime rim, big head (`headScale` 1.35), broad build, dot eyes with short brows.
-- Recurring characters (the user's choice: one recurring host): the host wears a charcoal hoodie, a black cap and white sneakers (`HOST_LOOK`). The name is still to be decided. Actors use `rig: {role: 'male', rigStyle: 'udm-vinyl', ...}`; poses, sitting, IK and faces (`face: {expr, talk}`) work as in the shared engine.
+  - matte "vinyl" characters: no outline, no fine lines, soft two-tone shading, a thin lime rim.
+  - Adult proportions, not a kids' mascot (the user, Dec 2026: "more hustle mentality, get after it crowd"): `headScale` 0.86, a wide chest, thick limbs and ears. The face has focused almond eyes under a heavy lid, thick low brows, a nose shadow and a smirk by default.
+- Recurring characters (the user's choice: one recurring host): the host is an operator at 2 a.m. (`HOST_LOOK`). He wears a white dress shirt with rolled sleeves, a loosened dark tie, a gold watch and charcoal trousers, with slicked-back hair and stubble. Wolf of Wall Street is a reference for the attitude only: never copy the film's characters, scenes or look. The name is still to be decided. Actors use `rig: {role: 'male', rigStyle: 'udm-vinyl', ...}`; poses, sitting, IK and faces (`face: {expr, talk}`) work as in the shared engine.
 - Sets: `udm-studio` (`sets/Studio.tsx`), variants `night` / `dawn`. Anchors live in `STUDIO`: `front` (talk to camera), `chair`, `window`, `monitors`, `neon`. The monitors show a generic chat and an editing timeline: never a copy of the real Claude UI or any logo.
 - Voice / narration: _to be decided_
 - Hook, captions, CTA and loop conventions: _to be decided_
