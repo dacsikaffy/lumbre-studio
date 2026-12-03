@@ -11,6 +11,7 @@ import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
 import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
 import {UnDiaMasCompositions} from './channels/undiamas/UnDiaMasCompositions';
+import {HostOptions} from './host/HostOptions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
@@ -104,6 +105,10 @@ export const RemotionRoot: React.FC = () => (
       {VIDEOS.map((v) => (
         <Composition key={v.id} id={v.id} component={(v.world3d && VIDEO_3D[v.id]) || RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
       ))}
+    </Folder>
+    {/* Presentador de Lumbre (formato «One second»): opciones para elegir. */}
+    <Folder name="Host">
+      <Composition id="Lumbre-HostOptions" component={HostOptions} durationInFrames={480} fps={60} width={1080} height={1920} />
     </Folder>
     {/* Vista previa de los videos 3D con la capa 'cinema' (comparar antes de usarla en un video). */}
     <Folder name="Cinema-Preview">
