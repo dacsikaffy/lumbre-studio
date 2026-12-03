@@ -272,8 +272,9 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
   const sc = faceTL.sinceChange;
   const pop = sc >= 0 && sc < 0.45 ? Math.sin((sc / 0.45) * Math.PI) * (1 - sc / 0.45) * lv : 0; // pop al cambiar de expresión
   const talk = clamp01(props.face?.talk ?? 0) * lv;
-  const beat = talk * Math.max(0, Math.sin(t * 2.7 + ph)); // gesto de mano al hablar
-  const nod = talk * Math.sin(t * 5.6 + ph) * 0.5 + talk * Math.sin(t * 2.3 + ph) * 0.5;
+  // gesto de mano y cabeceo al hablar: automáticos, o escritos por fotograma (`gesture`, `nod`) si el vídeo los da
+  const beat = props.gesture !== undefined ? clamp01(props.gesture) * lv : talk * Math.max(0, Math.sin(t * 2.7 + ph));
+  const nod = props.nod !== undefined ? props.nod * lv : talk * Math.sin(t * 5.6 + ph) * 0.5 + talk * Math.sin(t * 2.3 + ph) * 0.5;
   const hipShift = 6 * w;
   /** Brazo en reposo: codo un poco doblado (no cuelga como un palo) + deriva lenta; gesto si habla. */
   const relax = (angle: number, elbow: number, side: -1 | 1, ik: boolean) => {

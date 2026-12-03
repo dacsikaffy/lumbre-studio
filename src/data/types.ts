@@ -91,6 +91,10 @@ export interface SilhouetteRigProps {
   squashX?: number;
   /** 0..1 animación secundaria automática del elenco Toon Glass (peso, respiración, pelo/falda, gestos al hablar). Por defecto 1. */
   lively?: number;
+  /** 0..1 talking hand gesture, authored per frame (overrides the automatic sine pump driven by `face.talk`). */
+  gesture?: number;
+  /** -1..1 head nod / lean, authored per frame (overrides the automatic talking nod). */
+  nod?: number;
   /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
   headScale?: number;
   /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco

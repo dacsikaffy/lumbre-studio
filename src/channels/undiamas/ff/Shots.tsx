@@ -11,6 +11,7 @@ import type {V3} from '../../../world3d/core';
 import {STUDIO} from '../sets/Studio';
 import '../characters/VinylPerson';
 import narration from '../../../data/narration/ff-one-second.json';
+import type {Perf} from './motion';
 
 const ENV = (narration as {envelopeDb: number[]}).envelopeDb;
 /** Mouth open amount from the voice envelope (looks ±2 frames around so it doesn't flicker on consonants). */
@@ -29,10 +30,12 @@ export const LeoStage: React.FC<{
   variant?: 'night' | 'dawn';
   /** Global start (s) of this shot, to read the narration envelope. */
   offset: number;
-  cast: (t: number, talk: number) => Actor3D[];
+  cast: (t: number, talk: number, perf?: Perf) => Actor3D[];
   grade?: Grade3D;
   bloom?: boolean;
-}> = ({path, variant = 'night', offset, cast, grade, bloom = true}) => {
+  /** Smooth performance from the narration (motion v2, `makePerformance`). Without it: «One second» behaviour. */
+  perf?: (gt: number) => Perf;
+}> = ({path, variant = 'night', offset, cast, grade, bloom = true, perf}) => {
   const def = SETS['udm-studio'] as SetDef;
   const L = def.look(variant);
   return (
@@ -44,7 +47,7 @@ export const LeoStage: React.FC<{
       grade={{...L.grade, ...grade}}
       shadows={shadowsOf(L)}
       bloom={bloom ? L.bloom : false}
-      cast={(t) => cast(t, talkAt(t + offset))}
+      cast={(t) => (perf ? cast(t, perf(t + offset).talk, perf(t + offset)) : cast(t, talkAt(t + offset)))}
     />
   );
 };

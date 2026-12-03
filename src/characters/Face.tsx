@@ -418,6 +418,8 @@ export interface RigFaceSpec {
   gaze?: [number, number] | 'auto';
   /** 0..1 hablar (boca animada sin audio). */
   talk?: number;
+  /** 0..1 mouth opening from the real voice (lip sync). Where a face style supports it, it replaces the synthesised syllables of `talk`. */
+  mouth?: number;
   /** Parpadeo automático (por defecto sí). */
   blink?: boolean;
   /** Color que SUBE dentro de la cabeza desde la barbilla (la luz interior teñida por la emoción). */

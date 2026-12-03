@@ -9,8 +9,9 @@ import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'r
 import {LookTest} from './LookTest';
 import {Avatar} from './Avatar';
 import {UdmFrames} from './ff/Frames';
-import {ThumbOneSecond} from './ff/Thumb';
+import {ThumbDirtyTrick, ThumbOneSecond} from './ff/Thumb';
 import {OneSecond, ONE_SECOND_FRAMES} from './videos/OneSecond';
+import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -29,6 +30,8 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Avatar" component={Avatar} durationInFrames={1} fps={60} width={1080} height={1080} />
     <Composition id="UDM-Frames" component={UdmFrames} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{which: 'plate' as const}} />
     <Composition id="UDM-OneSecond" component={OneSecond} durationInFrames={ONE_SECOND_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-DirtyTrick" component={DirtyTrick} durationInFrames={DIRTY_TRICK_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Thumb-DirtyTrick" component={ThumbDirtyTrick} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Thumb-OneSecond" component={ThumbOneSecond} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookTest" component={LookTest} durationInFrames={480} fps={60} width={1080} height={1920} />
   </Folder>

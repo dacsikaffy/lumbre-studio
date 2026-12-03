@@ -58,7 +58,7 @@ const DotFace: ToonStyle['face'] = ({cx, cy, t, view, spec, seed}) => {
   const ey = cy - 8;
   // always a little hooded: this is what reads "adult, focused" instead of "cute"
   const lid = Math.min(1, Math.max(blink, 0.04 + p.lidTop * 0.28 - (p.browY < -5 ? 0.04 : 0)));
-  const open = Math.max(p.mouthOpen, talkOpen(t, spec.talk ?? 0, seed));
+  const open = Math.max(p.mouthOpen, spec.mouth !== undefined ? spec.mouth : talkOpen(t, spec.talk ?? 0, seed));
   const mw = p.mouthW * 1.7;
   const mx = cx + (tq ? 10 : 2);
   const my = cy + 34;

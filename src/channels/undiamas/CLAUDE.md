@@ -80,6 +80,13 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - `Captions.tsx`: 1–3 words at a time, Inter Tight 900 88 px, keywords in lime; hidden where the graphic already says the words.
   - `Beats.tsx`: one idea per graphic (retention cliff, feed wall, text comparison, heartbeat, twist timeline, generic chat prompt, script cut).
   - `Shots.tsx`: Leo shots in `udm-studio`, with his mouth driven by the narration envelope. `Frames.tsx` (`UDM-Frames`) renders the plate, bad-frame and hero-frame stills.
+- **Leo motion v2 (Dec 2026, from «The dirty trick» on; the user: «One second» Leo was "jumpy and stiff").** Every new video drives Leo with `makePerformance(envelopeDb, accents)` (`ff/motion.ts`) passed to `LeoStage` as `perf`:
+  - `talk` is a smooth speech-presence curve (never the raw envelope: it flipped per syllable and the nod/arm jumped with it);
+  - `face.mouth` is real lip sync from the voice (VinylPerson uses it instead of the synthesised syllables);
+  - `nod` follows stressed syllables; `gesture` is phrase energy plus authored **accents** (words Leo hits: anticipation → hit → settle);
+  - poses change through `poseAt` keys (anticipation + overshoot), never by swapping the pose between frames; scale the gesture to 0 when the arms are busy (crossed, at the temple, typing);
+  - no blink on frame 0 or on the last frames (loop).
+  Measured on «The dirty trick»: arm jumps > 3°/frame went from 201 to 14 (only the deliberate hits), max head jump 2.9° → 0.7° per frame.
 - Video pattern: the video practises what it teaches. Frame 0 is Leo's face, close, with the camera already moving and an event before 0.5 s. Every lesson is SHOWN, not just said. Use at most 3 full-frame impacts. The last shot lands on the frame-0 framing for a seamless loop.
 - Results log (real metrics, from the user's screenshots; usable in scripts exactly as written):
   - «One second» (YouTube Shorts, new account, Dec 2026). First ~86 min: 403 views, 260 engaged views, 71.8 % "stayed to watch" (28.2 % swiped), +1 subscriber. Views were flat for about an hour, then took off. Retention curve still pending at the time. A little later: 445 views and 2.7 h watch time, about 22 s average per view (~28 % of 78 s; an estimate from rounded figures). The hook held; the middle leaks. At ~107 min: 522 views, 329 engaged, 73.6 % stayed to watch, 3.2 h watch time (~22 s per view), +2 subscribers.
