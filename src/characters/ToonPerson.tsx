@@ -46,7 +46,7 @@ export interface Look {
   accent2?: string;
   /** Puño de camisa que asoma bajo la manga larga (traje). */
   cuff?: string;
-  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs' | 'tie' | 'watch' | 'stubble' | 'collar' | 'pocketSquare' | 'quiff')[];
+  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs' | 'tie' | 'watch' | 'stubble' | 'collar' | 'pocketSquare' | 'quiff' | 'chain' | 'shadesUp' | 'headphones')[];
 }
 
 const LOOKS: Record<'male' | 'female', Partial<Record<Outfit, Look>>> = {
@@ -519,6 +519,18 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
     clothes.push({k: 'pocket', d: `M ${fx(px - 16)} ${fx(py)} L ${fx(px + 16)} ${fx(py)}`, c: look.over ?? look.top, t: LEAN, flat: true});
     clothes.push({k: 'square', d: `M ${fx(px - 14)} ${fx(py + 2)} L ${fx(px - 8)} ${fx(py - 14)} L ${fx(px - 1)} ${fx(py - 6)} L ${fx(px + 6)} ${fx(py - 16)} L ${fx(px + 14)} ${fx(py + 2)} Z`, c: look.accent, t: LEAN, flat: true});
   }
+  if (look.extras.includes('chain') && !profile && !backView) {
+    // a gold chain over an open collar (First Frame: the guru)
+    const cx0 = fo * 0.5;
+    clothes.push({k: 'chain', d: `M ${fx(cx0 - 34)} ${fx(torsoTop + 2)} Q ${fx(cx0)} ${fx(torsoTop + 78)} ${fx(cx0 + 34)} ${fx(torsoTop + 2)} L ${fx(cx0 + 28)} ${fx(torsoTop + 2)} Q ${fx(cx0)} ${fx(torsoTop + 66)} ${fx(cx0 - 28)} ${fx(torsoTop + 2)} Z`, c: look.accent, t: LEAN, flat: true, noLine: true});
+    clothes.push({k: 'chainTag', d: `M ${fx(cx0 - 9)} ${fx(torsoTop + 62)} L ${fx(cx0 + 9)} ${fx(torsoTop + 62)} L ${fx(cx0)} ${fx(torsoTop + 82)} Z`, c: look.accent, t: LEAN, flat: true, noLine: true});
+  }
+  if (look.extras.includes('headphones') && !profile && !backView) {
+    // over-ear headphones resting around the neck
+    const cx0 = fo * 0.5;
+    clothes.push({k: 'phonesBand', d: `M ${fx(cx0 - 62)} ${fx(torsoTop - 4)} Q ${fx(cx0)} ${fx(torsoTop + 40)} ${fx(cx0 + 62)} ${fx(torsoTop - 4)} L ${fx(cx0 + 54)} ${fx(torsoTop - 4)} Q ${fx(cx0)} ${fx(torsoTop + 28)} ${fx(cx0 - 54)} ${fx(torsoTop - 4)} Z`, c: '#15161A', t: LEAN, flat: true, noLine: true});
+    for (const sd of [-1, 1]) clothes.push({k: `phonesCup${sd}`, d: ellipse({x: cx0 + sd * 60, y: torsoTop + 4}, 22, 26), c: sd < 0 ? '#1C1E24' : look.accent, t: LEAN, flat: true, noLine: true});
+  }
   if (look.extras.includes('scarf') && !profile && !backView) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: `${LEAN} translate(${fo * 0.5} 0)`});
     clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: `${LEAN} translate(${fo * 0.6} 0)`});
@@ -578,6 +590,11 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
   if (backView && look.extras.includes('cap')) headFront.push({k: 'napeHair', d: `M ${fx(H.x - HR + 6)} ${fx(H.y - 20)} Q ${fx(H.x)} ${fx(H.y + 34)} ${fx(H.x + HR - 6)} ${fx(H.y - 20)} Z`, c: hairC, t: HT});
   if (look.extras.includes('headband')) headFront.push({k: 'band', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 46)} Q ${fx(H.x)} ${fx(H.y - HR - 26)} ${fx(H.x + HR - 2)} ${fx(H.y - 46)} L ${fx(H.x + HR - 8)} ${fx(H.y - 30)} Q ${fx(H.x)} ${fx(H.y - HR - 8)} ${fx(H.x - HR + 8)} ${fx(H.y - 30)} Z`, c: look.accent, t: `${HT} translate(${fo * 0.35} 0)`});
   if (look.extras.includes('clip')) headFront.push({k: 'clip', d: `M ${fx(H.x + 20)} ${fx(H.y - HR - 22)} l 34 -10 l 4 12 l -34 10 Z`, c: look.accent, t: HT, flat: true});
+  if (look.extras.includes('shadesUp') && !backView) {
+    // sunglasses pushed up on the hair (First Frame: the guru)
+    for (const dx of profile ? [10] : tq ? [0, 46] : [-30, 30]) headFront.push({k: `shade${dx}`, d: ellipse({x: H.x + dx, y: H.y - HR + 14}, 27, 16), c: '#121317', t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true});
+    if (!profile) headFront.push({k: 'shadeBridge', d: `M ${fx(H.x - 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 10)} L ${fx(H.x + 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 10)} L ${fx(H.x + 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 16)} L ${fx(H.x - 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 16)} Z`, c: '#121317', t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true});
+  }
   if (look.extras.includes('stubble') && !backView)
     headFront.push({
       k: 'stubble',

@@ -42,6 +42,13 @@ export interface Actor3D {
   reach?: {to: string; part: 'shoulder' | 'hand' | 'back' | 'head'; hand?: 'left' | 'right' | 'both'};
   /** Objeto en la mano (móvil también con `phone`). */
   holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower' | 'umbrella';
+  /**
+   * Custom object in the hand(s) (other channels draw their own props). `x`/`y` are body-local rig units from
+   * the feet (x toward where the character faces, y up; chest ≈ 400 standing): the hand(s) go there by IK and
+   * `node` is drawn there, scaled with the character and mirrored with it. Animate x/y over time for a sip,
+   * a raise or a toss.
+   */
+  held?: {node: React.ReactNode; x: number; y: number; hands?: 'right' | 'left' | 'both'; rot?: number; grip?: number};
 }
 
 export interface Stage3DProps {
@@ -347,12 +354,22 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
               const sitting = rig.posture === 'sitting';
               const ph = {x: p.x + 14 * p.scale * flip, y: p.y - (sitting ? 300 : 400) * p.scale};
               const hands = a.phone ? {leftHandTarget: {x: ph.x - 18 * p.scale, y: ph.y + 14 * p.scale}, rightHandTarget: {x: ph.x + 18 * p.scale, y: ph.y + 14 * p.scale}} : a.holding ? {rightHandTarget: {x: ph.x + 30 * p.scale * flip, y: ph.y + 40 * p.scale}} : {};
+              const hp = a.held ? {x: p.x + a.held.x * p.scale * flip, y: p.y - a.held.y * p.scale} : null;
+              if (a.held && hp) {
+                const gr = (a.held.grip ?? 22) * p.scale;
+                const which = a.held.hands ?? 'right';
+                const nearK = flip === 1 ? 'rightHandTarget' : 'leftHandTarget';
+                const farK = flip === 1 ? 'leftHandTarget' : 'rightHandTarget';
+                if (which === 'both') Object.assign(hands, {[nearK]: {x: hp.x + gr * flip, y: hp.y}, [farK]: {x: hp.x - gr * flip, y: hp.y}});
+                else Object.assign(hands, {[which === 'right' ? nearK : farK]: {x: hp.x, y: hp.y}});
+              }
               Object.assign(hands, reachT);
               return (
                 <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
                   {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
                   <SilhouetteRig {...rig} {...hands} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * (rig.visible ?? 1)} />
                   {a.holding && <HeldProp kind={a.holding} x={ph.x + 30 * p.scale * flip} y={ph.y + 40 * p.scale} s={p.scale} />}
+                  {a.held && hp && <g transform={`translate(${hp.x} ${hp.y}) scale(${p.scale * flip} ${p.scale}) rotate(${a.held.rot ?? 0})`}>{a.held.node}</g>}
                   {a.phone && (
                     <g transform={`translate(${ph.x} ${ph.y}) scale(${p.scale}) rotate(${-8 * flip})`}>
                       <rect x={-26} y={-44} width={52} height={88} rx={9} fill="#1D1530" />

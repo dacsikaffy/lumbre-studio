@@ -15,6 +15,8 @@ import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 import {FramingTest} from './long/FramingTest';
 import {AutomationLong, AUTOMATION_FRAMES, SoundTrack as AutomationSound} from './videos/AutomationLong';
 import {ThumbAutomationA, ThumbAutomationB} from './long/Thumb16';
+import {WorldTest, WORLD_TEST_FRAMES} from './long/WorldTest';
+import './characters/cast';
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -40,6 +42,7 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Automation" component={AutomationLong} durationInFrames={AUTOMATION_FRAMES} fps={60} width={1920} height={1080} />
     {/* sound only (mix checks without rendering the 3D) */}
     <Composition id="UDM-Automation-Sound" component={AutomationSound} durationInFrames={AUTOMATION_FRAMES} fps={60} width={320} height={180} />
+    <Composition id="UDM-WorldTest" component={WorldTest} durationInFrames={WORLD_TEST_FRAMES} fps={60} width={1920} height={1080} />
     <Composition id="UDM-Thumb-Automation-A" component={ThumbAutomationA} durationInFrames={60} fps={60} width={1920} height={1080} />
     <Composition id="UDM-Thumb-Automation-B" component={ThumbAutomationB} durationInFrames={60} fps={60} width={1920} height={1080} />
     <Composition id="UDM-LookTest" component={LookTest} durationInFrames={480} fps={60} width={1080} height={1920} />
