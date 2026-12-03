@@ -63,6 +63,8 @@ const poses = (t: number, keys: PoseKey[]) => poseAt(t, keys) as Rig['pose'];
 
 const COLD = coldOpen(FRONT, 3.0, {h: 1.75, side: 1, punch: 0.75, dist: 1.5});
 const COLD_START: CamState = COLD.at(0);
+/** Frame 0 and the loop shot share one lifted grade: the night studio read too dark on frame 0 (QA brightness 17 %). */
+const OPEN_GRADE = {brightness: 1.32, vignette: 0.3, contrast: 1.06};
 /** Frame-0 face: eyes off to the side (checking nobody's listening), then they snap to us at 0.28 s. */
 const FRAME0_GAZE: [number, number] = [-0.65, 0.12];
 
@@ -76,6 +78,7 @@ const SHOTS: Shot[] = [
       <LeoStage
         offset={o}
         perf={PERF}
+        grade={OPEN_GRADE}
         path={COLD}
         cast={(t, _talk, p) => [
           leo(
@@ -375,6 +378,7 @@ const SHOTS: Shot[] = [
         <LeoStage
           offset={o}
           perf={PERF}
+          grade={OPEN_GRADE}
           path={new CamPath({...COLD_START, pos: [COLD_START.pos[0] + 0.35, COLD_START.pos[1] + 0.02, COLD_START.pos[2] + 0.75], fov: COLD_START.fov + 6}, 0).move(dur, COLD_START, E.in)}
           cast={(t, _talk, p) => [
             leo(
@@ -604,7 +608,7 @@ export const DirtyTrick: React.FC = () => {
 
       {/* graphic beats */}
       {on(5.6, 9.35) && (
-        <Drift t={t} a={5.6} b={9.35}>
+        <Drift t={t} a={5.6} b={9.35} amt={0.14}>
           <QuestionTimeline t={t} a={5.6} q={6.0} land={7.34} stretch={7.95} notYet={8.68} b={9.35} />
         </Drift>
       )}
@@ -615,12 +619,12 @@ export const DirtyTrick: React.FC = () => {
         </Drift>
       )}
       {on(26.9, 30.35) && (
-        <Drift t={t} a={26.9} b={30.35}>
+        <Drift t={t} a={26.9} b={30.35} amt={0.14}>
           <Bridges t={t} a={26.9} l1={[26.96, 28.3]} l2={[28.87, 29.68]} b={30.35} />
         </Drift>
       )}
       {on(32.2, 45.95) && (
-        <Drift t={t} a={32.2} b={45.95} amt={0.04}>
+        <Drift t={t} a={40.0} b={45.95} amt={0.16}>
           <TwoVideos t={t} a={32.2} same={33.52} aOn={34.38} aPay={36.56} bOn={37.08} bWait={39.22} bars={40.2} n1={41.4} n2={43.68} x14={44.5} b={45.95} />
         </Drift>
       )}
@@ -634,7 +638,11 @@ export const DirtyTrick: React.FC = () => {
           <TrickLie t={t} a={57.05} flip={57.55} feel={58.5} b={59.45} />
         </Drift>
       )}
-      {on(61.4, 65.45) && <ChatPrompt t={t} a={61.4} paste={61.55} type0={62.35} type1={64.85} b={65.45} prompt="List every question I open, and where I answer it." />}
+      {on(61.4, 65.45) && (
+        <Drift t={t} a={61.4} b={65.45} amt={0.14}>
+          <ChatPrompt t={t} a={61.4} paste={61.55} type0={62.35} type1={64.85} b={65.45} prompt="List every question I open, and where I answer it." />
+        </Drift>
+      )}
       {on(65.45, 69.6) && (
         <ChatAnswer
           t={t}
