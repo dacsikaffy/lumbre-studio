@@ -16,6 +16,7 @@ import {HostFrames, KitDemo} from './host/KitDemo';
 import {SetOptions} from './host/SetOptions';
 import {SanctuaryTest} from './host/SanctuaryTest';
 import {DOS_DIAS_FRAMES, DosDiasMas} from './host/videos/DosDiasMas';
+import {LEA_FRAMES, Lea} from './host/videos/Lea';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
@@ -116,6 +117,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Lumbre-HostFrames" component={HostFrames} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{which: 'plate' as const}} />
       <Composition id="Lumbre-SetOptions" component={SetOptions} durationInFrames={810} fps={60} width={1080} height={1920} />
       <Composition id="Lumbre-DosDiasMas" component={DosDiasMas} durationInFrames={DOS_DIAS_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Lumbre-Lea" component={Lea} durationInFrames={LEA_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Lumbre-Sanctuary" component={SanctuaryTest} durationInFrames={1080} fps={60} width={1080} height={1920} />
       <Composition id="Lumbre-KitDemo" component={KitDemo} durationInFrames={1800} fps={60} width={1080} height={1920} />
     </Folder>
