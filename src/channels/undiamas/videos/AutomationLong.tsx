@@ -716,6 +716,8 @@ const PEAK_DIPS = [87.05, 122.3, 125.85, 131.7, 224.9];
 const dips = (t: number) => PEAK_DIPS.reduce((m, p) => m * (1 - 0.7 * k(t, p - 0.55, p - 0.12) * (1 - k(t, p + 0.25, p + 1.1))), 1);
 const duck = (t: number) => 1 - 0.42 * talkAtG(t);
 const F = (s: number) => Math.round(s * FPS);
+/** Overall SFX trim (measured: hits peaked ~6 LU over the voice before it; now ≈ level with it at most). */
+const SFX_GAIN = 0.62;
 
 const Music: React.FC<{src: string; from: number; to: number; start: number; base: number; fin?: number; fout?: number; ducked?: boolean; ramp?: (t: number) => number}> = ({src, from, to, start, base, fin = 0.15, fout = 0.4, ducked = true, ramp}) => (
   <Sequence from={F(from)} durationInFrames={F(to - from)}>
@@ -731,15 +733,15 @@ const Music: React.FC<{src: string; from: number; to: number; start: number; bas
   </Sequence>
 );
 
-const SoundTrack: React.FC = () => (
+export const SoundTrack: React.FC<{voice?: boolean}> = ({voice = true}) => (
   <>
-    <Audio src={staticFile('undiamas/ff-automation.mp3')} />
+    {voice && <Audio src={staticFile('undiamas/ff-automation.mp3')} />}
     {/* cold open → CH2: the beat (approved bed) */}
     <Music src="undiamas/music/nba-type.mp3" from={0} to={74.3} start={0} base={0.2} fout={0.8} />
     {/* CH3 "where AI failed me": tension under the receipts */}
     <Music src="audio/music/gen/tension-investigativa.mp3" from={73.4} to={133.0} start={0} base={0.17} fin={1.2} fout={0.7} />
     {/* CH4 "so what actually works?": the beat drops back in, full */}
-    <Music src="undiamas/music/nba-type.mp3" from={132.55} to={199.95} start={14.0} base={0.2} fin={0.08} fout={0.2} />
+    <Music src="undiamas/music/nba-type.mp3" from={132.55} to={199.95} start={14.0} base={0.155} fin={0.08} fout={0.2} />
     {/* CH5 the twist: music out, drone under the lean-in, swells to THE CRAFT */}
     <Music src="audio/sfx/mix3d/low-drone.mp3" from={199.85} to={226.2} start={0} base={0.34} fin={0.6} fout={0.8} ducked={false} />
     <Music src="audio/music/drone-epico.mp3" from={202.9} to={226.2} start={0} base={0.1} fin={0.5} fout={0.8} ramp={(t) => 0.75 + 0.5 * k(t, 206, 224.9)} />
@@ -754,7 +756,7 @@ const SoundTrack: React.FC = () => (
     </Sequence>
     {CUES.map((c, i) => (
       <Sequence key={i} from={F(c.at)} durationInFrames={c.dur ? F(c.dur) : undefined}>
-        <Audio src={staticFile(`${c.src}.mp3`)} startFrom={c.from ? F(c.from) : undefined} toneFrequency={c.tone} volume={(f) => (c.dur ? c.vol * (1 - k(f / FPS, c.dur - 0.25, c.dur)) : c.vol)} />
+        <Audio src={staticFile(`${c.src}.mp3`)} startFrom={c.from ? F(c.from) : undefined} toneFrequency={c.tone} volume={(f) => SFX_GAIN * (c.dur ? c.vol * (1 - k(f / FPS, c.dur - 0.25, c.dur)) : c.vol)} />
       </Sequence>
     ))}
   </>
