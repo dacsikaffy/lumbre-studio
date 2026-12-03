@@ -1,0 +1,25 @@
+/**
+ * Un Día Más channel: all its compositions live under the "UnDiaMas" folder in Remotion Studio.
+ * Rules for this channel: src/channels/undiamas/CLAUDE.md. Shared engine map: docs/ENGINE.md.
+ *
+ * Add each new video's <Composition> here (ids prefixed `UDM-`, e.g. `UDM-PrimerVideo`).
+ */
+import React from 'react';
+import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'remotion';
+
+/** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
+const Slate: React.FC = () => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 20], [0, 1], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{background: '#0E0F12', justifyContent: 'center', alignItems: 'center'}}>
+      <div style={{opacity: o, color: '#F2F2EE', fontFamily: 'sans-serif', fontWeight: 900, fontSize: 110, letterSpacing: 2}}>UN DÍA MÁS</div>
+    </AbsoluteFill>
+  );
+};
+
+export const UnDiaMasCompositions: React.FC = () => (
+  <Folder name="UnDiaMas">
+    <Composition id="UDM-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />
+  </Folder>
+);

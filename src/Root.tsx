@@ -10,6 +10,7 @@ import {demoScript} from './data/demoScript';
 import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
 import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
+import {UnDiaMasCompositions} from './channels/undiamas/UnDiaMasCompositions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
@@ -197,6 +198,8 @@ export const RemotionRoot: React.FC = () => (
     {RaceCompositions ? <RaceCompositions /> : null}
     {/* Canal HauteSaint (inglés): src/channels/hautesaint/ */}
     <HauteSaintCompositions />
+    {/* Canal Un Día Más (español, creación de videos con Claude): src/channels/undiamas/ */}
+    <UnDiaMasCompositions />
     <Folder name="Demo">
       <Composition
         id="MainVideo"
