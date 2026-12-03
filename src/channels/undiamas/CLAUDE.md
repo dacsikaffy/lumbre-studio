@@ -1,6 +1,6 @@
 # Un Día Más channel rules
 
-**Un Día Más** is a **Spanish** channel of **vertical videos of 60–90 s** (1080×1920, 60 fps). The subject: how to make viral short-form videos with Claude (AI-assisted scripting, editing and production), with some hustle/creator culture ("un día más" of building). It has **its own 3D look and its own characters**, entirely different from the Lumbre channel that shares this repo. The chat with the user is in English.
+**Un Día Más** is an **English-language** channel of **vertical videos of 60–90 s** (switched from Spanish in Dec 2026, the user's decision; first scripts in Spanish are kept for reference) (1080×1920, 60 fps). The subject: how to make viral short-form videos with Claude (AI-assisted scripting, editing and production), with some hustle/creator culture ("un día más" of building). It has **its own 3D look and its own characters**, entirely different from the Lumbre channel that shares this repo. The chat with the user is in English.
 
 ## What applies here
 
@@ -68,4 +68,8 @@
 
   Every number in a script must come from the user's own metrics.
 - **No comment CTA for now** (the user, Dec 2026: "Escribe UN DÍA MÁS" felt corny for this niche). `check-script`'s "Comentarios" warning is a Lumbre rule; ignore it here.
+- Language and voice (Dec 2026): videos are in **English**. Leo's tone is calm, specific and first person: he admits his own mistakes, uses real numbers and dry humor, and is never mean, slangy or hype ("cool, not corny"). Reference script: `guiones/undiamas/one-second.en.txt`.
+  - `check-script` only understands Spanish, so mark peaks by hand and check the arc rules from `docs/STORY_ARC.md` yourself.
+  - Numbers must be stated exactly as measured, e.g. "videos that opened with a full sentence kept 28 %; few words kept 43–51 %" (different videos, not one before/after).
+- Platform (Dec 2026): the user will rebrand an existing TikTok account (about 20k followers, Spanish personal account, dormant since 2023, old videos private). Judge it after 4–5 videos by the share of For You vs. Following views; if it stalls, start a fresh English account.
 - Captions/overlay: _to be decided (own component, see "Where things go")_
