@@ -16,6 +16,7 @@ import {FramingTest} from './long/FramingTest';
 import {AutomationLong, AUTOMATION_FRAMES, SoundTrack as AutomationSound} from './videos/AutomationLong';
 import {Autopilot, AUTOPILOT_FRAMES, AutopilotSound} from './videos/Autopilot';
 import {LookDev} from './long/LookDev';
+import {LookDevStudio} from './long/LookDevStudio';
 import {ThumbAutomationA, ThumbAutomationB} from './long/Thumb16';
 import {WorldTest, WORLD_TEST_FRAMES} from './long/WorldTest';
 import './characters/cast';
@@ -45,6 +46,8 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-LookDev-Old" component={LookDev} defaultProps={{film: false}} durationInFrames={300} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-Film" component={LookDev} defaultProps={{film: true}} durationInFrames={300} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-HeroRaw" component={LookDev} defaultProps={{film: false, hero: true}} durationInFrames={300} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-LookDev-Studio-Old" component={LookDevStudio} defaultProps={{hero: false}} durationInFrames={300} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-LookDev-Studio-Hero" component={LookDevStudio} defaultProps={{hero: true}} durationInFrames={300} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Thumb-OneSecond" component={ThumbOneSecond} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Long-FramingTest" component={FramingTest} durationInFrames={8} fps={60} width={1920} height={1080} />
     <Composition id="UDM-Automation" component={AutomationLong} durationInFrames={AUTOMATION_FRAMES} fps={60} width={1920} height={1080} />

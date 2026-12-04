@@ -17,6 +17,7 @@ import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
 import {KITCHEN, KitchenSet, type KitchenVariant} from './Kitchen';
 import {STUDIO, StudioSet, type StudioVariant} from '../channels/undiamas/sets/Studio';
 import {StreetHeroSet} from '../channels/undiamas/sets/StreetHero';
+import {StudioHeroSet} from '../channels/undiamas/sets/StudioHero';
 import {STREET as UDM_STREET, StreetSet as UdmStreetSet} from '../channels/undiamas/sets/Street';
 import {APARTMENT, ApartmentSet, type ApartmentVariant} from '../channels/undiamas/sets/Apartment';
 import {GURU_STAGE, GuruStageSet} from '../channels/undiamas/sets/GuruStage';
@@ -185,8 +186,8 @@ export const SETS = {
   },
   // ── Un Día Más (src/channels/undiamas/): the creator studio at 2 a.m. ──
   'udm-studio': {
-    variants: ['night', 'dawn'],
-    node: (v: string) => <StudioSet variant={v as StudioVariant} />,
+    variants: ['night', 'dawn', 'hero'],
+    node: (v: string) => (v === 'hero' ? <StudioHeroSet /> : <StudioSet variant={v as StudioVariant} />),
     look: (v: string) => {
       const L = STUDIO.look[(v as StudioVariant) ?? 'night'] ?? STUDIO.look.night;
       return {fog: {color: L.fog, near: 6, far: 15}, light: L.light, grade: v === 'dawn' ? {wash: '#FFB8C8', washOpacity: 0.06, vignette: 0.45} : {wash: '#3A4A80', washOpacity: 0.04, vignette: 0.4}, bloom: {threshold: 0.72}};

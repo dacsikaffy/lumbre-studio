@@ -5,7 +5,7 @@
 import type {FilmSpec} from '../../../world3d/film';
 import type {Grade3D} from '../../../world3d/Stage3D';
 
-export const FILM: Record<'udm-studio' | 'udm-street' | 'udm-street-hero' | 'udm-apartment' | 'udm-guru-stage', FilmSpec> = {
+export const FILM: Record<'udm-studio' | 'udm-studio-hero' | 'udm-street' | 'udm-street-hero' | 'udm-apartment' | 'udm-guru-stage', FilmSpec> = {
   'udm-guru-stage': {
     env: {top: '#1E0C24', horizon: '#6A2458', bottom: '#120A12', intensity: 0.55, spots: [
       {dir: [0, 0.25, -1], color: '#FF4FA0', size: 0.28, power: 0.9},
@@ -47,6 +47,19 @@ export const FILM: Record<'udm-studio' | 'udm-street' | 'udm-street-hero' | 'udm
     roughness: 0.7,
     lightBoost: 1.3,
     ao: {radius: 0.55, intensity: 2.6},
+  },
+  /** The hero studio (`udm-studio` variant `hero`): practical lights, screens and window as soft area lights. */
+  'udm-studio-hero': {
+    env: {top: '#141A2E', horizon: '#2E3654', bottom: '#1A120C', intensity: 0.45, spots: [
+      {dir: [0, 0.25, -1], color: '#7A8ACC', size: 0.3, power: 0.6},
+      {dir: [0.35, 0.3, -0.9], color: '#FFB870', size: 0.08, power: 0.8},
+      {dir: [0.7, 0.3, -0.7], color: '#C6FF3D', size: 0.05, power: 0.5},
+      {dir: [0.1, 0.9, -0.4], color: '#FFC890', size: 0.08, power: 0.6},
+    ]},
+    roughness: 0.7,
+    lightBoost: 1,
+    bloom: {intensity: 0.9, threshold: 0.72},
+    ao: {radius: 0.45, intensity: 3},
   },
   'udm-apartment': {
     env: {top: '#1A1C2A', horizon: '#3A3A48', bottom: '#14100C', intensity: 0.55, spots: [{dir: [-0.4, 0.3, -1], color: '#BFD4FF', size: 0.2, power: 0.7}]},
