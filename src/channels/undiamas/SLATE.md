@@ -1,16 +1,15 @@
 # First Frame: video slate and cadence (Dec 2026)
 
-Replaces the cadence in PLAN.md Phase 2 (the user wants a faster pace). Every number on screen is a real number from
-the user's own channels; an idea whose data doesn't exist yet says which experiment it needs.
+Replaces the cadence in PLAN.md Phase 2 (the user wants a faster pace). Leo's stories and numbers can be written for
+the story (channel CLAUDE.md); the "material" column says what each idea can draw on.
 
 ## Cadence
 - **Shorts: 1 a day.** About half are cut-downs of the week's long-form (cheap: same scenes, re-framed 9:16).
 - **Long-form (4–6 min): 1 a week to start, on the same weekday.** Go to 2 a week once two long-forms in a row reach
   CTR ≥ 5 % and average view ≥ 45 %, and the slate below has more ready ideas than weeks.
-- Why not one long-form a day: the bottleneck isn't making the video. It's (1) real data to talk about: the channel's
-  edge is "tested on my channel", and daily long-form would use it up within a week; (2) packaging: a long-form lives
-  on its thumbnail and title, and seven half-packaged videos lose to one well-packaged one; (3) reading the results:
-  long-form data takes 2–7 days to come in, so daily uploads repeat mistakes before they show up.
+- Why not one long-form a day: the bottleneck isn't making the video. It's (1) packaging: a long-form lives on its
+  thumbnail and title, and seven half-packaged videos lose to one well-packaged one; (2) reading the results: long-form
+  data takes 2–7 days to come in, so daily uploads repeat mistakes before they show up.
 
 ## Weekly template
 | Day | Upload |
@@ -31,7 +30,7 @@ the user's own channels; an idea whose data doesn't exist yet says which experim
 - **0 → 100K log**: monthly, the channel's real stats.
 
 ## Long-form slate (in order)
-| # | Title idea | Real data it uses | Status |
+| # | Title idea | Material | Status |
 |---|---|---|---|
 | 1 | YouTube Automation Doesn't Work (Here's What Does) | Lumbre + First Frame numbers | ✅ published |
 | 2 | I Let Claude Judge My First 3 Shorts | retention curves of «One second», «The dirty trick», «Autopilot»; what the judge prompt flagged vs where people really left | after Autopilot's 48 h curve |

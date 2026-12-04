@@ -23,9 +23,8 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - Never use Anthropic's logo or trademarks as channel branding.
   - Never copy Claude's exact interface.
   - Never imply the channel is official or endorsed by Anthropic.
-- **No invented numbers.** No made-up view counts, earnings or "this got 10M views" claims.
-  - Real numbers only from the user's own metrics.
-  - Results and income are never promised.
+- **Leo's stories and numbers can be fiction (Dec 2026, the user's decision; replaces the old "real numbers only" rule).** Leo is a character: his results, stats and experiences are written for the story and don't have to be the user's own metrics or things the user has done. The results log below is still good material, not a limit.
+  - Results and income are never promised to the viewer.
 - **Hustle without harm.** The hustle tone is about discipline and showing up ("un día más"). Don't glamorize sleep deprivation, burnout or get-rich-quick schemes.
 - **Screen recordings and prompts** shown on screen must not reveal keys, emails, account details or private data.
 
@@ -68,11 +67,9 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - the fix with Claude;
   - a short last line ending on "porque…", which loops into the hook.
 
-  Every number in a script must come from the user's own metrics.
 - **No comment CTA for now** (the user, Dec 2026: "Escribe UN DÍA MÁS" felt corny for this niche). `check-script`'s "Comentarios" warning is a Lumbre rule; ignore it here.
-- Language and voice (Dec 2026): videos are in **English**. Leo's tone is calm, specific and first person: he admits his own mistakes, uses real numbers and dry humor, and is never mean, slangy or hype ("cool, not corny"). Reference script: `guiones/undiamas/one-second.en.txt`.
+- Language and voice (Dec 2026): videos are in **English**. Leo's tone is calm, specific and first person: he admits his own mistakes, uses specific numbers and dry humor, and is never mean, slangy or hype ("cool, not corny"). Reference script: `guiones/undiamas/one-second.en.txt`.
   - `check-script` only understands Spanish, so mark peaks by hand and check the arc rules from `docs/STORY_ARC.md` yourself.
-  - Numbers must be stated exactly as measured, e.g. "videos that opened with a full sentence kept 28 %; few words kept 43–51 %" (different videos, not one before/after).
 - Platform (Dec 2026): the user will rebrand an existing TikTok account (about 20k followers, Spanish personal account, dormant since 2023, old videos private). Judge it after 4–5 videos by the share of For You vs. Following views; if it stalls, start a fresh English account.
 - Profile picture: `UDM-Avatar` → `public/undiamas/avatar.png` (Leo head and shoulders, lime ring, made for TikTok's circle crop).
 - Captions/overlay (Dec 2026, first used in `UDM-OneSecond`): the kit in `src/channels/undiamas/ff/`.
@@ -89,7 +86,7 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   Measured on «The dirty trick»: arm jumps > 3°/frame went from 201 to 14 (only the deliberate hits), max head jump 2.9° → 0.7° per frame.
 - Video pattern: the video practises what it teaches. Frame 0 is Leo's face, close, with the camera already moving and an event before 0.5 s. Every lesson is SHOWN, not just said. Use at most 3 full-frame impacts. The last shot lands on the frame-0 framing for a seamless loop.
 - **Long-form (Dec 2026, the user's decision):** 16:9 YouTube videos of 3–4 min alongside the Shorts, first one «YouTube Automation Doesn't Work (What Actually Does)» (`guiones/undiamas/automation-doesnt-work.en.txt`).
-  - Leo is a character: his stories may be written with creative licence, inspired by the user's real path (no need to be literal). **Numbers stay real** (the rule above still applies).
+  - Leo is a character: his stories and numbers may be written with creative licence (no need to be literal).
   - Long-form ends on a subscribe ask ("if you want to learn what actually works, subscribe"); Shorts keep no CTA.
   - Shape: 15–20 s cold open with a promise, chapters of 30–45 s (each a mini-arc with a bridge), twist at ~75 %, short close. Lower-third captions and big type on key lines only (not 1–3 word captions throughout).
   - Render (the user, Dec 2026): quality first. A 4–5 h cloud render is fine; don't cut 3D shots or effects to save render time, especially on the first long-form.
@@ -107,7 +104,7 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
   - Props (`props/Props.tsx`, via `Actor3D.held` + `heldProp(kind, t, {lift})`): phone, coffee (with `sipCurve`), marker, notebook, mic, shipping box.
   - Acting (`ff/acting.ts` + poses in `characters/poses.ts`): `eyeDarts` (holds on the lens with micro re-fixations; authored glances `think` / `recall` / `aside`); gestures `handUp`, `frameBox`, `chop`, `handsLow`, `cuffFix`, `present`, `bigVision`, `temple`, `steeple` (plus the older `leanIn`, `point`, `shrug`, `beckon`, `armsCrossed`, `think`).
 - **Cadence and slate (Dec 2026):** 1 Short a day, 1 long-form a week (2 once two in a row hit CTR ≥ 5 % and average view ≥ 45 %). Series, weekly template and the ordered list of videos: `SLATE.md`.
-- Results log (real metrics, from the user's screenshots; usable in scripts exactly as written):
+- Results log (the user's real metrics from screenshots; used to read what works):
   - «One second» (YouTube Shorts, new account, Dec 2026). First ~86 min: 403 views, 260 engaged views, 71.8 % "stayed to watch" (28.2 % swiped), +1 subscriber. Views were flat for about an hour, then took off. Retention curve still pending at the time. A little later: 445 views and 2.7 h watch time, about 22 s average per view (~28 % of 78 s; an estimate from rounded figures). The hook held; the middle leaks. At ~107 min: 522 views, 329 engaged, 73.6 % stayed to watch, 3.2 h watch time (~22 s per view), +2 subscribers.
   - «One second», ~8 h after publishing (YouTube's own figures): 1,190 views, 717 engaged, 70.1 % stayed to watch (29.9 % swiped), **average view duration 0:37** (~47 % of 78 s; the earlier ~22 s was an estimate from rounded watch time), +5 subscribers. Views grew in steps (test batches) to ~1.15K by ~4 h, then flat.
   - «The dirty trick» (YouTube Shorts, Dec 2026, same account). First few hours: 170 views, 106 engaged views, 74.1 % "stayed to watch" (25.9 % swiped), 0 subscribers, 0 hype. Views were flat at first, then took off (same pattern as «One second»). Retention curve pending (YouTube: up to 2 days).

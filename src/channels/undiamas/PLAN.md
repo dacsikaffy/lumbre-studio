@@ -1,6 +1,6 @@
 # First Frame: growth plan (Dec 2026)
 
-Goal (the user): make the channel look, sound and run like a million-subscriber channel. We can't promise the subscribers; we can build the channel that earns them. Every claim on screen stays a real number.
+Goal (the user): make the channel look, sound and run like a million-subscriber channel. We can't promise the subscribers; we can build the channel that earns them.
 
 ## Where we are (real data)
 - «One second»: 1,190 views, 70.1 % stayed to watch, avg view 0:37 of 78 s (~47 %), +5 subs, no CTA.
@@ -21,7 +21,7 @@ Goal (the user): make the channel look, sound and run like a million-subscriber 
 | What | Who |
 |---|---|
 | Thumbnail kit: the real 3D Leo in ~8 expressions/poses on the white grid layout the user designed; template for "big number + ≤ 4 words"; generic AI icon instead of logos | Claude |
-| Long-form thumbnail redo in that kit ($0.00 only if real; else 70 %) | Claude |
+| Long-form thumbnail redo in that kit | Claude |
 | Channel banner, watermark, end-screen template (16:9 + Shorts) | Claude |
 | `render-chunks`: split any render into < 90 min chunks and join them automatically (no more recovery jobs at the 2 h limit) | Claude |
 | Link both Shorts to the long-form (Related video); end screen on the long-form | User (Studio) |
@@ -60,7 +60,6 @@ Goal (the user): make the channel look, sound and run like a million-subscriber 
 - Approve new characters, sets and series names.
 
 ## Rules that don't change
-- Real numbers only.
 - No Anthropic or Claude logos; never imply endorsement.
 - No money promises.
 - Hustle without burnout.
