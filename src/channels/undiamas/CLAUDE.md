@@ -118,5 +118,10 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
 - **Story Shorts (Dec 2026, the user: "try something like this, a story"):** structure from the VI7 reference in `STORY_SHORTS.md`.
   - Use Leo's first-person stories with a time/place/views stamp, a view ladder with a false plateau, and a twist that answers the hook.
   - Keep the loop, not "part 2". Never use the reference's "different life" promise.
-  - Current draft: «Day 47» (`guiones/undiamas/day-47.en.txt`), an inspirational story about showing up one more day.
+  - First one delivered: «Day 47» (`guiones/undiamas/day-47.en.txt`, `deliveries/2026-12-04-undiamas-day-47/`), an inspirational story about showing up one more day. First Short with the film look.
+- **Film-look renders in the cloud (Dec 2026, measured on «Day 47»):**
+  - The expensive pass is ambient occlusion (N8AO), not motion blur. On a set shot, 24 frames took 116 s at full quality, 124 s with motion blur off, and 42 s with AO off. `REMOTION_LITE_NOAO=1` turns AO off and keeps everything else; that's how «Day 47» was rendered (the user approved the trade for speed).
+  - Never use a live CSS `blur()` on a full-frame image: bake it into a `.blur.jpg` (`StoryPlate` reads `<src>.blur.jpg`).
+  - A task in the cloud stops at 2 h. Render long or heavy Shorts in muted `--frames` chunks plus the `-Sound` comp for audio, then join (see `out/day47-chunks/run.sh` pattern: detached with `setsid nohup`).
+  - The joined master can exceed GitHub's 100 MB limit: re-encode with x264 CRF 19 (`-c:a copy`), then QA again.
 - **Vary the themes (Dec 2026, the user):** the "viewers left at second X" retention motif isn't a recurring theme. Use it only when a video is about that, not in every script.
