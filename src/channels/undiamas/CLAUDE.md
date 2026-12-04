@@ -122,6 +122,6 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
 - **Film-look renders in the cloud (Dec 2026, measured on «Day 47»):**
   - The expensive pass is ambient occlusion (N8AO), not motion blur. On a set shot, 24 frames took 116 s at full quality, 124 s with motion blur off, and 42 s with AO off. `REMOTION_LITE_NOAO=1` turns AO off and keeps everything else; that's how «Day 47» was rendered (the user approved the trade for speed).
   - Never use a live CSS `blur()` on a full-frame image: bake it into a `.blur.jpg` (`StoryPlate` reads `<src>.blur.jpg`).
-  - A task in the cloud stops at 2 h. Render long or heavy Shorts in muted `--frames` chunks plus the `-Sound` comp for audio, then join (see `out/day47-chunks/run.sh` pattern: detached with `setsid nohup`).
+  - A task in the cloud stops at 2 h. Render long or heavy Shorts in muted `--frames` chunks plus the `-Sound` comp for audio, run it detached with `setsid nohup`, then join with ffmpeg concat (`-c:v copy`) plus the audio.
   - The joined master can exceed GitHub's 100 MB limit: re-encode with x264 CRF 19 (`-c:a copy`), then QA again.
 - **Vary the themes (Dec 2026, the user):** the "viewers left at second X" retention motif isn't a recurring theme. Use it only when a video is about that, not in every script.
