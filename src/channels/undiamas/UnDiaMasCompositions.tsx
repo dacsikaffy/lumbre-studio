@@ -14,6 +14,7 @@ import {OneSecond, ONE_SECOND_FRAMES} from './videos/OneSecond';
 import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 import {FramingTest} from './long/FramingTest';
 import {AutomationLong, AUTOMATION_FRAMES, SoundTrack as AutomationSound} from './videos/AutomationLong';
+import {Autopilot, AUTOPILOT_FRAMES, AutopilotSound} from './videos/Autopilot';
 import {ThumbAutomationA, ThumbAutomationB} from './long/Thumb16';
 import {WorldTest, WORLD_TEST_FRAMES} from './long/WorldTest';
 import './characters/cast';
@@ -37,6 +38,8 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-OneSecond" component={OneSecond} durationInFrames={ONE_SECOND_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-DirtyTrick" component={DirtyTrick} durationInFrames={DIRTY_TRICK_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Thumb-DirtyTrick" component={ThumbDirtyTrick} durationInFrames={60} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Autopilot" component={Autopilot} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Autopilot-Sound" component={AutopilotSound} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={320} height={180} />
     <Composition id="UDM-Thumb-OneSecond" component={ThumbOneSecond} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Long-FramingTest" component={FramingTest} durationInFrames={8} fps={60} width={1920} height={1080} />
     <Composition id="UDM-Automation" component={AutomationLong} durationInFrames={AUTOMATION_FRAMES} fps={60} width={1920} height={1080} />

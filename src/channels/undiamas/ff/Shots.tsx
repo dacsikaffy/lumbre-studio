@@ -30,6 +30,8 @@ export const LeoStage: React.FC<{
   /** Set id (default the studio). Variant must be one of that set's variants. */
   set?: 'udm-studio' | 'udm-street' | 'udm-apartment' | 'udm-guru-stage';
   variant?: string;
+  /** Override the set node (a set with time-driven props, e.g. the guru stage's falling AUTO). */
+  setNode?: React.ReactNode;
   /** Global start (s) of this shot, to read the narration envelope. */
   offset: number;
   cast: (t: number, talk: number, perf?: Perf) => Actor3D[];
@@ -37,14 +39,14 @@ export const LeoStage: React.FC<{
   bloom?: boolean;
   /** Smooth performance from the narration (motion v2, `makePerformance`). Without it: «One second» behaviour. */
   perf?: (gt: number) => Perf;
-}> = ({path, set = 'udm-studio', variant, offset, cast, grade, bloom = true, perf}) => {
+}> = ({path, set = 'udm-studio', variant, setNode, offset, cast, grade, bloom = true, perf}) => {
   const def = SETS[set] as SetDef;
   const v = variant ?? def.variants[0];
   const L = def.look(v);
   return (
     <Stage3D
       path={path}
-      set={def.node(v)}
+      set={setNode ?? def.node(v)}
       fog={L.fog}
       light={L.light}
       grade={{...L.grade, ...grade}}
