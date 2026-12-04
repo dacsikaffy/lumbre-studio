@@ -119,8 +119,11 @@ const useStickyWall = () =>
     [],
   );
 
-/** `stickyWall={false}` leaves the wall above the desk bare (a video that draws its own notes, e.g. «Day 47»'s `NoteWall`). */
-export const ApartmentSet: React.FC<{variant?: ApartmentVariant; stickyWall?: boolean}> = ({variant = 'night', stickyWall = true}) => {
+/**
+ * `stickyWall={false}` leaves the wall above the desk bare (a video that draws its own notes, e.g. «Day 47»'s `NoteWall`).
+ * `glows={false}` drops the laptop / lamp / bulb glow sprites (a camera close to the desk sits inside them).
+ */
+export const ApartmentSet: React.FC<{variant?: ApartmentVariant; stickyWall?: boolean; glows?: boolean}> = ({variant = 'night', stickyWall = true, glows = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -197,14 +200,14 @@ export const ApartmentSet: React.FC<{variant?: ApartmentVariant; stickyWall?: bo
             <meshBasicMaterial map={laptop} color={new THREE.Color(night ? glowPulse : 0.75, night ? glowPulse : 0.75, night ? glowPulse : 0.75)} />
           </mesh>
         </group>
-        {night && <Glow position={[L[0], 0.95, -1.2]} size={1.4} color="#9FB8FF" opacity={0.3 * glowPulse} />}
+        {night && glows && <Glow position={[L[0], 0.95, -1.2]} size={1.4} color="#9FB8FF" opacity={0.3 * glowPulse} />}
         <ToonMesh geometry={G.cyl} color="#F1EEE6" position={[0.33, 0.81, -1.2]} scale={[0.07, 0.11, 0.07]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.cyl} color="#F1EEE6" position={[0.4, 0.8, -1.42]} scale={[0.07, 0.1, 0.07]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.box} color="#17181C" position={[1.12, 0.77, -1.2]} scale={[0.15, 0.02, 0.2]} rotation={[0, 0.3, 0]} ramp={hard} outline={O} />
         {/* clamp lamp */}
         <ToonMesh geometry={G.cyl} color="#2A2B32" position={[1.2, 0.98, -1.5]} scale={[0.02, 0.45, 0.02]} rotation={[0, 0, -0.3]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.cyl} color="#2A2B32" emissive={night ? UDM.warm : undefined} emissiveIntensity={0.9} position={[1.08, 1.2, -1.42]} scale={[0.12, 0.1, 0.12]} rotation={[0.5, 0, 0.6]} ramp={hard} outline={O} />
-        {night && <Glow position={[1.02, 1.12, -1.36]} size={0.9} color={UDM.warm} opacity={0.45} />}
+        {night && glows && <Glow position={[1.02, 1.12, -1.36]} size={0.9} color={UDM.warm} opacity={0.45} />}
         {/* folding chair */}
         <ToonMesh geometry={G.box} color="#3A3C44" position={[0.75, 0.45, -0.72]} scale={[0.42, 0.03, 0.4]} ramp={hard} outline={O} />
         <ToonMesh geometry={G.box} color="#3A3C44" position={[0.75, 0.75, -0.52]} scale={[0.42, 0.3, 0.03]} ramp={hard} outline={O} />
@@ -230,7 +233,7 @@ export const ApartmentSet: React.FC<{variant?: ApartmentVariant; stickyWall?: bo
       {/* the bare bulb */}
       <ToonMesh geometry={G.cyl} color="#121317" position={[0, 2.3, -0.4]} scale={[0.01, 0.4, 0.01]} ramp={hard} outline={O} />
       <ToonMesh geometry={G.sphere} color="#FFF0D0" emissive={night ? '#FFD39A' : undefined} emissiveIntensity={night ? 1 : 0} position={[0, 2.08, -0.4]} scale={[0.09, 0.11, 0.09]} ramp={hard} outline={O} />
-      {night && <Glow position={[0, 2.08, -0.4]} size={1.4} color="#FFD39A" opacity={0.45} />}
+      {night && glows && <Glow position={[0, 2.08, -0.4]} size={1.4} color="#FFD39A" opacity={0.45} />}
 
       {night ? (
         <>

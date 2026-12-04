@@ -70,6 +70,8 @@ await renderFrames({
   concurrency,
   browserExecutable,
   chromiumOptions,
+  // 3D sets with scanned textures and the film look take a while on the first frame of each tab
+  timeoutInMilliseconds: 120000,
   onStart: () => console.log(`rendering ${frames.length} frames (every ${step} s, ${concurrency} tabs)…`),
   onFrameUpdate: (n) => {
     if (n % 20 === 0) console.log(`  ${n}/${frames.length}`);

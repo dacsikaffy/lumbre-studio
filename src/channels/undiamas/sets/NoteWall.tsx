@@ -5,6 +5,7 @@
  * Use with `<ApartmentSet stickyWall={false} />`.
  */
 import React, {useEffect, useMemo, useState} from 'react';
+import {useThree} from '@react-three/fiber';
 import {continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {loadFont as loadMarker} from '@remotion/google-fonts/PermanentMarker';
@@ -18,25 +19,10 @@ export const NOTE_WALL = {x: 0.75, y: 1.55, z: -1.574, w: 1.36, h: 0.8};
 const PX = 1000;
 
 let fontReady: Promise<unknown> | null = null;
-const useMarkerFont = () => {
-  const [ok, setOk] = useState(false);
-  const [h] = useState(() => delayRender('marker font for the note wall'));
-  useEffect(() => {
-    fontReady ??= waitUntilDone().then(() => document.fonts.load(`40px "${MARKER}"`));
-    fontReady.then(() => {
-      setOk(true);
-      continueRender(h);
-    });
-  }, [h]);
-  return ok;
-};
 
-const drawWall = (count: number) => {
-  const W = PX;
-  const H = Math.round((PX * NOTE_WALL.h) / NOTE_WALL.w);
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
+const W = PX;
+const H = Math.round((PX * NOTE_WALL.h) / NOTE_WALL.w);
+const drawWall = (c: HTMLCanvasElement, count: number) => {
   const g = c.getContext('2d')!;
   g.clearRect(0, 0, W, H);
   const cols = 9;
@@ -79,10 +65,6 @@ const drawWall = (count: number) => {
     lines.forEach((l, j) => g.fillText(l, 0, (j - (lines.length - 1) / 2) * lh));
     g.restore();
   }
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
 };
 
 /** `glow` may be a function of the shot's local time (s). */
@@ -90,16 +72,46 @@ export const NoteWall: React.FC<{count: number; glow?: number | ((t: number) => 
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const glow = typeof glowIn === 'function' ? glowIn(frame / fps) : glowIn;
-  const ready = useMarkerFont();
-  const tex = useMemo(() => (ready ? drawWall(count) : null), [ready, count]);
-  if (!tex) return null;
+  const advance = useThree((st) => st.advance);
+  // the mesh exists from the first frame (a fresh page renders one frame: a mesh mounted later misses it); the notes
+  // are drawn at once and redrawn when the marker font has loaded, then the frame is released
+  const [canvas] = useState(() => {
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    return c;
+  });
+  const tex = useMemo(() => {
+    drawWall(canvas, count);
+    const tx = new THREE.CanvasTexture(canvas);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = 8;
+    return tx;
+  }, [canvas, count]);
+  useEffect(() => {
+    const h = delayRender('note wall font');
+    let done = false;
+    const finish = () => {
+      if (!done) continueRender(h);
+      done = true;
+    };
+    fontReady ??= waitUntilDone().then(() => document.fonts.load(`40px "${MARKER}"`));
+    fontReady.then(() => {
+      if (done) return;
+      drawWall(canvas, count);
+      tex.needsUpdate = true;
+      advance(performance.now());
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+    });
+    return finish;
+  }, [canvas, count, tex, advance]);
   return (
     <group>
       <mesh position={[NOTE_WALL.x, NOTE_WALL.y, NOTE_WALL.z]}>
         <planeGeometry args={[NOTE_WALL.w, NOTE_WALL.h]} />
-        <meshStandardMaterial map={tex} transparent roughness={0.92} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.16 + 0.35 * glow} />
+        <meshStandardMaterial map={tex} transparent roughness={0.92} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.12 + 0.1 * glow} />
       </mesh>
-      {glow > 0 && <pointLight color="#FFF1C8" intensity={2.2 * glow} distance={1.6} decay={1.6} position={[NOTE_WALL.x, NOTE_WALL.y - 0.05, NOTE_WALL.z + 0.55]} />}
+      {glow > 0 && <pointLight color="#FFF1C8" intensity={0.9 * glow} distance={1.6} decay={1.6} position={[NOTE_WALL.x, NOTE_WALL.y - 0.05, NOTE_WALL.z + 0.55]} />}
     </group>
   );
 };

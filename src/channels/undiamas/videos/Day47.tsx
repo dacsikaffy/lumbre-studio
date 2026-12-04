@@ -202,9 +202,10 @@ const aptSet = (
   variant: "night" | "day",
   count: number,
   glow?: number | ((t: number) => number),
+  glows = true,
 ) => (
   <>
-    <ApartmentSet variant={variant} stickyWall={false} />
+    <ApartmentSet variant={variant} stickyWall={false} glows={glows} />
     <NoteWall count={count} glow={glow} />
   </>
 );
@@ -377,9 +378,9 @@ const SHOTS: Shot[] = [
         film={APT_NIGHT}
         grade={NIGHT_GRADE}
         path={new CamPath(
-          front(YF, { dist: 1.55, side: -0.32, y: 1.52, ty: 1.5, fov: 33 }),
+          front(YF, { dist: 1.7, side: 0.3, y: 1.5, ty: 1.45, fov: 35 }),
           0.4,
-        ).move(2.5, { fov: 29 }, E.inOut)}
+        ).move(2.5, { fov: 31 }, E.inOut)}
         cast={(t) => [
           young([YF[0] + weightShift(t, "yd"), 0, YF[2]], {
             expr: exprAt(t, [
@@ -387,7 +388,7 @@ const SHOTS: Shot[] = [
               { at: 0.55, expr: "doubt" },
               { at: 1.65, expr: "shock" },
             ]),
-            gaze: t < 0.4 ? [0.05, 0.5] : [-0.75, -0.25],
+            gaze: t < 0.4 ? [0.05, 0.5] : [-0.45, -0.3],
             held: heldProp("phone", t, {
               lift: 0.4 * (1 - eOut(k(t, 0.4, 1.0))),
             }),
@@ -403,25 +404,13 @@ const SHOTS: Shot[] = [
     node: (o) => (
       <LeoStage
         set="udm-apartment"
-        setNode={aptSet("night", 45, (t) => eOut(k(t, 0.15, 1.6)))}
+        setNode={aptSet("night", 45, (t) => eOut(k(t, 0.15, 1.6)), false)}
         offset={o}
         film={APT_NIGHT}
         grade={NIGHT_GRADE}
-        path={new CamPath(
-          {
-            pos: [0.75, 1.12, -0.2],
-            target: [0.75, 1.28, -1.585],
-            fov: 44,
-            aperture: 0,
-          },
-          0.3,
-        )
-          .move(
-            1.45,
-            { pos: [0.72, 1.5, -0.62], target: [0.75, 1.56, -1.585], fov: 40 },
-            E.inOut,
-          )
-          .move(1.6, { pos: [0.7, 1.52, -0.72], fov: 34 }, E.inOut)}
+        path={new CamPath({ pos: [0.75, 1.12, -0.2], target: [0.75, 1.28, -1.585], fov: 44, aperture: 0 }, 0.3)
+          .move(1.3, { pos: [0.42, 1.52, -0.58], target: [0.42, 1.56, -1.585], fov: 42 }, E.inOut)
+          .move(1.75, { pos: [1.08, 1.5, -0.62], target: [1.08, 1.52, -1.585], fov: 40 }, E.inOut)}
         cast={() => []}
       />
     ),
@@ -677,26 +666,26 @@ const SHOTS: Shot[] = [
         grade={HERO_GRADE}
         path={new CamPath(
           front(STUDIO.front as V3, {
-            dist: 1.45,
-            side: -0.2,
-            y: 1.52,
-            ty: 1.5,
-            fov: 29,
+            dist: 1.6,
+            side: 0.25,
+            y: 1.5,
+            ty: 1.45,
+            fov: 31,
           }),
           0.4,
-        ).move(1.6, { fov: 26.5 }, E.out)}
+        ).move(1.6, { fov: 27.5 }, E.out)}
         cast={(t, _talk, p) => [
           leo(
             STUDIO.front as V3,
             {
               pose: poses(t + o, [
                 { at: 60.15, pose: "idle" },
-                { at: 60.3, pose: "leanIn", dur: 0.4 },
+                { at: 60.35, pose: "handsLow", dur: 0.4 },
               ]),
               face: { expr: "smile", gaze: [0, 0] },
             },
             p,
-            { facing: [-0.1, 0, 2] },
+            { facing: [0.15, 0, 2] },
             0.4,
           ),
         ]}

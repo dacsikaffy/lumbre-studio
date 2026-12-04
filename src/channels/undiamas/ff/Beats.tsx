@@ -1466,7 +1466,7 @@ export const ChatPrompt: React.FC<{
       >
         {prompt.slice(0, n)}
         {t >= type0 && sent < 0.5 && (
-          <span style={{ opacity: caret ? 1 : 0, color: C.lime }}>|</span>
+          <span data-safe-ignore="" style={{ opacity: caret ? 1 : 0, color: C.lime }}>|</span>
         )}
         {t < type0 && (
           <span style={{ color: C.dim, fontWeight: 600 }}>Type a message…</span>

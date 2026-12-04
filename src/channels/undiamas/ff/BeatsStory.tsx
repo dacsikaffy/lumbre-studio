@@ -226,7 +226,7 @@ const FLAT_VIEWS = (() => {
 export const NoteBoard: React.FC<{t: number; a: number; b: number; big: number[]; flood: [number, number]; flat: number; plate: string}> = ({t, a, b, big, flood, flat, plate}) => {
   const o = life(t, a, b, 0.15, 0.15);
   // when each of the 45 notes lands on the wall
-  const land = (i: number) => (i < big.length ? big[i] + 0.75 : flood[0] + (flood[1] - flood[0]) * Math.pow((i - big.length + 1) / (45 - big.length), 0.75));
+  const land = (i: number) => (i < big.length ? big[i] + 1.0 : flood[0] + (flood[1] - flood[0]) * Math.pow((i - big.length + 1) / (45 - big.length), 0.75));
   const n = NOTE_WORDS.filter((_, i) => t >= land(i)).length;
   const day = Math.max(1, n);
   const flatU = eOut(k(t, flat, flat + 0.4));
@@ -248,7 +248,7 @@ export const NoteBoard: React.FC<{t: number; a: number; b: number; big: number[]
         if (t < (i < big.length ? big[i] : L - 0.12)) return null;
         if (i < big.length) {
           // a big note first (readable), then it flies to its slot
-          const fly = eInOut(k(t, big[i] + 0.45, L));
+          const fly = eInOut(k(t, big[i] + 0.7, L));
           const popIn = eBack(k(t, big[i], big[i] + 0.25));
           const x = 482 + (p.x - 482) * fly;
           const y = 790 + (p.y - 790) * fly;
