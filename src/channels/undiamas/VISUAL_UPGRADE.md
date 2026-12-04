@@ -40,8 +40,12 @@ designs (Leo, Chase, the sets): only the craft goes up.
   `usePbr` in `sets/kit.tsx`). Before/after: `UDM-LookDev-Studio-Old` vs `UDM-LookDev-Studio-Hero`.
 - Characters in the light: `FilmSpec.cast` (key tint + shade on the far side + coloured rim bands facing each
   practical), an SVG filter per character, film look only. Preset for the studio in `ff/film.ts`.
-- Mixamo: the user downloads clips (FBX Binary, Without Skin, 60 fps, Keyframe Reduction none, In Place for walks);
-  the first one (Breathing Idle) parsed fine with three's FBXLoader: 65-bone mixamorig skeleton.
+- Motion library (`mocap/`): 14 Mixamo clips (the user downloads them: FBX Binary, Without Skin, 60 fps, Keyframe
+  Reduction none) baked by `scripts/mocap-bake.mjs` into the 2D rig's channels (arms, elbows, lean, head tilt,
+  gaze from head turn/nod, shrug, crouch, hip sway). The bake measures the skeleton from the front in the body's own
+  frame, holds segments that point at the camera, keeps elbows in their natural range and caps per-frame speed (no
+  pops). Runtime: `mocap(name, t)` / `mocapMix([...])` → spread `m.rig` into `leoRig`, `m.gaze` into the face,
+  `m.sway` onto `at`. Test: `UDM-Mocap-Test`. FBX sources are not in the repo (re-bake needs them).
 - Gotcha: bloom spreads any NaN pixel over the whole frame (blank frame). `film.tsx` cleans NaN vertex colours
   (the light beam's fade can produce them); keep mirror-like surfaces at roughness ≥ 0.14.
 

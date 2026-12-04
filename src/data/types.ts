@@ -95,6 +95,8 @@ export interface SilhouetteRigProps {
   gesture?: number;
   /** -1..1 head nod / lean, authored per frame (overrides the automatic talking nod). */
   nod?: number;
+  /** Shoulders raised, in rig px (a shrug; mocap). Default 0. */
+  shrug?: number;
   /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
   headScale?: number;
   /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco

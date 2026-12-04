@@ -296,7 +296,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> 
     rightElbow: aR.elbow,
     lean: r0.lean - 1.6 * w + 2.2 * nod,
     headTilt: r0.headTilt + 2.4 * wLag + 3 * nod - 5 * pop,
-    sk: {...r0.sk, shoulderY: r0.sk.shoulderY - 3 * br},
+    sk: {...r0.sk, shoulderY: r0.sk.shoulderY - 3 * br - (props.shrug ?? 0)},
   };
   const {sk, lean} = r;
   const sy = sk.shoulderY;
