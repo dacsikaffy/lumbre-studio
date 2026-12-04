@@ -6,6 +6,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {C, MONO, SANS} from './kit';
 import {FRONT, HEAD_Y, LeoStage, leoRig, still} from './Shots';
+import {GURU_STAGE, GuruStageSet} from '../sets/GuruStage';
 
 export const ThumbOneSecond: React.FC = () => (
   <AbsoluteFill style={{background: C.bg}}>
@@ -54,3 +55,36 @@ export const ThumbDirtyTrick: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** Cover for «Autopilot»: Leo in the aisle, smug; behind him the guru's wall after AUTO fell off, PILOT in lime. */
+export const ThumbAutopilot: React.FC = () => {
+  const A = GURU_STAGE.aisle as [number, number, number];
+  return (
+    <AbsoluteFill style={{background: C.bg}}>
+      <LeoStage
+        set="udm-guru-stage"
+        setNode={<GuruStageSet autoFall={-3} />}
+        offset={0}
+        grade={{brightness: 1.16, contrast: 1.05}}
+        path={still({pos: [A[0] - 0.3, 1.12, A[2] + 2.1], target: [A[0] + 0.28, 1.42, A[2] - 1.0], fov: 44, aperture: 0})}
+        cast={() => [
+          {at: GURU_STAGE.center as [number, number, number], height: 1.78, facing: [0, 0, 2], rig: {role: 'male', rigStyle: 'udm-guru', pose: 'slump', face: {expr: 'shock', gaze: [-0.5, 0.6], blink: false}}},
+          {at: A, height: 1.75, facing: [0.15, 0, 2], rig: leoRig({pose: 'armsCrossed', face: {expr: 'smug', gaze: [0.05, 0], blink: false}, lively: 0, headTilt: 3})},
+        ]}
+      />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 1000, background: 'linear-gradient(180deg, rgba(10,11,14,0), rgba(10,11,14,0.82) 38%, rgba(10,11,14,0.94))'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1030, textAlign: 'center'}}>
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 52, letterSpacing: 7, color: C.text}}>IT'S NOT</div>
+        <div style={{position: 'relative', display: 'inline-block', fontFamily: SANS, fontWeight: 900, fontSize: 240, lineHeight: 0.9, letterSpacing: -10, color: C.coral, textShadow: '0 14px 60px rgba(0,0,0,0.65)'}}>
+          AUTO
+          <div style={{position: 'absolute', left: -20, right: -20, top: '50%', height: 22, borderRadius: 11, background: C.text, transform: 'rotate(-7deg)', boxShadow: '0 6px 20px rgba(0,0,0,0.5)'}} />
+        </div>
+        <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 240, lineHeight: 0.9, letterSpacing: -10, color: C.lime, textShadow: '0 14px 60px rgba(0,0,0,0.65)'}}>PILOT.</div>
+      </div>
+      <div style={{position: 'absolute', left: 72, top: 190, display: 'flex', gap: 14, alignItems: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 38, letterSpacing: 4, color: C.text, opacity: 0.85}}>
+        <span style={{width: 18, height: 18, borderRadius: 9, background: C.lime, boxShadow: `0 0 16px ${C.lime}`}} />
+        FRAME 0001
+      </div>
+    </AbsoluteFill>
+  );
+};

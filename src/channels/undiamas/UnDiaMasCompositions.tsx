@@ -9,7 +9,7 @@ import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'r
 import {LookTest} from './LookTest';
 import {Avatar} from './Avatar';
 import {UdmFrames} from './ff/Frames';
-import {ThumbDirtyTrick, ThumbOneSecond} from './ff/Thumb';
+import {ThumbAutopilot, ThumbDirtyTrick, ThumbOneSecond} from './ff/Thumb';
 import {OneSecond, ONE_SECOND_FRAMES} from './videos/OneSecond';
 import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 import {FramingTest} from './long/FramingTest';
@@ -40,6 +40,7 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Thumb-DirtyTrick" component={ThumbDirtyTrick} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot" component={Autopilot} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot-Sound" component={AutopilotSound} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={320} height={180} />
+    <Composition id="UDM-Thumb-Autopilot" component={ThumbAutopilot} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Thumb-OneSecond" component={ThumbOneSecond} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Long-FramingTest" component={FramingTest} durationInFrames={8} fps={60} width={1920} height={1080} />
     <Composition id="UDM-Automation" component={AutomationLong} durationInFrames={AUTOMATION_FRAMES} fps={60} width={1920} height={1080} />
