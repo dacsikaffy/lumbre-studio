@@ -9,7 +9,7 @@ import {AbsoluteFill, Composition, Folder, interpolate, useCurrentFrame} from 'r
 import {LookTest} from './LookTest';
 import {Avatar} from './Avatar';
 import {UdmFrames} from './ff/Frames';
-import {ThumbAutopilot, ThumbDirtyTrick, ThumbOneSecond} from './ff/Thumb';
+import {ThumbAutopilot, ThumbDay47, ThumbDirtyTrick, ThumbOneSecond} from './ff/Thumb';
 import {OneSecond, ONE_SECOND_FRAMES} from './videos/OneSecond';
 import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 import {FramingTest} from './long/FramingTest';
@@ -52,6 +52,7 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Autopilot" component={AutopilotV} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot-Sound" component={AutopilotSound} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={320} height={180} />
     <Composition id="UDM-Day47" component={Day47V} durationInFrames={DAY47_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Thumb-Day47" component={ThumbDay47} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Day47-Sound" component={Day47Sound} durationInFrames={DAY47_FRAMES} fps={60} width={320} height={180} />
     <Composition id="UDM-Thumb-Autopilot" component={ThumbAutopilot} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-Old" component={LookDev} defaultProps={{film: false}} durationInFrames={300} fps={60} width={1080} height={1920} />

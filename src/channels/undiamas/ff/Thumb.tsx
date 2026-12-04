@@ -7,6 +7,8 @@ import {AbsoluteFill} from 'remotion';
 import {C, MONO, SANS} from './kit';
 import {FRONT, HEAD_Y, LeoStage, leoRig, still} from './Shots';
 import {GURU_STAGE, GuruStageSet} from '../sets/GuruStage';
+import {heldProp} from '../props/Props';
+import {APT_NIGHT, NIGHT_GRADE, aptSet} from '../videos/Day47';
 
 export const ThumbOneSecond: React.FC = () => (
   <AbsoluteFill style={{background: C.bg}}>
@@ -88,3 +90,39 @@ export const ThumbAutopilot: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** «Day 47» cover: Young Leo at night, phone light on his face, the wall of 45 notes glowing behind; DAY 46 struck, DAY 47. */
+export const ThumbDay47: React.FC = () => (
+  <AbsoluteFill style={{background: C.bg}}>
+    <LeoStage
+      set="udm-apartment"
+      setNode={aptSet('night', 45, 0.45)}
+      offset={0}
+      film={APT_NIGHT}
+      grade={NIGHT_GRADE}
+      path={still({pos: [0.32, 1.5, 1.45], target: [0.32, 1.38, -1.3], fov: 42, aperture: 0})}
+      cast={() => [
+        {
+          at: [0.04, 0, -0.32],
+          height: 1.75,
+          facing: [0.2, 0, 2],
+          held: heldProp('phone', 0, {lift: 0.4}),
+          rig: {role: 'male', rigStyle: 'udm-young', pose: 'idle', face: {expr: 'determined', gaze: [0.05, 0.45], blink: false}},
+        },
+      ]}
+    />
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 960, background: 'linear-gradient(180deg, rgba(10,11,14,0), rgba(10,11,14,0.84) 40%, rgba(10,11,14,0.95))'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1050, textAlign: 'center'}}>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 50, letterSpacing: 7, color: C.text}}>I ALMOST QUIT ON</div>
+      <div style={{position: 'relative', display: 'inline-block', fontFamily: SANS, fontWeight: 900, fontSize: 210, lineHeight: 0.95, letterSpacing: -8, color: C.coral, textShadow: '0 14px 60px rgba(0,0,0,0.65)'}}>
+        DAY 46
+        <div style={{position: 'absolute', left: -20, right: -20, top: '50%', height: 20, borderRadius: 10, background: C.text, transform: 'rotate(-6deg)', boxShadow: '0 6px 20px rgba(0,0,0,0.5)'}} />
+      </div>
+      <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 210, lineHeight: 0.95, letterSpacing: -8, color: C.lime, textShadow: '0 14px 60px rgba(0,0,0,0.65)'}}>DAY 47.</div>
+    </div>
+    <div style={{position: 'absolute', left: 60, top: 216, padding: '14px 22px', borderRadius: 16, background: 'rgba(10,11,14,0.58)', display: 'flex', gap: 16, alignItems: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 36, letterSpacing: 2, color: C.text}}>
+      <span style={{background: C.lime, color: C.bg, padding: '3px 12px', borderRadius: 8}}>DAY 46</span>
+      23:10
+    </div>
+  </AbsoluteFill>
+);

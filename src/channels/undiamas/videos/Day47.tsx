@@ -68,7 +68,7 @@ const PERF = makePerformance(ENV, ACCENTS);
 const PLATE = "undiamas/plate-apartment.jpg";
 
 /* ───────────── look ───────────── */
-const APT_NIGHT: FilmSpec = {
+export const APT_NIGHT: FilmSpec = {
   ...FILM["udm-apartment"],
   cast: {
     key: { color: "#C8D8FF", az: 75, shadow: "#1E2238", shade: 0.5, wrap: 70 },
@@ -98,7 +98,7 @@ const APT_DAY: FilmSpec = {
     rims: [{ color: "#E6EEFF", az: 160, k: 0.55, width: 9 }],
   },
 };
-const NIGHT_GRADE = { ...FILM_GRADE, brightness: 1.08 };
+export const NIGHT_GRADE = { ...FILM_GRADE, brightness: 1.08 };
 const DAWN_GRADE = {
   ...FILM_GRADE,
   brightness: 0.98,
@@ -198,7 +198,7 @@ const front = (
 });
 
 /** The apartment with the 45-note wall (`count` notes up on that day). */
-const aptSet = (
+export const aptSet = (
   variant: "night" | "day",
   count: number,
   glow?: number | ((t: number) => number),
