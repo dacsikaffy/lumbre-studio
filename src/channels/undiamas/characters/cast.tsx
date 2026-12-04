@@ -4,7 +4,7 @@
  *   udm-vinyl   LEO         the host (VinylPerson.tsx): navy suit, loosened burgundy tie, gold watch, lime rim
  *   udm-young   YOUNG LEO   flashbacks, ~3 years earlier: charcoal hoodie (hood down), headphones round the neck,
  *                           hair, no stubble, a little tired. Same face, so viewers read "him, before".
- *   udm-guru    THE GURU    the foil (original character, never a real person): cream linen suit over a black
+ *   udm-guru    CHASE       the guru, Leo's foil (original character, never a real person): cream linen suit over a black
  *                           tee, gold chain, shades pushed up on bleached hair, white sneakers, a veneer grin.
  *                           His rim light is coral, the channel's colour for "what loses viewers".
  *

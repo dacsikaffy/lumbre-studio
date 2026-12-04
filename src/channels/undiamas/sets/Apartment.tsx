@@ -146,12 +146,12 @@ export const ApartmentSet: React.FC<{variant?: ApartmentVariant}> = ({variant = 
       </mesh>
       <mesh position={[0, 1.25, -1.6]}>
         <planeGeometry args={[3.4, 2.5]} />
-        <meshToonMaterial color={night ? '#3C3E48' : '#6A6C76'} map={wall} gradientMap={soft} />
+        <meshToonMaterial color={night ? '#3C3E48' : '#9A9CA6'} map={wall} gradientMap={soft} />
       </mesh>
       {[-1, 1].map((sd) => (
         <mesh key={sd} position={[sd * 1.7, 1.25, 0.2]} rotation={[0, (-sd * Math.PI) / 2, 0]}>
           <planeGeometry args={[3.6, 2.5]} />
-          <meshToonMaterial color={night ? '#363842' : '#62646E'} map={wall} gradientMap={soft} />
+          <meshToonMaterial color={night ? '#363842' : '#8E909A'} map={wall} gradientMap={soft} />
         </mesh>
       ))}
       <mesh position={[0, 2.5, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -241,7 +241,7 @@ export const ApartmentSet: React.FC<{variant?: ApartmentVariant}> = ({variant = 
         </>
       ) : (
         <>
-          <ambientLight color="#A8B0C0" intensity={2.0} />
+          <ambientLight color="#B8C0D0" intensity={2.8} />
           <directionalLight color="#E6EEFF" intensity={1.8} position={[-1.5, 2.2, -3]} />
           <pointLight color="#DDE6F4" intensity={4} distance={5} decay={1.3} position={[-0.6, 1.6, -0.9]} />
           <pointLight color="#E8E4DC" intensity={2.2} distance={5} decay={1.4} position={[0.6, 2.1, 0.8]} />

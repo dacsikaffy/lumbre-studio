@@ -6,7 +6,7 @@
  *   sipCurve      0..1 lift for a coffee sip: up 0.35 s, hold, down 0.45 s
  *   weightShift   slow sway (rig units) so a standing character never freezes between gestures
  *
- * Gestures themselves are poses in the shared library (`handUp`, `frameBox`, `chop`, `pockets`, `cuffFix`,
+ * Gestures themselves are poses in the shared library (`handUp`, `frameBox`, `chop`, `handsLow`, `cuffFix`,
  * `present`, `bigVision`, `temple`, `steeple`, plus the older `leanIn`, `point`, `shrug`, `beckon`,
  * `armsCrossed`, `think`), keyed with `poseAt` so every change has anticipation and overshoot.
  */

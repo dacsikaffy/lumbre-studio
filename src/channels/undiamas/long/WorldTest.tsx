@@ -38,7 +38,7 @@ const med = (at: V3, o: {dist?: number; side?: number; fov?: number; y?: number;
 
 type Beat = {label: string; dur: number; set: SetId; variant?: string; cam: CamState; cast: (t: number) => Actor3D[]};
 
-const GESTURES: PoseName[] = ['idle', 'handUp', 'frameBox', 'chop', 'pockets', 'cuffFix', 'present', 'temple', 'steeple', 'leanIn', 'armsCrossed', 'shrug'];
+const GESTURES: PoseName[] = ['idle', 'handUp', 'frameBox', 'chop', 'handsLow', 'cuffFix', 'present', 'temple', 'steeple', 'leanIn', 'armsCrossed', 'shrug'];
 const PROPS: {kind: PropKind; who: CastId}[] = [
   {kind: 'coffee', who: 'leo'},
   {kind: 'phone', who: 'leo'},
@@ -51,7 +51,7 @@ const PROPS: {kind: PropKind; who: CastId}[] = [
 const BEATS: Beat[] = [
   // ── sets ──
   {label: 'STREET · night', dur: 2, set: 'udm-street', cam: {pos: [1.6, 1.5, 3.6], target: [0.1, 1.2, -0.8], fov: 44, aperture: 0}, cast: (t) => [person('leo', STREET.front, {facing: [0.2, 0, 2], held: heldProp('coffee', t, {lift: sipCurve(t, 0.8)}), gaze: eyeDarts(t, 'st')})]},
-  {label: 'STREET · walk line', dur: 2, set: 'udm-street', cam: {pos: [0, 1.6, 4.8], target: [0, 1.3, -1.2], fov: 54, aperture: 0}, cast: (t) => [person('leo', [-1.5 + t * 0.5, STREET.front[1], -0.5], {facing: [1, 0, 0.15], pose: 'pockets'})]},
+  {label: 'STREET · walk line', dur: 2, set: 'udm-street', cam: {pos: [0, 1.6, 4.8], target: [0, 1.3, -1.2], fov: 54, aperture: 0}, cast: (t) => [person('leo', [-1.5 + t * 0.5, STREET.front[1], -0.5], {facing: [1, 0, 0.15], pose: 'handsLow'})]},
   {label: 'APARTMENT · night', dur: 2, set: 'udm-apartment', variant: 'night', cam: {pos: [-0.2, 1.45, 1.45], target: [0.35, 1.0, -1.0], fov: 52, aperture: 0}, cast: (t) => [person('young', APARTMENT.front, {facing: [0.3, 0, 2], held: heldProp('phone', t), expr: 'worried', gaze: [-0.1, 0.4]})]},
   {label: 'APARTMENT · day', dur: 2, set: 'udm-apartment', variant: 'day', cam: {pos: [0.6, 1.4, 1.5], target: [-0.5, 1.05, -1.1], fov: 52, aperture: 0}, cast: () => [person('young', APARTMENT.window, {facing: [-0.2, 0, -1], expr: 'determined'})]},
   {label: 'GURU STAGE · wide', dur: 2, set: 'udm-guru-stage', cam: {pos: [0.6, 1.7, 5.6], target: [0, 1.6, -1.2], fov: 50, aperture: 0}, cast: (t) => [person('guru', GURU_STAGE.center, {facing: [0, 0, 2], pose: 'bigVision', held: heldProp('mic', t)})]},

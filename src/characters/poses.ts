@@ -88,8 +88,8 @@ export const POSES = {
   frameBox: {leftArmAngle: 64, rightArmAngle: 64, leftElbow: 86, rightElbow: 86, torsoLean: 4, headTilt: 2},
   /** Hand chops down across the body on the point. */
   chop: {rightArmAngle: 74, rightElbow: -78, leftArmAngle: 14, torsoLean: 8, headTilt: 5},
-  /** Hands low in the trouser pockets, weight back: cool, listening. */
-  pockets: {leftArmAngle: 5, rightArmAngle: 5, leftElbow: -46, rightElbow: -46, torsoLean: -3, headTilt: -3},
+  /** Hands clasped low in front, weight back: calm, listening. */
+  handsLow: {leftArmAngle: 5, rightArmAngle: 5, leftElbow: -46, rightElbow: -46, torsoLean: -3, headTilt: -3},
   /** Right hand fixes the left cuff in front of the chest. */
   cuffFix: {rightArmAngle: 22, rightElbow: -128, leftArmAngle: 30, leftElbow: -96, headTilt: 8},
   /** Open palm presenting something to the side. */
