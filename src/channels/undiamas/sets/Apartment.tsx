@@ -119,7 +119,8 @@ const useStickyWall = () =>
     [],
   );
 
-export const ApartmentSet: React.FC<{variant?: ApartmentVariant}> = ({variant = 'night'}) => {
+/** `stickyWall={false}` leaves the wall above the desk bare (a video that draws its own notes, e.g. «Day 47»'s `NoteWall`). */
+export const ApartmentSet: React.FC<{variant?: ApartmentVariant; stickyWall?: boolean}> = ({variant = 'night', stickyWall = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -176,7 +177,7 @@ export const ApartmentSet: React.FC<{variant?: ApartmentVariant}> = ({variant = 
       {!night && <LightShaft from={[-0.75, 1.5, -1.5]} to={[0.1, 0, 0.2]} r0={0.35} r1={0.8} color="#E6EEFF" opacity={0.14} />}
 
       {/* sticky-note wall above the desk */}
-      <mesh position={[0.75, 1.55, -1.585]}>
+      <mesh visible={stickyWall} position={[0.75, 1.55, -1.585]}>
         <planeGeometry args={[1.1, 0.68]} />
         <meshBasicMaterial map={notes} transparent color={new THREE.Color(night ? 0.7 : 0.95, night ? 0.7 : 0.95, night ? 0.75 : 0.95)} />
       </mesh>

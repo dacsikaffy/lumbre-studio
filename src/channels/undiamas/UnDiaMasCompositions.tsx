@@ -15,6 +15,7 @@ import {DirtyTrick, DIRTY_TRICK_FRAMES} from './videos/DirtyTrick';
 import {FramingTest} from './long/FramingTest';
 import {AutomationLong, AUTOMATION_FRAMES, SoundTrack as AutomationSound} from './videos/AutomationLong';
 import {Autopilot, AUTOPILOT_FRAMES, AutopilotSound} from './videos/Autopilot';
+import {Day47, DAY47_FRAMES, Day47Sound} from './videos/Day47';
 import {LookDev} from './long/LookDev';
 import {LookDevStudio} from './long/LookDevStudio';
 import {MOCAP_TEST_CLIPS, MocapTest} from './long/MocapTest';
@@ -27,6 +28,7 @@ import {withSafeProbe} from '../../qa/SafeProbe';
 const OneSecondV = withSafeProbe(OneSecond);
 const DirtyTrickV = withSafeProbe(DirtyTrick);
 const AutopilotV = withSafeProbe(Autopilot);
+const Day47V = withSafeProbe(Day47);
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -49,6 +51,8 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Thumb-DirtyTrick" component={ThumbDirtyTrick} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot" component={AutopilotV} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot-Sound" component={AutopilotSound} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={320} height={180} />
+    <Composition id="UDM-Day47" component={Day47V} durationInFrames={DAY47_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Day47-Sound" component={Day47Sound} durationInFrames={DAY47_FRAMES} fps={60} width={320} height={180} />
     <Composition id="UDM-Thumb-Autopilot" component={ThumbAutopilot} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-Old" component={LookDev} defaultProps={{film: false}} durationInFrames={300} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-Film" component={LookDev} defaultProps={{film: true}} durationInFrames={300} fps={60} width={1080} height={1920} />
