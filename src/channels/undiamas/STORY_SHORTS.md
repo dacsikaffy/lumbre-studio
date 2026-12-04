@@ -1,6 +1,6 @@
 # Story Shorts: what the VI7 reference does (Dec 2026)
 
-The user sent a 105 s 2D animated TikTok (the "VI7" reference) as the model for a story-format First Frame Short. This is an analysis of its structure and pacing, to borrow the **craft**. Its story, lines, look and characters stay its own. First draft built on it: `guiones/undiamas/second-four.en.txt`.
+The user sent a 105 s 2D animated TikTok (the "VI7" reference) as the model for a story-format First Frame Short. This is an analysis of its structure and pacing, to borrow the **craft**. Its story, lines, look and characters stay its own. Current draft built on it: `guiones/undiamas/day-47.en.txt` (inspirational; an earlier retention-themed draft, «Second four», was dropped: the user doesn't want the "viewers left at second X" motif in every video).
 
 ## The reference
 
@@ -69,8 +69,8 @@ The user sent a 105 s 2D animated TikTok (the "VI7" reference) as the model for 
 |---|---|---|
 | Hook | 0–4 s | The strangest specific moment, with a number (≤ 14 words). Frame 0 = face close-up + event (channel rule). |
 | Baseline | 4–10 s | Tiny, exact numbers; the room; who Leo was. Establish the place **after** the hook. |
-| The question | 10–25 s | One Claude beat (generic chat UI) that turns the story: Claude asks, Leo sees it. |
-| The change | 25–35 s | Something cut or fixed, shown on screen. It costs him something (the line he was proudest of). |
+| The work | 10–25 s | The daily habit, shown (same table, same mug; one Claude question a night), with a visible ladder of small progress while the numbers stay flat. |
+| The low point | 25–35 s | The moment he almost stops, shown in an action (typing the password), and the thing that turns him (the wall of notes). |
 | Ladder | 35–55 s | Stamps + a counter that roughly doubles; one false start/plateau before the biggest jump; one human beat shown in an action. |
 | Twist | 60–85 % | Answers the hook **in its own words**. |
 | Lesson + loop | last 6 s | One line of lesson, then the connector back into the hook. The last shot matches the frame-0 framing. |

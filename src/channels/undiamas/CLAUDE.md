@@ -118,4 +118,5 @@ The public name is **First Frame** (the user's choice, Dec 2026). Folder, ids an
 - **Story Shorts (Dec 2026, the user: "try something like this, a story"):** structure from the VI7 reference in `STORY_SHORTS.md`.
   - Use Leo's first-person stories with a time/place/views stamp, a view ladder with a false plateau, and a twist that answers the hook.
   - Keep the loop, not "part 2". Never use the reference's "different life" promise.
-  - First draft: `guiones/undiamas/second-four.en.txt`.
+  - Current draft: «Day 47» (`guiones/undiamas/day-47.en.txt`), an inspirational story about showing up one more day.
+- **Vary the themes (Dec 2026, the user):** the "viewers left at second X" retention motif isn't a recurring theme. Use it only when a video is about that, not in every script.
