@@ -1,0 +1,69 @@
+# First Frame: visual upgrade plan (Dec 2026)
+
+The user: "I feel like we look like we're trying to look like a million-subs channel but coming up short."
+Goal: a look that reads as a funded animation studio, not a good engine demo. Every step ships first as an opt-in
+channel look (`look: 'film'`), so Lumbre keeps rendering exactly as before.
+
+## Why it falls short today (from the engine, not taste)
+1. **The characters are 2D drawings pasted over the 3D world.** Leo and Chase are SVG rigs drawn on top of the canvas at
+   a projected position. So the world's lights never touch them (shading and rim are faked), they can't really turn
+   (we swap in a "back view"), they can't be partly hidden behind things, and close or angled cameras break them
+   (the lean-in in «Autopilot» had to go). Shadows come from invisible capsules. This is the biggest gap.
+2. **Flat toon lighting.** Sets use `meshToonMaterial` with a 2–3 step gradient: no ambient occlusion (contact
+   darkness where objects meet), no bounce light, no tone mapping. That is the "low-poly game" read.
+3. **Boxy, sparse sets.** Mostly unbevelled primitives with few props; edges are razor-sharp, and big surfaces carry no
+   texture or wear.
+4. **Animation is poses plus easing.** Good timing, but no secondary motion (tie, jacket, hair don't follow through),
+   little weight shift, no finger acting, and the mouth opens and closes rather than forming sounds.
+5. **The lens is simulated on top.** Bloom is an SVG filter over the finished frame; depth of field is mostly avoided.
+
+## Target look
+Stylized feature-animation 3D: soft light that wraps, contact shadows, rich but controlled colour, materials you can
+almost touch (vinyl, wool suit, wet asphalt), real lens behaviour, and characters that live in the light. Same
+designs (Leo, Chase, the sets): only the craft goes up.
+
+## Phases
+### 0. Look-dev frames (first, 1 session)
+Three hero frames rebuilt side by side with the current look: Chase on stage, Leo in the aisle, Leo under the street
+lamp. Nothing else moves until the user approves the direction.
+
+### 1. Light and lens (2–3 sessions, three.js, no new assets)
+- Real post-processing (`postprocessing` / `@react-three/postprocessing` 2.x for r3f 8): AgX/filmic tone mapping,
+  ambient occlusion (N8AO), bloom from the actual emissive lights, depth of field with bokeh (used on purpose), subtle
+  halation, chromatic aberration and grain.
+- Image-based lighting: a generated environment per set, so surfaces pick up the room's colour.
+- Stylized PBR materials instead of flat toon: roughness, subtle normal and texture detail (wet asphalt reflects the
+  neon, the suit has a weave, the LED wall has pixels).
+- Bevelled edges on everything (rounded boxes), soft contact shadows, volumetric haze in the light beams.
+- Set dressing pass: more props, foreground layers, practical lights in shot.
+
+### 2. Real 3D characters (the big one, 3–5 sessions)
+- Build Leo and Chase as true 3D vinyl figures. Designer toys are made of smooth, simple forms, which suits building
+  them in code: sculpted head, rounded torso and limbs, clothes as separate shells, all skinned to a skeleton.
+- **Keep the face system:** the current expressive 2D face (expressions, blinks, gaze) is drawn live onto the 3D head
+  as a texture. That's the stylized-game technique, and it keeps Leo recognisable.
+- Lip sync with real mouth shapes from the audio (Rhubarb Lip Sync visemes) instead of open/close.
+- Now the camera can go anywhere: over-the-shoulder, low angles, close-ups at any fov, real turns, real hands on props.
+- Fallback if the in-house figure doesn't hit the bar: the user commissions or AI-generates a model (image-to-3D) from
+  a turnaround sheet we render, and we rig it.
+
+### 3. Animation quality (2–3 sessions, after phase 2)
+- Body motion library: motion-capture clips (Mixamo: needs the user's free Adobe account to download) for walking,
+  sitting, typing, turning and talking gestures, blended with our procedural layer (look-at, accents, lip sync).
+- Secondary motion: springs on the tie, jacket, hair, chain and phone; breathing and weight shifts; finger poses.
+- Walks with planted feet.
+
+### 4. Sets rebuilt to the new standard (ongoing)
+- Hero sets first (studio, street, stage), then the apartment.
+- CC0 assets (Poly Haven models, HDRIs and textures; ambientCG) where they fit. Needs those download hosts allowed in
+  the cloud environment (one approval).
+
+## Cost and constraints
+- **Render time goes up.** The cloud renders with software GL (no GPU). Expect roughly 2–3× per frame after phase 1;
+  measured on the look-dev frames before committing. Shorts stay doable in the cloud (chunked renders). Long-form
+  needs AWS Lambda (memory cap still pending) or the user's PC if it has a decent GPU.
+- **Lumbre untouched:** opt-in look flag, verified by comparing a Lumbre still before and after each engine change.
+- **Each phase ends with a side-by-side** (same shot, old vs new) for the user's approval.
+
+## Order
+Look-dev (0) → light and lens (1) → «30 days» long-form ships with phase 1 → 3D Leo (2) → motion library (3) → sets (4).
