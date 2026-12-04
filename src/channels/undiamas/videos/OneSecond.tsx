@@ -1111,6 +1111,7 @@ export const OneSecond: React.FC = () => {
         keywords={KEYWORDS}
         hide={CAP_HIDE}
         y={capY}
+        safe={false}
       />
       <FrameCounter frame={frame} hidden={t >= 10.1 && t < 11.3} />
       <SoundTrack />

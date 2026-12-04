@@ -1,0 +1,30 @@
+{
+  "_doc": "Platform UI masks for a 1080x1920 vertical video (Dec 2026, from on-device screenshots of First Frame Shorts plus the platforms' safe-zone guides). Rects are [x0, y0, x1, y1] in video pixels. Text under a mask is covered by the app's buttons or text on a phone. Used by the First Frame kit (ff/safe.ts) and by scripts/safe-zone.mjs.",
+  "frame": [1080, 1920],
+  "platforms": {
+    "youtube": [
+      {"name": "top bar (back, search, menu)", "k": "top bar", "r": [0, 0, 1080, 190]},
+      {"name": "action buttons", "k": "buttons", "r": [930, 800, 1080, 1700]},
+      {"name": "channel, title, related pill", "k": "bottom text", "r": [0, 1520, 1080, 1920]}
+    ],
+    "tiktok": [
+      {"name": "top tabs (LIVE, For You, search)", "k": "top bar", "r": [0, 0, 1080, 200]},
+      {"name": "action buttons", "k": "buttons", "r": [920, 700, 1080, 1640]},
+      {"name": "username, caption, sound", "k": "bottom text", "r": [0, 1500, 1080, 1920]}
+    ],
+    "reels": [
+      {"name": "top bar", "k": "top bar", "r": [0, 0, 1080, 160]},
+      {"name": "action buttons", "k": "buttons", "r": [940, 1000, 1080, 1700]},
+      {"name": "username, caption", "k": "bottom text", "r": [0, 1560, 1080, 1920]}
+    ]
+  },
+  "edge": 32,
+  "safe": {
+    "top": 200,
+    "bottom": 1500,
+    "left": 48,
+    "right": 1032,
+    "buttonsX": 920,
+    "buttonsY": [700, 1700]
+  }
+}

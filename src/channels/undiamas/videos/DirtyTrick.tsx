@@ -670,7 +670,7 @@ export const DirtyTrick: React.FC = () => {
       <Chapter t={t} a={59.5} b={61.4} n="→" label="THE FIX" />
 
       {in3D && <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 760, background: 'linear-gradient(180deg, rgba(10,11,14,0), rgba(10,11,14,0.55))', pointerEvents: 'none'}} />}
-      <Captions t={t} words={WORDS} keywords={KEYWORDS} hide={CAP_HIDE} y={capY} />
+      <Captions t={t} words={WORDS} keywords={KEYWORDS} hide={CAP_HIDE} y={capY} safe={false} />
       <LoopTracker t={t} loops={LOOPS} hideFrom={69.2} />
       <FrameCounter frame={frame} />
       <SoundTrack />

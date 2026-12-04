@@ -5,6 +5,7 @@
  */
 import React from 'react';
 import {C, SANS, clamp01, eBack} from './kit';
+import {CAP_BOX, captionLines, safeCaptionY} from './safe';
 
 export interface Word {
   text: string;
@@ -41,7 +42,13 @@ export const Captions: React.FC<{
   accent?: string;
   /** Font family (default: Inter Tight). */
   font?: string;
-}> = ({t, words, keywords, hide = [], y = () => 1430, accent = C.lime, font = SANS}) => {
+  /**
+   * Keep the block inside the platform safe zone (default, Dec 2026; `ff/safe.ts`): the centre is clamped so no line
+   * falls under the title row or the top bar, and the box stops short of the right-side buttons. The videos published
+   * before the guard pass `safe={false}` so a re-render matches what went out.
+   */
+  safe?: boolean;
+}> = ({t, words, keywords, hide = [], y = () => 1430, accent = C.lime, font = SANS, safe = true}) => {
   const chunks = React.useMemo(() => buildChunks(words), [words]);
   const keys = React.useMemo(() => new Set(keywords.map(norm)), [keywords]);
   if (hide.some(([a, b]) => t >= a && t < b)) return null;
@@ -50,8 +57,10 @@ export const Captions: React.FC<{
   const chunk = chunks[idx];
   const since = t - chunk[0].start;
   const pop = eBack(clamp01((since + 0.04) / 0.16));
+  const labels = chunk.map((w) => w.text.trim().replace(/[,.]$/, ''));
+  const cy = safe ? safeCaptionY(y(t), captionLines(labels)) : y(t);
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top: y(t), transform: `translateY(-50%) scale(${0.92 + 0.08 * pop})`, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 22px', fontFamily: font, fontWeight: 900, fontSize: 88, lineHeight: 1.05, letterSpacing: -1.5, textAlign: 'center'}}>
+    <div data-ff-caption="" style={{position: 'absolute', left: safe ? CAP_BOX.left : 60, right: safe ? CAP_BOX.right : 60, top: cy, transform: `translateY(-50%) scale(${0.92 + 0.08 * pop})`, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 22px', fontFamily: font, fontWeight: 900, fontSize: 88, lineHeight: 1.05, letterSpacing: -1.5, textAlign: 'center'}}>
       {chunk.map((w, i) => {
         const on = t >= w.start - 0.04;
         const kw = keys.has(norm(w.text));
@@ -65,7 +74,7 @@ export const Captions: React.FC<{
               textShadow: '0 4px 18px rgba(0,0,0,0.75), 0 2px 3px rgba(0,0,0,0.9)',
             }}
           >
-            {w.text.trim().replace(/[,.]$/, '')}
+            {labels[i]}
           </span>
         );
       })}

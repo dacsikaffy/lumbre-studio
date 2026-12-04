@@ -21,6 +21,12 @@ import {MOCAP_TEST_CLIPS, MocapTest} from './long/MocapTest';
 import {ThumbAutomationA, ThumbAutomationB} from './long/Thumb16';
 import {WorldTest, WORLD_TEST_FRAMES} from './long/WorldTest';
 import './characters/cast';
+import {withSafeProbe} from '../../qa/SafeProbe';
+
+// Shorts measured by the safe-zone QA (`node scripts/safe-zone.mjs <id>`): wrap every new vertical video the same way.
+const OneSecondV = withSafeProbe(OneSecond);
+const DirtyTrickV = withSafeProbe(DirtyTrick);
+const AutopilotV = withSafeProbe(Autopilot);
 
 /** Placeholder slate: proves the channel is wired into the studio and the render pipeline. Delete once real videos exist. */
 const Slate: React.FC = () => {
@@ -38,10 +44,10 @@ export const UnDiaMasCompositions: React.FC = () => (
     <Composition id="UDM-Slate" component={Slate} durationInFrames={120} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Avatar" component={Avatar} durationInFrames={1} fps={60} width={1080} height={1080} />
     <Composition id="UDM-Frames" component={UdmFrames} durationInFrames={60} fps={60} width={1080} height={1920} defaultProps={{which: 'plate' as const}} />
-    <Composition id="UDM-OneSecond" component={OneSecond} durationInFrames={ONE_SECOND_FRAMES} fps={60} width={1080} height={1920} />
-    <Composition id="UDM-DirtyTrick" component={DirtyTrick} durationInFrames={DIRTY_TRICK_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-OneSecond" component={OneSecondV} durationInFrames={ONE_SECOND_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-DirtyTrick" component={DirtyTrickV} durationInFrames={DIRTY_TRICK_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Thumb-DirtyTrick" component={ThumbDirtyTrick} durationInFrames={60} fps={60} width={1080} height={1920} />
-    <Composition id="UDM-Autopilot" component={Autopilot} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
+    <Composition id="UDM-Autopilot" component={AutopilotV} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="UDM-Autopilot-Sound" component={AutopilotSound} durationInFrames={AUTOPILOT_FRAMES} fps={60} width={320} height={180} />
     <Composition id="UDM-Thumb-Autopilot" component={ThumbAutopilot} durationInFrames={60} fps={60} width={1080} height={1920} />
     <Composition id="UDM-LookDev-Old" component={LookDev} defaultProps={{film: false}} durationInFrames={300} fps={60} width={1080} height={1920} />

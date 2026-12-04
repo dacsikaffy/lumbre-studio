@@ -117,9 +117,12 @@ export const Callout: React.FC<{t: number; a: number; cx: number; cy: number; rx
   );
 };
 
-/** Persistent brand device: the frame counter (top-left), counting the real frames of this video. */
+/**
+ * Persistent brand device: the frame counter (top-left), counting the real frames of this video. Sits just below the
+ * apps' top bar (it used to be at y 168, under YouTube's back arrow; `ff/safe.ts`).
+ */
 export const FrameCounter: React.FC<{frame: number; hidden?: boolean}> = ({frame, hidden}) => (
-  <div style={{position: 'absolute', left: 72, top: 168, fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: C.text, opacity: hidden ? 0 : 0.72, display: 'flex', gap: 12, alignItems: 'center'}}>
+  <div style={{position: 'absolute', left: 72, top: 206, fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: C.text, opacity: hidden ? 0 : 0.72, display: 'flex', gap: 12, alignItems: 'center'}}>
     <span style={{width: 14, height: 14, borderRadius: 7, background: C.lime, boxShadow: `0 0 14px ${C.lime}`}} />
     FRAME {String(frame + 1).padStart(4, '0')}
   </div>

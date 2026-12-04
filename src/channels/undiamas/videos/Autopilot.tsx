@@ -502,8 +502,8 @@ export const Autopilot: React.FC = () => {
       <Chapter t={t} a={51.0} b={54.6} n="→" label="THE FIX" />
 
       {in3D && <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 760, background: 'linear-gradient(180deg, rgba(10,11,14,0), rgba(10,11,14,0.55))', pointerEvents: 'none'}} />}
-      <Captions t={t} words={CHASE_WORDS} keywords={CHASE_KEYS} accent={CORAL} y={capY} />
-      <Captions t={t} words={LEO_WORDS} keywords={LEO_KEYS} hide={CAP_HIDE} y={capY} />
+      <Captions t={t} words={CHASE_WORDS} keywords={CHASE_KEYS} accent={CORAL} y={capY} safe={false} />
+      <Captions t={t} words={LEO_WORDS} keywords={LEO_KEYS} hide={CAP_HIDE} y={capY} safe={false} />
       <FrameCounter frame={frame} />
       <SoundTrack />
     </AbsoluteFill>
