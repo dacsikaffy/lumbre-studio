@@ -5,6 +5,7 @@
  */
 import React from 'react';
 import {Stage3D, type Actor3D, type Grade3D} from '../../../world3d/Stage3D';
+import type {FilmSpec} from '../../../world3d/film';
 import {CamPath, E, type CamState} from '../../../world3d/camera';
 import {SETS, shadowsOf, type SetDef} from '../../../world3d/sets';
 import type {V3} from '../../../world3d/core';
@@ -39,7 +40,9 @@ export const LeoStage: React.FC<{
   bloom?: boolean;
   /** Smooth performance from the narration (motion v2, `makePerformance`). Without it: «One second» behaviour. */
   perf?: (gt: number) => Perf;
-}> = ({path, set = 'udm-studio', variant, setNode, offset, cast, grade, bloom = true, perf}) => {
+  /** Opt-in film look (visual upgrade, Dec 2026). */
+  film?: FilmSpec;
+}> = ({path, set = 'udm-studio', variant, setNode, offset, cast, grade, bloom = true, perf, film}) => {
   const def = SETS[set] as SetDef;
   const v = variant ?? def.variants[0];
   const L = def.look(v);
@@ -52,6 +55,7 @@ export const LeoStage: React.FC<{
       grade={{...L.grade, ...grade}}
       shadows={shadowsOf(L)}
       bloom={bloom ? L.bloom : false}
+      film={film}
       cast={(t) => (perf ? cast(t, perf(t + offset).talk, perf(t + offset)) : cast(t, talkAt(t + offset)))}
     />
   );

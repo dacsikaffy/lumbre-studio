@@ -22,6 +22,23 @@ Stylized feature-animation 3D: soft light that wraps, contact shadows, rich but 
 almost touch (vinyl, wool suit, wet asphalt), real lens behaviour, and characters that live in the light. Same
 designs (Leo, Chase, the sets): only the craft goes up.
 
+## What the user's references show (Dec 2026)
+- Reference A (rickshaw-clips style, "How a fake 50 % off tag is built"): simple 2D stick characters in a dense,
+  realistic 3D world. Every surface lit and readable (stocked shelves, signs with real words, checker floors), soft
+  light with contact shadows, a warm film grade with vignette and grain, many prop inserts.
+- Reference B (Zelva style): illustrated 2D; bold colour design, dramatic light (god rays, fog, rim), texture
+  everywhere, very expressive faces.
+- So 2D characters are not the problem (A proves it). **The world is:** density, readable specifics, light and
+  grade. Phase order changed: hero sets first, 3D characters later (and only if still needed).
+
+## Look-dev status (Dec 2026)
+- `world3d/film.tsx`: the opt-in film look (`Stage3D film={…}`); per-set presets in `ff/film.ts`. Lumbre verified
+  pixel-identical (SSIM 1.000 on the bedroom set, which uses the same light-beam code).
+- `sets/StreetHero.tsx` (`udm-street` variant `hero`): the first hero set. Before/after: `UDM-LookDev-Old` vs
+  `UDM-LookDev-Film` (frames 120–239).
+- Gotcha: bloom spreads any NaN pixel over the whole frame (blank frame). `film.tsx` cleans NaN vertex colours
+  (the light beam's fade can produce them); keep mirror-like surfaces at roughness ≥ 0.14.
+
 ## Phases
 ### 0. Look-dev frames (first, 1 session)
 Three hero frames rebuilt side by side with the current look: Chase on stage, Leo in the aisle, Leo under the street

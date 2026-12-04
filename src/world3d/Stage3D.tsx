@@ -17,6 +17,7 @@ import {CastContext} from '../characters/castContext';
 import type {RigConfig} from '../data/types';
 import {CameraDriver, makeCamera, projectRig, type V3} from './core';
 import {BloomFilter, Shadows, type ShadowSpec} from './polish';
+import {FilmLook, type FilmSpec} from './film';
 import type {CamPath, CamState} from './camera';
 
 export interface Actor3D {
@@ -72,6 +73,8 @@ export interface Stage3DProps {
   shadows?: ShadowSpec;
   /** Bloom: lo muy brillante (lámparas, velas, la luz de dentro) se difumina alrededor. false = apagado. */
   bloom?: false | {threshold?: number; radius?: number; strength?: number};
+  /** Opt-in film look (physical materials, bounce light, AO, real bloom, AgX). See `film.tsx`. */
+  film?: FilmSpec;
 }
 
 /** Objetos en la mano (dibujo plano con el mismo contorno ciruela). */
@@ -209,7 +212,7 @@ const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
   return {mx, my, radial};
 };
 
-export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras, shadows, bloom}) => {
+export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras, shadows, bloom, film}) => {
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const t = frame / fps;
@@ -233,7 +236,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
 
   const lp = projectRig(cam, light.pos, W, H);
   const bloomId = `s3d-bloom-${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const useBloom = bloom !== false && !DRAFT && !PERF.noBloom;
+  const useBloom = bloom !== false && !DRAFT && !PERF.noBloom && !film;
   if (PERF.noShadow || DRAFT) shadows = undefined;
   if (PERF.noFg) foreground = undefined;
   const actors = [...(extras ? extras(t) : []), ...cast(t)]
@@ -260,6 +263,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           <CameraDriver c={c} />
           <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
           {set}
+          {film && <FilmLook spec={film} draft={DRAFT} background={fog.color} />}
           {shadows && (
             <Shadows
               spec={shadows}

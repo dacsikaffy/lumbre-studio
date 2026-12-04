@@ -16,6 +16,7 @@ import {CAR, CarSet, type CarVariant} from './Car';
 import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
 import {KITCHEN, KitchenSet, type KitchenVariant} from './Kitchen';
 import {STUDIO, StudioSet, type StudioVariant} from '../channels/undiamas/sets/Studio';
+import {StreetHeroSet} from '../channels/undiamas/sets/StreetHero';
 import {STREET as UDM_STREET, StreetSet as UdmStreetSet} from '../channels/undiamas/sets/Street';
 import {APARTMENT, ApartmentSet, type ApartmentVariant} from '../channels/undiamas/sets/Apartment';
 import {GURU_STAGE, GuruStageSet} from '../channels/undiamas/sets/GuruStage';
@@ -197,8 +198,8 @@ export const SETS = {
   },
   // ── First Frame (src/channels/undiamas/sets/): the world around the studio, Dec 2026 ──
   'udm-street': {
-    variants: ['night'],
-    node: () => <UdmStreetSet />,
+    variants: ['night', 'hero'],
+    node: (v: string) => (v === 'hero' ? <StreetHeroSet /> : <UdmStreetSet />),
     look: () => ({fog: {color: UDM_STREET.look.night.fog, near: 6, far: 18}, light: UDM_STREET.look.night.light, grade: {wash: '#3A3A70', washOpacity: 0.05, vignette: 0.45}, bloom: {threshold: 0.7}}),
     sound: () => ({beds: [{src: M('bed-lluvia-suave'), vol: 0.3}, {src: M('film-calle-noche'), vol: 0.16}], steps: STONE_STEPS, room: 0.12}),
   },
