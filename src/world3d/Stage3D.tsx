@@ -17,7 +17,7 @@ import {CastContext} from '../characters/castContext';
 import type {RigConfig} from '../data/types';
 import {CameraDriver, makeCamera, projectRig, type V3} from './core';
 import {BloomFilter, Shadows, type ShadowSpec} from './polish';
-import {FilmLook, type FilmSpec} from './film';
+import {CastLightFilter, FilmLook, type FilmSpec} from './film';
 import type {CamPath, CamState} from './camera';
 
 export interface Actor3D {
@@ -287,6 +287,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
         <CastContext.Provider value="modern">
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
             <defs>
+              {film?.cast && actors.map(({p}, i) => <CastLightFilter key={`cl${i}`} id={`${bloomId}-cl-${i}`} spec={film.cast!} s={p.scale} />)}
               {actors.map(({p}, i) => {
                 const b = defocus(p.depth);
                 return b > 0.3 ? (
@@ -370,6 +371,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
               Object.assign(hands, reachT);
               return (
                 <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
+                 <g filter={film?.cast ? `url(#${bloomId}-cl-${i})` : undefined}>
                   {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
                   <SilhouetteRig {...rig} {...hands} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * (rig.visible ?? 1)} />
                   {a.holding && <HeldProp kind={a.holding} x={ph.x + 30 * p.scale * flip} y={ph.y + 40 * p.scale} s={p.scale} />}
@@ -383,6 +385,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                       <ellipse cx={0} cy={-150} rx={120} ry={150} fill="#9FD0FF" opacity={0.1} style={{mixBlendMode: 'screen'}} />
                     </g>
                   )}
+                 </g>
                 </g>
               );
             })}

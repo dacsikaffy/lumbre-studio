@@ -36,7 +36,61 @@ export interface FilmSpec {
   chroma?: number;
   /** Multiplier on every light in the set (PBR shading reads darker than toon steps). */
   lightBoost?: number;
+  /**
+   * Light on the characters (they are drawn over the canvas, so the set's lights never reach them). Screen-space,
+   * from each silhouette: `key` tints the body with the room's main light and darkens the side away from it
+   * (`shadow` colour, `wrap` = how far the shade reaches in, in px at scale 1); `rims` are bands of light along the
+   * edges facing a practical (a screen, a neon, a lamp), `width` px at scale 1. Azimuth in degrees on screen:
+   * 0 = from the right, 90 = from below, 180 = from the left, 270 = from above.
+   */
+  cast?: {key?: {color: string; az: number; shadow?: string; shade?: number; wrap?: number}; rims?: {color: string; az: number; k?: number; width?: number}[]};
 }
+
+/** SVG filter that lights one character (see `FilmSpec.cast`). `s` = the character's screen scale. */
+export const CastLightFilter: React.FC<{id: string; spec: NonNullable<FilmSpec['cast']>; s: number}> = ({id, spec, s}) => {
+  const key = spec.key;
+  const rims = spec.rims ?? [];
+  const off = (az: number, w: number) => ({dx: (-Math.cos((az * Math.PI) / 180) * w).toFixed(2), dy: (-Math.sin((az * Math.PI) / 180) * w).toFixed(2)});
+  // edge band facing `az`: the silhouette minus itself pushed away from the light, softened, kept inside
+  const band = (name: string, az: number, w: number, soft: number) => {
+    const o = off(az, w);
+    return (
+      <>
+        <feOffset in="SourceAlpha" dx={o.dx} dy={o.dy} result={`${name}o`} />
+        <feComposite in="SourceAlpha" in2={`${name}o`} operator="out" result={`${name}e`} />
+        <feGaussianBlur in={`${name}e`} stdDeviation={soft.toFixed(2)} result={`${name}b`} />
+        <feComposite in={`${name}b`} in2="SourceAlpha" operator="in" result={`${name}m`} />
+      </>
+    );
+  };
+  return (
+    <filter id={id} x="-10%" y="-6%" width="120%" height="112%" colorInterpolationFilters="sRGB">
+      {key ? (
+        <>
+          <feFlood floodColor={key.color} result="kc" />
+          <feBlend in="SourceGraphic" in2="kc" mode="multiply" result="k0" />
+          <feComposite in="k0" in2="SourceAlpha" operator="in" result="k1" />
+          {band('sh', (key.az + 180) % 360, (key.wrap ?? 60) * s, (key.wrap ?? 60) * 0.45 * s)}
+          <feFlood floodColor={key.shadow ?? '#2A2440'} floodOpacity={key.shade ?? 0.55} result="shc" />
+          <feComposite in="shc" in2="shm" operator="in" result="shl" />
+          <feBlend in="shl" in2="k1" mode="multiply" result="k2" />
+          <feComposite in="k2" in2="SourceAlpha" operator="in" result="lit" />
+        </>
+      ) : (
+        <feOffset in="SourceGraphic" result="lit" />
+      )}
+      {rims.map((r, i) => (
+        <React.Fragment key={i}>
+          {band(`r${i}`, r.az, (r.width ?? 9) * s, (r.width ?? 9) * 0.2 * s)}
+          <feFlood floodColor={r.color} floodOpacity={Math.min(1, r.k ?? 0.8)} result={`r${i}c`} />
+          <feComposite in={`r${i}c`} in2={`r${i}m`} operator="in" result={`r${i}l`} />
+        </React.Fragment>
+      ))}
+      <feMerge result="rimsAll">{rims.map((_, i) => <feMergeNode key={i} in={`r${i}l`} />)}</feMerge>
+      <feBlend in="rimsAll" in2="lit" mode="screen" />
+    </filter>
+  );
+};
 
 /* ───────── materials ───────── */
 const cache = new WeakMap<THREE.Material, THREE.MeshStandardMaterial>();

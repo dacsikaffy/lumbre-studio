@@ -36,6 +36,12 @@ designs (Leo, Chase, the sets): only the craft goes up.
   pixel-identical (SSIM 1.000 on the bedroom set, which uses the same light-beam code).
 - `sets/StreetHero.tsx` (`udm-street` variant `hero`): the first hero set. Before/after: `UDM-LookDev-Old` vs
   `UDM-LookDev-Film` (frames 120–239).
+- `sets/StudioHero.tsx` (`udm-studio` variant `hero`): the hero studio, with scanned CC0 textures (`public/tex/ph/`,
+  `usePbr` in `sets/kit.tsx`). Before/after: `UDM-LookDev-Studio-Old` vs `UDM-LookDev-Studio-Hero`.
+- Characters in the light: `FilmSpec.cast` (key tint + shade on the far side + coloured rim bands facing each
+  practical), an SVG filter per character, film look only. Preset for the studio in `ff/film.ts`.
+- Mixamo: the user downloads clips (FBX Binary, Without Skin, 60 fps, Keyframe Reduction none, In Place for walks);
+  the first one (Breathing Idle) parsed fine with three's FBXLoader: 65-bone mixamorig skeleton.
 - Gotcha: bloom spreads any NaN pixel over the whole frame (blank frame). `film.tsx` cleans NaN vertex colours
   (the light beam's fade can produce them); keep mirror-like surfaces at roughness ≥ 0.14.
 

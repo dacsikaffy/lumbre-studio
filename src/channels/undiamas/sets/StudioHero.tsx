@@ -19,7 +19,7 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {Glow, LightShaft, type V3} from '../../../world3d/core';
 import {UDM} from '../characters/VinylPerson';
 import {canvasTex, rainTex, rng, rr} from './tex';
-import {AreaLight, Box, Cyl, Mat, RBox, SpotAt, Tube} from './kit';
+import {AreaLight, Box, Cyl, Mat, RBox, SpotAt, Tube, usePbr} from './kit';
 import {STUDIO} from './Studio';
 
 const FONT = (w: number, px: number) => `${w} ${px}px "Inter Tight", "Arial", sans-serif`;
@@ -699,8 +699,19 @@ export const StudioHeroSet: React.FC = () => {
       plaster: plasterTex(3),
       rug: rugTex(),
       sky: skylineTex(),
-      towerA: towerTex(5, '#141626'),
-      towerB: towerTex(8, '#1A1A2C'),
+      towerA: (() => {
+        const x = towerTex(5, '#141626');
+        x.wrapS = x.wrapT = THREE.RepeatWrapping;
+        x.repeat.set(1.4, 4);
+        return x;
+      })(),
+      towerB: (() => {
+        const x = towerTex(8, '#1A1A2C');
+        x.wrapS = x.wrapT = THREE.RepeatWrapping;
+        x.repeat.set(2.2, 5);
+        return x;
+      })(),
+      towerSide: towerTex(12, '#1A1A2C'),
       chat: chatTex(),
       edit: editTex(),
       retention: retentionTex(),
@@ -723,6 +734,12 @@ export const StudioHeroSet: React.FC = () => {
     }),
     [],
   );
+  // scanned CC0 surfaces (Poly Haven)
+  const floorP = usePbr('laminate_floor_02', [4, 4]);
+  const wallP = usePbr('plastered_wall_04', [3, 1.5]);
+  const woodP = usePbr('dark_wood', [1, 0.5]);
+  const slatP = usePbr('dark_wood', [0.08, 1.6], Math.PI / 2);
+  const shelfP = usePbr('dark_wood', [0.4, 0.4]);
   T.rainIn.offset.set(0, (t * 0.25) % 1);
   T.rainOut.offset.set(0, (t * 1.6) % 1);
   T.rainSide.offset.set(0, (t * 0.3) % 1);
@@ -770,7 +787,7 @@ export const StudioHeroSet: React.FC = () => {
   const wallW = (x0: number, x1: number, y0: number, y1: number, k: string) => (
     <mesh key={k} position={[(x0 + x1) / 2, (y0 + y1) / 2, WZ - 0.08]}>
       <boxGeometry args={[x1 - x0, y1 - y0, 0.16]} />
-      <Mat color="#3A4050" map={T.plaster} bump={T.plaster} bumpScale={0.4} rough={0.92} />
+      <Mat color="#4A5060" map={T.plaster} bump={T.plaster} bumpScale={0.4} pbr={wallP} rough={1} />
     </mesh>
   );
 
@@ -784,7 +801,7 @@ export const StudioHeroSet: React.FC = () => {
       {/* ── architecture ── */}
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[6, 6]} />
-        <Mat color="#B08A6A" map={T.plank} bump={T.plank} bumpScale={0.25} rough={0.42} />
+        <Mat color="#C8A486" map={T.plank} bump={T.plank} bumpScale={0.25} pbr={floorP} rough={0.75} />
       </mesh>
       {/* back wall around the window opening */}
       {wallW(-2.6, WIN.x0, 0, 3, 'l')}
@@ -795,7 +812,7 @@ export const StudioHeroSet: React.FC = () => {
       {[-1, 1].map((sd) => (
         <mesh key={sd} position={[sd * 2.6, 1.5, 0.4]} rotation={[0, (-sd * Math.PI) / 2, 0]}>
           <planeGeometry args={[6, 3]} />
-          <Mat color="#363B4A" map={T.plaster} bump={T.plaster} bumpScale={0.4} rough={0.92} />
+          <Mat color="#454B5C" map={T.plaster} bump={T.plaster} bumpScale={0.4} pbr={wallP} rough={1} />
         </mesh>
       ))}
       <mesh position={[0, 3.0, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -838,23 +855,23 @@ export const StudioHeroSet: React.FC = () => {
           <meshBasicMaterial map={T.rainOut} transparent opacity={0.14} depthWrite={false} fog={false} />
         </mesh>
         {/* near towers (parallax) */}
-        <mesh position={[-2.5, 2.4, -5.2]}>
-          <planeGeometry args={[2.4, 7]} />
-          <meshBasicMaterial map={T.towerA} color="#B4B4C4" fog={false} />
+        <mesh position={[-7, 6, -13]}>
+          <planeGeometry args={[4.2, 24]} />
+          <meshBasicMaterial map={T.towerA} color="#8E8EA0" fog={false} />
         </mesh>
-        <mesh position={[2.2, 1.8, -6.8]}>
-          <planeGeometry args={[3, 8]} />
-          <meshBasicMaterial map={T.towerB} color="#9090A4" fog={false} />
+        <mesh position={[8.5, 5, -17]}>
+          <planeGeometry args={[6, 26]} />
+          <meshBasicMaterial map={T.towerB} color="#7A7A90" fog={false} />
         </mesh>
         {/* a lit penthouse sign on the far right tower */}
         {/* far skyline */}
-        <mesh position={[0, 2.0, -11]}>
-          <planeGeometry args={[18, 9]} />
+        <mesh position={[0, 6, -32]}>
+          <planeGeometry args={[60, 30]} />
           <meshBasicMaterial map={T.sky} fog={false} />
         </mesh>
         {/* aviation lights blinking on the skyline */}
-        {[[-3.2, 4.2, -10.9], [1.6, 4.9, -10.9], [4.4, 3.8, -10.9], [-2.4, 5.6, -5.15]].map((q, i) => (
-          <Glow key={i} position={q as V3} size={0.35} color="#FF3A2A" opacity={0.9 * blink(i * 1.7)} />
+        {[[-9, 9.5, -31.8], [4.5, 12, -31.8], [13, 8.5, -31.8], [-7, 18.1, -12.9]].map((q, i) => (
+          <Glow key={i} position={q as V3} size={0.9} color="#FF3A2A" opacity={0.9 * blink(i * 1.7)} />
         ))}
       </group>
       {/* inner sill */}
@@ -863,7 +880,7 @@ export const StudioHeroSet: React.FC = () => {
       {/* ── slat wall (right of the window) with the neon ── */}
       <Box p={[1.9, 1.35, WZ - 0.005]} s={[1.4, 2.7, 0.01]} color="#15171C" rough={0.9} />
       {Array.from({length: 18}, (_, i) => (
-        <RBox key={i} p={[1.27 + i * 0.075, 1.35, WZ + 0.025]} s={[0.045, 2.6, 0.04]} radius={0.006} color="#8A6446" rough={0.62} />
+        <RBox key={i} p={[1.27 + i * 0.075, 1.35, WZ + 0.025]} s={[0.045, 2.6, 0.04]} radius={0.006} color="#D8BCA0" pbr={slatP} rough={0.8} />
       ))}
       {/* warm LED wash from the top of the slats */}
       <Box p={[1.9, 2.68, WZ + 0.06]} s={[1.38, 0.025, 0.03]} color="#FFC88A" emissive="#FFB060" ei={2.4} />
@@ -873,12 +890,12 @@ export const StudioHeroSet: React.FC = () => {
       {/* ── bookcase in the back-left corner ── */}
       <group position={[-2.3, 0, WZ + 0.17]}>
         {[-0.28, 0.28].map((x) => (
-          <RBox key={x} p={[x, 1.1, 0]} s={[0.03, 2.2, 0.32]} radius={0.006} color="#2A221C" rough={0.6} />
+          <RBox key={x} p={[x, 1.1, 0]} s={[0.03, 2.2, 0.32]} radius={0.006} color="#8A7060" pbr={shelfP} rough={0.8} />
         ))}
         <Box p={[0, 1.1, -0.155]} s={[0.56, 2.2, 0.01]} color="#16130F" rough={0.9} />
         {[0.04, 0.5, 0.96, 1.42, 1.88, 2.2].map((y, i) => (
           <React.Fragment key={y}>
-            <RBox p={[0, y, 0]} s={[0.56, 0.03, 0.32]} radius={0.006} color="#2A221C" rough={0.6} />
+            <RBox p={[0, y, 0]} s={[0.56, 0.03, 0.32]} radius={0.006} color="#8A7060" pbr={shelfP} rough={0.8} />
             {i > 0 && i < 5 && <Box p={[0, y - 0.022, 0.13]} s={[0.5, 0.008, 0.008]} color="#FFD8A0" emissive="#FFB870" ei={2} />}
           </React.Fragment>
         ))}
@@ -914,7 +931,7 @@ export const StudioHeroSet: React.FC = () => {
 
       {/* ── desk ── */}
       <group position={[0, 0, deskZ]}>
-        <RBox p={[0, deskY, 0]} s={[2.0, 0.05, 0.8]} radius={0.018} color="#9A6A44" map={T.plank} rough={0.48} />
+        <RBox p={[0, deskY, 0]} s={[2.0, 0.05, 0.8]} radius={0.018} color="#E0C8B0" map={T.plank} pbr={woodP} rough={0.7} />
         {/* steel A-frame legs */}
         {[-0.92, 0.92].map((x) => (
           <group key={x} position={[x, 0, 0]}>
@@ -1159,7 +1176,7 @@ export const StudioHeroSet: React.FC = () => {
       <group position={[-2.6, 1.55, STUDIO.window[2]]} rotation={[0, Math.PI / 2, 0]}>
         <mesh position={[0, 0, -2.4]}>
           <planeGeometry args={[4, 4]} />
-          <meshBasicMaterial map={T.towerB} color="#C8C8D4" fog={false} />
+          <meshBasicMaterial map={T.towerSide} color="#C8C8D4" fog={false} />
         </mesh>
         <mesh position={[0, 0, -0.04]}>
           <planeGeometry args={[1.3, 1.2]} />

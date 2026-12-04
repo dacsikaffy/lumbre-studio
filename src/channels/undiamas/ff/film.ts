@@ -60,6 +60,14 @@ export const FILM: Record<'udm-studio' | 'udm-studio-hero' | 'udm-street' | 'udm
     lightBoost: 1,
     bloom: {intensity: 0.9, threshold: 0.72},
     ao: {radius: 0.45, intensity: 3},
+    cast: {
+      key: {color: '#F6E6D8', az: 315, shadow: '#2A2648', shade: 0.5, wrap: 70},
+      rims: [
+        {color: '#8AB0FF', az: 200, k: 0.85, width: 10},
+        {color: '#C6FF3D', az: 350, k: 0.5, width: 7},
+        {color: '#FFC080', az: 265, k: 0.45, width: 8},
+      ],
+    },
   },
   'udm-apartment': {
     env: {top: '#1A1C2A', horizon: '#3A3A48', bottom: '#14100C', intensity: 0.55, spots: [{dir: [-0.4, 0.3, -1], color: '#BFD4FF', size: 0.2, power: 0.7}]},
