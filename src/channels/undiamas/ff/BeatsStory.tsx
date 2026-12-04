@@ -19,10 +19,11 @@ import {C, MONO, Phone, SANS, clamp01, eBack, eInOut, eOut, eOutExpo, k, life, m
 const MARKER = loadMarker('normal', {subsets: ['latin']}).fontFamily;
 export const fmtN = (n: number) => Math.round(n).toLocaleString('en-US');
 
-/** Defocused still of the story's own set (not the studio plate), slowly drifting. */
+/** Defocused still of the story's own set (not the studio plate), slowly drifting. Needs `<src>.blur.jpg` next to it (see below). */
 export const StoryPlate: React.FC<{t: number; src: string; dim?: number}> = ({t, src, dim = 0.6}) => (
   <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: C.bg}}>
-    <Img src={staticFile(src)} style={{position: 'absolute', inset: -40, width: 1160, height: 2000, objectFit: 'cover', filter: 'blur(22px)', transform: `scale(${1.06 + 0.01 * t}) translateY(${-8 * Math.sin(t * 0.21)}px)`}} />
+    {/* the blur is baked into `<name>.blur.jpg` (ffmpeg: scale to 1160×2000 cover, gblur sigma 22): a live CSS blur this size costs seconds per frame in the cloud renderer */}
+    <Img src={staticFile(src.replace(/\.jpg$/, '.blur.jpg'))} style={{position: 'absolute', inset: -40, width: 1160, height: 2000, objectFit: 'cover', transform: `scale(${1.06 + 0.01 * t}) translateY(${-8 * Math.sin(t * 0.21)}px)`}} />
     <div style={{position: 'absolute', inset: 0, background: `rgba(10,11,14,${dim})`}} />
     <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)'}} />
   </div>
