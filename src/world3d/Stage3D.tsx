@@ -136,6 +136,8 @@ export const DRAFT = typeof process !== 'undefined' && process.env.REMOTION_DRAF
 /** Interruptores de medición de velocidad (fase F); no usar en producción. */
 const env = (k: string) => typeof process !== 'undefined' && process.env[k] === '1';
 const PERF = {noAA: env('REMOTION_PERF_NOAA'), noFg: env('REMOTION_PERF_NOFG'), noBloom: env('REMOTION_PERF_NOBLOOM'), noShadow: env('REMOTION_PERF_NOSHADOW')};
+/** Lite final render (REMOTION_LITE=1, Dec 2026): full resolution and grade, but no motion blur (and, in film.tsx, no AO / chroma). For cloud renders under the 2 h task limit. */
+export const LITE = env('REMOTION_LITE') || env('REMOTION_LITE_NOMB');
 
 /** Grano de película: textura de ruido generada una vez (se desplaza cada frame). */
 let grainURL: string | null = null;
@@ -224,8 +226,8 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const m = screenMotion(cPrev, c, W, H);
   const lin = Math.hypot(m.mx, m.my) * SHUTTER;
   const ang = Math.atan2(m.my, m.mx);
-  const dirBlur = !DRAFT && lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
-  const radBlur = !DRAFT && m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
+  const dirBlur = !DRAFT && !LITE && lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
+  const radBlur = !DRAFT && !LITE && m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
 
   // foco
   const ap = c.aperture ?? 0;

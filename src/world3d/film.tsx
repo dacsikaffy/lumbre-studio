@@ -224,6 +224,16 @@ const FilmEnvironment: React.FC<{spec: NonNullable<FilmSpec['env']>}> = ({spec})
   return null;
 };
 
+/* lite final render switches (REMOTION_LITE=1 → no AO, no chroma; the REMOTION_LITE_* ones are for timing each effect) */
+const envOn = (k: string) => typeof process !== 'undefined' && process.env[k] === '1';
+const LITE_FX = {
+  noAO: envOn('REMOTION_LITE') || envOn('REMOTION_LITE_NOAO'),
+  noChroma: envOn('REMOTION_LITE') || envOn('REMOTION_LITE_NOCHROMA'),
+  msaa: envOn('REMOTION_LITE_MSAA0') ? 0 : 4,
+  /** cheap AO: half resolution, fewer samples (REMOTION_LITE_AOFAST=1) */
+  aoFast: envOn('REMOTION_LITE_AOFAST'),
+};
+
 /* ───────── the whole thing, inside the canvas ───────── */
 export const FilmLook: React.FC<{spec: FilmSpec; draft?: boolean; background?: string}> = ({spec, draft, background}) => {
   const gl = useThree((s) => s.gl);
@@ -241,14 +251,14 @@ export const FilmLook: React.FC<{spec: FilmSpec; draft?: boolean; background?: s
   }, [scene, background]);
   const ao = spec.ao === false ? null : {radius: 0.55, intensity: 2.6, color: '#0A0810', ...spec.ao};
   const bloom = spec.bloom === false ? null : {intensity: 0.85, threshold: 0.72, smoothing: 0.25, ...spec.bloom};
-  const chroma = spec.chroma ?? 0.6;
+  const chroma = LITE_FX.noChroma ? 0 : spec.chroma ?? 0.6;
   const offset = useMemo(() => new THREE.Vector2(chroma / 1080, chroma / 1080), [chroma]);
   return (
     <>
       <FilmMaterials roughness={spec.roughness ?? 0.78} emissiveBoost={spec.emissiveBoost ?? 2.2} lightBoost={spec.lightBoost ?? 1} />
       {spec.env && <FilmEnvironment spec={spec.env} />}
-      <EffectComposer multisampling={draft ? 0 : 4} enableNormalPass={false}>
-        {ao && !draft ? <N8AO aoRadius={ao.radius} intensity={ao.intensity} distanceFalloff={1} color={ao.color} quality="high" /> : <></>}
+      <EffectComposer multisampling={draft ? 0 : LITE_FX.msaa} enableNormalPass={false}>
+        {ao && !draft && !LITE_FX.noAO ? <N8AO aoRadius={ao.radius} intensity={ao.intensity} distanceFalloff={1} color={ao.color} quality={LITE_FX.aoFast ? 'performance' : 'high'} halfRes={LITE_FX.aoFast} /> : <></>}
         {bloom ? <Bloom mipmapBlur intensity={bloom.intensity} luminanceThreshold={bloom.threshold} luminanceSmoothing={bloom.smoothing} /> : <></>}
         {chroma > 0 && !draft ? <ChromaticAberration offset={offset} radialModulation modulationOffset={0.35} blendFunction={BlendFunction.NORMAL} /> : <></>}
         <ToneMapping mode={spec.tone === 'aces' ? ToneMappingMode.ACES_FILMIC : spec.tone === 'agx' ? ToneMappingMode.AGX : ToneMappingMode.NEUTRAL} />

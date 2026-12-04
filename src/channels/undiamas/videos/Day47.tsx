@@ -358,7 +358,8 @@ const SHOTS: Shot[] = [
               sit: true,
               expr: c.expr,
               gaze: t < c.sip ? [0.35, 0.25] : [0.3, 0.2],
-              held: heldProp("coffee", t, { lift: sipCurve(t, c.sip) }),
+              // a small raise of the mug, not a full sip: a sip puts the cup across Young Leo's face (faces stay on)
+              held: heldProp("coffee", t, { lift: 0.35 * sipCurve(t, c.sip) }),
               facing: [0.25, 0, 2],
             }),
           ]}
