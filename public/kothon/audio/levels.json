@@ -226,5 +226,37 @@
  "public/audio/sfx/gen/reverse-swell-1.mp3": {
   "I": -10.3,
   "peak": 0
+ },
+ "public/kothon/audio/sfx/rain-07.mp3": {
+  "I": -29.3,
+  "peak": -6.7
+ },
+ "public/kothon/audio/sfx/airplane-fly-over-03.mp3": {
+  "I": -15,
+  "peak": -0.8
+ },
+ "public/kothon/audio/sfx/airplane-fly-by-01a.mp3": {
+  "I": -15.9,
+  "peak": -0.3
+ },
+ "public/kothon/audio/sfx/airplane-fly-over-01.mp3": {
+  "I": -17.4,
+  "peak": -0.2
+ },
+ "public/kothon/audio/sfx/propeller-plane-idle-01.mp3": {
+  "I": -10.4,
+  "peak": -0.9
+ },
+ "public/kothon/audio/sfx/airplane-take-off-01.mp3": {
+  "I": -14.4,
+  "peak": -0.4
+ },
+ "public/kothon/audio/sfx/airplane-landing-01.mp3": {
+  "I": -16.2,
+  "peak": -0.2
+ },
+ "public/kothon/audio/sfx/camera-shutter-click-01.mp3": {
+  "I": -25.4,
+  "peak": -7.6
  }
 }
