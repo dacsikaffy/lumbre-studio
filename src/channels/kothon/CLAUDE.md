@@ -86,6 +86,17 @@ Mid-century modern flat illustration, 1960s spy film poster style. Bold flat sha
 - Music is Kevin MacLeod (CC BY 4.0, credit in the description) and SFX from SoundJay; licences and the description block are in `public/kothon/audio/CREDITS.md`. Only use sources whose licence allows monetized YouTube.
 - Render muted in chunks (`--frames=a-b --muted --browser-executable=scripts/cloud-chrome.sh`), concat, mux the mix.
 
+## Depth, blinks and finishing (FILE 001 v2, Dec 2026)
+The user's note on v1: "visually is where I see it lack most the depth". Per-pixel depth warping looked wobbly and badly cut, so depth uses **rigid cut-out layers** (2–3 flat planes that slide past each other, like a multiplane camera).
+- **Cut:** `python3 scripts/kothon-depth.py` (Depth Anything V2 small, ONNX in `tools/depth/`) gives the depth map; `python3 scripts/kothon-layers.py <img> <depth.png> public/kothon/<ep>/layers/<id> <cut> [cut2] [--wand=x,y:k]` cuts along image edges (watershed, depth outline where the image has no edge) and fills the hole behind with LaMa (`tools/depth/lama.onnx`). Cut ≈ 0.4–0.45 for one figure against a room.
+- **Review every shot, always at both ends of the sweep:** `scripts/kothon-layer-tools.py sheet …` and `… ends …`. Reject a shot when a person or object sits on the cut (a table that moves while the person at it stays, a lamp on a table, a railing split in two, a head left behind) or when a ghost shows. Fixes: `unfloat` (hanging lamps back into the background), `deghost` (flat or dark backgrounds only). FILE 001: 25 tried, 14 kept. Close-ups and one-figure shots work; wide multi-figure shots mostly fail.
+- **Register:** `python3 scripts/kothon-depth-registry.py` writes `ep01/depth.ts`; `public/kothon/<ep>/layers/tune.json` sets `amp` (sweep px, 38 by default; 26–34 for wide shots, 28–30 where small edge specks remain) or `skip`. `CameraShot` (look.tsx) slides the layers over each image run, alternating direction run by run.
+- **Blinks:** `python3 scripts/kothon-blink.py <img> <outdir> "cx,cy,w,h" …` makes half and closed lid patches in the face's own colour; `--lidat` picks the skin point when the brow gets sampled. Boxes are in `ep01/blinks.ts`, and `Blink` in `fx.tsx` plays a 4-frame blink every 2.6–4.2 s. Skip faces where the patch doesn't match.
+- **Finishing (`fx.tsx`):** typed place/date supers lower-left (`SUPERS` in `cues.ts`, keep them off chapter cards), light leaks on chapter-card cuts, `ImgGlow` flame flicker on match/lighter shots, grain at 0.14.
+
+## Brand
+`brand.tsx`: logos `KTH-Logo-A/B/C` (800×800; YouTube shows a circle; C, the redacted K, is the pick) and banners `KTH-Banner-A/B` (2560×1440, text inside the 1546×423 safe area). Render with `npx remotion still`.
+
 ## Thumbnails
 - Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
 - A uniform series template: manila case-file look, "FILE 00N" tab, one big character, 2–4 huge words, one red stamp. Make 3 variants for YouTube's thumbnail test.
