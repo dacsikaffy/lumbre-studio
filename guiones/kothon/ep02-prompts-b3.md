@@ -1,6 +1,6 @@
 # FILE 002 · Flow batch 3 (script parts 2–4)
 
-Use Flow's best image model, 16:9, download at 2K. Send them back in order (B3-01 to B3-13).
+Use Flow's best image model, 16:9, download at 1K (I upscale). Send them back in order (B3-01 to B3-13).
 Attach the sheet named after each title. "hero" = keep your best take, I may ask Veo to animate it.
 
 **B3-01 · The pilot reports it** (no reference)
@@ -15,7 +15,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 A narrow street at night in the rain, two policemen in 1960s Egyptian police uniforms leading a young man in a suit away by the arms toward a dark car, a doorway light behind them.
 ```
 
-**B3-03 · Tel Aviv, the lesson** (no reference) · *depth, one figure*
+**B3-03 · Tel Aviv, the lesson** (attach B2-10, the Mossad chief) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 a solid man of 45 with receding dark hair, heavy dark eyebrows and a plain grey suit seen from behind standing at a tall office window, hands in his pockets, looking out over the white low rooftops of 1960s Tel Aviv and the blue sea.
@@ -30,7 +30,7 @@ a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk
 **B3-05 · The passport** (attach S1)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a woman's hand holding a plain navy blue passport booklet with a completely blank cover, resting on a café table in hard sunlight, a small coffee cup beside it.
+Close-up of a woman's hand holding a plain dark green 1960s passport booklet with a completely blank cover, resting on a café table in hard sunlight, a small coffee cup beside it.
 ```
 
 **B3-06 · Yusuf** (no reference) · *depth, one figure*
@@ -75,7 +75,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 Wide view of a garden club in 1960s Baghdad at night: strings of warm lanterns between palm trees, small round tables, foreigners and Iraqis in summer suits and dresses talking, a band stand in the distance.
 ```
 
-**B3-13 · Laughing together** (attach S1, S3)
+**B3-13 · Laughing together** (attach S1 and S4)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf and a man of 32 with short combed-back black hair and a neat black moustache in a white short-sleeved shirt laughing together at a small round table in a lantern-lit garden at night, two glasses on the table.

@@ -1,6 +1,6 @@
 # FILE 002 · Flow batch 6 (script parts 6–8)
 
-Use Flow's best image model, 16:9, download at 2K. Send them back in order (B6-01 to B6-13).
+Use Flow's best image model, 16:9, download at 1K (I upscale). Send them back in order (B6-01 to B6-13).
 Attach the sheet named after each title. "hero" = keep your best take, I may ask Veo to animate it.
 
 **B6-01 · The border at sunrise** (no reference)

@@ -1,6 +1,6 @@
 # FILE 002 · Flow batch 1: cast sheets + thumbnail art
 
-**This batch first** (packaging before scenes). Use Flow's best image model, 16:9, download at 2K.
+**This batch first** (packaging before scenes). Use Flow's best image model, 16:9, download at 1K (I upscale).
 Send back in order with the names below: **S1, S2, S3, S4, th1, th2, th3**. For the thumbnails, send your best two of each (th1a/th1b…).
 
 From FILE 002 on, every prompt starts with the **comic style anchor** (the look of the FILE 001 bright thumbnails).
