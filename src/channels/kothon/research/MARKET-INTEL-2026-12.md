@@ -117,20 +117,22 @@ Measured in the peer set (32 channels, 1,006 videos; hit rate with the pattern v
 
 ## 7. Sprint slate (decided from sections 2–5)
 
+Order updated 5 Dec 2026 (the user's decision): Operation Diamond moves to day 1, told through the female agent, because a woman in the title had the best hit rate (42%).
+
 The order puts the strongest evidence first, so the first five days build a base in the lanes that broke out for new channels.
 Each episode changes agency, era, place, ordeal or twist, to stay clear of "templated content". Years go on the thumbnail tab, not in the title.
 
 | Day | FILE | Story (you are…) | Lane evidence | Working title (45–60 characters) |
 |---|---|---|---|---|
-| 1 | 002 | On the team that must catch Adolf Eichmann in Buenos Aires, 1960, and fly him out alive | Nazi hunting + Mossad | Mossad Sends You to Catch a Nazi. He Can't Know. |
-| 2 | 003 | The Mossad officer who must get an Iraqi pilot to fly his MiG-21 to Israel, 1966 (Operation Diamond) | 908k peer winner; woman angle | Mossad Needs You to Steal a Soviet Jet |
+| 1 | 002 | The Mossad agent, a woman, who must get an Iraqi pilot to fly his MiG-21 to Israel, 1966 (Operation Diamond) | 908k peer winner; woman in title 42% hit; own autocomplete entries | Mossad Needs Her to Steal a Soviet Jet |
+| 2 | 003 | On the team that must catch Adolf Eichmann in Buenos Aires, 1960, and fly him out alive | Nazi hunting + Mossad | Mossad Sends You to Catch a Nazi. He Can't Know. |
 | 3 | 004 | An intelligence officer with days to plan a rescue 4,000 km away: Entebbe, 1976 | Hostage/rescue, best topic | You Have 90 Minutes to Rescue 100 Hostages |
 | 4 | 005 | A Soviet officer secretly working for the CIA in Moscow, 1985, as the other agents start vanishing | shnoop 1.8M / 1.0M / 533k | You're a CIA Spy in Moscow. Your Friends Are Vanishing. |
 | 5 | 006 | Virginia Hall, the American woman the Gestapo called the most dangerous Allied spy in France, 1942 | Woman in title 42% hit; SS/Nazi | The Gestapo Is Hunting You. She Has a Wooden Leg. |
 | 7 | 007 | An Israeli intelligence analyst counting down the hours before 5 June 1967 | Six-Day War 1.1M / 516k | You Have 3 Hours to Destroy an Air Force |
 | 9 | 008 | A CIA engineer digging under East Berlin in 1955, not knowing the KGB already knows | SecretsMapped Berlin tunnel 62x; mole twist | The CIA Digs You a Tunnel. The KGB Already Knows. |
 | 11 | 009 | The KGB's mirror of FILE 001: the KGB recruits you | Rank-ladder KGB 108k; MI6 344k | The KGB Recruits You (And Your Family Is Watched) |
-| 13 | 010 | Decided on day 9 from the retention and CTR of 002–006: either the second Nazi-hunt story (why Mossad never caught Mengele) or whichever lane won | data from our own channel | — |
+| 13 | 010 | Decided on day 9 from the retention and CTR of 002–006: the second Nazi-hunt story (why Mossad never caught Mengele), Eli Cohen (the one Mossad name with search demand, section 6) or whichever lane won | data from our own channel | — |
 
 FILE 009 runs only if FILE 001's average view duration is at least 35%. Otherwise its slot goes to the lane that wins in 002–006.
 
