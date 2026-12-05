@@ -1,6 +1,6 @@
 # Honeypot file (Vanunu, 1986) · Flow batch 1: thumbnail art + Cindy
 
-Packaging decided 5 Dec 2026 (the user):
+Packaging decided 5 Dec 2026 (the user). This is **FILE 004** (after Eichmann, FILE 003):
 - **Title:** Mossad's Honeypot: She Was Sent to Bring You Back
 - **Thumbnail:** th3, "SHE'S THE TRAP" (MOSSAD huge in black, the hook in the oxblood block, FILE tab with 1986).
 
