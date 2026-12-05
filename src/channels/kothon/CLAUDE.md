@@ -21,6 +21,9 @@ Reference breakdown (two Mossad videos, the channels and thumbnails the user sen
   - a twist at 60–75 % that changes what came before;
   - an ending that calls back the cold open.
 - Narration: present tense, second person, ~160–170 wpm. Pauses only before reveals. Tighten per the shared rule.
+  - The user records it in ElevenLabs as one part per script section. Keep the raw parts in `narration/raw/kothon/`, join them with 0.6 s gaps, then run `npm run tighten -- narration/raw/kothon/<ep>.mp3 public/kothon/<ep>.mp3 --paragraph 0.5`.
+  - Word timings: `npm run narration -- public/kothon/<ep>.mp3 kothon-<ep> en`. The trailing `en` is required, because the default is Spanish and Whisper then translates the opening.
+  - Tightening cuts dramatic pauses too. Put a beat of silence back before the 4–5 big reveals in the edit.
 - A new picture or graphic every ≤ 3 s, with movement inside every shot (push-ins, parallax, light flicker). There are no still slides.
 - Sound: a music bed that changes per stage, hits on stamps and reveals, room tone per place, silence before the twist. Master to −14 LUFS.
 
