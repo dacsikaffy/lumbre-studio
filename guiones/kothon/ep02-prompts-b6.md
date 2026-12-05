@@ -36,7 +36,7 @@ A quiet Baghdad street at night, a black 1960s sedan parked under a street lamp 
 **B6-06 · You understand** (attach S2) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf sitting at a café table, a folded newspaper lowered in her hands, her face pale and frozen, bright sunlight.
+Close-up of a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf sitting at a café table, a folded newspaper turned face-down in her hands, her face pale and frozen, bright sunlight.
 ```
 
 **B6-07 · Looking for a way out** (attach S4) · *depth, one figure*
@@ -45,7 +45,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 Close-up of a man of 32 with short combed-back black hair and a neat black moustache in a white shirt, half of his face lit by a warm lamp and half in deep shadow, staring straight ahead, unreadable.
 ```
 
-**B6-08 · The door** (attach S3)
+**B6-08 · The door** (attach S4)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 The silhouette of a man of 32 with short combed-back black hair and a neat black moustache standing in an open doorway, looking out into blinding bright light, the dark room behind him.
