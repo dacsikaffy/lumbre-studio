@@ -231,3 +231,59 @@ export const THUMBS_V2: Record<string, ThumbV2Props> = {
   'KTH-Thumb-01-7p': {file: 'MOSSAD · FILE 001', img: 'kothon/thumbs/ep01-th7a.jpg', focus: [0.62, 0.5], zoom: 1.05, lines: ['BECOME', 'HIM'], hot: 1, col: 400, tab: 46, area: [90, 60], ink: C.ink, panel: C.cream, lift: [1.45, 0.95]},
   'KTH-Thumb-01-4': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th4.jpg', focus: [0.62, 0.45], zoom: 1.05, lines: ['BECOME', 'SOMEONE', 'ELSE'], hot: 1, ink: C.ink, stamp: 'NEW IDENTITY', col: 560},
 };
+
+/**
+ * Bright template (FILE 001, after the feed test: the proven Mossad thumbnails average lightness ~60, our dark ones
+ * 22–39 and sank into YouTube's dark feed). Daylight comic art from Flow with empty sky; MOSSAD huge in black Anton
+ * on the sky, the hook in one oxblood block under it, the FILE tab top-left.
+ */
+export type ThumbV3Props = {
+  file: string;
+  img: string;
+  focus: [number, number];
+  zoom: number;
+  head: string;
+  /** hook lines inside the oxblood block */
+  sub: string[];
+  /** text box in thumbnail px: left, top, width */
+  box: [number, number, number];
+  headMax?: number;
+  subMax?: number;
+};
+
+export const ThumbV3: React.FC<ThumbV3Props> = ({file, img, focus, zoom, head, sub, box, headMax = 230, subMax = 130}) => {
+  const h = 720 * zoom;
+  const w = h * (2752 / 1536);
+  const left = Math.min(0, Math.max(1280 - w, 640 - focus[0] * w));
+  const top = Math.min(0, Math.max(720 - h, 360 - focus[1] * h));
+  const [bx, by, bw] = box;
+  // Anton caps run ~0.48 em per character
+  const headSize = Math.min(headMax, bw / (head.length * 0.48));
+  const longest = Math.max(...sub.map((t) => t.length));
+  const subSize = Math.min(subMax, (bw - 40) / (longest * 0.48));
+  return (
+    <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
+      <Img src={staticFile(img)} style={{position: 'absolute', left, top, width: w, height: h}} />
+      <AbsoluteFill style={{backgroundImage: `url(${staticFile('kothon/tex/grain.png')})`, backgroundSize: '700px 700px', mixBlendMode: 'overlay', opacity: 0.12}} />
+      <div style={{position: 'absolute', left: 34, top: -14, padding: '22px 24px 8px', background: C.camel, borderRadius: '0 0 12px 12px', boxShadow: hardShadow(6, 6, 'rgba(2,2,22,0.35)'), transform: 'rotate(-2deg)'}}>
+        <div style={{fontFamily: FONT.type, fontSize: 40, color: C.darkBrown, lineHeight: 1}}>{file}</div>
+      </div>
+      <div style={{position: 'absolute', left: bx, top: by, width: bw, display: 'flex', flexDirection: 'column', alignItems: 'flex-start'}}>
+        <div style={{fontFamily: FONT.stamp, fontSize: headSize, lineHeight: 0.98, color: C.ink, letterSpacing: 1, whiteSpace: 'nowrap', textShadow: hardShadow(5, 6, 'rgba(243,231,201,0.9)')}}>{head}</div>
+        <div style={{marginTop: 10, marginLeft: -6, background: C.oxblood, padding: '8px 20px 2px', transform: 'rotate(-2deg)', boxShadow: hardShadow(8, 10, 'rgba(2,2,22,0.45)')}}>
+          {sub.map((t, i) => (
+            <div key={i} style={{fontFamily: FONT.stamp, fontSize: subSize, lineHeight: 1.02, color: C.cream, letterSpacing: 1, whiteSpace: 'nowrap'}}>{t}</div>
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const THUMBS_V3: Record<string, ThumbV3Props> = {
+  'KTH-Thumb-01-8a': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th8a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['KNOWS', 'EVERYTHING'], box: [40, 62, 540]},
+  'KTH-Thumb-01-8b': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th8b.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['KNOWS', 'EVERYTHING'], box: [40, 62, 520]},
+  'KTH-Thumb-01-9': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th9.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['WANTS YOU'], box: [40, 62, 500]},
+  'KTH-Thumb-01-11a': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th11a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['1964'], box: [40, 62, 640]},
+  'KTH-Thumb-01-11b': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th11b.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['1964'], box: [40, 62, 640]},
+};
