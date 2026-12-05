@@ -77,3 +77,13 @@ Mid-century modern flat illustration, 1960s spy film poster style. Bold flat sha
 Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. A small bare dormitory room at night, the silver-haired man in his sixties from the first reference standing in the open doorway in his charcoal jacket and black turtleneck, the corridor light behind him throwing his long shadow across the floor, the young man from the second reference sitting up on a narrow iron bed, looking at him. Deep navy room, one warm wedge of light from the door.
 ```
 
+
+## Redo after review (5 Dec 2026)
+
+B3-14 came back with about 30 trainees (the class is 14, now 13) and fake writing on the board (cleaned in code). Optional redo:
+
+**B3-14 (redo) · The empty desk** (attach you-sheet)
+```
+Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. A small 1960s classroom in morning light with only fourteen wooden desks in three short rows, thirteen trainees seen from behind, among them the young man from the reference in an oxblood sweater, a quiet young woman in her late twenties with a black chin-length bob, cream blouse and navy skirt, and a broad-shouldered young man with a short blond crew cut and a tan short-sleeved shirt. One desk in the middle row is completely empty, its chair pushed in, nothing on it, a single hard shaft of window light falling exactly on it. A clean empty blackboard. Silent, ominous.
+```
+
