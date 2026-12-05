@@ -28,6 +28,16 @@ Reference breakdown (two Mossad videos, the channels and thumbnails the user sen
 - Sound: a music bed that changes per stage, hits on stamps and reveals, room tone per place, silence before the twist. Master to −14 LUFS.
 
 ## Look (decided Dec 2026, the user: "James Bond-esque noir")
+
+**From FILE 002 on (5 Dec 2026, the user's decision): the comic style** of the bright FILE 001 thumbnails replaces the flat poster look for scenes and thumbnails. FILE 001 keeps the flat look. Comic anchor (start of every FILE 002+ prompt):
+
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+```
+Night scenes: replace "Bright high-key daylight." with "Night: deep navy darkness with one warm light source and hard black shadows."
+Thumbnails from FILE 002 on use `ThumbV3`: bright comic art, the agency name huge in black Anton, the hook in an oxblood block, the FILE tab and an optional red arrow. Each file has its own cast (FILE 002: the woman agent and Munir, sheets in `guiones/kothon/ep02-prompts-b1.md`). Market research and the sprint slate: `research/MARKET-INTEL-2026-12.md`.
+
+The FILE 001 look below still applies to FILE 001 re-renders:
 - **Mid-century modern flat illustration, 1960s spy-film-poster style.**
   - Bold flat shapes with no outlines and paper grain.
   - Palette: ink black, camel, warm brown, oxblood red, cream, deep navy.
