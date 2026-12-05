@@ -1,0 +1,74 @@
+# Kothon Files (code name `kothon`)
+
+Long-form only YouTube channel, English. Handle @KothonFiles, display name "Kothon Files". Military and intelligence
+storytelling, pure entertainment, dramatized from public sources. Started Dec 2026.
+
+Only the **(shared, all channels)** sections of the root `CLAUDE.md` apply here. Nothing from Lumbre, HauteSaint or
+First Frame: their formats, characters, CTAs and retention rules for Shorts don't carry over.
+
+Reference breakdown (two Mossad videos, the channels and thumbnails the user sent): `REFERENCES.md`.
+
+## Where things go
+- Code: `src/channels/kothon/`. Assets: `public/kothon/` (style references in `public/kothon/refs/`).
+- Scripts: `guiones/kothon/`. Deliveries: `deliveries/<date>-kothon-<slug>/`.
+
+## Format
+- 16:9, 1920×1080. 12–16 min per video (over 8 min, for mid-rolls).
+- **Second-person POV, one story per video.** "You" are one recruit or operative living one ordeal inside a real agency and real, public history. It's not "the entire history of X" (saturated, and the references' format).
+- Every video:
+  - a cold open in a scene with a stake (≤ 30 s);
+  - stages of 60–120 s you can fail, each ending on an open loop;
+  - a twist at 60–75 % that changes what came before;
+  - an ending that calls back the cold open.
+- Narration: present tense, second person, ~160–170 wpm. Pauses only before reveals. Tighten per the shared rule.
+- A new picture or graphic every ≤ 3 s, with movement inside every shot (push-ins, parallax, light flicker). There are no still slides.
+- Sound: a music bed that changes per stage, hits on stamps and reveals, room tone per place, silence before the twist. Master to −14 LUFS.
+
+## Look (decided Dec 2026, the user: "James Bond-esque noir")
+- **Mid-century modern flat illustration, 1960s spy-film-poster style.**
+  - Bold flat shapes with no outlines and paper grain.
+  - Palette: ink black, camel, warm brown, oxblood red, cream, deep navy.
+  - Two tones per surface, and long hard shadows from one light.
+- Cream for day scenes and documents. Deep navy and black with one warm light for tense scenes.
+- The bar: `refs/style-night-street.jpg`, `refs/style-room.jpg`, `refs/style-closeup.jpg`.
+- Genre mood only: no 007, no gun-barrel, nothing from the Bond films.
+- Era: the Cold War (1950s–80s) by default. It matches the look, it's the richest public material, and it stays away from current-conflict politics.
+- **Faces:** minimal in wide shots, readable eyes and brows in close-ups.
+- **"You"** is shown mostly from behind, over the shoulder, as hands or in silhouette. Full face only at the 4–6 big emotional moments.
+- All text on screen is drawn by the engine; generated images never contain text.
+- **The "Files" graphics are drawn in code** and make up 30–40 % of shots:
+  - dossiers, ID cards, surveillance photos;
+  - redaction bars, stamps, "FILE 00N" tabs;
+  - map routes, intercepts.
+
+### Cast (locked)
+| Who | Look | Sheets |
+|---|---|---|
+| You | ~25, short black hair, clean-shaven smooth face, plain oxblood sweater, dark trousers, brown shoes | `refs/you-sheet.jpg`, `refs/you-expressions.jpg` |
+| The recruiter | early 60s, swept-back silver hair, lined face, clean-shaven, black turtleneck, charcoal grey wool jacket | `refs/recruiter-sheet.jpg`, `refs/recruiter-expressions.jpg` |
+
+## Images: the user generates them in Google Flow (decided Dec 2026)
+- I write prompts; the user generates them in Flow on the phone and uploads them; I do everything else.
+- **Every prompt is complete and ready to paste** (the user's request): style anchor, then subject, all in one block. Never "add the anchor yourself". Say which reference image to attach in Flow (a character's sheet) above the block.
+- Number the prompts by batch (10–15 per batch) and ask for them back in order. Ask for the largest download size Flow offers.
+- Flow can also animate stills (Veo). Keep that for 3–5 hero moments per video.
+
+Style anchor (start of every prompt):
+
+```
+Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs.
+```
+
+## Thumbnails
+- Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
+- A uniform series template: manila case-file look, "FILE 00N" tab, one big character, 2–4 huge words, one red stamp. Make 3 variants for YouTube's thumbnail test.
+- Never use real current politicians or real agency emblems (we make stylized ones).
+
+## Content rules
+- Entertainment, dramatized from public sources: books, memoirs, declassified records. The description says so. Disputed claims are framed as claims ("according to a former officer's memoir").
+- No usable tradecraft or how-to. No real living operatives by name unless they're public figures in published accounts. No sides in current conflicts.
+- Turn on YouTube's altered/synthetic content disclosure (AI voice and images).
+- Original research and voice: YouTube demotes mass-produced template channels.
+
+## Rendering
+Long-form, but light (2D stills plus motion, no 3D). Render in the cloud in muted `--frames` chunks plus an audio pass, each under the 2 h task limit, then join (see the First Frame notes on chunked renders). Keep each delivered file under 100 MB (re-encode if needed).
