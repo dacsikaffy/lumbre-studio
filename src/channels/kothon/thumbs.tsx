@@ -95,3 +95,114 @@ export const THUMBS: Record<string, ThumbProps> = {
   'KTH-Thumb-01b': {file: 'FILE 001', img: 'kothon/ep01/b1-02.jpg', focus: [0.5, 0.5], zoom: 1.0, words: ['HE KNOWS', 'EVERYTHING'], hot: 1, stamp: 'TOP SECRET'},
   'KTH-Thumb-01c': {file: 'FILE 001', img: 'kothon/ep01/b2-12.jpg', focus: [0.56, 0.42], zoom: 1.35, words: ['TELL', 'NO ONE'], hot: 1, stamp: 'CLASSIFIED'},
 };
+
+/**
+ * Full-bleed template (Dec 2026, from the user's Flow thumbnail art): one big face filling the right side of the frame,
+ * 2–3 huge words on the empty side, FILE tab, one stamp. Art: public/kothon/thumbs/<ep>-th<n>.jpg (2752×1536, the
+ * character on a plain background with the left half empty).
+ */
+export type ThumbV2Props = {
+  file: string;
+  img: string;
+  /** image point to centre (0–1) and zoom (1 = cover) */
+  focus: [number, number];
+  zoom: number;
+  /** one line each; the hot line gets an oxblood block */
+  lines: string[];
+  hot?: number;
+  /** text colour on the plain background */
+  ink?: string;
+  stamp: string;
+  /** width of the text column */
+  col?: number;
+  /** extra left-side wash so the words read (colour of the plain background) */
+  wash?: string;
+  /** block colour behind the hot line (default oxblood; ink when the background is oxblood) */
+  hotBg?: string;
+};
+
+export const ThumbV2: React.FC<ThumbV2Props> = ({file, img, focus, zoom, lines, hot = -1, ink = C.cream, stamp, col = 600, wash, hotBg = C.oxblood}) => {
+  const h = 720 * zoom;
+  const w = h * (2752 / 1536);
+  const left = Math.min(0, Math.max(1280 - w, 640 - focus[0] * w));
+  const top = Math.min(0, Math.max(720 - h, 360 - focus[1] * h));
+  // Anton caps run ~0.5 em per character: size each line to fill the column, capped so short words don't explode
+  const sizeOf = (t: string) => Math.min(200, (col - (t.length > 0 ? 40 : 0)) / (t.length * 0.5));
+  return (
+    <AbsoluteFill style={{background: C.black, overflow: 'hidden'}}>
+      <Img src={staticFile(img)} style={{position: 'absolute', left, top, width: w, height: h}} />
+      {wash ? <AbsoluteFill style={{background: `linear-gradient(90deg, ${wash} 0%, ${wash} 38%, transparent 56%)`}} /> : null}
+      <AbsoluteFill
+        style={{
+          backgroundImage: `url(${staticFile('kothon/tex/grain.png')})`,
+          backgroundSize: '700px 700px',
+          mixBlendMode: 'overlay',
+          opacity: 0.22,
+        }}
+      />
+      {/* FILE tab: the series mark, top-left */}
+      <div style={{position: 'absolute', left: 34, top: -14, padding: '22px 26px 8px', background: C.camel, borderRadius: '0 0 12px 12px', boxShadow: hardShadow(8, 8, 'rgba(2,2,22,0.6)'), transform: 'rotate(-2deg)'}}>
+        <div style={{fontFamily: FONT.type, fontSize: 40, color: C.darkBrown, lineHeight: 1}}>{file}</div>
+      </div>
+      {/* the words */}
+      <div style={{position: 'absolute', left: 40, top: 60, bottom: 150, width: col, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', gap: 4, paddingTop: 10}}>
+        {lines.map((t, i) => (
+          <div
+            key={i}
+            style={{
+              background: i === hot ? hotBg : 'transparent',
+              padding: i === hot ? '6px 20px 0' : '0 4px',
+              boxShadow: i === hot ? hardShadow(10, 12, 'rgba(2,2,22,0.6)') : undefined,
+              transform: `rotate(${i === hot ? -2 : 0}deg)`,
+              marginLeft: i === hot ? -8 : 0,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: FONT.stamp,
+                fontSize: sizeOf(t) * (i === hot ? 0.93 : 1),
+                lineHeight: 1.0,
+                color: i === hot ? C.cream : ink,
+                letterSpacing: 1,
+                whiteSpace: 'nowrap',
+                textShadow: i === hot ? undefined : hardShadow(6, 7, ink === C.cream ? 'rgba(2,2,22,0.75)' : 'rgba(2,2,22,0.18)'),
+              }}
+            >
+              {t}
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* the stamp, low on the text side, clear of the face */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 40 + col * 0.52,
+          top: 640,
+          whiteSpace: 'nowrap',
+          transform: 'translate(-50%, -50%) rotate(-8deg)',
+          color: C.oxblood,
+          border: `7px solid ${C.oxblood}`,
+          padding: '0 14px',
+          fontFamily: FONT.stamp,
+          fontSize: 54,
+          letterSpacing: 4,
+          lineHeight: 1.08,
+          background: 'rgba(243,231,201,0.9)',
+          WebkitMaskImage: `url(${staticFile('kothon/tex/stamp-mask.png')})`,
+          WebkitMaskSize: '100% 100%',
+        }}
+      >
+        <div style={{border: `3px solid ${C.oxblood}`, padding: '0 12px'}}>{stamp}</div>
+      </div>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 80% at 55% 45%, rgba(4,5,10,0) 60%, rgba(4,5,10,0.45) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+export const THUMBS_V2: Record<string, ThumbV2Props> = {
+  'KTH-Thumb-01-1': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th1.jpg', focus: [0.62, 0.45], zoom: 1.08, lines: ['MOSSAD', 'WANTS', 'YOU'], hot: 2, stamp: 'RECRUITED', col: 520},
+  'KTH-Thumb-01-2': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th2.jpg', focus: [0.6, 0.45], zoom: 1.05, lines: ['HE KNOWS', 'EVERYTHING'], hot: 1, stamp: 'TOP SECRET', col: 600},
+  'KTH-Thumb-01-3': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th3.jpg', focus: [0.587, 0.38], zoom: 1.5, lines: ['TRUST', 'NO ONE'], hot: 1, hotBg: C.ink, stamp: 'CLASSIFIED', col: 410},
+  'KTH-Thumb-01-4': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th4.jpg', focus: [0.62, 0.45], zoom: 1.05, lines: ['BECOME', 'SOMEONE', 'ELSE'], hot: 1, ink: C.ink, stamp: 'NEW IDENTITY', col: 560},
+};

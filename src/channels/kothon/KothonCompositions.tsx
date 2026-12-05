@@ -8,7 +8,7 @@ import {FilmLayer, ImageShot} from './look';
 import {Dossier, FileTitle, Newspaper} from './graphics';
 import {Ep01} from './ep01/Ep01';
 import {TOTAL_FRAMES as EP01_FRAMES} from './ep01/timeline';
-import {THUMBS, Thumb} from './thumbs';
+import {THUMBS, THUMBS_V2, Thumb, ThumbV2} from './thumbs';
 
 export const KTH_FPS = 30;
 
@@ -35,6 +35,9 @@ export const KothonCompositions: React.FC = () => (
     <Composition id="KTH-Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
     {Object.entries(THUMBS).map(([id, p]) => (
       <Composition key={id} id={id} component={Thumb} defaultProps={p} durationInFrames={1} fps={KTH_FPS} width={1280} height={720} />
+    ))}
+    {Object.entries(THUMBS_V2).map(([id, p]) => (
+      <Composition key={id} id={id} component={ThumbV2} defaultProps={p} durationInFrames={1} fps={KTH_FPS} width={1280} height={720} />
     ))}
   </Folder>
 );

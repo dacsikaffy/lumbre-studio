@@ -90,6 +90,7 @@ Mid-century modern flat illustration, 1960s spy film poster style. Bold flat sha
 - Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
 - A uniform series template: manila case-file look, "FILE 00N" tab, one big character, 2–4 huge words, one red stamp. Make 3 variants for YouTube's thumbnail test.
 - Never use real current politicians or real agency emblems (we make stylized ones).
+- **Full-bleed template (`ThumbV2`, from FILE 001 on):** the user generates the art in Flow: one character, big face, on a plain flat background with the left half empty. Files go in `public/kothon/thumbs/<ep>-th<n>.jpg`. The engine adds 2–3 huge Anton words on the empty side (one in an oxblood block, or ink on an oxblood background), the FILE tab top-left and the stamp low on the text side. Keep text and stamp clear of the bottom-right corner, where YouTube's timestamp sits. Compositions are `KTH-Thumb-<ep>-<n>`, rendered with `npx remotion still`.
 
 ## Content rules
 - Entertainment, dramatized from public sources: books, memoirs, declassified records. The description says so. Disputed claims are framed as claims ("according to a former officer's memoir").
