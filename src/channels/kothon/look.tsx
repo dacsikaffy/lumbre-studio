@@ -61,7 +61,7 @@ export const FilmLayer: React.FC<{children: React.ReactNode}> = ({children}) => 
           backgroundImage: `url(${staticFile('kothon/tex/grain.png')})`,
           backgroundPosition: `${(f * 397) % 1024}px ${(f * 613) % 1024}px`,
           mixBlendMode: 'overlay',
-          opacity: 0.17,
+          opacity: 0.14,
         }}
       />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(4,5,10,0) 60%, rgba(4,5,10,0.42) 100%)'}} />
@@ -154,39 +154,77 @@ const monotone = (xs: number[], ys: number[]) => {
   };
 };
 
+/** Parallax settings for a CameraShot drawn from cut-out layers: sideways slide (output px at p = 1) and extra push. */
+export type Parallax = {amp?: number; dir?: [number, number]; dolly?: number};
+
 /**
  * One continuous camera move over a Flow image: zoom and centre glide smoothly through the keys (no jumps), always
- * clamped so the image fills the frame. `children` are laid out in image space and move with it.
+ * clamped so the image fills the frame. `children` are laid out in image space and move with it (on the front layer).
+ * With `layers` (scripts/kothon-layers.py cut-outs) the same move becomes 2.5D: nearer layers slide further and grow a
+ * little more over the shot, like a camera moving through a pop-up book. Layers are rigid, so edges stay crisp.
  */
-export const CameraShot: React.FC<{src: string; keys: CamKey[]; flicker?: number; filter?: string; children?: React.ReactNode}> = ({src, keys, flicker = 0, filter, children}) => {
+export const CameraShot: React.FC<{
+  src: string;
+  keys: CamKey[];
+  flicker?: number;
+  filter?: string;
+  layers?: DepthLayer[];
+  par?: Parallax;
+  children?: React.ReactNode;
+}> = ({src, keys, flicker = 0, filter, layers, par, children}) => {
   const frame = useCurrentFrame();
   const xs = keys.map((k) => k.t);
-  const s = Math.max(1, monotone(xs, keys.map((k) => k.s))(frame));
+  const amp = par?.amp ?? 40;
+  const dir = par?.dir ?? [1, 0.12];
+  const dolly = par?.dolly ?? 0.06;
+  const pad = layers ? amp * 1.15 : 0; // room so a sliding layer never shows its own edge
+  const minS = layers ? (1920 + 2 * pad) / IMG_W + 0.004 : 1;
+  const s = Math.max(minS, monotone(xs, keys.map((k) => k.s))(frame));
   const W = IMG_W;
   const H = 1080;
-  const hw = 960 / s;
-  const hh = 540 / s;
+  const hw = (960 + pad) / s;
+  const hh = (540 + pad * Math.abs(dir[1])) / s;
   const cx = Math.min(W - hw - (W - 1920) / 2, Math.max(hw + (W - 1920) / 2, monotone(xs, keys.map((k) => k.x))(frame) * W));
   const cy = Math.min(H - hh, Math.max(hh, monotone(xs, keys.map((k) => k.y))(frame) * H));
   const fl = flicker ? 1 + flicker * (Math.sin(frame * 0.9) * 0.5 + Math.sin(frame * 2.3 + 1) * 0.3 + Math.sin(frame * 5.1) * 0.2) : 1;
   const filters = [fl !== 1 ? `brightness(${fl})` : '', filter ?? ''].join(' ').trim();
+  const box = (transform: string, content: React.ReactNode, key?: number) => (
+    <div key={key} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform}}>
+      {content}
+    </div>
+  );
+  if (!layers) {
+    return (
+      <AbsoluteFill style={{overflow: 'hidden', filter: filters || undefined}}>
+        {box(
+          `translate(960px, 540px) scale(${s}) translate(${-cx}px, ${-cy}px)`,
+          <>
+            <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
+            {children}
+          </>,
+        )}
+      </AbsoluteFill>
+    );
+  }
+  const end = xs[xs.length - 1] || 1;
+  const u = interpolate(frame, [0, end], [0, 1], {easing: Easing.bezier(0.37, 0, 0.42, 1), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const sweep = (u - 0.5) * 2 * amp;
+  const top = layers.length - 1;
   return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          top: 0,
-          width: W,
-          height: H,
-          transformOrigin: '0 0',
-          transform: `translate(960px, 540px) scale(${s}) translate(${-cx}px, ${-cy}px)`,
-          filter: filters || undefined,
-        }}
-      >
-        <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
-        {children}
-      </div>
+    <AbsoluteFill style={{overflow: 'hidden', filter: filters || undefined}}>
+      {layers.map((l, i) => {
+        const sk = s * (1 + dolly * l.p * u);
+        const ox = (sweep * dir[0] * l.p) / sk;
+        const oy = (sweep * dir[1] * l.p) / sk;
+        return box(
+          `translate(960px, 540px) scale(${sk}) translate(${-cx + ox}px, ${-cy + oy}px)`,
+          <>
+            <Img src={staticFile(l.src)} style={{width: '100%', height: '100%', display: 'block'}} />
+            {i === top ? children : null}
+          </>,
+          i,
+        );
+      })}
     </AbsoluteFill>
   );
 };

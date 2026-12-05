@@ -4,7 +4,9 @@
  * scripts/kothon-mix.mjs (bundled with esbuild) so picture and sound share one clock.
  */
 import narration from '../../../data/narration/kothon-ep01.json';
-import {AMB, CUES, MUSIC, PAUSES, SFX, type BedCue, type Shot} from './cues';
+import {AMB, CUES, MUSIC, PAUSES, SFX, SUPERS, type BedCue, type Shot} from './cues';
+import {DEPTH} from './depth';
+import type {DepthLayer, Parallax} from '../look';
 
 export const FPS = 30;
 const LEAD_OUT = 4.2; // seconds of end card after the last word
@@ -62,7 +64,7 @@ const WORD_STARTS = WORDS.map((w) => toVideo(w.start));
 
 // ---- picture ----
 export type CamKey = {t: number; s: number; x: number; y: number};
-export type ImgRun = {kind: 'cam'; src: string; keys: CamKey[]; fl?: number; filter?: string; passport?: boolean};
+export type ImgRun = {kind: 'cam'; src: string; keys: CamKey[]; fl?: number; filter?: string; passport?: boolean; layers?: DepthLayer[]; par?: Parallax};
 export type ResolvedShot = {from: number; dur: number; shot: Shot | ImgRun; key: string};
 
 type Img = Extract<Shot, {kind: 'img'}>;
@@ -89,6 +91,7 @@ export const SHOTS: ResolvedShot[] = (() => {
   const ends = starts.map((_, i) => (i + 1 < starts.length ? starts[i + 1] : TOTAL_SEC));
   const out: ResolvedShot[] = [];
   let i = 0;
+  let runNo = 0;
   while (i < CUES.length) {
     const c = CUES[i];
     if (c.shot.kind !== 'img') {
@@ -131,6 +134,9 @@ export const SHOTS: ResolvedShot[] = (() => {
     });
     const first = c.shot;
     const shots = CUES.slice(i, j + 1).map((x) => x.shot as Img);
+    const id = src.replace(/^.*\//, '').replace(/\.jpg$/, '');
+    const dep = DEPTH[id];
+    runNo++;
     out.push({
       from: t0,
       dur: ends[j] - t0,
@@ -142,6 +148,12 @@ export const SHOTS: ResolvedShot[] = (() => {
         fl: shots.find((x) => x.fl)?.fl,
         filter: first.filter,
         passport: shots.some((x) => x.passport),
+        ...(dep
+          ? {
+              layers: dep.p.map((p, k) => ({src: `kothon/ep01/layers/${id}/${dep.files[k]}`, p})),
+              par: {amp: dep.amp ?? 38, dolly: dep.dolly ?? 0.06, dir: [runNo % 2 ? 1 : -1, dep.dy ?? 0.12] as [number, number]},
+            }
+          : {}),
       },
     });
     i = j + 1;
@@ -165,4 +177,10 @@ export const AMB_SEGMENTS = bedResolve(AMB);
 export const SFX_EVENTS = (() => {
   const find = finder();
   return SFX.map((s) => ({file: s.file, vol: s.vol ?? 0.5, dur: s.dur, at: Math.max(0, toVideo(WORDS[find(s.at)].start) + (s.off ?? 0) - CUT_LEAD)}));
+})();
+
+/** Place / date supers, in frames. */
+export const SUPER_EVENTS = (() => {
+  const find = finder();
+  return SUPERS.map((s) => ({text: s.text, from: Math.round(Math.max(0, toVideo(WORDS[find(s.at)].start) + (s.off ?? 0)) * FPS)}));
 })();

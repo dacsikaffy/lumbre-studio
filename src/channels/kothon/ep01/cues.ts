@@ -450,3 +450,18 @@ export const SFX: SfxCue[] = [
   S('This was Kothon Files', 'typewriter-1', 0.15, 0.2, 1.4),
   S('This was Kothon Files', 'audio/sfx/gen/sello-1.mp3', 0.7, 54 / 30),
 ];
+
+// ---------- place / date supers (typed lower-left, like a case-file film) ----------
+export type SuperCue = {at: string; off?: number; text: string};
+export const SUPERS: SuperCue[] = [
+  {at: "It's the back room", off: 0.2, text: 'TEL AVIV  ·  1964'},
+  {at: 'translating shipping papers', text: 'HAIFA  ·  THE PORT'},
+  {at: 'no name on the gate', off: -0.4, text: 'THE ACADEMY  ·  OUTSIDE TEL AVIV'},
+  {at: 'Syria has arrested', text: 'JANUARY 1965'},
+  {at: 'In Cairo Egyptian police', text: 'FEBRUARY 1965'},
+  {at: 'At three in the morning', text: '03:00'},
+  {at: 'in Damascus in a public', text: 'DAMASCUS  ·  18 MAY 1965'},
+  {at: 'A hotel bar', off: 0.2, text: 'TEL AVIV  ·  HOTEL BAR'},
+  {at: 'At the airport', text: 'LOD AIRPORT'},
+  {at: 'Years later', text: 'YEARS LATER'},
+];
