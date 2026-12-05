@@ -21,7 +21,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 A row of big grey-green and sand camouflaged twin-engine 1960s jet fighters with drooping tail wings parked on an apron at sunset, long shadows.
 ```
 
-**B8-04 · Munir, years later** (attach S3) · *depth, one figure*
+**B8-04 · Munir, years later** (attach S4) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 A man in his sixties with grey combed-back hair and a grey moustache sitting alone on a garden bench in a quiet green park, hands on his knees, calm, looking into the distance.
