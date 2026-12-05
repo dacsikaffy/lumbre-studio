@@ -251,3 +251,57 @@ export const shake = (frame: number, at: number, amp = 7, len = 8) => {
   const k = (1 - d / len) * amp;
   return {x: Math.sin(d * 7.1) * k, y: Math.cos(d * 5.3) * k};
 };
+
+/** One cut-out layer of a Flow image (scripts/kothon-layers.py): full image size, `p` = how much it moves (0 back, 1 front). */
+export type DepthLayer = {src: string; p: number};
+
+/**
+ * 2.5D shot: rigid paper-cutout layers, a pop-up book under a moving camera. Every layer shares the base push-in;
+ * nearer layers slide further sideways (`amp`, output px at p = 1) and grow a little more (`dolly`), so the room
+ * opens up behind the figure. Layers never warp, so edges stay as crisp as the illustration.
+ */
+export const DepthShot: React.FC<{
+  layers: DepthLayer[];
+  from?: number;
+  to?: number;
+  focus?: [number, number];
+  amp?: number;
+  dir?: [number, number];
+  dolly?: number;
+}> = ({layers, from = 1.05, to = 1.11, focus = [0.5, 0.45], amp = 40, dir = [1, 0.15], dolly = 0.06}) => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const t = interpolate(frame, [0, durationInFrames - 1], [0, 1], {easing: Easing.bezier(0.37, 0, 0.42, 1), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const s = from + (to - from) * t;
+  const W = IMG_W;
+  const H = 1080;
+  const hw = 960 / s;
+  const hh = 540 / s;
+  const cx = Math.min(W - hw - (W - 1920) / 2, Math.max(hw + (W - 1920) / 2, focus[0] * W));
+  const cy = Math.min(H - hh, Math.max(hh, focus[1] * H));
+  const sweep = (t - 0.5) * 2 * amp; // output px at p = 1
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      {layers.map((l, i) => {
+        const sk = s * (1 + dolly * l.p * t);
+        const ox = (sweep * dir[0] * l.p) / sk;
+        const oy = (sweep * dir[1] * l.p) / sk;
+        return (
+          <Img
+            key={i}
+            src={staticFile(l.src)}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: W,
+              height: H,
+              transformOrigin: '0 0',
+              transform: `translate(960px, 540px) scale(${sk}) translate(${-cx + ox}px, ${-cy + oy}px)`,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
