@@ -18,7 +18,7 @@ Medium shot from the side of a woman of about 28 with a dark brown chin-length 1
 **B2-03 · The air base at dawn** (no reference)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Wide view of a desert air base at dawn: a row of four a small silver 1960s delta-wing jet fighter with a round air intake in its nose, a single tall tail fin and small swept tail wings, parked on a pale concrete apron, long shadows, heat haze, flat desert and a low hangar on the horizon, pale pink and sand sky.
+Wide view of a desert air base at dawn: a row of four small silver 1960s delta-wing jet fighters, each with a round air intake in its nose, a single tall tail fin and small swept tail wings, parked on a pale concrete apron, long shadows, heat haze, flat desert and a low hangar on the horizon, pale pink and sand sky.
 ```
 
 **B2-04 · Munir climbs in** (attach S3)
@@ -30,7 +30,7 @@ Low angle of a man of 32 with short combed-back black hair and a neat black mous
 **B2-05 · Strap and visor** (attach S3)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Tight close-up inside a 1960s jet cockpit of a man of 32 with short combed-back black hair and a neat black moustache's gloved hands fastening the chin strap of his white flight helmet, his eyes calm but intense, bright morning sky through the canopy.
+Tight close-up inside a 1960s jet cockpit of a man of 32 with short combed-back black hair and a neat black moustache, his gloved hands fastening the chin strap of his white flight helmet, his eyes calm but intense, bright morning sky through the canopy.
 ```
 
 **B2-06 · An empty courtyard** (no reference)

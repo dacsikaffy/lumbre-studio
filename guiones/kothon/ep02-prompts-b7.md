@@ -36,7 +36,7 @@ Close-up from below of a silver jet fighter's landing gear wheels unfolding and 
 **B7-06 · Three jets descending** (no reference)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-a small silver 1960s delta-wing jet fighter with a round air intake in its nose, a single tall tail fin and small swept tail wings flanked by two a silver delta-wing jet fighter with a long pointed nose and no tail wingss, flying low in a loose formation over green and gold Israeli fields toward a distant runway, bright afternoon light.
+a small silver 1960s delta-wing jet fighter with a round air intake in its nose, a single tall tail fin and small swept tail wings, flanked by two silver delta-wing jet fighters with long pointed noses and no tail wings, flying low in a loose formation over green and gold Israeli fields toward a distant runway, bright afternoon light.
 ```
 
 **B7-07 · Touchdown** (no reference)

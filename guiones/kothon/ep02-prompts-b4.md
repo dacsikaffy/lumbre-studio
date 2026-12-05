@@ -24,7 +24,7 @@ Close-up of a single round 1960s cockpit fuel gauge with a plain dial and no num
 **B4-04 · His children** (attach S3)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a man of 32 with short combed-back black hair and a neat black moustache's hands holding open a leather wallet showing a small black-and-white photo of two small children, a boy and a girl, smiling, lantern light.
+Close-up of the hands of a man of 32 with a neat black moustache, holding open a leather wallet showing a small black-and-white photo of two small children, a boy and a girl, smiling, lantern light.
 ```
 
 **B4-05 · Writing it down** (attach S1) · *depth, one figure*

@@ -8,7 +8,7 @@ It is already included in each block below, so copy the whole block.
 
 ---
 
-**S1 · You (character sheet)** (no reference)
+**S1 · You (character sheet)** (attach your th1 thumbnail image, so she matches the woman you already made)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Day scenes bright and high-key; night scenes deep navy with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 Character sheet of the same woman of about 28, dark brown hair in a chin-length 1960s flip, large dark eyes, straight dark eyebrows, a small confident half smile, oxblood red silk scarf knotted at the neck, camel long-sleeved blouse, navy knee-length skirt, navy flat shoes, a slim gold wristwatch. Four views evenly spaced on a plain cream background: front, three-quarter, side profile, back. Neutral standing pose, full body.
@@ -20,7 +20,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 Expression sheet of the same woman of about 28, dark brown chin-length 1960s flip, oxblood scarf: six head-and-shoulders portraits in a neat grid on a plain cream background. Warm listening smile, laughing, quietly worried, cold and focused, holding back tears, eyes closed in relief.
 ```
 
-**S3 · Munir, the pilot (character sheet)** (no reference)
+**S3 · Munir, the pilot (character sheet)** (attach your th2 thumbnail image, so he matches the pilot you already made)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Day scenes bright and high-key; night scenes deep navy with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
 Character sheet of the same Middle Eastern man of 32, short black hair neatly combed back, a neat black moustache, tired intelligent eyes, olive green 1960s military flight suit with zip pockets, no badges, black boots, a white flight helmet held under one arm. Four views evenly spaced on a plain cream background: front, three-quarter, side profile, back. Neutral standing pose, full body.
