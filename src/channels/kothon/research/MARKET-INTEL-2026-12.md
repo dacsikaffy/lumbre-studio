@@ -98,7 +98,22 @@ Measured in the peer set (32 channels, 1,006 videos; hit rate with the pattern v
 
 ## 6. Search demand (YouTube autocomplete, US/UK/CA/AU)
 
-(filled in from `study/demand/kothon-<date>/demand.md` — see below)
+4,536 autocomplete lookups (42 seeds × "", a–z × 4 countries), 12,183 distinct searches. Points = sum of 1/position.
+(The topic buckets in demand.md are noisy: "oss" matches "mossad", "sas" matches "assassination", "gru" matches the Minions. Read the query list, not the buckets.)
+
+- **People search generically, not by operation name.**
+  - The top searches are "famous spies" (85), "world war 2 spies" (72), "most dangerous spy" (65), "kgb defector interview" (55), "how the kgb worked" (53), **"how mossad works" (52)**, "mossad agent" (27), "israeli spy" (26), **"how mossad recruits" (17)**, "how does the cia recruit" (13).
+  - Operation names barely register: Eichmann 0.7, Entebbe 1.3, the Berlin tunnel 0, Ames/Hanssen 0, Mengele 0, the Six-Day War 0 from these seeds.
+  - So our stories are **browse/suggested topics**: titles must sell the stake (section 4), not the name.
+- **Search does back two of our files.**
+  - FILE 001's topic is a top-25 query ("how mossad recruits").
+  - FILE 002 has its own autocomplete entries: "how mossad stole iraqi mig-21", "how mossad hunted and captured the soviet union's mig-21", "mossad mig 21".
+  - The **female-spy** angle has search too: "most dangerous female spy" / "…woman spy" (5 each), "female spies in world war 2" (4.4, which backs FILE 006 Virginia Hall), "israeli female spy" (4.0), "mossad women agent" (6.8).
+- **KGB has the strongest "how it worked" demand** ("how the kgb worked", "how did the kgb work", "what is the kgb", "nkvd"). That supports FILE 009 (The KGB Recruits You).
+- **Eli Cohen** is the one Mossad person with real search (25 points across 9 queries: "israeli spy eli cohen", "mossad agent eli cohen"). He goes into the backlog for the slot after the sprint.
+- "POV you are a spy" / "what if you joined the Mossad" have no search demand. Confirmed: the POV is our storytelling, not a search hook.
+
+**Use:** put the search phrases in the description's first two lines, the chapters and the tags ("how Mossad recruits", "Mossad women agent", "how Mossad stole the Iraqi MiG-21", "female spy"), while the title stays a stake.
 
 ## 7. Sprint slate (decided from sections 2–5)
 
