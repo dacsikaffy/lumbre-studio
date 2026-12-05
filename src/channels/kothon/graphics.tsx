@@ -42,26 +42,55 @@ export const LampTable: React.FC<{pool?: {x: number; y: number; r: number}; chil
 const ease = Easing.bezier(0.33, 0, 0.3, 1);
 
 /** The open candidate folder: your photo clipped left, typed assessment right, the name redacted, RECRUITED stamped. */
-export const Dossier: React.FC<{stampAt?: number}> = ({stampAt = 78}) => {
+export type DossierProps = {
+  stampAt?: number;
+  /** frames to shift the typing by; a big negative number shows the sheet already typed */
+  delay?: number;
+  stamp?: string;
+  header?: string;
+  lines?: [string, string][];
+  card?: [string, string];
+  /** frame at which an oxblood ring is drawn around the index card's second line ("SPOTTED BY: D.") */
+  circleAt?: number;
+  redactName?: boolean;
+  /** camera path: start and end [x, y, scale] */
+  cam?: [[number, number, number], [number, number, number]];
+};
+
+const DOSSIER_LINES: [string, string][] = [
+  ['NAME', ''],
+  ['BORN', 'LYON, FRANCE, 1939'],
+  ['TO ISRAEL', '1948 (AGE 9)'],
+  ['LANGUAGES', 'FRENCH, GERMAN, ARABIC'],
+  ['OCCUPATION', 'TRANSLATOR, PORT OF HAIFA'],
+  ['BLOOD TYPE', 'A NEG.'],
+  ['OBSERVED', '11 MONTHS'],
+];
+
+export const Dossier: React.FC<DossierProps> = ({
+  stampAt = 78,
+  delay = 0,
+  stamp = 'RECRUITED',
+  header = 'CANDIDATE ASSESSMENT',
+  lines = DOSSIER_LINES,
+  card = ['SUBJECT 14', 'SPOTTED BY: D.\nAPPROVED: E.'],
+  circleAt,
+  redactName = true,
+  cam = [[720, 500, 1.24], [1020, 540, 1.08]],
+}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const t = interpolate(frame, [0, durationInFrames], [0, 1], {easing: ease, extrapolateRight: 'clamp'});
   // camera: starts close on the photo, drifts right across the typed page
-  const cs = 1.24 - 0.16 * t;
-  const cx = interpolate(t, [0, 1], [720, 1020]);
-  const cy = interpolate(t, [0, 1], [500, 540]);
+  const cs = interpolate(t, [0, 1], [cam[0][2], cam[1][2]]);
+  const cx = interpolate(t, [0, 1], [cam[0][0], cam[1][0]]);
+  const cy = interpolate(t, [0, 1], [cam[0][1], cam[1][1]]);
   const sh = shake(frame, stampAt, 8, 9);
-  const lines: [string, string][] = [
-    ['NAME', ''],
-    ['BORN', 'LYON, FRANCE, 1939'],
-    ['TO ISRAEL', '1948 (AGE 9)'],
-    ['LANGUAGES', 'FRENCH, GERMAN, ARABIC'],
-    ['OCCUPATION', 'TRANSLATOR, PORT OF HAIFA'],
-    ['BLOOD TYPE', 'A NEG.'],
-    ['OBSERVED', '11 MONTHS'],
-  ];
-  const lineStart = (i: number) => 6 + i * 9;
-  const redact = interpolate(frame, [lineStart(0) + 6, lineStart(0) + 13], [0, 1], {easing: ease, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const lineStart = (i: number) => delay + 6 + i * 9;
+  const redact = redactName
+    ? interpolate(frame, [lineStart(0) + 6, lineStart(0) + 13], [0, 1], {easing: ease, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : 0;
+  const ring = circleAt === undefined ? 0 : interpolate(frame, [circleAt, circleAt + 10], [0, 1], {easing: ease, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <AbsoluteFill style={{transformOrigin: `${cx}px ${cy}px`, transform: `translate(${960 - cx + sh.x}px, ${540 - cy + sh.y}px) scale(${cs})`}}>
@@ -88,13 +117,28 @@ export const Dossier: React.FC<{stampAt?: number}> = ({stampAt = 78}) => {
             <div style={{position: 'absolute', left: 110, top: 580, width: 400, height: 140, background: C.cream, transform: 'rotate(2deg)', boxShadow: hardShadow(12, 14, 'rgba(70,35,12,0.4)')}}>
               <Paper opacity={0.4} />
               <div style={{position: 'absolute', left: 0, right: 0, top: 44, height: 4, background: C.oxblood, opacity: 0.55}} />
-              <Typed text="SUBJECT 14" start={2} cps={4} style={{position: 'absolute', left: 26, top: 6, fontSize: 30}} />
-              <Typed text={'SPOTTED BY: D.\nAPPROVED: E.'} start={10} cps={4} style={{position: 'absolute', left: 26, top: 58, fontSize: 26, lineHeight: '36px'}} />
+              <Typed text={card[0]} start={delay + 2} cps={4} style={{position: 'absolute', left: 26, top: 6, fontSize: 30}} />
+              <Typed text={card[1]} start={delay + 10} cps={4} style={{position: 'absolute', left: 26, top: 58, fontSize: 26, lineHeight: '36px'}} />
+              {ring > 0 ? (
+                <svg width={300} height={70} viewBox="0 0 300 70" style={{position: 'absolute', left: 6, top: 50, overflow: 'visible'}}>
+                  <path
+                    d="M150 6 C 250 4, 296 18, 292 36 C 288 58, 200 66, 140 64 C 60 62, 6 54, 8 34 C 10 14, 80 4, 168 8"
+                    fill="none"
+                    stroke={C.oxblood}
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDasharray={1}
+                    strokeDashoffset={1 - ring}
+                    opacity={0.85}
+                  />
+                </svg>
+              ) : null}
             </div>
             {/* right: typed assessment sheet */}
             <div style={{position: 'absolute', left: 670, top: 30, width: 540, height: 720, background: C.cream, transform: 'rotate(1.2deg)', boxShadow: hardShadow(14, 18, 'rgba(70,35,12,0.4)')}}>
               <Paper opacity={0.45} />
-              <Typed text="CANDIDATE ASSESSMENT" start={0} cps={5} style={{position: 'absolute', left: 44, top: 40, fontSize: 34}} />
+              <Typed text={header} start={delay} cps={5} style={{position: 'absolute', left: 44, top: 40, fontSize: 34}} />
               <div style={{position: 'absolute', left: 44, top: 92, width: 450, height: 5, background: C.typeInk, opacity: 0.85}} />
               {lines.map(([k, v], i) => (
                 <div key={k} style={{position: 'absolute', left: 44, top: 124 + i * 62}}>
@@ -103,7 +147,7 @@ export const Dossier: React.FC<{stampAt?: number}> = ({stampAt = 78}) => {
                   {i === 0 ? <div style={{position: 'absolute', left: 0, top: 32, width: 330 * redact, height: 34, background: C.ink}} /> : null}
                 </div>
               ))}
-              <Stamp text="RECRUITED" at={stampAt} x={300} y={642} rotate={-9} size={96} />
+              {stamp ? <Stamp text={stamp} at={stampAt} x={300} y={642} rotate={-9} size={96} /> : null}
             </div>
           </div>
         </LampTable>
@@ -171,11 +215,12 @@ export const Newspaper: React.FC = () => {
 };
 
 /** FILE 001 title: the closed case file under the lamp, label typed on, TOP SECRET stamped. */
-export const FileTitle: React.FC<{file?: string; title?: string; sub?: string; stampAt?: number}> = ({
+export const FileTitle: React.FC<{file?: string; title?: string; sub?: string; stampAt?: number; stamp?: string}> = ({
   file = 'FILE 001',
   title = 'THE RECRUIT',
   sub = 'TEL AVIV, 1964',
   stampAt = 40,
+  stamp = 'TOP SECRET',
 }) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
@@ -199,7 +244,7 @@ export const FileTitle: React.FC<{file?: string; title?: string; sub?: string; s
               <Typed text={title} start={16} cps={2.2} style={{position: 'absolute', left: 30, top: 74, fontSize: 64}} />
               <Typed text={sub} start={26} cps={2.5} style={{position: 'absolute', left: 30, top: 152, fontSize: 32, opacity: 0.75}} />
             </div>
-            <Stamp text="TOP SECRET" at={stampAt} x={480} y={500} rotate={-7} size={92} />
+            <Stamp text={stamp} at={stampAt} x={480} y={500} rotate={-7} size={92} />
           </div>
         </LampTable>
       </AbsoluteFill>

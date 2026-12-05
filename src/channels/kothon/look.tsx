@@ -69,7 +69,13 @@ export const FilmLayer: React.FC<{children: React.ReactNode}> = ({children}) => 
   );
 };
 
-/** A generated still with movement: eased push-in toward a focus point, slow drift, optional lamp flicker. */
+/** Flow images are 2752×1536 (16:8.93); cover-fit into 1920×1080 crops a few px left and right. */
+const IMG_W = 1080 * (2752 / 1536);
+
+/**
+ * A generated still with movement: eased push-in toward a focus point, slow drift, optional lamp flicker.
+ * `children` are laid out in the image's own space (percent of the image) and move with it, e.g. text on a passport page.
+ */
 export const ImageShot: React.FC<{
   src: string;
   from?: number;
@@ -77,25 +83,36 @@ export const ImageShot: React.FC<{
   focus?: [number, number];
   drift?: [number, number];
   flicker?: number;
-}> = ({src, from = 1.04, to = 1.12, focus = [0.5, 0.5], drift = [0, 0], flicker = 0}) => {
+  filter?: string;
+  children?: React.ReactNode;
+}> = ({src, from = 1.04, to = 1.12, focus = [0.5, 0.5], drift = [0, 0], flicker = 0, filter, children}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const t = interpolate(frame, [0, durationInFrames], [0, 1], {easing: Easing.bezier(0.33, 0, 0.4, 1), extrapolateRight: 'clamp'});
   const s = from + (to - from) * t;
   const fl = flicker ? 1 + flicker * (Math.sin(frame * 0.9) * 0.5 + Math.sin(frame * 2.3 + 1) * 0.3 + Math.sin(frame * 5.1) * 0.2) : 1;
+  // keep the scaled image covering the frame whatever the focus point
+  const fx = focus[0] * IMG_W;
+  const fy = focus[1] * 1080;
+  const left = (1920 - IMG_W) / 2;
+  const filters = [fl !== 1 ? `brightness(${fl})` : '', filter ?? ''].join(' ').trim();
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Img
-        src={staticFile(src)}
+      <div
         style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%`,
+          position: 'absolute',
+          left,
+          top: 0,
+          width: IMG_W,
+          height: 1080,
+          transformOrigin: `${fx}px ${fy}px`,
           transform: `scale(${s}) translate(${drift[0] * t}px, ${drift[1] * t}px)`,
-          filter: fl !== 1 ? `brightness(${fl})` : undefined,
+          filter: filters || undefined,
         }}
-      />
+      >
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
+        {children}
+      </div>
     </AbsoluteFill>
   );
 };

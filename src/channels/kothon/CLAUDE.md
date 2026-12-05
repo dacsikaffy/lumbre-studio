@@ -76,6 +76,15 @@ Mid-century modern flat illustration, 1960s spy film poster style. Bold flat sha
 - `graphics.tsx` holds the "Files" graphics: `LampTable` (B1-04's table and hard lamp pool), `Dossier`, `Newspaper` (fictional masthead), `FileTitle`.
 - Textures are generated once in `public/kothon/tex/` (grain, paper, stamp mask). Keep the paper mottle subtle: the images are flat.
 - Compositions `KTH-*` live in `KothonCompositions.tsx` at **30 fps** (long-form, still images: half the render cost of 60). `KTH-LookDemo` renders 5 s in about 50 s in the cloud.
+- `cards.tsx`: `IndexCard` (typed lines, strike, redaction, stamp; kinds card / clipping / ticket), `Calendar`, `MapRoute` (1965 coast, Nile, pins, dashed routes; no borders drawn), `PassportText` (typed onto B6-02's blank page via `ImageShot` children, which are laid out in image space).
+
+## Building an episode (FILE 001 is the template, `ep01/`)
+- `cues.ts` is the whole edit: picture cues, reveal pauses, music beds, room tone and SFX, each anchored to a narration word (`'far end is ^Dove'`: `^` marks the anchor word). Phrases are found in order, per list: if a phrase also occurs earlier (e.g. "you say yes" inside "If you say yes, within…"), add words until it is unique.
+- `timeline.ts` resolves it: pauses go back in, image holds over 3 s become reframes (wide → tight → medium) cut on word starts, `hold: true` keeps a reveal on one framing.
+- `Ep01.tsx` (`KTH-Ep01`) draws the picture; the narration pieces are in it for Studio preview only.
+- Sound: `node scripts/kothon-mix.mjs ep01` → `out/kothon/ep01.mix.wav`, mastered to −14 LUFS / −1 dBTP. Music beds levelled to −27 LUFS and ducked under the voice by sidechain; levels per file cached in `public/kothon/audio/levels.json`.
+- Music is Kevin MacLeod (CC BY 4.0, credit in the description) and SFX from SoundJay; licences and the description block are in `public/kothon/audio/CREDITS.md`. Only use sources whose licence allows monetized YouTube.
+- Render muted in chunks (`--frames=a-b --muted --browser-executable=scripts/cloud-chrome.sh`), concat, mux the mix.
 
 ## Thumbnails
 - Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
