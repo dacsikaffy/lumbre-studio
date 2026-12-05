@@ -138,6 +138,15 @@ try {
   stoppedByQuota = true;
 }
 
+// English, on-niche non-fiction (the report's clean sample)
+const OFF = /full movie|movie|film\b|clip|scene|trailer|despicable|minion|\bgru (gets|and)|bluey|cartoon network|gameplay|android|\bgame\b|fortnite|roblox|minecraft|recitation|quran|surah|drama|episode|season \d|spy x family|anya|motu|patlu|lyric|remix|music video|full hd|dubbed|bollywood|hindi|bhojpuri|\bc-drama|asmr|fall asleep|sleep/i;
+const ONNICHE = /spy|spies|espionage|intelligence|mossad|kgb|\bcia\b|mi6|mi5|stasi|\bgru\b|\bfsb\b|nkvd|agent|defector|cold war|operation|special forces|navy seal|\bseals?\b|delta force|\bsas\b|sniper|assassin|declassified|soviet|commando|mission|raid|hostage|green beret|ranger|enigma|codebreak|ww2|wwii|world war/i;
+const english = (t) => {
+  const L = [...t].filter((c) => /\p{L}/u.test(c));
+  return L.length > 0 && L.filter((c) => c.charCodeAt(0) < 128).length / L.length > 0.97 &&
+    !/\b(como|mataram|jak|kaise|ka|ki|ke|hai|se|ne|kya|der|die|und|les|el|los|las|del|di|il)\b/i.test(t);
+};
+const isClean = (v) => english(v.title) && ONNICHE.test(v.title) && !OFF.test(`${v.title} ${v.channel}`);
 const all = [...videos.values()].filter((v) => v.title);
 const longform = all.filter((v) => v.dur >= 180 && NICHE_RE.test(`${v.title} ${v.tags} ${v.desc}`));
 
@@ -157,7 +166,11 @@ try {
   // baseline for the channels that matter most (by their best niche video)
   const best = new Map();
   for (const v of longform) best.set(v.channelId, Math.max(best.get(v.channelId) ?? 0, v.views));
-  const order = [...channels.values()].sort((a, b) => (best.get(b.id) ?? 0) - (best.get(a.id) ?? 0)).slice(0, 260);
+  // clean on-niche channels first (search drifts into film clips, cartoons and other languages), then the rest by best video
+  const cleanCh = new Set(longform.filter(isClean).map((v) => v.channelId));
+  const order = [...channels.values()]
+    .sort((a, b) => (cleanCh.has(b.id) - cleanCh.has(a.id)) || (best.get(b.id) ?? 0) - (best.get(a.id) ?? 0))
+    .slice(0, Number(opt('baselines', 700)));
   for (const [i, c] of order.entries()) {
     if (!c.uploads) continue;
     const pl = await api('playlistItems', {part: 'contentDetails', playlistId: c.uploads, maxResults: 50});
@@ -215,7 +228,7 @@ try {
 }
 
 // 6. thumbnails of the top outliers (for the report script)
-const top = longform.filter((v) => v.views >= 20000).sort((a, b) => b.outlier - a.outlier).slice(0, 80);
+const top = longform.filter((v) => v.views >= 20000 && isClean(v)).sort((a, b) => b.outlier - a.outlier).slice(0, 400);
 for (const v of top) {
   const f = join(out, 'thumbs', `${v.id}.jpg`);
   if (existsSync(f) || !v.thumb) continue;

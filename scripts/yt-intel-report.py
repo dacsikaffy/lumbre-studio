@@ -21,8 +21,27 @@ import numpy as np
 
 D = Path(sys.argv[1])
 J = json.load(open(D / 'intel.json'))
-V = [v for v in J['videos'] if v.get('views')]
 CH = {c['id']: c for c in J['channels']}
+# clean sample: English, on-niche non-fiction. Search drifts into film clips, cartoons ("Gru"), games, music and other
+# languages; those are dropped. Outlier scores only count where the channel has a real baseline (>= 5 long uploads).
+OFF = re.compile(r'full movie|movie|film\b|clip|scene|trailer|despicable|minion|\bgru (gets|and)|bluey|cartoon network|gameplay|'
+                 r'android|\bgame\b|fortnite|roblox|minecraft|recitation|quran|surah|drama|episode|season \d|spy x family|anya|'
+                 r'motu|patlu|lyric|remix|music video|full hd|dubbed|bollywood|hindi|bhojpuri|\bc-drama|asmr|fall asleep|sleep', re.I)
+ONNICHE = re.compile(r'spy|spies|espionage|intelligence|mossad|kgb|\bcia\b|mi6|mi5|stasi|\bgru\b|\bfsb\b|nkvd|agent|defector|'
+                     r'cold war|operation|special forces|navy seal|\bseals?\b|delta force|\bsas\b|sniper|assassin|declassified|'
+                     r'soviet|commando|mission|raid|hostage|green beret|ranger|enigma|codebreak|ww2|wwii|world war', re.I)
+
+
+def english(t):
+    letters = [c for c in t if c.isalpha()]
+    return letters and sum(c.isascii() for c in letters) / len(letters) > 0.97 and not re.search(
+        r'\b(como|mataram|jak|kaise|ka|ki|ke|hai|se|ne|kya|der|die|und|les|el|los|las|del|di|il)\b', t, re.I)
+
+
+ALL = [v for v in J['videos'] if v.get('views')]
+V = [v for v in ALL if english(v['title']) and ONNICHE.search(v['title']) and not OFF.search(f"{v['title']} {v.get('channel', '')}")
+     and CH.get(v['channelId'], {}).get('nLong', 0) >= 5 and CH[v['channelId']].get('median', 0) > 0]
+print(f'clean sample: {len(V)} of {len(ALL)}')
 NOW = datetime.now(timezone.utc)
 
 FORMATS = [
@@ -125,7 +144,7 @@ for v in V:
 
 md = f"# Market intel: {J['niche']} ({D.name})\n\n"
 md += f"Searches: {len(J['queries'])} (most-viewed of the last {J['days']} days each) · niche long-form videos: {len(V)} · " \
-      f"channels: {len(CH)} · API units: {J['units']}{' · STOPPED BY QUOTA' if J.get('stoppedByQuota') else ''}\n\n"
+      f"clean sample (English, on-niche non-fiction, channel baseline ≥ 5 uploads): {len(V)} · channels: {len(CH)} · API units: {J['units']}{' · STOPPED BY QUOTA' if J.get('stoppedByQuota') else ''}\n\n"
 md += 'Outlier = views ÷ the channel\'s median long-form views (last 50 uploads). It shows what beats a channel\'s normal.\n\n'
 
 # 1. top outliers
