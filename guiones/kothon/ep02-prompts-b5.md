@@ -24,7 +24,7 @@ A small twin-engine 1960s propeller plane waiting on a dark airstrip at night, i
 **B5-04 · Real** (attach S3)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-a man of 32 with short combed-back black hair and a neat black moustache in a raincoat seen from behind standing at the edge of a bright air base apron, looking at a long row of a silver delta-wing jet fighter with a long pointed nose and no tail wings, parked in the sun.
+a man of 32 with short combed-back black hair and a neat black moustache in a raincoat seen from behind standing at the edge of a bright air base apron, looking at a long row of silver delta-wing jet fighters with long pointed noses and no tail wings, parked in the sun.
 ```
 
 **B5-05 · His price** (attach S4) · *depth, one figure*
@@ -45,16 +45,16 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 a woman of about 27 with long black hair tied back and a pale blue summer dress holding the hands of a boy of five and a girl of three, walking across a sunny airport apron toward the steps of a 1960s four-engine propeller airliner, holiday luggage, a happy unaware smile.
 ```
 
-**B5-08 · A stranger at the door** (no reference)
+**B5-08 · A stranger at the door** (attach B5-07, so Betty stays the same)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-A Paris hotel room at night: a woman of about 27 with long black hair tied back and a pale blue summer dress sitting on the edge of the bed, two small children asleep behind her, a man in a grey suit standing in the open doorway holding out a plain blue passport, lamp light.
+A Paris hotel room at night: a woman of about 27 with long black hair tied back and a pale blue summer dress sitting on the edge of the bed, two small children asleep behind her, a man in a grey suit standing in the open doorway holding out a plain dark blue passport with a blank cover, lamp light.
 ```
 
-**B5-09 · Panic** (no reference) · *depth, one figure*
+**B5-09 · Panic** (attach B5-07) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a woman of about 27 with long black hair tied back and a pale blue summer dress's face, frightened and angry, eyes wide, one hand already reaching toward a telephone, warm lamp light, dark room.
+Close-up of the face of a woman of about 27 with long black hair tied back, in a pale blue summer dress, frightened and angry, eyes wide, one hand already reaching toward a telephone, warm lamp light, dark room.
 ```
 
 **B5-10 · The call she doesn't make** (no reference) · *hero*
