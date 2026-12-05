@@ -81,3 +81,38 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 Close-up of a young Kurdish fighter in a fringed headwrap helping an old woman in a black dress over a big rock on a mountain path, gentle and strong, morning light.
 ```
 
+
+---
+
+## Redos (after review)
+B5-01 came out as a woman's eye (it must be Meir Amit). B5-07 drew Betty and the children as East Asian; she is Iraqi, so B5-07, 08, 09 and 10 are redone as one set (B5-10 also had a patterned sleeve and painted nails that matched nobody).
+
+**B5-01 redo · The eye** (attach B2-10, the Mossad chief)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Extreme close-up in a dark room of the side of a solid middle-aged man's face, the same man as the reference, receding dark hair, one heavy dark eyebrow, his eye pressed right up against a small round hole in a plain wooden wall, peering through it, a thin beam of light from the hole falling across his eye, the rest of his face in shadow.
+```
+
+**B5-07 redo · Betty leaves** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+An Iraqi woman of about 27 with Middle Eastern features, olive skin, large dark eyes and thick dark wavy hair tied back in a low ponytail, in a sleeveless pale blue summer dress, holding the hands of a boy of five and a girl of three with olive skin and dark hair, walking across a sunny airport apron toward the steps of a 1960s four-engine propeller airliner, holiday luggage, a happy unaware smile.
+```
+
+**B5-08 redo · A stranger at the door** (attach the new B5-07)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+A Paris hotel room at night: the same Iraqi woman of about 27 with olive skin and thick dark wavy hair tied back, in a sleeveless pale blue summer dress, sitting on the edge of the bed, her two small children asleep behind her, a man in a grey suit standing in the open doorway holding out a plain dark blue passport with a blank cover, lamp light.
+```
+
+**B5-09 redo · Panic** (attach the new B5-07)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of the same Iraqi woman of about 27 with olive skin, large dark eyes and thick dark wavy hair tied back, in a sleeveless pale blue summer dress, frightened and angry, eyes wide, one hand already reaching toward a cream telephone on the nightstand, warm lamp light, dark hotel room.
+```
+
+**B5-10 redo · The call she doesn't make** (attach the new B5-09) · *hero*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a woman's bare forearm and hand with olive skin and plain unpainted nails, hovering just above a cream 1960s rotary telephone on a hotel nightstand without touching it, fingers trembling, the edge of a pale blue sleeveless dress, lamp light, everything else dark.
+```
