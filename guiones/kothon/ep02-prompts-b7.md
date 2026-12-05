@@ -48,7 +48,7 @@ a small silver 1960s delta-wing jet fighter with a round air intake in its nose,
 **B7-08 · It rings** (attach S1) · *hero*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf's hand snatching up the black telephone receiver, motion lines around the ringing phone, bright morning light.
+Close-up of the hand of a woman of about 28, camel blouse cuff and slim gold watch, snatching up the black telephone receiver, motion lines around the ringing phone, bright morning light.
 ```
 
 **B7-09 · In the hangar** (no reference)
