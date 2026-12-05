@@ -97,6 +97,9 @@ The user's note on v1: "visually is where I see it lack most the depth". Per-pix
 ## Brand
 `brand.tsx`: logos `KTH-Logo-A/B/C` (800×800; YouTube shows a circle; C, the redacted K, is the pick) and banners `KTH-Banner-A/B` (2560×1440, text inside the 1546×423 safe area). Render with `npx remotion still`.
 
+## Lessons
+Read `RETRO-FILE-001.md` before starting a new file: packaging first, ~120 images planned for depth, pronunciation list, style decision.
+
 ## Thumbnails
 - Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
 - A uniform series template: manila case-file look, "FILE 00N" tab, one big character, 2–4 huge words, one red stamp. Make 3 variants for YouTube's thumbnail test.
