@@ -147,3 +147,9 @@ Content guardrails hold for every file:
 - **12–14 min per file**, ~90 unique Flow images, plus 30–40% code-drawn "Files" graphics: dossiers, maps with routes, clippings, ID cards, timelines. 9 files × 120 images is not feasible in 13 days; 9 × 90 is tight but realistic with batch-1 thumbnails.
 - Thumbnail art is Flow batch 1 of every file (two variants for Test & Compare).
 - Track per file: CTR at 24 h, average view duration, the retention dip points, and traffic sources (Browse vs Suggested vs Search). The slate gets re-ranked on day 9 from our own numbers. Those beat any outside data.
+
+## 7. Honeypot file check (5 Dec 2026)
+The user's pick for FILE 003: the 1986 Vanunu honeypot ("Cindy" lures him from London to Rome), told with "you" as the target.
+- **Autocomplete (8 seeds, US/UK/CA/AU):** "mordechai vanunu" scored 90 points, the highest single search measured in this niche so far (section 6's top was "famous spies" at 85). Also "honeypot spies" 71.5, "vanunu" 41.7, "honey trap espionage" 40, "israel honey trap" 40.5, "mordechai vanunu documentary" 28.8, "cindy mossad agent" 5.
+- **Competition (web search; the API search quota was spent that day):** several existing videos tell it from the outside ("How Mossad Used a Honey Trap to Capture a Nuclear Whistleblower", "How The Girl From Mossad Caught Israel's 'Nuclear Traitor'"). Their titles take a side ("whistleblower" or "traitor"); ours stays neutral and is the only one told from the target's seat.
+- **Watch-outs:** "Mossad honeypot" also pulls conspiracy content (Epstein); we stay strictly on the documented case. "Cindy" is drawn as a stylized character, not a likeness, and the video never says where she lives today.
