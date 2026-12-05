@@ -62,31 +62,43 @@ const suggest = async (q, gl) => {
 };
 
 const scores = new Map(); // query -> {score, hits, countries:Set, seeds:Set, best}
-const raw = {};
 const total = seeds.length * suffixes.length * COUNTRIES.length;
-let done = 0;
-for (const gl of COUNTRIES) {
-  raw[gl] = {};
-  for (const seed of seeds) {
-    for (const suf of suffixes) {
-      const q = seed + suf;
-      const list = await suggest(q, gl);
-      raw[gl][q] = list;
-      list.forEach((s, i) => {
-        const k = fold(s);
-        const e = scores.get(k) ?? {q: s, score: 0, hits: 0, countries: new Set(), seeds: new Set(), best: 99};
-        e.score += 1 / (i + 1);
-        e.hits++;
-        e.countries.add(gl);
-        e.seeds.add(seed);
-        e.best = Math.min(e.best, i + 1);
-        scores.set(k, e);
-      });
-      done++;
-      if (done % 50 === 0) process.stdout.write(`  ${done}/${total}\r`);
+// --conc N lookups in flight (default 6); answers are cached in study/demand/cache-<niche>.json as they arrive,
+// so a run that gets cut off resumes where it stopped
+const CONC = Number(opt('conc', 6));
+const cacheFile = resolve('study/demand', `cache-${NICHE}-${HL}.json`);
+mkdirSync(resolve('study/demand'), {recursive: true});
+const raw = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
+const jobs = [];
+for (const gl of COUNTRIES) for (const seed of seeds) for (const suf of suffixes) jobs.push([gl, seed, seed + suf]);
+let done = 0, next = 0;
+const worker = async () => {
+  while (next < jobs.length) {
+    const [gl, , q] = jobs[next++];
+    raw[gl] ??= {};
+    if (!raw[gl][q]) {
+      raw[gl][q] = await suggest(q, gl);
       await sleep(120);
     }
+    if (++done % 100 === 0) {
+      writeFileSync(cacheFile, JSON.stringify(raw));
+      console.log(`  ${done}/${total}`);
+    }
   }
+};
+await Promise.all(Array.from({length: CONC}, worker));
+writeFileSync(cacheFile, JSON.stringify(raw));
+for (const [gl, seed, q] of jobs) {
+  (raw[gl][q] ?? []).forEach((s, i) => {
+    const k = fold(s);
+    const e = scores.get(k) ?? {q: s, score: 0, hits: 0, countries: new Set(), seeds: new Set(), best: 99};
+    e.score += 1 / (i + 1);
+    e.hits++;
+    e.countries.add(gl);
+    e.seeds.add(seed);
+    e.best = Math.min(e.best, i + 1);
+    scores.set(k, e);
+  });
 }
 
 /* ── temas: qué intención hay detrás de cada búsqueda ── */
