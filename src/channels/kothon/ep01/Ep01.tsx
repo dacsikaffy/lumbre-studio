@@ -4,14 +4,20 @@
  */
 import React from 'react';
 import {Audio, Sequence, staticFile} from 'remotion';
-import {FilmLayer, ImageShot} from '../look';
+import {CameraShot, FilmLayer, ImageShot} from '../look';
 import {Dossier, FileTitle, Newspaper} from '../graphics';
 import {Calendar, IndexCard, MapRoute, PassportText} from '../cards';
-import {FPS, NARR_SEGMENTS, SHOTS} from './timeline';
+import {FPS, NARR_SEGMENTS, SHOTS, type ImgRun} from './timeline';
 import type {Shot} from './cues';
 
-const ShotView: React.FC<{shot: Shot}> = ({shot}) => {
+const ShotView: React.FC<{shot: Shot | ImgRun}> = ({shot}) => {
   switch (shot.kind) {
+    case 'cam':
+      return (
+        <CameraShot src={shot.src} keys={shot.keys} flicker={shot.fl} filter={shot.filter}>
+          {shot.passport ? <PassportText start={14} /> : null}
+        </CameraShot>
+      );
     case 'img':
       return (
         <ImageShot src={shot.src} focus={shot.f} from={shot.z?.[0] ?? 1.04} to={shot.z?.[1] ?? 1.11} drift={shot.d} flicker={shot.fl} filter={shot.filter}>
@@ -36,7 +42,7 @@ const ShotView: React.FC<{shot: Shot}> = ({shot}) => {
 export const Ep01: React.FC<{narration?: boolean}> = ({narration = true}) => (
   <FilmLayer>
     {SHOTS.map((s) => (
-      <Sequence key={s.key} from={s.from} durationInFrames={s.dur} name={`${s.key} ${s.shot.kind === 'img' ? s.shot.src.slice(-9, -4) : s.shot.kind}`}>
+      <Sequence key={s.key} from={s.from} durationInFrames={s.dur} name={`${s.key} ${s.shot.kind === 'img' || s.shot.kind === 'cam' ? s.shot.src.slice(-9, -4) : s.shot.kind}`}>
         <ShotView shot={s.shot} />
       </Sequence>
     ))}

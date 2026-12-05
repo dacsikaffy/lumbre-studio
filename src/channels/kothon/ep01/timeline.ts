@@ -61,42 +61,91 @@ export const NARR_SEGMENTS = (() => {
 const WORD_STARTS = WORDS.map((w) => toVideo(w.start));
 
 // ---- picture ----
-export type ResolvedShot = {from: number; dur: number; shot: Shot; key: string};
+export type CamKey = {t: number; s: number; x: number; y: number};
+export type ImgRun = {kind: 'cam'; src: string; keys: CamKey[]; fl?: number; filter?: string; passport?: boolean};
+export type ResolvedShot = {from: number; dur: number; shot: Shot | ImgRun; key: string};
 
-const variant = (s: Extract<Shot, {kind: 'img'}>, k: number): Extract<Shot, {kind: 'img'}> => {
-  if (k === 0) return s;
+type Img = Extract<Shot, {kind: 'img'}>;
+const GLIDE = 1.7; // seconds a camera glide to a new framing takes
+const ZOOM_PER_SEC = 0.022; // slow push while holding a framing
+
+/** Framings for a long hold on one cue: as written, then tight on the focus, then a wider look the other way. */
+const framings = (s: Img, n: number): {z: [number, number]; f: [number, number]}[] => {
   const f = s.f ?? [0.5, 0.5];
-  const tight = (s.z?.[0] ?? 1.04) > 1.2;
-  if (k === 1) return tight ? {...s, z: [1.03, 1.1]} : {...s, z: [1.3, 1.38]};
-  // medium, eased toward the centre, drifting the other way
-  const mf: [number, number] = [(f[0] + 0.5) / 2, (f[1] + 0.5) / 2];
-  return {...s, f: mf, z: [1.17, 1.12], d: [f[0] > 0.5 ? 18 : -18, 0]};
+  const z = s.z ?? [1.04, 1.11];
+  const tight = z[0] > 1.2;
+  const out = [{z, f}];
+  for (let k = 1; k < n; k++) {
+    if (k % 2 === 1) out.push(tight ? {z: [1.06, 1.1] as [number, number], f: [0.5, 0.5] as [number, number]} : {z: [1.24, 1.29] as [number, number], f});
+    else out.push({z: [1.16, 1.2] as [number, number], f: [(f[0] + (f[0] > 0.5 ? 0.15 : 0.85)) / 2, (f[1] + 0.5) / 2] as [number, number]});
+  }
+  return out;
 };
 
 export const SHOTS: ResolvedShot[] = (() => {
   const find = finder();
   const starts = CUES.map((c) => Math.max(0, toVideo(WORDS[find(c.at)].start) + (c.off ?? 0) - CUT_LEAD));
   starts[0] = 0;
+  const ends = starts.map((_, i) => (i + 1 < starts.length ? starts[i + 1] : TOTAL_SEC));
   const out: ResolvedShot[] = [];
-  CUES.forEach((c, i) => {
-    const a = starts[i];
-    const b = i + 1 < CUES.length ? starts[i + 1] : TOTAL_SEC;
-    const len = b - a;
-    if (c.shot.kind !== 'img' || c.shot.hold || len <= MAX_HOLD + 0.25) {
-      out.push({from: a, dur: len, shot: c.shot, key: `${i}`});
-      return;
+  let i = 0;
+  while (i < CUES.length) {
+    const c = CUES[i];
+    if (c.shot.kind !== 'img') {
+      out.push({from: starts[i], dur: ends[i] - starts[i], shot: c.shot, key: `${i}`});
+      i++;
+      continue;
     }
-    const n = Math.ceil(len / MAX_HOLD);
-    const pts = [a];
-    for (let k = 1; k < n; k++) {
-      const target = a + (len * k) / n;
-      const near = WORD_STARTS.filter((w) => Math.abs(w - target) < 0.6 && w - CUT_LEAD > pts[pts.length - 1] + 1.2 && w < b - 1.2);
-      const snap = near.length ? near.reduce((x, y) => (Math.abs(y - target) < Math.abs(x - target) ? y : x)) - CUT_LEAD : target;
-      pts.push(snap);
+    // a run: consecutive cues on the same image become one shot with one continuous camera
+    const src = c.shot.src;
+    let j = i;
+    while (j + 1 < CUES.length && CUES[j + 1].shot.kind === 'img' && (CUES[j + 1].shot as Img).src === src) j++;
+    const t0 = starts[i];
+    // segments: each cue, long cues split into framings on word starts
+    const segs: {a: number; b: number; z: [number, number]; f: [number, number]}[] = [];
+    for (let k = i; k <= j; k++) {
+      const sh = CUES[k].shot as Img;
+      const a = starts[k];
+      const b = ends[k];
+      const len = b - a;
+      const n = sh.hold || len <= MAX_HOLD + 1.5 ? 1 : Math.ceil(len / (MAX_HOLD + 1.2));
+      const pts = [a];
+      for (let q = 1; q < n; q++) {
+        const target = a + (len * q) / n;
+        const near = WORD_STARTS.filter((w) => Math.abs(w - target) < 0.7 && w > pts[pts.length - 1] + 1.6 && w < b - 1.6);
+        pts.push(near.length ? near.reduce((x, y) => (Math.abs(y - target) < Math.abs(x - target) ? y : x)) : target);
+      }
+      pts.push(b);
+      framings(sh, n).forEach((fr, q) => segs.push({a: pts[q], b: pts[q + 1], ...fr}));
     }
-    pts.push(b);
-    for (let k = 0; k < n; k++) out.push({from: pts[k], dur: pts[k + 1] - pts[k], shot: variant(c.shot, k % 3), key: `${i}.${k}`});
-  });
+    // camera keys: hold framing (slow push), glide to the next one starting on its word
+    const keys: CamKey[] = [];
+    segs.forEach((sg, q) => {
+      const len = sg.b - sg.a;
+      const g = q === 0 ? 0 : Math.min(GLIDE, len * 0.55);
+      const push = Math.max(sg.z[1] - sg.z[0], ZOOM_PER_SEC * len * (sg.z[1] >= sg.z[0] ? 1 : -1));
+      const zEnd = sg.z[0] + push;
+      const zArrive = sg.z[0] + push * (g / len);
+      keys.push({t: (sg.a + g - t0) * FPS, s: zArrive, x: sg.f[0], y: sg.f[1]});
+      keys.push({t: (sg.b - t0) * FPS, s: zEnd, x: sg.f[0], y: sg.f[1]});
+    });
+    const first = c.shot;
+    const shots = CUES.slice(i, j + 1).map((x) => x.shot as Img);
+    out.push({
+      from: t0,
+      dur: ends[j] - t0,
+      key: `${i}-${j}`,
+      shot: {
+        kind: 'cam',
+        src,
+        keys,
+        fl: shots.find((x) => x.fl)?.fl,
+        filter: first.filter,
+        passport: shots.some((x) => x.passport),
+      },
+    });
+    i = j + 1;
+  }
   return out.map((s) => {
     const from = Math.round(s.from * FPS);
     const to = Math.round((s.from + s.dur) * FPS);

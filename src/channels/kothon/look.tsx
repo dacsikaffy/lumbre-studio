@@ -117,6 +117,80 @@ export const ImageShot: React.FC<{
   );
 };
 
+/** A camera key on a Flow image: frame (relative to the shot), zoom, and the image point to centre (0–1). */
+export type CamKey = {t: number; s: number; x: number; y: number};
+
+/** Monotone cubic (Fritsch–Carlson): smooth velocity through the keys, never overshoots between them. */
+const monotone = (xs: number[], ys: number[]) => {
+  const n = xs.length;
+  if (n === 1) return () => ys[0];
+  const d = xs.slice(0, -1).map((x, i) => (ys[i + 1] - ys[i]) / (xs[i + 1] - x));
+  const m = xs.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2));
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) {
+      m[i] = 0;
+      m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / d[i];
+    const b = m[i + 1] / d[i];
+    const h = a * a + b * b;
+    if (h > 9) {
+      const k = 3 / Math.sqrt(h);
+      m[i] = k * a * d[i];
+      m[i + 1] = k * b * d[i];
+    }
+  }
+  return (x: number) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0;
+    while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i];
+    const t = (x - xs[i]) / h;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+};
+
+/**
+ * One continuous camera move over a Flow image: zoom and centre glide smoothly through the keys (no jumps), always
+ * clamped so the image fills the frame. `children` are laid out in image space and move with it.
+ */
+export const CameraShot: React.FC<{src: string; keys: CamKey[]; flicker?: number; filter?: string; children?: React.ReactNode}> = ({src, keys, flicker = 0, filter, children}) => {
+  const frame = useCurrentFrame();
+  const xs = keys.map((k) => k.t);
+  const s = Math.max(1, monotone(xs, keys.map((k) => k.s))(frame));
+  const W = IMG_W;
+  const H = 1080;
+  const hw = 960 / s;
+  const hh = 540 / s;
+  const cx = Math.min(W - hw - (W - 1920) / 2, Math.max(hw + (W - 1920) / 2, monotone(xs, keys.map((k) => k.x))(frame) * W));
+  const cy = Math.min(H - hh, Math.max(hh, monotone(xs, keys.map((k) => k.y))(frame) * H));
+  const fl = flicker ? 1 + flicker * (Math.sin(frame * 0.9) * 0.5 + Math.sin(frame * 2.3 + 1) * 0.3 + Math.sin(frame * 5.1) * 0.2) : 1;
+  const filters = [fl !== 1 ? `brightness(${fl})` : '', filter ?? ''].join(' ').trim();
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: W,
+          height: H,
+          transformOrigin: '0 0',
+          transform: `translate(960px, 540px) scale(${s}) translate(${-cx}px, ${-cy}px)`,
+          filter: filters || undefined,
+        }}
+      >
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
+        {children}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Typewriter reveal: shows `text` up to `chars` characters. */
 export const Typed: React.FC<{text: string; start: number; cps?: number; style?: React.CSSProperties}> = ({text, start, cps = 3.2, style}) => {
   const frame = useCurrentFrame();
