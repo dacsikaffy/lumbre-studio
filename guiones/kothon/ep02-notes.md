@@ -75,3 +75,22 @@ Sources:
 - Dramatized from published accounts (sources above). "You" is a composite of the unnamed agent.
 - Altered/synthetic content: ON (AI voice and images).
 - Music credit block from `public/kothon/audio/CREDITS.md`.
+
+## Picture plan
+- **Flow:** batch 1 (4 sheets + 3 thumbnail arts), batches 2–8 (87 scenes in script order), 3 clean plates at the end of batch 8.
+- **Veo hero clips** (once the stills are in, 3–5 of these): the MiG-21 in flight (part 2), taxi at dawn, the climb, the gear coming down, the training dogfight.
+- **Code-drawn "Files" graphics** (about 35 % of screen time, no Flow cost):
+  - FILE 002 title card and chapter cards;
+  - a Baghdad → Israel map with the distance (cold open) and the flight route across Jordan with a radar sweep (part 8);
+  - a MiG-21 spec card (Mach 2, "no Western country has one");
+  - a fictional 1962 clipping ("Three hanged in Cairo");
+  - Redfa's dossier card with an ID photo from sheet S4;
+  - a mid-video subscribe card (part 4);
+  - the price as a typed index card with a stamp ($1,000,000 · citizenship · a job for life · THE FAMILY);
+  - the family checklist with ticks, and a Paris pin plus a dashed route north to Iran (part 6);
+  - a telex ("FAMILY OUT · 16 AUG");
+  - the "007" painted on the nose (B8 "A new number" has a blank white patch for it);
+  - a fictional newspaper ("Iraqi pilot lands MiG in Israel");
+  - a "HAVE DOUGHNUT" declassified-document card;
+  - the agent's file with her name redacted (part 10);
+  - the FILE 003 teaser card.

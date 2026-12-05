@@ -1,0 +1,83 @@
+# FILE 002 · Flow batch 5 (script parts 5–6)
+
+Use Flow's best image model, 16:9, download at 2K. Send them back in order (B5-01 to B5-13).
+Attach the sheet named after each title. "hero" = keep your best take, I may ask Veo to animate it.
+
+**B5-01 · The eye (hero)** (no reference) · *hero*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Extreme close-up of one dark watchful eye with a heavy dark eyebrow pressed close to a small round hole in a wall, in darkness, a thin line of light across the eye.
+```
+
+**B5-02 · Show me** (attach S4) · *depth, one figure*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a man of 32 with short combed-back black hair and a neat black moustache, arms folded, wary and stubborn, saying he needs proof, soft curtain light, plain wall behind.
+```
+
+**B5-03 · A secret flight** (attach S3)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+A small twin-engine 1960s propeller plane waiting on a dark airstrip at night, its door open with light spilling out, a man of 32 with short combed-back black hair and a neat black moustache in a raincoat being led up the steps by a man with a torch.
+```
+
+**B5-04 · Real** (attach S3)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+a man of 32 with short combed-back black hair and a neat black moustache in a raincoat seen from behind standing at the edge of a bright air base apron, looking at a long row of a silver delta-wing jet fighter with a long pointed nose and no tail wings, parked in the sun.
+```
+
+**B5-05 · His price** (attach S4) · *depth, one figure*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a man of 32 with short combed-back black hair and a neat black moustache across a table, serious, holding up one finger, looking straight at the viewer, plain wall behind, hard side light.
+```
+
+**B5-06 · The family** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+A three-generation Iraqi Christian family posed for a photo in a sunny Baghdad courtyard in 1966: grandparents seated in the middle, adult sons and daughters standing behind, small children in front, all in their best clothes.
+```
+
+**B5-07 · Betty leaves** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+a woman of about 27 with long black hair tied back and a pale blue summer dress holding the hands of a boy of five and a girl of three, walking across a sunny airport apron toward the steps of a 1960s four-engine propeller airliner, holiday luggage, a happy unaware smile.
+```
+
+**B5-08 · A stranger at the door** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+A Paris hotel room at night: a woman of about 27 with long black hair tied back and a pale blue summer dress sitting on the edge of the bed, two small children asleep behind her, a man in a grey suit standing in the open doorway holding out a plain blue passport, lamp light.
+```
+
+**B5-09 · Panic** (no reference) · *depth, one figure*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a woman of about 27 with long black hair tied back and a pale blue summer dress's face, frightened and angry, eyes wide, one hand already reaching toward a telephone, warm lamp light, dark room.
+```
+
+**B5-10 · The call she doesn't make** (no reference) · *hero*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a woman's hand hovering just above a cream 1960s telephone on a hotel nightstand, fingers trembling, lamp light, everything else dark.
+```
+
+**B5-11 · North, at night** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+A dark 1960s car driving on a winding mountain road at night in northern Iraq, its headlights cutting across rocks, black mountains under a navy starry sky.
+```
+
+**B5-12 · Across the mountains** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Wide view at dawn of a line of Kurdish fighters in traditional baggy trousers, sashes and fringed headwraps leading a line of Iraqi civilians carrying bundles along a steep mountain path, pale gold sky.
+```
+
+**B5-13 · A hand on the rocks** (no reference)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Close-up of a young Kurdish fighter in a fringed headwrap helping an old woman in a black dress over a big rock on a mountain path, gentle and strong, morning light.
+```
+
