@@ -71,3 +71,24 @@ Mid-century modern flat illustration, 1960s spy film poster style. Bold flat sha
 ```
 Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. Two young Israeli soldiers in olive field jackets sitting on sandbags on night guard duty under a sky full of stars, rifles resting beside them, one with curly brown hair laughing, the other with short black hair listening, a faint glow on the horizon. Deep navy night, silhouettes, warm small light from a cigarette.
 ```
+
+## Redos after review (5 Dec 2026)
+
+Batch 1 came back strong (B1-02 to B1-14). B1-14 shows modern M16-style rifles: in the late 1950s the IDF carried
+FN FALs and Uzis, and this niche's viewers notice. Rule from now on: keep weapons out of frame unless the scene needs
+one, and then name the period model. Optional: B1-12 has a modern container ship in the window (none in Haifa in 1964).
+
+**B1-01 · Dov (character sheet)** (attach your current B1-14 guard-duty image so Dov keeps that face)
+```
+Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. Character sheet of the curly brown haired young man from the reference image, same face, about 25, broad friendly face, easy warm smile, olive green army field jacket over a cream shirt, khaki trousers, brown boots. Four views evenly spaced on a cream background: front, three-quarter, side profile, back. Neutral standing pose, empty hands.
+```
+
+**B1-14 (redo) · Night guard duty** (attach the Dov sheet and you-sheet)
+```
+Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. Two young soldiers in olive field jackets sitting side by side on a low wall of sandbags on night guard duty in 1958, under a sky full of stars. On the left, the curly brown haired young man from the first reference, laughing. On the right, the short black haired young man from the second reference, smiling and listening, holding a cigarette with a small warm glow. Their hands are empty, nothing leaning against the sandbags, no weapons anywhere in the frame. Deep navy night, a faint warm glow on the horizon.
+```
+
+**B1-12 (optional redo) · The shipping office** (attach you-sheet)
+```
+Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs. The young man from the reference, seen from behind, sitting at a cluttered desk in a small shipping office in 1964, piles of cargo papers, rubber stamps, a black rotary telephone and a small electric desk fan. Through the big window behind the desk, a 1960s port: old dockside cranes and a small black-hulled cargo steamer with a single funnel, no shipping containers. Warm afternoon light through the window, long shadows across the desk.
+```

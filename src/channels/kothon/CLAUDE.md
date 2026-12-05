@@ -55,6 +55,8 @@ Reference breakdown (two Mossad videos, the channels and thumbnails the user sen
 - **Every prompt is complete and ready to paste** (the user's request): style anchor, then subject, all in one block. Never "add the anchor yourself". Say which reference image to attach in Flow (a character's sheet) above the block.
 - Number the prompts by batch (10–15 per batch) and ask for them back in order. Ask for the largest download size Flow offers.
 - Flow can also animate stills (Veo). Keep that for 3–5 hero moments per video.
+- Images land in `public/kothon/<ep>/` as `b<batch>-<nn>.jpg`, at 2752×1536 (Flow's 2K). When Flow won't upscale, the user sends the 1376×768 file and I run `scripts/kothon-upscale.py` (EDSR 2×, about 5 min per image, run in the background; setup in the script's header). A plain resize goes visibly soft.
+- **Period check on every image** (this niche's viewers notice): no modern weapons (in the 1950s–60s the IDF carried FN FALs and Uzis, not M16s), no container ships before the late 1960s, era-correct cars and phones. Keep weapons out of prompts unless the scene needs one, and then name the model.
 
 Style anchor (start of every prompt):
 
