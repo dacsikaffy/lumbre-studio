@@ -321,4 +321,8 @@ export const THUMBS_V3: Record<string, ThumbV3Props> = {
   'KTH-Thumb-02-1b': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th1.jpg', focus: [0.5, 0.5], zoom: 1.13, head: 'MOSSAD', sub: ['STEAL', 'HIS JET'], box: [40, 70, 430]},
   'KTH-Thumb-02-2': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th2.jpg', focus: [0.62, 0.5], zoom: 1.08, head: 'MOSSAD', sub: ['SHE', 'RECRUITED', 'HIM'], box: [40, 70, 390]},
   'KTH-Thumb-02-3': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th3.jpg', focus: [0.55, 0.55], zoom: 1.05, head: 'MOSSAD', sub: ['TURN', 'WEST'], box: [40, 70, 420]},
+  // Honeypot file (Vanunu, 1986): th3a = Trafalgar Square close-up, th3b = street, over the shoulder
+  'KTH-Thumb-HP-3a': {file: 'FILE 003 · 1986', img: 'kothon/thumbs/hp-th3a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ["SHE'S", 'THE TRAP'], box: [40, 80, 470]},
+  'KTH-Thumb-HP-3a-arrow': {file: 'FILE 003 · 1986', img: 'kothon/thumbs/hp-th3a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ["SHE'S", 'THE TRAP'], box: [40, 80, 470], arrow: [470, 560, 700, 470, -60]},
+  'KTH-Thumb-HP-3b': {file: 'FILE 003 · 1986', img: 'kothon/thumbs/hp-th3b.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ["SHE'S", 'THE TRAP'], box: [40, 80, 500]},
 };
