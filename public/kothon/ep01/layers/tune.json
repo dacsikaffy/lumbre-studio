@@ -27,7 +27,7 @@
   "amp": 30
  },
  "b6-10": {
-  "amp": 32
+  "skip": true
  },
  "b4-06": {
   "skip": true
