@@ -249,9 +249,38 @@ export type ThumbV3Props = {
   box: [number, number, number];
   headMax?: number;
   subMax?: number;
+  /** optional red arrow in thumbnail px: from x,y to x,y, bend (px, + bends left of travel) */
+  arrow?: [number, number, number, number, number];
 };
 
-export const ThumbV3: React.FC<ThumbV3Props> = ({file, img, focus, zoom, head, sub, box, headMax = 230, subMax = 130}) => {
+/** Hand-drawn style red arrow with an ink outline (the proven "look here" device in the niche). */
+const ThumbArrow: React.FC<{a: [number, number, number, number, number]}> = ({a}) => {
+  const [x1, y1, x2, y2, bend] = a;
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+  const cx = mx + nx * bend, cy = my + ny * bend;
+  // stop the shaft short of the tip so the head covers it
+  const ang = Math.atan2(y2 - cy, x2 - cx);
+  const hl = 58, hw = 34;
+  const bx = x2 - Math.cos(ang) * hl * 0.8, by = y2 - Math.sin(ang) * hl * 0.8;
+  const p1 = [x2 - Math.cos(ang) * hl - Math.sin(ang) * hw, y2 - Math.sin(ang) * hl + Math.cos(ang) * hw];
+  const p2 = [x2 - Math.cos(ang) * hl + Math.sin(ang) * hw, y2 - Math.sin(ang) * hl - Math.cos(ang) * hw];
+  const d = `M ${x1} ${y1} Q ${cx} ${cy} ${bx} ${by}`;
+  const head = `${x2},${y2} ${p1.join(',')} ${p2.join(',')}`;
+  return (
+    <svg width={1280} height={720} style={{position: 'absolute', left: 0, top: 0}}>
+      <g style={{filter: 'drop-shadow(6px 7px 0 rgba(2,2,22,0.35))'}}>
+        <path d={d} stroke={C.ink} strokeWidth={30} fill="none" strokeLinecap="round" />
+        <polygon points={head} fill={C.ink} stroke={C.ink} strokeWidth={14} strokeLinejoin="round" />
+        <path d={d} stroke="#d4231c" strokeWidth={18} fill="none" strokeLinecap="round" />
+        <polygon points={head} fill="#d4231c" />
+      </g>
+    </svg>
+  );
+};
+
+export const ThumbV3: React.FC<ThumbV3Props> = ({file, img, focus, zoom, head, sub, box, headMax = 230, subMax = 130, arrow}) => {
   const h = 720 * zoom;
   const w = h * (2752 / 1536);
   const left = Math.min(0, Math.max(1280 - w, 640 - focus[0] * w));
@@ -276,6 +305,7 @@ export const ThumbV3: React.FC<ThumbV3Props> = ({file, img, focus, zoom, head, s
           ))}
         </div>
       </div>
+      {arrow ? <ThumbArrow a={arrow} /> : null}
     </AbsoluteFill>
   );
 };
@@ -286,4 +316,9 @@ export const THUMBS_V3: Record<string, ThumbV3Props> = {
   'KTH-Thumb-01-9': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th9.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['WANTS YOU'], box: [40, 62, 500]},
   'KTH-Thumb-01-11a': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th11a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['1964'], box: [40, 62, 640]},
   'KTH-Thumb-01-11b': {file: 'FILE 001', img: 'kothon/thumbs/ep01-th11b.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ['1964'], box: [40, 62, 640]},
+  // FILE 002 · Operation Diamond (th1 has a drawn panel border: zoom 1.13 crops it off)
+  'KTH-Thumb-02-1': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th1.jpg', focus: [0.5, 0.5], zoom: 1.13, head: 'MOSSAD', sub: ['STEAL', 'HIS JET'], box: [40, 70, 430], arrow: [330, 520, 470, 430, 50]},
+  'KTH-Thumb-02-1b': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th1.jpg', focus: [0.5, 0.5], zoom: 1.13, head: 'MOSSAD', sub: ['STEAL', 'HIS JET'], box: [40, 70, 430]},
+  'KTH-Thumb-02-2': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th2.jpg', focus: [0.62, 0.5], zoom: 1.08, head: 'MOSSAD', sub: ['SHE', 'RECRUITED', 'HIM'], box: [40, 70, 390]},
+  'KTH-Thumb-02-3': {file: 'FILE 002 · 1966', img: 'kothon/thumbs/ep02-th3.jpg', focus: [0.55, 0.55], zoom: 1.05, head: 'MOSSAD', sub: ['TURN', 'WEST'], box: [40, 70, 420]},
 };

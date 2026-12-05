@@ -24,7 +24,7 @@ a solid man of 45 with receding dark hair, heavy dark eyebrows and a plain grey 
 **B3-04 · You in Baghdad** (attach S1) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf and a sleeveless cream dress walking through a busy 1960s Baghdad street market in bright sun, carrying a straw bag, sharp and in focus, the crowd and stalls behind her simple and flat.
+a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf in a camel blouse and navy skirt walking through a busy 1960s Baghdad street market in bright sun, carrying a straw bag, sharp and in focus, the crowd and stalls behind her simple and flat.
 ```
 
 **B3-05 · The passport** (attach S1)

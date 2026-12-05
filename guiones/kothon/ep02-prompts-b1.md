@@ -11,7 +11,7 @@ It is already included in each block below, so copy the whole block.
 **S1 · You (character sheet)** (no reference)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Day scenes bright and high-key; night scenes deep navy with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Character sheet of the same woman of about 28, dark brown hair in a chin-length 1960s flip, large dark eyes, straight dark eyebrows, a small confident half smile, oxblood red silk scarf knotted at the neck, sleeveless cream shift dress, navy flat shoes, a slim gold wristwatch. Four views evenly spaced on a plain cream background: front, three-quarter, side profile, back. Neutral standing pose, full body.
+Character sheet of the same woman of about 28, dark brown hair in a chin-length 1960s flip, large dark eyes, straight dark eyebrows, a small confident half smile, oxblood red silk scarf knotted at the neck, camel long-sleeved blouse, navy knee-length skirt, navy flat shoes, a slim gold wristwatch. Four views evenly spaced on a plain cream background: front, three-quarter, side profile, back. Neutral standing pose, full body.
 ```
 
 **S2 · You (expressions)** (attach S1)

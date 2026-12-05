@@ -12,7 +12,7 @@ Close-up of a black 1960s rotary telephone on a small wooden side table beside a
 **B2-02 · You, waiting** (attach S1) · *depth, one figure*
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Medium shot from the side of a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf, sleeveless cream dress, sitting very upright on a simple wooden chair beside a small table with a black rotary telephone, hands clasped tight in her lap, staring at the phone. Plain cream wall behind her, morning light through a shuttered window striping the wall.
+Medium shot from the side of a woman of about 28 with a dark brown chin-length 1960s flip and an oxblood silk scarf, camel blouse and navy skirt, sitting very upright on a simple wooden chair beside a small table with a black rotary telephone, hands clasped tight in her lap, staring at the phone. Plain cream wall behind her, morning light through a shuttered window striping the wall.
 ```
 
 **B2-03 · The air base at dawn** (no reference)
@@ -42,7 +42,7 @@ A small family courtyard of a 1960s Baghdad house at dawn: a blue painted door l
 **B2-07 · Her watch** (attach S1)
 ```
 Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
-Close-up of a woman's wrist with a slim gold 1960s wristwatch with a plain face and no numbers, her other hand gripping the wrist, cream dress sleeve edge, the black telephone blurred in the background.
+Close-up of a woman's wrist with a slim gold 1960s wristwatch with a plain face and no numbers, her other hand gripping the wrist, camel blouse cuff, the black telephone blurred in the background.
 ```
 
 **B2-08 · An empty chair under a bulb** (no reference)
