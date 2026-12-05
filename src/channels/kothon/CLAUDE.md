@@ -67,6 +67,16 @@ Style anchor (start of every prompt):
 Mid-century modern flat illustration, 1960s spy film poster style. Bold flat shapes, no outlines, subtle paper grain texture, limited palette: ink black, camel, warm brown, oxblood red, cream, deep navy. Flat cel shading with at most two tones per surface. No fine lines, no fabric texture, no realistic rendering. Long hard-edged shadows from one strong light source. Simple stylized faces with clearly readable eyes and eyebrows. Cinematic 16:9 composition. No text, no letters, no logos, no signs.
 ```
 
+## Code side (Dec 2026)
+- `look.tsx` is the shared look, so built graphics and Flow images never read as two sources:
+  - palette `C` (sampled from the Flow images) and fonts: Special Elite for typed text, Anton for stamps and headlines, Playfair/Libre Baskerville for newsprint;
+  - `FilmLayer` puts the same grain and vignette over every shot;
+  - hard flat shadows (`hardShadow`, no blur), `Paper` texture on documents;
+  - `ImageShot` (eased push-in, drift, lamp flicker), `Typed`, `Stamp`, `shake`.
+- `graphics.tsx` holds the "Files" graphics: `LampTable` (B1-04's table and hard lamp pool), `Dossier`, `Newspaper` (fictional masthead), `FileTitle`.
+- Textures are generated once in `public/kothon/tex/` (grain, paper, stamp mask). Keep the paper mottle subtle: the images are flat.
+- Compositions `KTH-*` live in `KothonCompositions.tsx` at **30 fps** (long-form, still images: half the render cost of 60). `KTH-LookDemo` renders 5 s in about 50 s in the cloud.
+
 ## Thumbnails
 - Built by the engine from parts (a character on a plain background, a backdrop, text, a stamp), not generated as a finished image.
 - A uniform series template: manila case-file look, "FILE 00N" tab, one big character, 2–4 huge words, one red stamp. Make 3 variants for YouTube's thumbnail test.

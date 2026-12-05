@@ -11,6 +11,7 @@ import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
 import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
 import {UnDiaMasCompositions} from './channels/undiamas/UnDiaMasCompositions';
+import {KothonCompositions} from './channels/kothon/KothonCompositions';
 import {HostOptions} from './host/HostOptions';
 import {HostFrames, KitDemo} from './host/KitDemo';
 import {SetOptions} from './host/SetOptions';
@@ -210,6 +211,8 @@ export const RemotionRoot: React.FC = () => (
     <HauteSaintCompositions />
     {/* Canal Un Día Más (español, creación de videos con Claude): src/channels/undiamas/ */}
     <UnDiaMasCompositions />
+    {/* Kothon Files (English long-form, 16:9): src/channels/kothon/ */}
+    <KothonCompositions />
     <Folder name="Demo">
       <Composition
         id="MainVideo"
