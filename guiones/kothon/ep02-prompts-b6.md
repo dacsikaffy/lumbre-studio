@@ -81,3 +81,20 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 A 1960s radar room: an operator in a khaki uniform with headphones leaning toward a round green radar screen with one bright blip, the room dark except for the screen's glow.
 ```
 
+
+---
+
+## Redos (after review)
+B6-11 came out as a test range with observers. It is kept as `b8-01b` (extra Nevada / Have Doughnut shot). B6-01 drew European hikers; the travellers are Munir's Iraqi family.
+
+**B6-01 redo · The border at sunrise** (attach B5-12)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Seen from behind on a high rocky ridge at sunrise: an Iraqi family of the 1960s, an old man in a dark jacket, an old woman in a black dress and headscarf, two women in plain dresses and headscarves, a man carrying a small child on his shoulders, all with cloth bundles, and one Kurdish guide in a fringed headwrap and baggy trousers pointing ahead, looking down into a wide green valley, the sun rising ahead of them.
+```
+
+**B6-11 redo · The climb** (no reference) · *hero, Veo*
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags.
+Nobody on the ground. A small silver 1960s delta-wing jet fighter with a round air intake in its nose, a single tall tail fin and small swept tail wings, seen from below and behind, climbing steeply away into a huge bright morning sky, small and sharp, a thin white trail behind it, a sliver of flat desert at the bottom of the frame.
+```
