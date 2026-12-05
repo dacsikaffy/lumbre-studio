@@ -49,13 +49,16 @@ Reference breakdown (two Mossad videos, the channels and thumbnails the user sen
 |---|---|---|
 | You | ~25, short black hair, clean-shaven smooth face, plain oxblood sweater, dark trousers, brown shoes | `refs/you-sheet.jpg`, `refs/you-expressions.jpg` |
 | The recruiter | early 60s, swept-back silver hair, lined face, clean-shaven, black turtleneck, charcoal grey wool jacket | `refs/recruiter-sheet.jpg`, `refs/recruiter-expressions.jpg` |
+| Dov (army friend, the twist) | ~25, curly brown hair, broad friendly face, olive field jacket over a cream shirt, khaki trousers, brown boots | `refs/dov-sheet.jpg` |
+| The man in the raincoat | mid-40s, thin moustache, camel belted trench coat, grey fedora, leather folio | `refs/raincoat-sheet.jpg` |
+| Your mother | early 50s, dark hair pinned up with grey streaks, navy dress, cream apron | `ep01/b2-08.jpg` |
 
 ## Images: the user generates them in Google Flow (decided Dec 2026)
 - I write prompts; the user generates them in Flow on the phone and uploads them; I do everything else.
 - **Every prompt is complete and ready to paste** (the user's request): style anchor, then subject, all in one block. Never "add the anchor yourself". Say which reference image to attach in Flow (a character's sheet) above the block.
 - Number the prompts by batch (10–15 per batch) and ask for them back in order. Ask for the largest download size Flow offers.
 - Flow can also animate stills (Veo). Keep that for 3–5 hero moments per video.
-- Images land in `public/kothon/<ep>/` as `b<batch>-<nn>.jpg`, at 2752×1536 (Flow's 2K). When Flow won't upscale, the user sends the 1376×768 file and I run `scripts/kothon-upscale.py` (EDSR 2×, about 5 min per image, run in the background; setup in the script's header). A plain resize goes visibly soft.
+- Images land in `public/kothon/<ep>/` as `b<batch>-<nn>.jpg`, at 2752×1536 (Flow's 2K). When Flow won't upscale, the user sends the 1376×768 file and I run `scripts/kothon-upscale.py` (FSRCNN 2×, about 2 s per image; `--best` for EDSR at about 5 min; setup in the script's header). A plain resize goes visibly soft.
 - **Period check on every image** (this niche's viewers notice): no modern weapons (in the 1950s–60s the IDF carried FN FALs and Uzis, not M16s), no container ships before the late 1960s, era-correct cars and phones. Keep weapons out of prompts unless the scene needs one, and then name the model.
 
 Style anchor (start of every prompt):
