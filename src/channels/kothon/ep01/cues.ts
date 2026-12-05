@@ -456,7 +456,7 @@ export type SuperCue = {at: string; off?: number; text: string};
 export const SUPERS: SuperCue[] = [
   {at: "It's the back room", off: 0.2, text: 'TEL AVIV  ·  1964'},
   {at: 'translating shipping papers', text: 'HAIFA  ·  THE PORT'},
-  {at: 'no name on the gate', off: -0.4, text: 'THE ACADEMY  ·  OUTSIDE TEL AVIV'},
+  {at: 'no name on the gate', off: 0.5, text: 'THE ACADEMY  ·  OUTSIDE TEL AVIV'},
   {at: 'Syria has arrested', text: 'JANUARY 1965'},
   {at: 'In Cairo Egyptian police', text: 'FEBRUARY 1965'},
   {at: 'At three in the morning', text: '03:00'},
