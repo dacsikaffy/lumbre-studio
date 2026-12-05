@@ -23,4 +23,5 @@ export const DEPTH: Record<string, DepthEntry> = {
   'b8-04': {files: ['L0.jpg', 'L1.png'], p: [0.0, 1.0]},
   'b8-07': {files: ['L0.jpg', 'L1.png'], p: [0.0, 1.0], amp: 28},
   'b8-08': {files: ['L0.jpg', 'L1.png'], p: [0.0, 1.0]},
+  'b9-06': {files: ['L0.jpg', 'L1.png'], p: [0.0, 1.0], amp: 30},
 };

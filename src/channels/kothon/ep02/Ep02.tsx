@@ -4,7 +4,7 @@
  * then mux.
  */
 import React from 'react';
-import {Audio, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CameraShot, FilmLayer} from '../look';
 import {Dossier, FileTitle} from '../graphics';
 import {IndexCard} from '../cards';
@@ -20,9 +20,22 @@ const GLOWS: Record<string, {x: number; y: number; r?: number; strength?: number
   'kothon/ep02/b4-02.jpg': {x: 0.93, y: 0.55, r: 160, strength: 0.45},
 };
 
+/** A Veo animation of a Flow still: the clip plays (rate fitted to the run) under a slow push-in. */
+const VeoShot: React.FC<{src: string; from: number; rate: number}> = ({src, from, rate}) => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const s = interpolate(frame, [0, durationInFrames], [1.0, 1.04]);
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+      <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * FPS)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${s})`}} />
+    </AbsoluteFill>
+  );
+};
+
 const ShotView: React.FC<{shot: Exclude<Shot, {kind: 'img'}> | ImgRun}> = ({shot}) => {
   switch (shot.kind) {
     case 'cam':
+      if (shot.veo) return <VeoShot {...shot.veo} />;
       return (
         <CameraShot src={shot.src} keys={shot.keys} flicker={shot.fl} filter={shot.filter} layers={shot.layers} par={shot.par}>
           {shot.nose !== undefined ? <NoseNumber start={shot.nose} /> : null}

@@ -65,7 +65,8 @@ const WORD_STARTS = WORDS.map((w) => toVideo(w.start));
 // ---- picture ----
 export type CamKey = {t: number; s: number; x: number; y: number};
 /** nose: frame (within the run) the "007" starts being painted on B7-10; negative = already painted */
-export type ImgRun = {kind: 'cam'; src: string; keys: CamKey[]; fl?: number; filter?: string; nose?: number; layers?: DepthLayer[]; par?: Parallax};
+/** veo: play the animated clip instead (start s, playback rate fitted to the run) */
+export type ImgRun = {kind: 'cam'; src: string; keys: CamKey[]; fl?: number; filter?: string; nose?: number; layers?: DepthLayer[]; par?: Parallax; veo?: {src: string; from: number; rate: number}};
 export type ResolvedShot = {from: number; dur: number; shot: Shot | ImgRun; key: string};
 
 type Img = Extract<Shot, {kind: 'img'}>;
@@ -148,6 +149,16 @@ export const SHOTS: ResolvedShot[] = (() => {
         keys,
         fl: shots.find((x) => x.fl)?.fl,
         filter: first.filter,
+        veo: (() => {
+          const v = shots[0].veo;
+          if (!v) return undefined;
+          const from = v.from ?? 0;
+          const len = (v.len ?? 7.85) - from;
+          const run = ends[j] - t0;
+          const rate = Math.min(1, len / run);
+          if (rate < 0.5) throw new Error(`kothon ep02: veo clip for ${id} too short for a ${run.toFixed(1)} s run`);
+          return {src: `kothon/ep02/veo/${id}.mp4`, from, rate};
+        })(),
         nose: (() => {
           const k = shots.findIndex((x) => x.nose);
           if (k < 0) return undefined;

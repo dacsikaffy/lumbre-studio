@@ -8,12 +8,14 @@ import type {CardLine, CardProps} from '../cards';
 import type {FlightMapProps, MapPin2, MapRoute2} from './gfx';
 
 export type Shot =
-  | {kind: 'img'; src: string; f?: [number, number]; z?: [number, number]; d?: [number, number]; fl?: number; hold?: boolean; filter?: string; nose?: boolean}
+  | {kind: 'img'; src: string; f?: [number, number]; z?: [number, number]; d?: [number, number]; fl?: number; hold?: boolean; filter?: string; nose?: boolean; veo?: Veo}
   | {kind: 'dossier'; props: DossierProps}
   | {kind: 'card'; props: CardProps}
   | {kind: 'flight'; props: FlightMapProps}
   | {kind: 'title'; props: {file?: string; title?: string; sub?: string; stampAt?: number; stamp?: string}};
 
+/** a Flow/Veo animation of the same image (public/kothon/ep02/veo/<id>.mp4), played from `from` s; len = clip length */
+export type Veo = {from?: number; len?: number};
 export type Cue = {at: string; off?: number; shot: Shot};
 export type SfxCue = {at: string; off?: number; file: string; vol?: number; dur?: number};
 export type BedCue = {at: string; off?: number; file: string | null; vol?: number; from?: number};
@@ -59,7 +61,7 @@ const FLIGHT_B: LL[] = [[38.4, 32.55], [36.6, 32.35], [35.6, 32.05], HATZOR];
 // ---------- picture ----------
 export const CUES: Cue[] = [
   // PART 1 · cold open: the phone that must not ring
-  c("It's a Tuesday", I('b2-01', [0.6, 0.45], {z: [1.0, 1.08]})),
+  c("It's a Tuesday", I('b2-01', [0.6, 0.45], {z: [1.0, 1.08], veo: {from: 0, len: 3.6}})),
   c('and you are sitting', I('b2-02', [0.45, 0.45])),
   c('Nearly 900', map([{name: 'TEL AVIV', ll: TEL_AVIV, at: 2, dx: -250, dy: 10}, {name: 'BAGHDAD', ll: BAGHDAD, at: 74, big: true}], [{pts: [TEL_AVIV, [39.5, 33.4], BAGHDAD], at: 8, dur: 64, label: '≈ 900 KM', labelLL: [38.6, 32.3]}], {cam: [[39.6, 32.8], 1.0, [41.0, 33.0], 1.1]})),
   c('a man you have spent', I('b2-03', [0.5, 0.5])),
@@ -67,7 +69,8 @@ export const CUES: Cue[] = [
   c('the most secret fighter', T('b2-04', [0.3, 0.45], [1.3, 1.38])),
   c('His squadron thinks', I('b6-09', [0.45, 0.5])),
   c('If he turns west', I('b6-12', [0.6, 0.5])),
-  c('His wife his children', I('b5-06', [0.5, 0.5])),
+  c('His wife his children', I('b9-06', [0.55, 0.45])),
+  c('all of them have to be gone', I('b5-06', [0.5, 0.5])),
   c('If he turns back', T('b3-11', [0.55, 0.42], [1.1, 1.18])),
   c('or if he tells someone', I('b4-07', [0.75, 0.55])),
   c('then everything you told him', I('b3-13', [0.5, 0.5])),
@@ -77,7 +80,7 @@ export const CUES: Cue[] = [
   c('All you can do is wait', I('b7-02', [0.6, 0.35])),
   c('on a line that is', T('b2-01', [0.4, 0.62], [1.45, 1.55])),
   c('You look at your watch', I('b2-07', [0.45, 0.55], {z: [1.04, 1.16]})),
-  c('He should be in the air', I('b6-11', [0.55, 0.4], {z: [1.02, 1.12]})),
+  c('He should be in the air', I('b6-11', [0.55, 0.4], {z: [1.02, 1.12], veo: {from: 0, len: 7.85}})),
 
   // PART 2 · the request
   c('In 1965', {kind: 'title', props: {file: 'FILE 002', title: 'OPERATION DIAMOND', sub: 'BAGHDAD, 1966', stampAt: 40, stamp: 'TOP SECRET'}}, -2.1),
@@ -88,12 +91,12 @@ export const CUES: Cue[] = [
   c('The Mossad chief is', card([L('DIRECTOR, MOSSAD', {size: 40, cps: 12}), L('MEIR AMIT', {size: 100, font: 'stamp', at: 22})], {align: 'center', h: 460, tilt: 1.4})),
   c('and according to the people', T('b2-10', [0.48, 0.38], [1.18, 1.26])),
   c('Get me a MiG21', card([L('REQUEST', {size: 40, cps: 10}), L('GET ME A MiG-21.', {size: 110, font: 'stamp', at: 8, color: RED})], {align: 'center', h: 460})),
-  c('The MiG21 is the Soviet', I('b2-11', [0.4, 0.45], {z: [1.02, 1.14], hold: true})),
+  c('The MiG21 is the Soviet', I('b2-11', [0.4, 0.45], {z: [1.02, 1.14], hold: true, veo: {from: 0.3, len: 7.85}})),
   c('It flies at twice', card([L('TYPE   MiG-21', {size: 56}), L('SPEED  MACH 2', {size: 56, at: 18}), L('IN WESTERN HANDS  NONE', {size: 56, at: 60})], {stamp: {text: 'SOVIET', at: 90, x: 880, y: 470, size: 70, rotate: -8}})),
   c('Egypt has them', map([{name: 'CAIRO', ll: CAIRO, at: 2}, {name: 'DAMASCUS', ll: DAMASCUS, at: 32, dy: -60}, {name: 'BAGHDAD', ll: BAGHDAD, at: 65}], [], {caption: 'MiG-21 OPERATORS', captionAt: 6})),
   c('Israeli pilots know', I('b2-12', [0.5, 0.45])),
   c('where it\'s blind', T('b2-12', [0.42, 0.3], [1.35, 1.42])),
-  c('Amit has tried', T('b2-10', [0.45, 0.42], [1.12, 1.2])),
+  c('Amit has tried', T('b9-03', [0.62, 0.35], [1.2, 1.28])),
   c('A few years earlier', I('b2-13', [0.5, 0.5], {fl: 0.04})),
   c('and offered him a fortune', T('b2-13', [0.32, 0.45], [1.3, 1.38], {fl: 0.04})),
   c('One million dollars The pilot', card([L('OFFER', {size: 40}), L('$1,000,000', {size: 130, font: 'stamp', at: 6})], {align: 'center', h: 460})),
@@ -121,7 +124,8 @@ export const CUES: Cue[] = [
   c('His name is Munir', dossier({photo: MUNIR, header: 'SUBJECT', redactName: false, stamp: 'PROSPECT', stampAt: 170, lines: [['NAME', 'REDFA, MUNIR'], ['RANK', 'CAPTAIN, IRAQI A.F.'], ['AGE', '32'], ['AIRCRAFT', 'MiG-21'], ['FAITH', 'CHRISTIAN'], ['STATUS', 'PASSED OVER']], card: ['SOURCE: YUSUF', 'BAGHDAD']})),
   c('few allowed to fly', I('b3-08', [0.55, 0.45])),
   c('He is also a Christian', T('b3-09', [0.3, 0.55], [1.3, 1.4])),
-  c('Younger men are promoted', I('b3-09', [0.6, 0.45])),
+  c('Younger men are promoted', I('b9-01', [0.35, 0.45], {z: [1.04, 1.1]})),
+  c("and he's been sent", T('b9-01', [0.77, 0.3], [1.45, 1.55])),
   c('to bomb Kurdish villages', I('b3-10', [0.5, 0.5])),
   c('people who never did', T('b3-10', [0.3, 0.6], [1.3, 1.38])),
   c("On paper he's the perfect", T('b3-11', [0.6, 0.4], [1.2, 1.28])),
@@ -131,9 +135,9 @@ export const CUES: Cue[] = [
   // PART 4 · does he mean it?
   c("You don't recruit him", chapter(4, 'DOES HE MEAN IT?'), -1.3),
   c("You don't ask for anything", T('b3-12', [0.4, 0.55], [1.25, 1.32])),
-  c('You meet him the way', I('b3-12', [0.55, 0.5])),
-  c("You're easy to talk to", I('b3-13', [0.4, 0.45])),
-  c('You ask about flying', T('b3-13', [0.7, 0.42], [1.3, 1.38])),
+  c('You meet him the way', I('b9-04', [0.5, 0.45])),
+  c("You're easy to talk to", T('b9-04', [0.25, 0.5], [1.3, 1.38])),
+  c('You ask about flying', T('b9-04', [0.75, 0.38], [1.3, 1.38])),
   c('You ask about his children', I('b4-04', [0.45, 0.4])),
   c('You listen', I('b4-01', [0.45, 0.45], {hold: true})),
   c('he starts to talk', I('b4-02', [0.55, 0.45])),
@@ -144,9 +148,9 @@ export const CUES: Cue[] = [
   c('He says things like', T('b4-02', [0.62, 0.35], [1.3, 1.38])),
   c('You write it all down', I('b4-05', [0.5, 0.5], {fl: 0.03})),
   c('In Tel Aviv they read', I('b4-06', [0.5, 0.45], {fl: 0.02})),
-  c('every report you send ends', T('b4-06', [0.48, 0.58], [1.3, 1.38], {fl: 0.02})),
+  c('every report you send ends', I('b9-03', [0.55, 0.45], {fl: 0.02})),
   c('Does he mean it', card([L('TEL AVIV  →  BAGHDAD', {size: 36, cps: 14}), L('DOES HE MEAN IT?', {size: 110, font: 'stamp', at: 10, color: RED})], {align: 'center', h: 460, kind: 'ticket'})),
-  c('the Iraqi secret police', I('b4-07', [0.7, 0.55])),
+  c('the Iraqi secret police', I('b9-02', [0.45, 0.45])),
   c('If you push too fast', T('b4-08', [0.35, 0.4], [1.2, 1.28])),
   c('If you wait too long', I('b3-09', [0.55, 0.45])),
   c("If you're new here", card([L('EVERY KOTHON FILE IS A', {size: 44}), L('REAL OPERATION', {size: 110, font: 'stamp', at: 22}), L('TOLD FROM THE INSIDE', {size: 44, at: 60})], {align: 'center', h: 520})),
@@ -177,7 +181,7 @@ export const CUES: Cue[] = [
   c("And it's the thing that nearly", T('b5-05', [0.5, 0.3], [1.3, 1.4])),
   c('His family Not just', I('b5-06', [0.5, 0.5])),
   c('Everyone His parents', T('b5-06', [0.55, 0.42], [1.2, 1.28])),
-  c('Every relative the Iraqi', I('b6-05', [0.5, 0.55], {fl: 0.02})),
+  c('Every relative the Iraqi', I('b9-05', [0.55, 0.5], {fl: 0.02})),
   c('All of them out of Iraq', card([L('ALL OF THEM OUT OF IRAQ', {size: 66})], {align: 'center', h: 440, stamp: {text: 'BEFORE HE FLIES', at: 53, x: 980, y: 330, size: 70, rotate: -7}})),
 
   // PART 6 · the family
@@ -185,7 +189,7 @@ export const CUES: Cue[] = [
   c('Getting a whole family', map([{name: 'BAGHDAD', ll: BAGHDAD, at: 2, big: true}, {name: 'IRAN', ll: IRAN_BORDER, at: 74, dx: 26, dy: -60}], [{pts: [BAGHDAD, [41.5, 34.6], [37.0, 36.2], [33.0, 37.4]], at: 10, dur: 50, label: 'PARIS →', labelLL: [32.6, 36.0]}, {pts: [BAGHDAD, [44.2, 34.8], ERBIL, IRAN_BORDER], at: 40, dur: 50}], {cam: [[41.6, 34.4], 1.08, [42.2, 34.6], 1.16]})),
   c("His wife's name is Betty", I('b5-07', [0.45, 0.5])),
   c('They go first', card([L('BAGHDAD  →  PARIS', {size: 64}), L('PASSENGERS  3', {size: 52, at: 26}), L('PURPOSE  HOLIDAY', {size: 52, at: 50})], {kind: 'ticket', align: 'center'})),
-  c('Munir has promised', I('b4-08', [0.45, 0.45])),
+  c('Munir has promised', T('b9-06', [0.45, 0.32], [1.25, 1.32])),
   c("He doesn't He can't", T('b4-08', [0.35, 0.35], [1.3, 1.38])),
   c('So in Paris a stranger', I('b5-08', [0.5, 0.5])),
   c('An Israeli one', T('b5-08', [0.62, 0.38], [1.3, 1.38])),
@@ -194,7 +198,7 @@ export const CUES: Cue[] = [
   c('And the pilot Yusuf', card([L('THE PILOT', {size: 80, font: 'stamp', at: 4, cps: 30, strike: 91}), L('YUSUF', {size: 80, font: 'stamp', at: 28, cps: 30, strike: 95}), L('YOU', {size: 80, font: 'stamp', at: 52, cps: 30, strike: 99}), L('EVERYONE', {size: 80, font: 'stamp', at: 74, cps: 30, strike: 103})], {align: 'center', h: 700})),
   c('It takes a long time', T('b5-08', [0.4, 0.5], [1.25, 1.32])),
   c("But she doesn't make the call", I('b5-10', [0.55, 0.55], {hold: true, z: [1.04, 1.12]})),
-  c('The rest of the family', T('b5-06', [0.35, 0.45], [1.25, 1.32])),
+  c('The rest of the family', T('b9-05', [0.65, 0.5], [1.15, 1.22], {fl: 0.02})),
   c("They're driven north", I('b5-11', [0.55, 0.55])),
   c('The same Kurds whose', I('b5-13', [0.5, 0.45])),
   c('They lead his family', I('b5-12', [0.45, 0.5])),
@@ -215,7 +219,7 @@ export const CUES: Cue[] = [
   c('And that changes how you see', I('b6-06', [0.55, 0.4])),
   c('You thought you were persuading', I('b3-13', [0.5, 0.45])),
   c("But maybe he'd already", T('b6-07', [0.5, 0.4], [1.3, 1.38], {hold: true})),
-  c('That in Baghdad a pilot', I('b4-07', [0.7, 0.55])),
+  c('That in Baghdad a pilot', T('b9-02', [0.32, 0.35], [1.3, 1.38])),
   c('He disappears', I('b6-04', [0.3, 0.5], {hold: true})),
   c("Maybe you didn't recruit", T('b4-01', [0.45, 0.38], [1.35, 1.45], {hold: true})),
   c('Maybe he was looking', I('b6-08', [0.6, 0.5], {hold: true})),
@@ -230,7 +234,7 @@ export const CUES: Cue[] = [
   c('The 16th of August 1966', I('b2-03', [0.5, 0.5])),
   c('Munir straps into', I('b2-05', [0.5, 0.4])),
   c('Nothing about the morning', I('b6-09', [0.4, 0.5])),
-  c('He takes off', I('b6-11', [0.55, 0.4])),
+  c('He takes off', I('b6-11', [0.55, 0.4], {veo: {from: 1.2, len: 7.85}})),
   c('And then instead of the training', I('b6-12', [0.55, 0.5])),
   c('Toward Jordan', map([{name: 'BAGHDAD', ll: BAGHDAD, at: 0, big: true}, {name: 'AMMAN', ll: AMMAN, at: 40, dx: 26, dy: 8}], [{pts: FLIGHT_A, at: 0, dur: 66, jet: true}], {cam: [[40.5, 33.0], 1.1, [39.6, 32.9], 1.2]})),
   c('Low on fuel', T('b4-03', [0.4, 0.45], [1.12, 1.2])),
@@ -256,7 +260,7 @@ export const CUES: Cue[] = [
   c('The Mirages bring him', I('b7-06', [0.5, 0.5])),
   c('He lands as he', I('b7-07', [0.45, 0.5])),
   c('And somewhere a telephone', I('b2-01', [0.6, 0.45], {z: [1.06, 1.12], hold: true})),
-  c('to ring ^rings', I('b7-08', [0.5, 0.45], {z: [1.0, 1.1], hold: true})),
+  c('to ring ^rings', I('b7-08', [0.5, 0.45], {z: [1.0, 1.1], hold: true, veo: {from: 0, len: 4.2}})),
 
   // PART 9 · 007
   c('Within weeks', chapter(9, '007'), -1.3),
@@ -272,7 +276,7 @@ export const CUES: Cue[] = [
   c('That November a famous', I('b7-11', [0.5, 0.5])),
   c('is photographed standing', T('b7-11', [0.55, 0.42], [1.25, 1.32])),
   c('His name is Sean', card([L('VISITOR', {size: 44}), L('SEAN CONNERY', {size: 110, font: 'stamp', at: 35})], {align: 'center', h: 460})),
-  c('and then Israel does', I('b2-11', [0.45, 0.45])),
+  c('and then Israel does', I('b2-11', [0.45, 0.45], {veo: {from: 4.0, len: 7.85}})),
   c('It lends it to', I('b8-02', [0.45, 0.45])),
   c('The Americans give it', card([L('TEST PROGRAM', {size: 44}), L('CODENAME', {size: 44, at: 22}), L('HAVE DOUGHNUT', {size: 110, font: 'stamp', at: 55})], {align: 'center', h: 520})),
   c('and fly it in secret', I('b8-01', [0.45, 0.6])),
