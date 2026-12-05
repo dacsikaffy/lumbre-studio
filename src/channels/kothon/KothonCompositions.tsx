@@ -8,6 +8,8 @@ import {DepthShot, FilmLayer, ImageShot} from './look';
 import {Dossier, FileTitle, Newspaper} from './graphics';
 import {Ep01} from './ep01/Ep01';
 import {TOTAL_FRAMES as EP01_FRAMES} from './ep01/timeline';
+import {Ep02} from './ep02/Ep02';
+import {TOTAL_FRAMES as EP02_FRAMES} from './ep02/timeline';
 import {THUMBS, THUMBS_V2, THUMBS_V3, Thumb, ThumbV2, ThumbV3} from './thumbs';
 import {BRAND} from './brand';
 
@@ -57,6 +59,7 @@ export const KothonCompositions: React.FC = () => (
     <Composition id="KTH-FileTitle" component={() => <Film><FileTitle /></Film>} durationInFrames={75} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-DepthTest" component={DepthTest} durationInFrames={300} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
+    <Composition id="KTH-Ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
     {Object.entries(THUMBS).map(([id, p]) => (
       <Composition key={id} id={id} component={Thumb} defaultProps={p} durationInFrames={1} fps={KTH_FPS} width={1280} height={720} />
     ))}

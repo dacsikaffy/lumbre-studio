@@ -55,6 +55,9 @@ export type DossierProps = {
   redactName?: boolean;
   /** camera path: start and end [x, y, scale] */
   cam?: [[number, number, number], [number, number, number]];
+  /** clipped photo (public path) and folder tab */
+  photo?: string;
+  file?: string;
 };
 
 const DOSSIER_LINES: [string, string][] = [
@@ -77,6 +80,8 @@ export const Dossier: React.FC<DossierProps> = ({
   circleAt,
   redactName = true,
   cam = [[720, 500, 1.24], [1020, 540, 1.08]],
+  photo = 'kothon/parts/you-portrait.jpg',
+  file = 'FILE 001',
 }) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
@@ -98,7 +103,7 @@ export const Dossier: React.FC<DossierProps> = ({
           {/* folder, open */}
           <div style={{position: 'absolute', left: 330, top: 150, width: 1260, height: 780, transform: 'rotate(-3deg)'}}>
             <div style={{position: 'absolute', left: 60, top: -50, width: 280, height: 60, background: C.camelDark, borderRadius: '14px 14px 0 0'}}>
-              <div style={{position: 'absolute', left: 34, top: 12, fontFamily: FONT.type, fontSize: 30, color: C.brown}}>FILE 001</div>
+              <div style={{position: 'absolute', left: 34, top: 12, fontFamily: FONT.type, fontSize: 30, color: C.brown}}>{file}</div>
             </div>
             <div style={{position: 'absolute', inset: 0, background: C.camel, boxShadow: hardShadow(34, 40), borderRadius: 6, overflow: 'hidden'}}>
               <div style={{position: 'absolute', left: 0, top: 0, width: 630, height: '100%', background: C.camelDark}} />
@@ -107,7 +112,7 @@ export const Dossier: React.FC<DossierProps> = ({
             </div>
             {/* left: clipped photo + index card */}
             <div style={{position: 'absolute', left: 120, top: 110, width: 330, height: 420, background: C.cream, transform: 'rotate(-4deg)', boxShadow: hardShadow(14, 18, 'rgba(70,35,12,0.45)')}}>
-              <Img src={staticFile('kothon/parts/you-portrait.jpg')} style={{position: 'absolute', left: 18, top: 18, width: 294, height: 382, objectFit: 'cover', filter: 'sepia(0.25) contrast(1.05)'}} />
+              <Img src={staticFile(photo)} style={{position: 'absolute', left: 18, top: 18, width: 294, height: 382, objectFit: 'cover', filter: 'sepia(0.25) contrast(1.05)'}} />
               <Paper opacity={0.4} />
               <svg width={60} height={150} style={{position: 'absolute', left: 230, top: -46}} viewBox="0 0 60 150">
                 <path d="M18 140 V24 a12 12 0 0 1 24 0 V120 a8 8 0 0 1 -16 0 V40" fill="none" stroke="rgba(2,2,22,0.5)" strokeWidth={7} transform="translate(5,6)" />
