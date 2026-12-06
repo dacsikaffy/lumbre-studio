@@ -90,3 +90,50 @@ Upscaled to 1080p with `scripts/kothon-upscale-video.py` into `public/kothon/ep0
 | O-09 door | o09-door.mp4 | hand from 1 s, the door opens only at ~5 s: start ~3 s and speed up |
 | O-10 two men | o10-two-men.mp4 | from 0 s |
 | O-11 desert | o11-desert.mp4 | from 0 s |
+
+## New cold open (6 Dec 2026): open on her, like the title and thumbnail
+The user adds 5 Veo clips: 4 new shots + 1 spare. Budget now 20: 10 done, 4 new, 3 heroes, 3 spares.
+Narration: `ep03-narration-0-open.oneline.txt` (104 words, ~34 s), same voice and settings, saved as `narration/raw/kothon/ep03-0.mp3`.
+I cut the old cold open out of `ep03-1.mp3` (everything before "Your name is Mordechai Vanunu") and put the new one in front.
+
+| Line | Shot |
+|---|---|
+| She's beautiful. | **N1** thumbnail th3a comes alive (frame 0 = the thumbnail they clicked) |
+| She's funny. She laughs at your jokes, | **N2** O-04 laugh, animated |
+| and she never once asks about the secret you're carrying. | O-01 hands |
+| She's also working for the Mossad. | **N3** NEW still: the reveal, her smile goes cold over your photograph |
+| And she's been sent to bring you back. | **N4** thumbnail th3b: she walks away and looks back |
+| And right up to the end, you'll be sure it was all your idea. | O-02 side by side |
+| The thirtieth of September, 1986. Flight 504, London to Rome. | O-03 plane (0–2 s) |
+| She's holding your hand. | O-01 hands, second half |
+| In London, a newspaper is about to print the biggest secret Israel has. | O-05 presses |
+| And you're the man who gave it to them. | O-06 taxi |
+| At nine o'clock tonight, she'll open a door. | O-07 street, O-08 stairs (from 3 s), O-09 door |
+| And for a very long time, nobody will know where you went. | O-10 two men |
+
+"You'll be sure it was all your idea" plants the twist (part 8) and the last line pays it off.
+
+**N3 still · the reveal** (attach C2 and Y1)
+```
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Night: deep navy darkness with one warm light source and hard black shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. Medium close-up of a beautiful woman of about 26 with voluminous shoulder-length honey-blonde 1980s hair, red lipstick and an oxblood silk blouse, sitting at a small table in a dark hotel room under one warm lamp, holding a black-and-white photograph of a slim man with short dark curly hair. Her face is cold, calm and focused, no smile, eyes lowered to the photograph. A plain closed folder and a cup of coffee on the table. Hard black shadows on the wall behind her.
+```
+
+**N1 · th3a, the square** (first frame: `ep03-th3a`, the thumbnail art without letters)
+```
+From the very first frame the camera pushes in slowly toward her face. She lowers her eyes for a moment, then lifts them straight back to us with a slow, knowing smile. Her hair lifts gently in the breeze and a few pigeons flutter behind her. Her face stays exactly the same person. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
+
+**N2 · O-04, the laugh**
+```
+From the very first frame she laughs warmly, her shoulders shaking a little, then turns her head toward the seat next to her with a bright, delighted smile. Golden sunlight from the window flickers softly across her face. Very slow push-in. Her face stays exactly the same person. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
+
+**N3 · the reveal** (after the N3 still)
+```
+From the very first frame she slowly lifts her eyes from the photograph and looks straight at us, her face cold, calm and unreadable. The lamp light flickers very slightly and the shadows on the wall tremble. Very slow push-in on her face. The photograph stays the same and her face stays exactly the same person. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
+
+**N4 · th3b, the street** (first frame: `ep03-th3b`)
+```
+From the very first frame she walks slowly away from us down the sunny street, then turns her head back over her shoulder and gives us a slow, inviting smile. Her hair and coat move gently as she walks. The camera follows her smoothly. Her face stays exactly the same person. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
