@@ -74,3 +74,19 @@ The floor lamp switches on with a warm glow that falls across the two men, and t
 ```
 The bus drives slowly along the road toward the distant white dome, leaving a thin trail of dust behind it. Heat haze shimmers gently above the sand. The camera pushes in very slowly. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new objects, no text, no cuts.
 ```
+
+## Clips received (6 Dec 2026): 10 of 15 used, 5 left (3 heroes + 2 spares)
+Upscaled to 1080p with `scripts/kothon-upscale-video.py` into `public/kothon/ep03/veo/` (gitignored mp4, committed with -f).
+
+| Clip | File | Use |
+|---|---|---|
+| O-01 hands | o01-hands.mp4 | from 0 s |
+| O-02 side by side | o02-side-by-side.mp4 | from 0 s |
+| O-03 Rome | o03-rome-plane.mp4 | 0–2 s only (the plane pitches nose up after) |
+| O-05 presses | o05-presses.mp4 | from 0 s |
+| O-06 taxi | o06-taxi.mp4 | from 0 s |
+| O-07 street | o07-street.mp4 | mirrored; from 0 s |
+| O-08 staircase | o08-staircase.mp4 | **from 3 s** (the arm looks wrong before that; the user, 6 Dec) |
+| O-09 door | o09-door.mp4 | hand from 1 s, the door opens only at ~5 s: start ~3 s and speed up |
+| O-10 two men | o10-two-men.mp4 | from 0 s |
+| O-11 desert | o11-desert.mp4 | from 0 s |
