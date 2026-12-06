@@ -149,7 +149,7 @@ Content guardrails hold for every file:
 - Track per file: CTR at 24 h, average view duration, the retention dip points, and traffic sources (Browse vs Suggested vs Search). The slate gets re-ranked on day 9 from our own numbers. Those beat any outside data.
 
 ## 7. Honeypot file check (5 Dec 2026)
-The user's pick for FILE 003: the 1986 Vanunu honeypot ("Cindy" lures him from London to Rome), told with "you" as the target.
+The user's pick (6 Dec 2026: FILE 003, Eichmann moves to FILE 004): the 1986 Vanunu honeypot ("Cindy" lures him from London to Rome), told with "you" as the target.
 - **Autocomplete (8 seeds, US/UK/CA/AU):** "mordechai vanunu" scored 90 points, the highest single search measured in this niche so far (section 6's top was "famous spies" at 85). Also "honeypot spies" 71.5, "vanunu" 41.7, "honey trap espionage" 40, "israel honey trap" 40.5, "mordechai vanunu documentary" 28.8, "cindy mossad agent" 5.
 - **Competition (web search; the API search quota was spent that day):** several existing videos tell it from the outside ("How Mossad Used a Honey Trap to Capture a Nuclear Whistleblower", "How The Girl From Mossad Caught Israel's 'Nuclear Traitor'"). Their titles take a side ("whistleblower" or "traitor"); ours stays neutral and is the only one told from the target's seat.
 - **Watch-outs:** "Mossad honeypot" also pulls conspiracy content (Epstein); we stay strictly on the documented case. "Cindy" is drawn as a stylized character, not a likeness, and the video never says where she lives today.
