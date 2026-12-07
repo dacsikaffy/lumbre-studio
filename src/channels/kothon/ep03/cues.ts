@@ -34,7 +34,11 @@ const card = (lines: (string | CardLine)[], o: Partial<CardProps> = {}): Shot =>
 });
 export const chapter = (n: number, title: string): Shot =>
   card([L(`FILE 003  ·  PART ${n}`, {size: 34, cps: 5}), L(title, {size: 120, font: 'stamp', at: 12})], {align: 'center', h: 440, w: 1300});
+const dossier = (props: DossierProps = {}): Shot => ({kind: 'dossier', props: {file: 'FILE 003', ...props}});
 const c = (at: string, shot: Shot, off?: number): Cue => ({at, shot, off});
+
+const PRETYPED = -400;
+const YOU = 'kothon/ep03/parts/you-portrait.jpg';
 
 // ---------- picture ----------
 export const CUES: Cue[] = [
@@ -57,14 +61,46 @@ export const CUES: Cue[] = [
 
   // PART 2 · the desert
   c('Your name is Mordechai', {kind: 'title', props: {file: 'FILE 003', title: 'THE HONEYPOT', sub: 'LONDON, 1986', stampAt: 40, stamp: 'TOP SECRET'}}, -2.1),
-  c('You were born in', V('b2-11', 'o11-desert', {from: 0})),
-  // TEMP: holds the rest of the narration until the batch 3–5 stills arrive
-  c('When you were 10', I('b2-12', [0.5, 0.5])),
+  c('You were born in Marrakesh', dossier({photo: YOU, header: 'PERSONNEL', redactName: false, stamp: 'CLEARED', stampAt: 150, lines: [['NAME', 'VANUNU, MORDECHAI'], ['BORN', 'MARRAKESH, MOROCCO'], ['FAMILY', '11 CHILDREN'], ['TO ISRAEL', '1963'], ['HOME', 'BEERSHEBA']], card: ['POSITION', 'TECHNICIAN']})),
+  // TODO B3-01 Marrakesh at 'When you were 10'
+  c('and the family moved', T('b3-02', [0.66, 0.5], [1.08, 1.14])),
+  c('a poor town at the edge', T('b3-02', [0.74, 0.45], [1.35, 1.42])),
+  c('You served in the army', T('b3-03', [0.5, 0.4], [1.1, 1.16])),
+  c('You wanted to be a pilot', T('b3-03', [0.5, 0.25], [1.5, 1.6])),
+  c('You tried university', T('b3-04', [0.4, 0.38], [1.25, 1.32])),
+  c('and in 1977 you get', card([L('1977', {size: 120, font: 'stamp'}), L('TECHNICIAN', {size: 60, at: 16}), L('SHIFT MANAGER', {size: 60, at: 40})], {align: 'center', h: 520})),
+  c('Technician and shift manager', V('b2-11', 'o11-desert', {from: 0})),
+  c("Officially it's a research", card([L('NUCLEAR RESEARCH CENTER, NEGEV', {size: 44}), L('PURPOSE   RESEARCH', {size: 56, at: 30}), L('REAL PURPOSE', {size: 56, at: 66}), L('XXXXXXXXXXXXXXXX', {redact: true, size: 56, at: 90})], {h: 560, stamp: {text: 'NEVER CONFIRMED', at: 130, x: 880, y: 440, size: 62, rotate: -7}})),
+  c('and everyone who works there', T('b3-09', [0.42, 0.38], [1.15, 1.22])),
+  c('You sign a contract', T('b3-08', [0.4, 0.5], [1.08, 1.14])),
+  c('you promise never to talk', T('b3-08', [0.75, 0.38], [1.4, 1.48])),
+  c('You even promise not', card([L('SECRECY UNDERTAKING', {size: 44, cps: 10}), L('NEVER DISCLOSE ANYTHING SEEN', {size: 50, at: 24}), L('NO ARAB COUNTRY', {size: 50, at: 58}), L('NO COMMUNIST COUNTRY', {size: 50, at: 82}), L('FOR 5 YEARS AFTER LEAVING', {size: 50, at: 106})], {h: 700, stamp: {text: 'SIGNED', at: 150, x: 900, y: 560, size: 70, rotate: -8}})),
+  c('The building you work in', T('b3-06', [0.46, 0.3], [1.5, 1.58])),
+  c('From the outside', T('b3-06', [0.42, 0.34], [1.3, 1.36])),
+  c("According to what you'll later", T('b3-07', [0.5, 0.14], [1.9, 1.95], {hold: true})),
+  c('the real building goes down', T('b3-07', [0.5, 0.5], [1.25, 1.3])),
+  c('floor after floor', T('b3-07', [0.5, 0.82], [1.4, 1.48])),
+  c('Then for eight years', I('b2-11', [0.4, 0.6], {z: [1.25, 1.32]})),
+  c('show your badge', T('b3-05', [0.5, 0.42], [1.2, 1.28])),
+  c('and ride the lift', T('b3-09', [0.4, 0.3], [1.35, 1.42])),
+  c('Somewhere in those years', T('b3-12', [0.35, 0.35], [1.1, 1.16])),
+  c('You go back to university', T('b3-10', [0.62, 0.4], [1.1, 1.16])),
+  c('you start going to protests', T('b3-11', [0.42, 0.45], [1.3, 1.36])),
+  c('and you start to believe', T('b3-12', [0.3, 0.27], [1.6, 1.7])),
+  c('Your security file notes', dossier({photo: YOU, header: 'SECURITY FILE', redactName: false, delay: PRETYPED, stamp: 'NOTED', stampAt: 40, lines: [['NAME', 'VANUNU, MORDECHAI'], ['POSITION', 'MACHON 2'], ['OPINIONS', 'LEFT-WING'], ['ACTIVITY', 'CAMPUS PROTESTS'], ['ACTION', 'NONE']], card: ['CLEARANCE', 'UNCHANGED'], circleAt: 70})),
+  c('nobody takes your badge', T('b3-05', [0.6, 0.4], [1.7, 1.8], {hold: true})),
+
+  // PART 3 · fifty-seven photographs
+  c('In early 1985', chapter(3, 'FIFTY-SEVEN PHOTOGRAPHS'), -1.3),
+  // TEMP: holds the rest of the narration until the batch 3B–5 stills arrive
+  c('the plant lays off', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
 export const PAUSES: PauseCue[] = [
   {at: 'Your name is Mordechai', sec: 2.6},
+  {at: 'nobody takes your badge', sec: 0.6},
+  {at: 'In early 1985', sec: 1.3},
 ];
 
 // ---------- music & room tone ----------
@@ -75,6 +111,10 @@ export const MUSIC: BedCue[] = [
   {at: "At 9 o'clock", file: 'lightless-dawn', vol: 0.44},
   {at: 'Your name is Mordechai', off: -2.1, file: 'spy-glass', vol: 0.34},
   {at: 'You were born in', file: 'dark-walk', vol: 0.4},
+  {at: "Officially it's a research", file: 'crypto', vol: 0.38},
+  {at: 'Somewhere in those years', file: 'lightless-dawn', from: 40, vol: 0.42},
+  {at: 'nobody takes your badge', off: -0.6, file: null},
+  {at: 'In early 1985', off: -1.3, file: 'spy-glass', from: 60, vol: 0.34},
 ];
 export const AMB: BedCue[] = [
   {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
@@ -84,7 +124,14 @@ export const AMB: BedCue[] = [
   {at: 'In London a newspaper', file: null},
   {at: "and you're the man who", file: 'street-traffic-1', vol: 0.06},
   {at: "tonight she'll open", file: null},
-  {at: 'You were born in', file: 'street-alley-ambience-1', vol: 0.05},
+  {at: 'You were born in', file: null},
+  {at: 'and the family moved', file: 'street-alley-ambience-1', vol: 0.05},
+  {at: 'You tried university', file: null},
+  {at: 'and everyone who works there', file: 'boiling-water-1', vol: 0.04},
+  {at: 'You sign a contract', file: null},
+  {at: 'You go back to university', file: 'people-in-lounge-1', vol: 0.04},
+  {at: 'you start going to protests', file: 'crowd-talking-1', vol: 0.08},
+  {at: 'and you start to believe', file: null},
 ];
 
 // ---------- sound effects ----------
@@ -105,11 +152,29 @@ export const SFX: SfxCue[] = [
   S('very ^long time nobody', 'audio/sfx/gen/sv-golpe-seco.mp3', 0.4, 1.2),
   S('Your name is Mordechai', 'typewriter-1', 0.15, -1.8, 1.0),
   S('Your name is Mordechai', STAMP, 0.6, -2.1 + 40 / 30),
-  S('You were born in', 'bus-pass-by-01', 0.15, 0, 4),
+  S('You were born in Marrakesh', 'typewriter-1', 0.16, 0, 3.5),
+  S('You were born in Marrakesh', STAMP, 0.55, 150 / 30),
+  S('and in 1977 you get', 'typewriter-1', 0.16, 0, 1.6),
+  S('Technician and shift manager', 'bus-pass-by-01', 0.15, 0, 4),
+  S("Officially it's a research", 'typewriter-1', 0.16, 0, 3),
+  S("Officially it's a research", STAMP, 0.6, 130 / 30),
+  S('You sign a contract', 'paper-rustle-2', 0.25, 0, 1.2),
+  S('You even promise not', 'typewriter-1', 0.16, 0, 3.6),
+  S('You even promise not', STAMP, 0.6, 150 / 30),
+  S("According to what you'll later", 'audio/sfx/gen/sv-subboom.mp3', 0.4),
+  S('show your badge', 'check-point-1', 0.3, 0, 2),
+  S('and ride the lift', 'slide-1', 0.3),
+  S('Somewhere in those years', 'audio/sfx/gen/sv-piano-nota.mp3', 0.35),
+  S('Your security file notes', 'typewriter-1', 0.16, 0, 1),
+  S('Your security file notes', STAMP, 0.6, 40 / 30),
+  S('nobody takes your badge', 'audio/sfx/gen/sv-golpe-seco.mp3', 0.4),
+  S('In early 1985', 'typewriter-1', 0.15, -1.3, 1.0),
 ];
 
 // ---------- place / date supers ----------
 export type SuperCue = {at: string; off?: number; text: string};
 export const SUPERS: SuperCue[] = [
   {at: "At 9 o'clock", text: 'ROME  ·  21:00'},
-];
+  {at: 'and the family moved', off: 0.3, text: 'BEERSHEBA  ·  ISRAEL  ·  1963'},
+  {at: 'Technician and shift manager', off: 0.3, text: 'NEGEV DESERT  ·  NEAR DIMONA'},
+]; 
