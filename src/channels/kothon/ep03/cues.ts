@@ -92,8 +92,33 @@ export const CUES: Cue[] = [
 
   // PART 3 · fifty-seven photographs
   c('In early 1985', chapter(3, 'FIFTY-SEVEN PHOTOGRAPHS'), -1.3),
-  // TEMP: holds the rest of the narration until the batch 3B–5 stills arrive
-  c('the plant lays off', I('b2-12', [0.5, 0.5])),
+  c('the plant lays off', T('b3-13', [0.45, 0.55], [1.06, 1.12])),
+  c('Your union fights it', T('b3-14', [0.5, 0.45], [1.05, 1.1])),
+  c('and wins your job back', T('b3-14', [0.86, 0.48], [1.7, 1.78])),
+  c('When you go back inside', T('b3-15', [0.4, 0.55], [1.45, 1.52])),
+  c('Over the following months', card([L('57', {size: 170, font: 'stamp'}), L('PHOTOGRAPHS', {size: 64, at: 10}), L('MACHON 2  ·  1985', {size: 40, at: 34})], {align: 'center', h: 560})),
+  c('in the most secret part', T('b3-16', [0.4, 0.45], [1.08, 1.14])),
+  c('Control panels', T('b3-16', [0.78, 0.5], [1.55, 1.62])),
+  c('machines', T('b3-17', [0.5, 0.45], [1.08, 1.16])),
+  c('rooms nobody outside', T('b3-07', [0.3, 0.62], [1.7, 1.78])),
+  c('According to the experts', T('b3-16', [0.66, 0.42], [1.5, 1.42], {hold: true})),
+  c('You keep the film', T('b3-18', [0.45, 0.5], [1.1, 1.18])),
+  c("you don't show anyone", T('b3-18', [0.4, 0.45], [1.5, 1.6])),
+  c('In October your bosses', card([L('OCTOBER 1985', {size: 44, cps: 10}), L('TRANSFER  ·  LESS SENSITIVE POST', {size: 52, at: 20, strike: 62}), L('RESIGNED', {size: 110, font: 'stamp', at: 66})], {align: 'center', h: 560})),
+  c('They give you a severance', card([L('LETTER OF REFERENCE', {size: 44, cps: 10}), L('SEVERANCE  PAID', {size: 56, at: 20}), L('REASON FOR LEAVING  LAYOFF', {size: 56, at: 44})], {h: 560, stamp: {text: 'NO CONCERNS', at: 92, x: 880, y: 420, size: 62, rotate: -7}})),
+  c('You walk out of the gate', T('b3-19', [0.55, 0.5], [1.05, 1.12])),
+  c('and nobody at', T('b3-18', [0.38, 0.45], [1.75, 1.85], {hold: true})),
+
+  // PART 4 · the road
+  c('In January 1986', chapter(4, 'THE ROAD'), -1.3),
+  c('you leave Israel', T('b3-20', [0.55, 0.45], [1.06, 1.14])),
+  c('a plane through Moscow', T('b3-21', [0.45, 0.5], [1.06, 1.12])),
+  c('with the film in your bag', T('b3-21', [0.36, 0.62], [1.6, 1.68])),
+  c('Bangkok Burma', T('b3-22', [0.5, 0.45], [1.1, 1.18])),
+  c('Nepal no plan', T('b3-23', [0.55, 0.45], [1.06, 1.14])),
+  c('By spring', T('b3-24', [0.5, 0.45], [1.04, 1.1])),
+  // TEMP: holds the rest of the narration until the batch 3C–5 stills arrive
+  c('washing dishes', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
@@ -101,6 +126,8 @@ export const PAUSES: PauseCue[] = [
   {at: 'Your name is Mordechai', sec: 2.6},
   {at: 'nobody takes your badge', sec: 0.6},
   {at: 'In early 1985', sec: 1.3},
+  {at: 'and nobody at', sec: 0.3},
+  {at: 'In January 1986', sec: 1.3},
 ];
 
 // ---------- music & room tone ----------
@@ -115,6 +142,11 @@ export const MUSIC: BedCue[] = [
   {at: 'Somewhere in those years', file: 'lightless-dawn', from: 40, vol: 0.42},
   {at: 'nobody takes your badge', off: -0.6, file: null},
   {at: 'In early 1985', off: -1.3, file: 'spy-glass', from: 60, vol: 0.34},
+  {at: 'When you go back inside', file: 'deadly-roulette', vol: 0.36},
+  {at: 'You keep the film', file: 'lightless-dawn', from: 80, vol: 0.42},
+  {at: 'and nobody at', off: -0.3, file: null},
+  {at: 'In January 1986', off: -1.3, file: 'covert-affair', vol: 0.36},
+  {at: 'By spring', file: 'night-on-the-docks-sax', vol: 0.38},
 ];
 export const AMB: BedCue[] = [
   {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
@@ -132,6 +164,13 @@ export const AMB: BedCue[] = [
   {at: 'You go back to university', file: 'people-in-lounge-1', vol: 0.04},
   {at: 'you start going to protests', file: 'crowd-talking-1', vol: 0.08},
   {at: 'and you start to believe', file: null},
+  {at: 'the plant lays off', file: 'street-alley-ambience-1', vol: 0.05},
+  {at: 'Your union fights it', file: 'people-in-lounge-1', vol: 0.06},
+  {at: 'When you go back inside', file: 'boiling-water-1', vol: 0.04},
+  {at: 'You keep the film', file: null},
+  {at: 'Bangkok Burma', file: 'crowd-talking-1', vol: 0.07},
+  {at: 'Nepal no plan', file: null},
+  {at: 'By spring', file: 'crowd-talking-1', vol: 0.04},
 ];
 
 // ---------- sound effects ----------
@@ -169,6 +208,27 @@ export const SFX: SfxCue[] = [
   S('Your security file notes', STAMP, 0.6, 40 / 30),
   S('nobody takes your badge', 'audio/sfx/gen/sv-golpe-seco.mp3', 0.4),
   S('In early 1985', 'typewriter-1', 0.15, -1.3, 1.0),
+  S('the plant lays off', 'paper-rustle-2', 0.3, 0.2, 1.2),
+  S('Your union fights it', 'audio/sfx/gen/sv-golpe-seco.mp3', 0.4, 0.3),
+  S('When you go back inside', 'door-1-close', 0.25),
+  S('Over the following months', 'typewriter-1', 0.16, 0, 1.4),
+  S('Over the following months', STAMP, 0.55, 0.2),
+  S('in the most secret part', 'camera-shutter-click-01', 0.4, 0.3),
+  S('Control panels', 'camera-shutter-click-01', 0.4),
+  S('machines', 'camera-shutter-click-01', 0.4),
+  S('rooms nobody outside', 'camera-shutter-click-01', 0.4),
+  S('According to the experts', 'audio/sfx/gen/sv-subboom.mp3', 0.35),
+  S('You keep the film', 'clock-ticking-2', 0.22, 0, 3),
+  S('In October your bosses', 'typewriter-1', 0.16, 0, 1.6),
+  S('In October your bosses', 'audio/sfx/foley/marker.wav', 0.3, 62 / 30),
+  S('In October your bosses', STAMP, 0.6, 66 / 30),
+  S('They give you a severance', 'typewriter-1', 0.16, 0, 2.2),
+  S('They give you a severance', STAMP, 0.55, 92 / 30),
+  S('You walk out of the gate', 'footsteps-1', 0.22, 0, 2.5),
+  S('and nobody at', 'audio/sfx/gen/sv-piano-nota.mp3', 0.35),
+  S('In January 1986', 'typewriter-1', 0.15, -1.3, 1.0),
+  S('a plane through Moscow', 'airplane-fly-over-01', 0.3, 0, 4),
+  S('Bangkok Burma', 'street-traffic-1', 0.2, 0, 1.5),
 ];
 
 // ---------- place / date supers ----------
@@ -177,4 +237,7 @@ export const SUPERS: SuperCue[] = [
   {at: "At 9 o'clock", text: 'ROME  ·  21:00'},
   {at: 'and the family moved', off: 0.3, text: 'BEERSHEBA  ·  ISRAEL  ·  1963'},
   {at: 'Technician and shift manager', off: 0.3, text: 'NEGEV DESERT  ·  NEAR DIMONA'},
+  {at: 'you leave Israel', off: 0.3, text: 'HAIFA  ·  JANUARY 1986'},
+  {at: 'a plane through Moscow', off: 0.5, text: 'MOSCOW  ·  TRANSIT'},
+  {at: 'By spring', off: 0.3, text: 'SYDNEY  ·  1986'},
 ]; 
