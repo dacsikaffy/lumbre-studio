@@ -125,7 +125,7 @@ export const CUES: Cue[] = [
   c('named Oscar Guerrero', T('b3-28', [0.35, 0.32], [1.5, 1.6])),
   c('You show him the photographs', T('b3-29', [0.42, 0.62], [1.35, 1.42])),
   c('Guerrero tells you', T('b3-29', [0.45, 0.4], [1.06, 1.12])),
-  c('a million dollars', T('b3-29', [0.6, 0.3], [1.5, 1.58])),
+  c('a million dollars', T('b3-29', [0.7, 0.3], [1.5, 1.58])),
   c('He tries Newsweek', card([L('SYDNEY  ·  1986', {size: 44, cps: 10}), L('NEWSWEEK', {size: 64, at: 6, strike: 36}), L('THE SUNDAY TIMES  ·  LONDON', {size: 64, at: 80}), L('REPORTER  →  SYDNEY', {size: 84, font: 'stamp', at: 114})], {align: 'center', h: 560})),
   c('His name is Peter', T('b3-30', [0.5, 0.45], [1.04, 1.1])),
   c('and he spends two weeks', T('b3-32', [0.45, 0.5], [1.04, 1.14])),
