@@ -33,7 +33,7 @@ const card = (lines: (string | CardLine)[], o: Partial<CardProps> = {}): Shot =>
   props: {lines: lines.map((l) => (typeof l === 'string' ? {t: l} : l)), ...o},
 });
 export const chapter = (n: number, title: string): Shot =>
-  card([L(`FILE 003  ·  PART ${n}`, {size: 34, cps: 5}), L(title, {size: 120, font: 'stamp', at: 12})], {align: 'center', h: 440, w: 1300});
+  card([L(`FILE 003  ·  PART ${n}`, {size: 34, cps: 5}), L(title, {size: title.length > 16 ? 92 : 120, font: 'stamp', at: 12})], {align: 'center', h: 440, w: 1500});
 const dossier = (props: DossierProps = {}): Shot => ({kind: 'dossier', props: {file: 'FILE 003', ...props}});
 const c = (at: string, shot: Shot, off?: number): Cue => ({at, shot, off});
 
