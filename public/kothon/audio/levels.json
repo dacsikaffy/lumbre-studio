@@ -258,5 +258,13 @@
  "public/kothon/audio/sfx/camera-shutter-click-01.mp3": {
   "I": -25.4,
   "peak": -7.6
+ },
+ "public/kothon/audio/sfx/boiling-water-1.mp3": {
+  "I": -39.9,
+  "peak": -15.2
+ },
+ "public/kothon/audio/sfx/check-point-1.mp3": {
+  "I": -24.5,
+  "peak": -8.8
  }
 }
