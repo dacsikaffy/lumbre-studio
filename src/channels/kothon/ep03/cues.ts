@@ -117,8 +117,23 @@ export const CUES: Cue[] = [
   c('Bangkok Burma', T('b3-22', [0.5, 0.45], [1.1, 1.18])),
   c('Nepal no plan', T('b3-23', [0.55, 0.45], [1.06, 1.14])),
   c('By spring', T('b3-24', [0.5, 0.45], [1.04, 1.1])),
-  // TEMP: holds the rest of the narration until the batch 3C–5 stills arrive
-  c('washing dishes', I('b2-12', [0.5, 0.5])),
+  c('washing dishes', T('b3-25', [0.55, 0.38], [1.08, 1.16])),
+  c('get a taxi', T('b3-26', [0.64, 0.4], [1.1, 1.18])),
+  c('In July you become', T('b3-27', [0.55, 0.45], [1.04, 1.1])),
+  c('join the Anglican church', T('b3-27', [0.6, 0.4], [1.4, 1.5])),
+  c('and in Sydney you meet', T('b3-28', [0.45, 0.45], [1.04, 1.1])),
+  c('named Oscar Guerrero', T('b3-28', [0.35, 0.32], [1.5, 1.6])),
+  c('You show him the photographs', T('b3-29', [0.42, 0.62], [1.35, 1.42])),
+  c('Guerrero tells you', T('b3-29', [0.45, 0.4], [1.06, 1.12])),
+  c('a million dollars', T('b3-29', [0.6, 0.3], [1.5, 1.58])),
+  c('He tries Newsweek', card([L('SYDNEY  ·  1986', {size: 44, cps: 10}), L('NEWSWEEK', {size: 64, at: 6, strike: 36}), L('THE SUNDAY TIMES  ·  LONDON', {size: 64, at: 80}), L('REPORTER  →  SYDNEY', {size: 84, font: 'stamp', at: 114})], {align: 'center', h: 560})),
+  c('His name is Peter', T('b3-30', [0.5, 0.45], [1.04, 1.1])),
+  c('and he spends two weeks', T('b3-32', [0.45, 0.5], [1.04, 1.14])),
+  c("What you don't know", T('b3-32', [0.84, 0.36], [1.6, 1.7])),
+  c('Oscar Guerrero has already', T('b3-31', [0.55, 0.5], [1.04, 1.1])),
+  c('with copies of four', T('b3-31', [0.66, 0.35], [1.55, 1.62], {hold: true})),
+  // TEMP: holds the rest of the narration until the batch 4–5 stills arrive
+  c('In September you fly', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
@@ -128,6 +143,7 @@ export const PAUSES: PauseCue[] = [
   {at: 'In early 1985', sec: 1.3},
   {at: 'and nobody at', sec: 0.3},
   {at: 'In January 1986', sec: 1.3},
+  {at: "What you don't know", sec: 0.9},
 ];
 
 // ---------- music & room tone ----------
@@ -147,6 +163,8 @@ export const MUSIC: BedCue[] = [
   {at: 'and nobody at', off: -0.3, file: null},
   {at: 'In January 1986', off: -1.3, file: 'covert-affair', vol: 0.36},
   {at: 'By spring', file: 'night-on-the-docks-sax', vol: 0.38},
+  {at: "What you don't know", off: -0.9, file: null},
+  {at: "What you don't know", file: 'dark-times', vol: 0.4},
 ];
 export const AMB: BedCue[] = [
   {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
@@ -171,6 +189,10 @@ export const AMB: BedCue[] = [
   {at: 'Bangkok Burma', file: 'crowd-talking-1', vol: 0.07},
   {at: 'Nepal no plan', file: null},
   {at: 'By spring', file: 'crowd-talking-1', vol: 0.04},
+  {at: 'washing dishes', file: 'restaurant-1', vol: 0.05},
+  {at: 'In July you become', file: null},
+  {at: 'and in Sydney you meet', file: 'restaurant-1', vol: 0.05},
+  {at: 'His name is Peter', file: null},
 ];
 
 // ---------- sound effects ----------
@@ -229,6 +251,17 @@ export const SFX: SfxCue[] = [
   S('In January 1986', 'typewriter-1', 0.15, -1.3, 1.0),
   S('a plane through Moscow', 'airplane-fly-over-01', 0.3, 0, 4),
   S('Bangkok Burma', 'street-traffic-1', 0.2, 0, 1.5),
+  S('get a taxi', 'street-traffic-1', 0.16, 0, 1.3),
+  S('join the Anglican church', 'pouring-liquid-1', 0.12, 0, 1.4),
+  S('and in Sydney you meet', 'coffee-cup-1', 0.2),
+  S('You show him the photographs', 'paper-rustle-2', 0.3),
+  S('He tries Newsweek', 'typewriter-1', 0.15, 0, 1.2),
+  S('He tries Newsweek', STAMP, 0.55, 114 / 30),
+  S('and he spends two weeks', 'clock-ticking-2', 0.15, 0, 2.6),
+  S("What you don't know", 'audio/sfx/gen/sub-drop.mp3', 0.35, -0.9),
+  S('Oscar Guerrero has already', 'footsteps-1', 0.2, 0.8, 2),
+  S('consulate', 'door-1-close', 0.3),
+  S('with copies of four', 'audio/sfx/gen/sv-piano-nota.mp3', 0.35),
 ];
 
 // ---------- place / date supers ----------
