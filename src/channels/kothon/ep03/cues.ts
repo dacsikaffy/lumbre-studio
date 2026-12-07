@@ -164,7 +164,7 @@ export const CUES: Cue[] = [
   c('a London newspaper', T('b4-12', [0.72, 0.35], [1.5, 1.6])),
   // TODO B4-13 (stay put): placeholder
   c('The Sunday Times wants you', I('b2-12', [0.5, 0.5])),
-  c('So you sit in a hotel room', T('b4-02', [0.3, 0.32], [1.5, 1.6])),
+  c('So you sit in a hotel room', T('b4-02', [0.3, 0.5], [1.5, 1.6])),
   c('with the biggest secret', T('b4-02', [0.45, 0.45], [1.25, 1.1])),
   c("You've never been so alone", T('b4-10', [0.5, 0.5], [1.04, 1.1])),
   // TEMP: holds the rest of the narration until the batch 4 (Cindy) and 5 stills arrive
