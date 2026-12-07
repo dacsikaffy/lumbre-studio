@@ -15,6 +15,7 @@ import {TOTAL_FRAMES as EP03_FRAMES} from './ep03/timeline';
 import {THUMBS, THUMBS_V2, THUMBS_V3, Thumb, ThumbV2, ThumbV3} from './thumbs';
 import {BRAND} from './brand';
 import {COMIC_TEST_FRAMES, ComicTest} from './comic/ComicTest';
+import {COMIC_SHOWCASE_FRAMES, ComicShowcase} from './comic/ComicShowcase';
 
 export const KTH_FPS = 30;
 
@@ -58,6 +59,7 @@ export const KothonCompositions: React.FC = () => (
   <Folder name="Kothon">
     <Composition id="KTH-LookDemo" component={LookDemo} durationInFrames={150} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-ComicTest" component={ComicTest} durationInFrames={COMIC_TEST_FRAMES} fps={KTH_FPS} width={1920} height={1080} />
+    <Composition id="KTH-ComicShowcase" component={ComicShowcase} durationInFrames={COMIC_SHOWCASE_FRAMES} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-Dossier" component={() => <Film><Dossier /></Film>} durationInFrames={110} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-Newspaper" component={() => <Film><Newspaper /></Film>} durationInFrames={90} fps={KTH_FPS} width={1920} height={1080} />
     <Composition id="KTH-FileTitle" component={() => <Film><FileTitle /></Film>} durationInFrames={75} fps={KTH_FPS} width={1920} height={1080} />

@@ -105,12 +105,23 @@ The user's note on v1: "visually is where I see it lack most the depth". Per-pix
 - **FILE 002 feedback (the user, 7 Dec 2026): the cut-outs "came out a bit bad, they looked a bit weird".** From FILE 003 on: depth only on one-figure close-ups and mediums with a clean edge between figure and background; amp ≤ 22 px (half the old sweep); when in doubt, no depth (a plain push-in never looks wrong). Before the full render, send the user a short reel of only the depth shots in motion to approve.
 - **Finishing (`fx.tsx`):** typed place/date supers lower-left (`SUPERS` in `cues.ts`, keep them off chapter cards), light leaks on chapter-card cuts, `ImgGlow` flame flicker on match/lighter shots, grain at 0.14.
 
-## Comic board (test, 7 Dec 2026, awaiting the user's verdict)
-The user's idea: each stage is a comic page, and the camera glides from panel to panel instead of cutting between full-frame stills.
-- Engine: `comic/ComicBoard.tsx` (`Page` = panels laid out in board px on cream paper; `CamKey` = at t seconds move to a panel or `'page'`; a page turn starts at the next page's first key). Test: `comic/ComicTest.tsx` → `KTH-ComicTest`, FILE 003's Cindy stretch (narration 316.55–369.7 s) on two pages; audio from `scripts/kothon-comic-test-mix.sh`.
-- Panel borders and gutters are drawn by the engine; Flow stills must come full-bleed (no baked-in border) and are cover-cropped into any panel shape around `focus`.
-- Text: narration boxes (Special Elite, cream) carry key phrases only, never the whole narration; speech bubbles (Comic Neue bold caps) only when a character speaks; SFX lettering (Bangers) rarely. Text is drawn in board space, so it moves with the page; full-page pull-backs are for showing the page, not for reading.
-- Camera: 0.5–0.8 s eased moves, slow push-in while holding, pull back to the full page once per stage, page turn = stage change. It replaces depth cut-outs.
+## Comic board (7 Dec 2026, showcase awaiting the user's verdict)
+The user's idea: each stage is a comic page, and the camera glides from panel to panel instead of cutting between full-frame stills. Then: "push it to the limit visually … like a million subs channel".
+- Engine: `comic/ComicBoard.tsx`. `Page` = panels laid out in board px on cream paper, lying on a case file (`tab`) on a lamp-lit desk; `CamKey` = at t seconds move to a panel or `'page'`; a page turn starts at the next page's first key (pull the old page back to `'page'` and open the new one on `'page'`).
+- Showcase: `comic/ComicShowcase.tsx` → `KTH-ComicShowcase` (3.6 s issue-cover opener + FILE 003's Cindy stretch, narration 316.55–369.7 s, on two pages); audio `python3 scripts/kothon-comic-showcase-mix.py`. First test, plain: `KTH-ComicTest` (`scripts/kothon-comic-test-mix.sh`).
+- The visual vocabulary (all per panel or per page in data):
+  - **issue cover** per stage (masthead, title slam, cover line, CLASSIFIED stamp, chapter tab) instead of chapter cards;
+  - **pencil → ink** (`ink: t`): panels not reached yet are blue-pencil sketches, ink wipes in as the camera arrives;
+  - **living panels** (`fx`): rain, falling leaves, steam, lamp/candle glow, projector flicker; coordinates are image fractions;
+  - **break-out** (`breakout`): a figure cut-out spills over the panel border on a beat while the shot pushes in; only the part outside the panel is drawn;
+  - **spot colour** (`duo: t`): panels drain to navy duotone with only the oxblood reds left (the reveal moment);
+  - **dossier card** (`cards`): a clipped photo card with typed lines for a character's first appearance;
+  - narration boxes (typed, optional `redact` bar that slides off a word), speech bubbles, SFX lettering;
+  - camera: banks into moves, motion blur + red/cyan misregistration and action lines scaled by speed, handheld drift, the page tilts on the desk when pulled back; halftone dots on every panel.
+- Assets per image: `python3 scripts/kothon-comic-prep.py pencil|duo <img>…` and `… cut <img> x0,y0,x1,y1` (ISNet in `tools/seg/isnet.onnx`, setup in the script header; cut only the head/shoulders, the bottom is feathered).
+- Flow stills must come full-bleed (no baked-in border); they are cover-cropped into any panel shape around `focus`.
+- Text: boxes carry key phrases only, never the whole narration; bubbles only when a character speaks; SFX lettering rarely. Text is in board space and moves with the page.
+- Render cost: the showcase renders ~5 s of video per minute in the cloud (filters and fx), about 4× the plain test. A 14-minute episode needs chunked `--frames` renders.
 
 ## Brand
 `brand.tsx`: logos `KTH-Logo-A/B/C` (800×800; YouTube shows a circle; C, the redacted K, is the pick) and banners `KTH-Banner-A/B` (2560×1440, text inside the 1546×423 safe area). Render with `npx remotion still`.
