@@ -149,3 +149,9 @@ From the very first frame they keep walking slowly across the zebra crossing tow
 ```
 From the very first frame they walk slowly toward us along the embankment, arm in arm. She laughs and leans her head a little toward his shoulder; he looks down at her and smiles. A few golden leaves fall and drift across the path, the river glitters softly behind them. The camera tracks slowly backward in front of them. Their faces stay exactly the same people, their legs and hands keep their shape. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
 ```
+
+## Hero clips received (7 Dec 2026): 15 of 20 used (13 + V11, V12), 5 left (V13 ship + 4 spares)
+| Clip | File | Use |
+|---|---|---|
+| V11 crossing | v11-crossing.mp4 | from 0 s at "crossing a street" (Flow re-composed the first frame: bus on the left; fine) |
+| V12 river | v12-river.mp4 | 0–1.6 s (her head on his shoulder) at "She laughs at your jokes"; from 3.6 s at "For the first time since Sydney" |

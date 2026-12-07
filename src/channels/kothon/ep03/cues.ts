@@ -167,21 +167,18 @@ export const CUES: Cue[] = [
 
   // PART 6 · Cindy
   c('You meet her crossing', chapter(6, 'CINDY'), -1.3),
-  // TODO Veo hero B4-14 (the crossing)
-  c('crossing a street', T('b4-14', [0.5, 0.5], [1.04, 1.1])),
-  c('she says something small', T('b4-14', [0.52, 0.32], [1.5, 1.6])),
+  c('crossing a street', V('b4-14', 'v11-crossing', {from: 0})),
   c('You answer you end up', T('b4-15', [0.5, 0.45], [1.04, 1.1])),
   c('Her name is Cindy', T('b4-15', [0.3, 0.3], [1.6, 1.7])),
   c("and you're the one who asks", T('b4-15', [0.64, 0.3], [1.5, 1.6])),
   c('Coffee a walk', T('b4-16', [0.5, 0.45], [1.06, 1.12])),
   c('along the river', T('b4-17', [0.5, 0.3], [1.5, 1.58])),
   c('the cinema She', T('b4-18', [0.5, 0.42], [1.06, 1.12])),
-  c('She laughs at your jokes', T('b4-17', [0.42, 0.3], [1.7, 1.8])),
+  c('She laughs at your jokes', V('b4-17', 'v12-river', {from: 0})),
   c('She asks about you', T('b4-19', [0.48, 0.42], [1.04, 1.1])),
   c('When you tell her', T('b4-16', [0.68, 0.35], [1.5, 1.6])),
   c("she doesn't ask for more", T('b4-19', [0.44, 0.32], [1.4, 1.5])),
-  // TODO Veo hero B4-17 (the river)
-  c('For the first time since', T('b4-17', [0.5, 0.48], [1.04, 1.12])),
+  c('For the first time since', V('b4-17', 'v12-river', {from: 3.6})),
   c("You're not naive", T('b4-01', [0.62, 0.33], [1.6, 1.7])),
   c('Someone a little too friendly', T('b4-20', [0.5, 0.45], [1.04, 1.1])),
   c('Someone a little too curious', T('b4-21', [0.5, 0.45], [1.04, 1.1])),
