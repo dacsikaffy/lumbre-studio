@@ -61,8 +61,9 @@ export const CUES: Cue[] = [
 
   // PART 2 · the desert
   c('Your name is Mordechai', {kind: 'title', props: {file: 'FILE 003', title: 'THE HONEYPOT', sub: 'LONDON, 1986', stampAt: 40, stamp: 'TOP SECRET'}}, -2.1),
-  c('You were born in Marrakesh', dossier({photo: YOU, header: 'PERSONNEL', redactName: false, stamp: 'CLEARED', stampAt: 150, lines: [['NAME', 'VANUNU, MORDECHAI'], ['BORN', 'MARRAKESH, MOROCCO'], ['FAMILY', '11 CHILDREN'], ['TO ISRAEL', '1963'], ['HOME', 'BEERSHEBA']], card: ['POSITION', 'TECHNICIAN']})),
-  // TODO B3-01 Marrakesh at 'When you were 10'
+  c('You were born in Marrakesh', dossier({photo: YOU, header: 'PERSONNEL', redactName: false, stamp: 'CLEARED', stampAt: 96, lines: [['NAME', 'VANUNU, MORDECHAI'], ['BORN', 'MARRAKESH, MOROCCO'], ['FAMILY', '11 CHILDREN'], ['TO ISRAEL', '1963'], ['HOME', 'BEERSHEBA']], card: ['POSITION', 'TECHNICIAN']})),
+  c('When you were 10', T('b3-01', [0.36, 0.45], [1.3, 1.38])),
+  c('your father sold his shop', T('b3-01', [0.74, 0.45], [1.2, 1.28])),
   c('and the family moved', T('b3-02', [0.66, 0.5], [1.08, 1.14])),
   c('a poor town at the edge', T('b3-02', [0.74, 0.45], [1.35, 1.42])),
   c('You served in the army', T('b3-03', [0.5, 0.4], [1.1, 1.16])),
@@ -199,8 +200,14 @@ export const CUES: Cue[] = [
   c('A narrow street', V('b2-07', 'o07-street', {from: 0})),
   c('A staircase', V('b2-08', 'o08-staircase', {from: 3})),
   c('She opens the door', V('b2-09', 'o09-door', {from: 3.5, rate: 1.2})),
-  // TEMP: holds the rest of the narration until the B4-24..33 and batch 5 stills arrive
-  c('Your hit', I('b2-12', [0.5, 0.5])),
+  c('Your hit', T('b4-24', [0.28, 0.55], [1.7, 1.82])),
+  c('Hands grab you', T('b4-24', [0.8, 0.6], [1.75, 1.85])),
+  c('A needle goes into', T('b4-25', [0.6, 0.4], [1.1, 1.22])),
+  c("You can't move", T('b4-26', [0.5, 0.45], [1.12, 1.04])),
+  // MISSING NARRATION (ElevenLabs part 2 stopped at "You can't move."): the boat, the ship, the Sunday Times,
+  // B4-27..33 go here once ep03-2b.mp3 is spliced in.
+  // TEMP: holds the rest of the narration until the batch 5 stills arrive
+  c('In a cell', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
@@ -313,7 +320,7 @@ export const SFX: SfxCue[] = [
   S('Your name is Mordechai', 'typewriter-1', 0.15, -1.8, 1.0),
   S('Your name is Mordechai', STAMP, 0.6, -2.1 + 40 / 30),
   S('You were born in Marrakesh', 'typewriter-1', 0.16, 0, 3.5),
-  S('You were born in Marrakesh', STAMP, 0.55, 150 / 30),
+  S('You were born in Marrakesh', STAMP, 0.55, 96 / 30),
   S('and in 1977 you get', 'typewriter-1', 0.16, 0, 1.6),
   S('Technician and shift manager', 'bus-pass-by-01', 0.15, 0, 4),
   S("Officially it's a research", 'typewriter-1', 0.16, 0, 3),
@@ -391,6 +398,8 @@ export const SFX: SfxCue[] = [
   S('She opens the door', 'door-2-open', 0.35),
   S('Your hit', HIT, 0.6),
   S('Your hit', 'audio/sfx/gen/sub-drop.mp3', 0.4),
+  S('Hands grab you', 'slide-1', 0.3),
+  S('A needle goes into', 'audio/sfx/gen/sv-piano-nota.mp3', 0.25),
 ];
 
 // ---------- place / date supers ----------
