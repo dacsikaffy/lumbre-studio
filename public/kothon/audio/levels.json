@@ -270,5 +270,9 @@
  "public/kothon/audio/sfx/rain-03.mp3": {
   "I": -25.7,
   "peak": -7.5
+ },
+ "public/kothon/audio/sfx/glass-slide-1.mp3": {
+  "I": -41,
+  "peak": -27.1
  }
 }
