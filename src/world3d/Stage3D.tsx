@@ -11,11 +11,13 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {SilhouetteRig} from '../components/SilhouetteRig';
+import {TOON_OUTLINE, TOON_SKIN} from '../characters/ToonPerson';
 import {SceneLightProvider} from '../environment/Environment';
 import {CastContext} from '../characters/castContext';
 import type {RigConfig} from '../data/types';
 import {CameraDriver, makeCamera, projectRig, type V3} from './core';
 import {BloomFilter, Shadows, type ShadowSpec} from './polish';
+import {CastLightFilter, FilmLook, type FilmSpec} from './film';
 import type {CamPath, CamState} from './camera';
 
 export interface Actor3D {
@@ -40,7 +42,14 @@ export interface Actor3D {
    */
   reach?: {to: string; part: 'shoulder' | 'hand' | 'back' | 'head'; hand?: 'left' | 'right' | 'both'};
   /** Objeto en la mano (móvil también con `phone`). */
-  holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower';
+  holding?: 'mug' | 'bible' | 'letter' | 'ringBox' | 'flower' | 'umbrella';
+  /**
+   * Custom object in the hand(s) (other channels draw their own props). `x`/`y` are body-local rig units from
+   * the feet (x toward where the character faces, y up; chest ≈ 400 standing): the hand(s) go there by IK and
+   * `node` is drawn there, scaled with the character and mirrored with it. Animate x/y over time for a sip,
+   * a raise or a toss.
+   */
+  held?: {node: React.ReactNode; x: number; y: number; hands?: 'right' | 'left' | 'both'; rot?: number; grip?: number};
 }
 
 export interface Stage3DProps {
@@ -64,6 +73,8 @@ export interface Stage3DProps {
   shadows?: ShadowSpec;
   /** Bloom: lo muy brillante (lámparas, velas, la luz de dentro) se difumina alrededor. false = apagado. */
   bloom?: false | {threshold?: number; radius?: number; strength?: number};
+  /** Opt-in film look (physical materials, bounce light, AO, real bloom, AgX). See `film.tsx`. */
+  film?: FilmSpec;
 }
 
 /** Objetos en la mano (dibujo plano con el mismo contorno ciruela). */
@@ -99,6 +110,13 @@ const HeldProp: React.FC<{kind: NonNullable<Actor3D['holding']>; x: number; y: n
           <circle cx={0} cy={-30} r={4} fill="#E6F6FF" strokeWidth={2} />
         </>
       )}
+      {kind === 'umbrella' && (
+        <>
+          <path d="M 0 30 L 0 -330 M 0 30 q 0 22 -18 22" fill="none" stroke={O} strokeWidth={9} />
+          <path d="M -200 -300 Q 0 -470 200 -300 Q 150 -320 100 -300 Q 50 -320 0 -300 Q -50 -320 -100 -300 Q -150 -320 -200 -300 Z" fill="#2F5A6A" />
+          <path d="M 0 -300 Q 0 -400 0 -440 M -100 -300 Q -70 -400 0 -440 M 100 -300 Q 70 -400 0 -440" fill="none" stroke="#24485A" strokeWidth={4} />
+        </>
+      )}
       {kind === 'flower' && (
         <>
           <path d="M 0 40 Q -4 0 0 -30" fill="none" stroke="#3E8E6E" strokeWidth={6} />
@@ -115,6 +133,11 @@ const HeldProp: React.FC<{kind: NonNullable<Actor3D['holding']>; x: number; y: n
 const SHUTTER = 0.5; // fracción de frame con el obturador abierto (180°)
 /** Borrador (`npm run make -- <Id> --draft` pone REMOTION_DRAFT=1): sin desenfoques ni grano → mucho más rápido. */
 export const DRAFT = typeof process !== 'undefined' && process.env.REMOTION_DRAFT === '1';
+/** Interruptores de medición de velocidad (fase F); no usar en producción. */
+const env = (k: string) => typeof process !== 'undefined' && process.env[k] === '1';
+const PERF = {noAA: env('REMOTION_PERF_NOAA'), noFg: env('REMOTION_PERF_NOFG'), noBloom: env('REMOTION_PERF_NOBLOOM'), noShadow: env('REMOTION_PERF_NOSHADOW')};
+/** Lite final render (REMOTION_LITE=1, Dec 2026): full resolution and grade, but no motion blur (and, in film.tsx, no AO / chroma). For cloud renders under the 2 h task limit. */
+export const LITE = env('REMOTION_LITE') || env('REMOTION_LITE_NOMB');
 
 /** Grano de película: textura de ruido generada una vez (se desplaza cada frame). */
 let grainURL: string | null = null;
@@ -148,6 +171,8 @@ export interface Grade3D {
   contrast?: number;
   /** Saturación (1 = igual). */
   saturation?: number;
+  /** Exposición (1 = igual): >1 aclara (aperturas, recuerdos luminosos). */
+  brightness?: number;
   /** Negros levantados y teñidos (look de cine): color + cuánto (0..0.2). */
   lift?: string;
   liftOpacity?: number;
@@ -189,8 +214,7 @@ const screenMotion = (a: CamState, b: CamState, W: number, H: number) => {
   return {mx, my, radial};
 };
 
-export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras, shadows, bloom}) => {
-  const bloomId = `s3d-bloom-${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, labels = false, grade = {}, foreground, extras, shadows, bloom, film}) => {
   const frame = useCurrentFrame();
   const {fps, width: W, height: H} = useVideoConfig();
   const t = frame / fps;
@@ -202,8 +226,8 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const m = screenMotion(cPrev, c, W, H);
   const lin = Math.hypot(m.mx, m.my) * SHUTTER;
   const ang = Math.atan2(m.my, m.mx);
-  const dirBlur = !DRAFT && lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
-  const radBlur = !DRAFT && m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
+  const dirBlur = !DRAFT && !LITE && lin > 1.5 ? Math.min(70, lin / 2.2) : 0;
+  const radBlur = !DRAFT && !LITE && m.radial * SHUTTER > 2 ? Math.min(8, (m.radial * SHUTTER) / 4) : 0;
 
   // foco
   const ap = c.aperture ?? 0;
@@ -213,12 +237,16 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   const worldBlur = defocus(worldDepth);
 
   const lp = projectRig(cam, light.pos, W, H);
-  const useBloom = bloom !== false && !DRAFT;
+  const bloomId = `s3d-bloom-${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const useBloom = bloom !== false && !DRAFT && !PERF.noBloom && !film;
+  if (PERF.noShadow || DRAFT) shadows = undefined;
+  if (PERF.noFg) foreground = undefined;
   const actors = [...(extras ? extras(t) : []), ...cast(t)]
     .map((a) => ({a, p: projectRig(cam, a.at, W, H, a.height ?? 1.75)}))
     .filter((x) => x.p.visible)
     .sort((x, y) => y.p.depth - x.p.depth);
 
+  const overHands: {x: number; y: number; s: number; role: string}[] = [];
   const content = (
     <AbsoluteFill>
       {useBloom && <BloomFilter id={bloomId} {...(bloom || {})} />}
@@ -228,7 +256,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           width={W}
           height={H}
           linear={false}
-          gl={{antialias: true}}
+          gl={{antialias: !PERF.noAA}}
           shadows={shadows ? 'soft' : false}
           onCreated={({gl}) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -237,6 +265,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
           <CameraDriver c={c} />
           <fog attach="fog" args={[fog.color, fog.near, fog.far]} />
           {set}
+          {film && <FilmLook spec={film} draft={DRAFT} background={fog.color} />}
           {shadows && (
             <Shadows
               spec={shadows}
@@ -260,6 +289,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
         <CastContext.Provider value="modern">
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
             <defs>
+              {film?.cast && actors.map(({p}, i) => <CastLightFilter key={`cl${i}`} id={`${bloomId}-cl-${i}`} spec={film.cast!} s={p.scale} />)}
               {actors.map(({p}, i) => {
                 const b = defocus(p.depth);
                 return b > 0.3 ? (
@@ -298,6 +328,14 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                     reachT[near] = {x: pt.x + 30 * o.scale, y: pt.y};
                     reachT[far] = {x: pt.x - 30 * o.scale, y: pt.y + 20 * o.scale};
                   } else reachT[which === 'right' ? near : far] = pt;
+                  // abrazo / mano en el hombro desde DETRÁS: el otro se dibuja encima y taparía las manos; se
+                  // vuelven a pintar sobre él (fase E) para que se lea que lo rodea con los brazos
+                  // …sólo si el de delante nos da la espalda (si mira a cámara, las manos en su espalda no se ven)
+                  const of = other.a.facing;
+                  const backToCam = !!of && of[0] * (c.pos[0] - other.a.at[0]) + of[2] * (c.pos[2] - other.a.at[2]) < 0;
+                  if (o.depth < p.depth && backToCam && (a.reach.part === 'back' || a.reach.part === 'shoulder')) {
+                    for (const h of Object.values(reachT)) if (h && typeof h === 'object' && 'x' in h) overHands.push({x: (h as {x: number}).x, y: (h as {y: number}).y, s: p.scale, role: rig.role});
+                  }
                 }
               }
               if (a.facing) {
@@ -306,7 +344,9 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                 const dx = q.x - p.x;
                 // cuánto cruza el plano: px laterales por 0.4 m de avance, en "alturas de cuerpo" (≈0.23 si va de lado)
                 const lateral = Math.abs(dx) / Math.max(1, p.scale * 742);
-                rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : ('front' as const)} : {})};
+                // caminando de frente: hacia la cámara = de frente; alejándose = de espaldas
+                const away = a.facing[0] * (c.pos[0] - a.at[0]) + a.facing[2] * (c.pos[2] - a.at[2]) < 0;
+                rig = {...rig, flipHorizontal: rig.flipHorizontal ?? dx < 0, ...(a.walking && rig.view === undefined ? {view: lateral > 0.1 ? ('profile' as const) : away ? ('back' as const) : ('front' as const)} : {})};
                 // quieto: vista según el ángulo entre hacia dónde mira y la cámara (frente / 3/4 / perfil)
                 if (!a.walking && rig.view === undefined) {
                   const fl = Math.hypot(a.facing[0], a.facing[2]) || 1;
@@ -321,12 +361,23 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
               const sitting = rig.posture === 'sitting';
               const ph = {x: p.x + 14 * p.scale * flip, y: p.y - (sitting ? 300 : 400) * p.scale};
               const hands = a.phone ? {leftHandTarget: {x: ph.x - 18 * p.scale, y: ph.y + 14 * p.scale}, rightHandTarget: {x: ph.x + 18 * p.scale, y: ph.y + 14 * p.scale}} : a.holding ? {rightHandTarget: {x: ph.x + 30 * p.scale * flip, y: ph.y + 40 * p.scale}} : {};
+              const hp = a.held ? {x: p.x + a.held.x * p.scale * flip, y: p.y - a.held.y * p.scale} : null;
+              if (a.held && hp) {
+                const gr = (a.held.grip ?? 22) * p.scale;
+                const which = a.held.hands ?? 'right';
+                const nearK = flip === 1 ? 'rightHandTarget' : 'leftHandTarget';
+                const farK = flip === 1 ? 'leftHandTarget' : 'rightHandTarget';
+                if (which === 'both') Object.assign(hands, {[nearK]: {x: hp.x + gr * flip, y: hp.y}, [farK]: {x: hp.x - gr * flip, y: hp.y}});
+                else Object.assign(hands, {[which === 'right' ? nearK : farK]: {x: hp.x, y: hp.y}});
+              }
               Object.assign(hands, reachT);
               return (
                 <g key={i} filter={defocus(p.depth) > 0.3 ? `url(#s3d-dof-${i})` : undefined}>
+                 <g filter={film?.cast ? `url(#${bloomId}-cl-${i})` : undefined}>
                   {/* un personaje plano no aguanta la cámara encima: se desvanece por debajo de ~1 m */}
                   <SilhouetteRig {...rig} {...hands} x={p.x} y={p.y} scale={p.scale} visible={Math.min(1, Math.max(0, (p.depth - 0.75) / 0.45)) * (rig.visible ?? 1)} />
                   {a.holding && <HeldProp kind={a.holding} x={ph.x + 30 * p.scale * flip} y={ph.y + 40 * p.scale} s={p.scale} />}
+                  {a.held && hp && <g transform={`translate(${hp.x} ${hp.y}) scale(${p.scale * flip} ${p.scale}) rotate(${a.held.rot ?? 0})`}>{a.held.node}</g>}
                   {a.phone && (
                     <g transform={`translate(${ph.x} ${ph.y}) scale(${p.scale}) rotate(${-8 * flip})`}>
                       <rect x={-26} y={-44} width={52} height={88} rx={9} fill="#1D1530" />
@@ -336,15 +387,19 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
                       <ellipse cx={0} cy={-150} rx={120} ry={150} fill="#9FD0FF" opacity={0.1} style={{mixBlendMode: 'screen'}} />
                     </g>
                   )}
+                 </g>
                 </g>
               );
             })}
+            {overHands.map((h, k) => (
+              <circle key={`oh${k}`} cx={h.x} cy={h.y} r={19 * h.s} fill={(TOON_SKIN[h.role] ?? TOON_SKIN.male).glass} stroke={TOON_OUTLINE} strokeWidth={5 * h.s} />
+            ))}
           </svg>
         </CastContext.Provider>
       </SceneLightProvider>
       {foreground && (
         <AbsoluteFill style={{filter: worldBlur > 0.3 ? `blur(${worldBlur.toFixed(2)}px)` : undefined}}>
-          <ThreeCanvas width={W} height={H} linear={false} gl={{antialias: true, alpha: true}} onCreated={({gl}) => {
+          <ThreeCanvas width={W} height={H} linear={false} gl={{antialias: !PERF.noAA, alpha: true}} onCreated={({gl}) => {
             gl.outputColorSpace = THREE.SRGBColorSpace;
             gl.setClearColor(0x000000, 0);
           }}>
@@ -369,7 +424,7 @@ export const Stage3D: React.FC<Stage3DProps> = ({path, set, fog, light, cast, la
   );
 
   const iris = c.iris ?? 0;
-  const cs = [grade.contrast && grade.contrast !== 1 ? `contrast(${grade.contrast})` : '', grade.saturation && grade.saturation !== 1 ? `saturate(${grade.saturation})` : ''].join(' ').trim();
+  const cs = [grade.contrast && grade.contrast !== 1 ? `contrast(${grade.contrast})` : '', grade.saturation && grade.saturation !== 1 ? `saturate(${grade.saturation})` : '', grade.brightness && grade.brightness !== 1 ? `brightness(${grade.brightness})` : ''].join(' ').trim();
   const shown = cs ? <AbsoluteFill style={{filter: cs}}>{content}</AbsoluteFill> : content;
   return (
     <AbsoluteFill style={{background: fog.color, overflow: 'hidden'}}>

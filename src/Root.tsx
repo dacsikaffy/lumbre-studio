@@ -10,9 +10,13 @@ import {demoScript} from './data/demoScript';
 import {DURATION_IN_FRAMES, FPS, scriptData} from './data/scriptData';
 import {VIDEOS} from './data/videos';
 import {HauteSaintCompositions} from './channels/hautesaint/HauteSaintCompositions';
+import {UnDiaMasCompositions} from './channels/undiamas/UnDiaMasCompositions';
+import {KothonCompositions} from './channels/kothon/KothonCompositions';
+import {HostOptions} from './host/HostOptions';
+import {HostFrames, KitDemo} from './host/KitDemo';
+import {SetOptions} from './host/SetOptions';
 import {godClosesDoorT} from './data/videos/godClosesDoorTemplate';
 import {Thumbnail} from './scenes/Thumbnail';
-import {CommunityPopup, PROMO_SECONDS} from './components/CommunityPopup';
 import {PrayerVideo, PRAYER_FPS, buildPrayerTimeline} from './prayer/PrayerVideo';
 import {PrayerThumb} from './prayer/PrayerThumb';
 import {PrayerThumbBright} from './prayer/PrayerThumbBright';
@@ -105,6 +109,19 @@ export const RemotionRoot: React.FC = () => (
         <Composition key={v.id} id={v.id} component={(v.world3d && VIDEO_3D[v.id]) || RelationshipRulesVideo} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script}} />
       ))}
     </Folder>
+    {/* Presentador de Lumbre (formato «One second»): opciones para elegir. */}
+    <Folder name="Host">
+      <Composition id="Lumbre-HostOptions" component={HostOptions} durationInFrames={480} fps={60} width={1080} height={1920} />
+      <Composition id="Lumbre-HostFrames" component={HostFrames} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{which: 'plate' as const}} />
+      <Composition id="Lumbre-SetOptions" component={SetOptions} durationInFrames={810} fps={60} width={1080} height={1920} />
+      <Composition id="Lumbre-KitDemo" component={KitDemo} durationInFrames={1800} fps={60} width={1080} height={1920} />
+    </Folder>
+    {/* Vista previa de los videos 3D con la capa 'cinema' (comparar antes de usarla en un video). */}
+    <Folder name="Cinema-Preview">
+      {VIDEOS.filter((v) => v.world3d && v.script.overlay !== 'cinema').map((v) => (
+        <Composition key={v.id} id={`${v.id}-Cinema`} component={VIDEO_3D[v.id]} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: {...v.script, overlay: 'cinema' as const}}} />
+      ))}
+    </Folder>
     {/* Oraciones largas 16:9 (YouTube / Facebook): src/data/prayers/. */}
     <Folder name="Oraciones">
       {PRAYERS.map((p) => (
@@ -151,12 +168,6 @@ export const RemotionRoot: React.FC = () => (
         <Composition key={`thumbdark-${p.id}`} id={`ThumbDark-${p.id}`} component={PrayerThumb} durationInFrames={1} fps={PRAYER_FPS} width={1280} height={720} defaultProps={{def: p}} />
       ))}
     </Folder>
-    {/* Pop-up de la comunidad (transparente): npm run make lo superpone por plataforma. */}
-    <Folder name="Promo">
-      {(['fb', 'tt', 'ig'] as const).map((p) => (
-        <Composition key={p} id={`Promo-${p}`} component={CommunityPopup} durationInFrames={Math.round(PROMO_SECONDS * 60)} fps={60} width={VIDEO.width} height={VIDEO.height} defaultProps={{platform: p}} />
-      ))}
-    </Folder>
     <Folder name="Miniaturas">
       {VIDEOS.map((v) => (
         <Composition key={v.id} id={`Thumb-${v.id}`} component={v.world3d ? THUMB_3D.get(v.id)! : Thumbnail} durationInFrames={v.durationInFrames} fps={v.script.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{script: v.script, at: v.thumbnailAt, title: v.thumbnailTitle}} />
@@ -198,6 +209,10 @@ export const RemotionRoot: React.FC = () => (
     {RaceCompositions ? <RaceCompositions /> : null}
     {/* Canal HauteSaint (inglés): src/channels/hautesaint/ */}
     <HauteSaintCompositions />
+    {/* Canal Un Día Más (español, creación de videos con Claude): src/channels/undiamas/ */}
+    <UnDiaMasCompositions />
+    {/* Kothon Files (English long-form, 16:9): src/channels/kothon/ */}
+    <KothonCompositions />
     <Folder name="Demo">
       <Composition
         id="MainVideo"

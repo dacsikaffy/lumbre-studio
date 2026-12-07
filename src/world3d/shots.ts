@@ -69,3 +69,43 @@ export const lowAngle = (a: V3, dur: number, o: {h?: number} = {}) =>
 
 export const highAngle = (a: V3, dur: number, o: {h?: number} = {}) =>
   withDrift({pos: [a[0] + 0.4, 3.4, a[2] + 2.2], target: [a[0], 0.7, a[2]], fov: 46}, dur, [0, 0.25, 0.35], 'Picado');
+
+/**
+ * APERTURA EN FRÍO (dic. 2026): el primer plano de un video. En «Lo que Dios vio» se fue ~70 % de la gente en el
+ * segundo 1: el frame 0 era un plano general oscuro, con el set desenfocado, el personaje pequeño y la cámara
+ * arrancando desde parada. Este preset hace lo contrario:
+ *   · la cara llena el cuadro (primer plano), nítida: sin profundidad de campo en el primer segundo
+ *   · la cámara YA se mueve en el frame 0 (arranque rápido que frena: E.out), con un arco lateral
+ *   · `punch` (s, opcional): corte seco a un encuadre más cerrado → un cambio visible antes del segundo 1
+ * Después sigue con una deriva lenta hasta `dur`. Ponle a la cara un cambio (expresión, lágrima, vibración del
+ * móvil) en los primeros 0.5 s, y `hit: true` en el plano para el golpe de sonido en el frame 0.
+ */
+export const coldOpen = (a: V3, dur: number, o: {h?: number; side?: 1 | -1; punch?: number; dist?: number; dir?: [number, number]} = {}) => {
+  const hy = headY(a, o.h);
+  const sd = o.side ?? 1;
+  const d = o.dist ?? 1.45;
+  // `dir` = dirección (x, z) desde el personaje hacia la cámara (por defecto +z, hacia el público)
+  const dl = Math.hypot(o.dir?.[0] ?? 0, o.dir?.[1] ?? 1) || 1;
+  const fx = (o.dir?.[0] ?? 0) / dl;
+  const fz = (o.dir?.[1] ?? 1) / dl;
+  const P = (side: number, dist: number, y: number): V3 => [a[0] + fx * dist + fz * side, y, a[2] + fz * dist - fx * side];
+  const target: V3 = [a[0], hy - 0.08, a[2]];
+  const start: CamState = {pos: P(sd * 0.55, d + 0.35, hy - 0.05), target, fov: 38, aperture: 0};
+  const settle: CamState = {pos: P(sd * 0.15, d, hy - 0.1), target, fov: 34, aperture: 0};
+  const path = new CamPath(start);
+  const fast = Math.min(0.9, dur * 0.4);
+  if (o.punch !== undefined && o.punch < dur - 0.3) {
+    const p1 = Math.min(o.punch, fast);
+    path.move(p1, settle, E.out, 'Apertura en frío');
+    // corte seco más cerrado (y un poco más bajo): el ojo registra un cambio antes del segundo 1
+    // se cierra con el objetivo, no acercándose: por debajo de ~1.2 m el personaje plano se desvanece
+    const tight: CamState = {pos: P(-sd * 0.12, d, hy - 0.14), target: [a[0], hy - 0.02, a[2]], fov: 28, aperture: 0};
+    path.cut(tight);
+    const tp = P(-sd * 0.24, d - 0.05, hy - 0.11);
+    path.move(dur - p1, {pos: tp, fov: 26}, E.inOut, 'Punch-in');
+  } else {
+    path.move(fast, settle, E.out, 'Apertura en frío');
+    path.move(dur - fast, {pos: P(0, d - 0.25, hy - 0.08), fov: 31}, E.inOut);
+  }
+  return path;
+};

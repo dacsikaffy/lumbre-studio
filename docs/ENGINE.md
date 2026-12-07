@@ -6,6 +6,7 @@ This repo hosts more than one channel on one engine. Improvements to the engine 
 |---|---|---|---|
 | Spanish Bible / relationships channel (the original) | Spanish | `src/data/videos/`, `src/scenes/RelationshipRulesVideo.tsx`, `src/characters/ToonPerson.tsx` (its cast), `src/world3d/` sets | root `CLAUDE.md` |
 | HauteSaint | English | `src/channels/hautesaint/` | `src/channels/hautesaint/CLAUDE.md` |
+| Un Día Más (making viral videos with Claude + creator hustle) | Spanish | `src/channels/undiamas/` | `src/channels/undiamas/CLAUDE.md` |
 | Race brand (local PC only, not in git) | — | `src/race/` | — |
 
 ## Reusable as-is
@@ -50,6 +51,6 @@ This repo hosts more than one channel on one engine. Improvements to the engine 
 
 ## Conventions
 
-- Composition ids: the Spanish channel uses plain ids; HauteSaint uses `HS-…`.
+- Composition ids: the Spanish channel uses plain ids; HauteSaint uses `HS-…`; Un Día Más uses `UDM-…`.
 - Deliveries: `deliveries/<date>-<channel>-<slug>/` (e.g. `deliveries/2026-12-10-hautesaint-first-video/`), never on `main`.
 - When changing a shared engine file, check that the other channel's compositions still render. Render one still of each affected composition.

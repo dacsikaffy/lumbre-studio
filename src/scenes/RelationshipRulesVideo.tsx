@@ -10,6 +10,7 @@ import {VersePill, getActiveVerse} from '../components/VersePill';
 import {SoundDesign} from '../components/SoundDesign';
 import {SafeZoneOverlay} from '../components/SafeZoneOverlay';
 import {HookTitle, RehookTag} from '../components/HookTitle';
+import {CinemaCaption, CinemaPointPop} from '../components/CinemaCaption';
 import {CommentPrompt} from '../components/CommentPrompt';
 import {SceneLayer} from './SceneLayer';
 import {MUSIC_SRC, NARRATION_SRC, musicVolumeAt} from '../data/soundCues';
@@ -110,6 +111,7 @@ export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({s
   );
   // Posición de textos (ver ScriptData.layout).
   const centerLayout = script.layout === 'center';
+  const cinema = script.overlay === 'cinema';
   const cap = {captionStyle: script.captionStyle, accent: script.captionAccent, ...(centerLayout ? CENTER_CAPTION : {})};
   const pill = centerLayout ? {top: 250} : {};
   if (layers === 'audio') return <AbsoluteFill style={{background: '#000'}}>{sound}</AbsoluteFill>;
@@ -119,19 +121,30 @@ export const RelationshipRulesVideo: React.FC<RelationshipRulesVideoProps> = ({s
       <MainCanvas
         overlay={
           !overlays ? null : <>
-            <StepCoins config={script.steps} time={t} fps={fps} opacity={1 - e} />
-            {e > 0 && <StepCoins config={script.steps} time={0} fps={fps} opacity={e} />}
+            {cinema ? (
+              <>
+                <CinemaPointPop steps={script.steps} time={t} fps={fps} />
+                <CinemaCaption blocks={script.captions} time={t} fps={fps} opacity={1 - e} accent={script.captionAccent} />
+                {e > 0 && <CinemaCaption blocks={script.captions} time={0} fps={fps} opacity={e} accent={script.captionAccent} />}
+                {script.comment && <CommentPrompt {...script.comment} time={t} fps={fps} opacity={1 - e} />}
+              </>
+            ) : (
+              <>
+              <StepCoins config={script.steps} time={t} fps={fps} opacity={1 - e} />
+              {e > 0 && <StepCoins config={script.steps} time={0} fps={fps} opacity={e} />}
 
-            {showCaption && <FigmaCaption {...cap} blocks={script.captions} time={t} fps={fps} opacity={sameCaption ? 1 : 1 - e} />}
-            {e > 0 && !sameCaption && captionAt(0) >= 0 && <FigmaCaption {...cap} blocks={script.captions} time={0} fps={fps} opacity={e} />}
+              {showCaption && <FigmaCaption {...cap} blocks={script.captions} time={t} fps={fps} opacity={sameCaption ? 1 : 1 - e} />}
+              {e > 0 && !sameCaption && captionAt(0) >= 0 && <FigmaCaption {...cap} blocks={script.captions} time={0} fps={fps} opacity={e} />}
 
-            {hook && <HookTitle title={hook.title} words={hook.words} until={hook.until} badge={hook.badge} time={t} fps={fps} />}
-            {hook && e > 0 && <HookTitle title={hook.title} words={hook.words} until={hook.until} badge={hook.badge} time={0} fps={fps} opacity={e} />}
-            {script.rehook && <RehookTag {...script.rehook} time={t} />}
-            {script.comment && <CommentPrompt {...script.comment} time={t} fps={fps} opacity={1 - e} />}
+              {hook && <HookTitle title={hook.title} words={hook.words} until={hook.until} badge={hook.badge} time={t} fps={fps} />}
+              {hook && e > 0 && <HookTitle title={hook.title} words={hook.words} until={hook.until} badge={hook.badge} time={0} fps={fps} opacity={e} />}
+              {script.rehook && <RehookTag {...script.rehook} time={t} />}
+              {script.comment && <CommentPrompt {...script.comment} time={t} fps={fps} opacity={1 - e} />}
 
-            <VersePill {...pill} verse={vNow} time={t} fps={fps} totalSeconds={totalSeconds} opacity={sameVerse ? 1 : 1 - e} />
-            {e > 0 && !sameVerse && <VersePill {...pill} verse={vZero} time={0} fps={fps} totalSeconds={totalSeconds} opacity={e} />}
+              <VersePill {...pill} verse={vNow} time={t} fps={fps} totalSeconds={totalSeconds} opacity={sameVerse ? 1 : 1 - e} />
+              {e > 0 && !sameVerse && <VersePill {...pill} verse={vZero} time={0} fps={fps} totalSeconds={totalSeconds} opacity={e} />}
+              </>
+            )}
           </>
         }
       >

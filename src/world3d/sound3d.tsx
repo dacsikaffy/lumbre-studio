@@ -74,6 +74,11 @@ export const foleyCues = (shots: Shot3D[]): Cue3D[] => {
     const dur = s.end - s.start;
     // transición de entrada
     if (i > 0 && s.in === 'whip') cues.push({src: pick(FX.whip), at: s.start - 0.12, vol: 0.55});
+    // golpe de apertura (frame 0 incluido): subgrave + barrido corto, para que el primer segundo "suene" a algo
+    if (s.hit) {
+      cues.push({src: FX.flashLow, at: s.start, vol: 0.5});
+      cues.push({src: FX.whip[2], at: s.start, vol: 0.35});
+    }
     if (s.in === 'flash') {
       cues.push({src: FX.flashShine, at: s.start - 0.2, vol: 0.5});
       cues.push({src: FX.flashLow, at: s.start, vol: 0.45});

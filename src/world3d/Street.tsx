@@ -61,13 +61,34 @@ const useSky = (v: StreetVariant) =>
   }, [v]);
 
 /** Lluvia que cae: líneas finas que bajan (deterministas en t). */
-export const StreetSet: React.FC<{variant?: StreetVariant}> = ({variant = 'night'}) => {
+export const StreetSet: React.FC<{variant?: StreetVariant; layer?: 'all' | 'lights'}> = ({variant = 'night', layer = 'all'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const rain = variant === 'rain';
   const dusk = variant === 'dusk';
   const nightish = !dusk;
+  const lights = (
+    <>
+        {dusk ? (
+          <>
+            <ambientLight color="#E8A8B0" intensity={0.85} />
+            <directionalLight color="#FF9A5A" intensity={1.4} position={[12, 3, 4]} />
+            <hemisphereLight color="#FFC08A" groundColor="#4A3A6A" intensity={0.5} />
+          </>
+        ) : (
+          <>
+            <ambientLight color={rain ? '#6A7AB8' : '#6A6AB8'} intensity={0.72} />
+            <pointLight color="#FFB46B" intensity={7} distance={9} decay={1.3} position={[2.4, 3.6, -1.0]} />
+            <pointLight color="#FFB46B" intensity={2.5} distance={4} decay={1.5} position={[0, 2.5, -1.9]} />
+            <directionalLight color="#8FA0FF" intensity={0.35} position={[-4, 6, 6]} />
+            <hemisphereLight color="#8A90D0" groundColor="#2A2240" intensity={0.35} />
+          </>
+        )}
+    </>
+  );
+  // sólo las luces: para la capa fg cuando un plano pone algo delante (el autobús)
+  if (layer === 'lights') return lights;
   const hard = useToonRamp('hard');
   const soft = useToonRamp('soft');
   const plaster = useCanvasTexture('plaster', '#E8D0C0', [2, 2]);
@@ -225,21 +246,7 @@ export const StreetSet: React.FC<{variant?: StreetVariant}> = ({variant = 'night
       {rain && <RainFall t={t} box={[[-4, 0, -2.2], [5, 6, 5]]} count={800} />}
 
       {/* luces */}
-      {dusk ? (
-        <>
-          <ambientLight color="#E8A8B0" intensity={0.85} />
-          <directionalLight color="#FF9A5A" intensity={1.4} position={[12, 3, 4]} />
-          <hemisphereLight color="#FFC08A" groundColor="#4A3A6A" intensity={0.5} />
-        </>
-      ) : (
-        <>
-          <ambientLight color={rain ? '#6A7AB8' : '#6A6AB8'} intensity={0.72} />
-          <pointLight color="#FFB46B" intensity={7} distance={9} decay={1.3} position={[2.4, 3.6, -1.0]} />
-          <pointLight color="#FFB46B" intensity={2.5} distance={4} decay={1.5} position={[0, 2.5, -1.9]} />
-          <directionalLight color="#8FA0FF" intensity={0.35} position={[-4, 6, 6]} />
-          <hemisphereLight color="#8A90D0" groundColor="#2A2240" intensity={0.35} />
-        </>
-      )}
+      {lights}
     </group>
   );
 };

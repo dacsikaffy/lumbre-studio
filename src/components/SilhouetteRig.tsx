@@ -11,6 +11,7 @@ import {PersonRig} from '../characters/PersonRig';
 import {ToonPerson} from '../characters/ToonPerson';
 import {RigFace} from '../characters/Face';
 import {useCast} from '../characters/castContext';
+import {getRigStyle} from '../characters/rigStyles';
 
 /*
  * RIG 2.0 — personaje de cristal luminoso (estilo propio del canal, docs/STYLE_GUIDE.md §4).
@@ -333,6 +334,8 @@ const RobeRig: React.FC<SilhouetteRigProps> = (props) => {
  */
 export const SilhouetteRig: React.FC<SilhouetteRigProps> = (props) => {
   const cast = useCast();
+  const Styled = getRigStyle(props.rigStyle);
+  if (Styled) return <Styled {...props} />;
   const outfit = props.outfit ?? (cast === 'modern' ? (props.role === 'female' ? 'dress' : 'tshirt-jeans') : 'robe');
   if (outfit === 'robe') return <RobeRig {...props} />;
   // Elenco moderno = "Toon Glass" desde dic. 2026; `look: 'glass'` recupera el rig de cristal neón anterior.

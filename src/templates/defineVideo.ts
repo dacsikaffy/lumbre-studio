@@ -62,6 +62,15 @@ export interface Section {
    * y la gente se va (FB, nov-2026: caída fuerte en 0:22–0:25 justo al entrar el cierre).
    */
   continue?: boolean;
+  /**
+   * PICO del arco (dic. 2026, docs/STORY_ARC.md): la frase de esta sección que debe golpear (un giro, una
+   * revelación, el "esa soy yo"). Palabra donde cae el golpe; `true` = la última [clave] de la sección.
+   * La música baja casi a nada justo antes de la frase, una succión inversa termina en la palabra, golpe suave,
+   * y la música vuelve un poco más arriba. En 3D: punch de cámara + pulso de luz cálida.
+   */
+  peak?: string | true;
+  /** Este pico es EL GIRO que paga el gancho (el más fuerte después del gancho). */
+  twist?: boolean;
 }
 
 export interface VideoDef {
@@ -116,6 +125,8 @@ export interface VideoDef {
    * Un texto ('La más importante') añade además el sello. `false` = nada.
    */
   rehook?: false | true | string;
+  /** 'cinema' = capa mínima para videos 3D (ver src/components/CinemaCaption.tsx). Por defecto 'classic'. */
+  overlay?: 'classic' | 'cinema';
   /**
    * Relevo del gancho (por defecto activo con gancho): el primer corte tras el gancho es un latigazo rápido
    * ('whip', si la sección no elige otra transición) con un punch de cámara. En FB todos los reels perdían
@@ -129,11 +140,6 @@ export interface VideoDef {
   reframe?: false;
   /** Llamada a comentar: burbuja de comentario que se escribe sola (p. ej. 'Confío') desde la palabra `at`. */
   comment?: {text: string; at: string; until?: string};
-  /**
-   * Pop-up de la comunidad de WhatsApp (por defecto: ~2 s después de que empieza el primer punto, cuando aún
-   * mira la mayoría). `{at: 'palabra'}` lo mueve; `false` = sin pop-up (las versiones por plataforma salen igual).
-   */
-  promo?: false | {at?: string};
 }
 
 /* ── Valores por plantilla ── */
@@ -459,7 +465,8 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     dynamics.push({at: rehookAt - 1.4, db: 0}, {at: rehookAt - 0.05, db: 3}, {at: rehookAt + 0.4, db: -6});
     if (rehookNext !== undefined && rehookNext > rehookAt + 0.6) dynamics.push({at: rehookNext - 0.1, db: -6}, {at: rehookNext + 0.5, db: 0});
   }
-  if (def.climax !== false) {
+  // un giro marcado (`twist`) ES el clímax: sin él, el clímax automático (última clave del último punto)
+  if (def.climax !== false && !(def.climax === undefined && secs.some((x) => x.twist && x.peak))) {
     let cw: (typeof words)[number] | undefined;
     if (typeof def.climax === 'string') {
       const f = fold(def.climax);
@@ -481,6 +488,31 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
       beats.push({at: r3(C), type: 'climax.suck', intensity: 0.9});
     }
   }
+  // Picos del arco: hueco de silencio antes de la frase → succión → golpe suave → música un poco arriba.
+  const peaks: NonNullable<ScriptData['peaks']> = [];
+  const busy = [rehookAt, ...beats.filter((b) => b.type === 'climax.suck').map((b) => b.at)].filter((x): x is number => x !== undefined);
+  secs.forEach((s, i) => {
+    if (!s.peak) return;
+    const from = firstAt[s.id] - 0.01;
+    const to = i + 1 < secs.length ? firstAt[secs[i + 1].id] : end;
+    const inSec = words.filter((w) => w.start >= from && w.start < to);
+    const pw =
+      s.peak === true
+        ? [...inSec].reverse().find((w) => w.isKeyword) ?? inSec[0]
+        : inSec.find((w) => fold(w.text).includes(fold(s.peak as string)));
+    if (!pw) throw new Error(`[${def.id}] peak "${s.peak}" no aparece en la sección "${s.id}"`);
+    const C = pw.start;
+    const strength = s.twist ? 1.4 : 1;
+    peaks.push({at: r3(C), strength});
+    // la dinámica del re-gancho / clímax ya hace lo suyo cerca: no apilar
+    if (busy.some((b) => Math.abs(b - C) < 1.2)) return;
+    const block = N.captions.find((b) => b.words.includes(pw));
+    const B = Math.min(C, block ? block.start ?? block.words[0].start : C);
+    const deep = s.twist ? -14 : -10;
+    dynamics.push({at: B - 0.6, db: 0}, {at: B - 0.22, db: deep}, {at: Math.max(B - 0.18, C - 0.05), db: deep}, {at: C + 0.35, db: s.twist ? 3 : 2}, {at: C + 1.8, db: 0});
+    beats.push({at: r3(C), type: 'climax.suck', intensity: s.twist ? 0.8 : 0.45}, {at: r3(C), type: 'impact.hard', intensity: s.twist ? 0.5 : 0.28, shake: s.twist ? 0.45 : 0.25});
+  });
+
   dynamics.sort((a, b) => a.at - b.at);
   const dyn = dynamics.filter((k, i) => i === 0 || k.at > dynamics[i - 1].at + 0.02).map((k) => ({at: r3(Math.max(0, k.at)), db: k.db}));
 
@@ -494,20 +526,6 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     comment = {text: def.comment.text, at: r3(w.start), ...(u ? {until: r3(u.start)} : {})};
   }
 
-  // Pop-up de la comunidad: tras el primer punto (la moneda ya viajó al HUD), lejos del re-gancho y del cierre.
-  let promo: ScriptData['promo'];
-  if (def.promo !== false) {
-    let t: number;
-    const pAt = def.promo?.at;
-    if (pAt) {
-      const w = words.find((x) => fold(x.text).includes(fold(pAt)));
-      if (!w) throw new Error(`[${def.id}] promo.at "${pAt}" no aparece en la locución`);
-      t = w.start;
-    } else t = points.length ? firstAt[points[0].s.id] + 2.0 : end * 0.3;
-    if (rehookAt !== undefined && t + 3.4 > rehookAt - 1.2 && t < rehookAt + 2) t = Math.max(3.5, rehookAt - 4.8);
-    if (t + 3.4 <= end - 3) promo = {at: r3(t)};
-  }
-
   const script: ScriptData = {
     title: def.title,
     fps: 60,
@@ -516,13 +534,14 @@ export const defineVideo = (def: VideoDef): BuiltVideo => {
     audio: {narration: def.narration, music, ...(MUSIC_GAIN[music] ? {musicGain: MUSIC_GAIN[music]} : {}), ...(dyn.length ? {dynamics: dyn} : {}), envelopeDb: def.analysis.envelopeDb},
     loop: {enabled: def.loop ?? true, bridgeSeconds: 0.75},
     captions: N.captions,
+    ...(def.overlay ? {overlay: def.overlay} : {}),
     captionStyle: def.captionStyle ?? D.captionStyle,
     layout: def.layout ?? 'center',
     ...(hook ? {hook} : {}),
     ...(rehook ? {rehook} : {}),
     ...(comment ? {comment} : {}),
-    ...(promo ? {promo} : {}),
     ...(beats.length ? {beats} : {}),
+    ...(peaks.length ? {peaks: peaks.sort((a, b) => a.at - b.at)} : {}),
     ...(def.captionAccent ? {captionAccent: def.captionAccent} : {}),
     verses,
     ...(steps ? {steps} : {}),

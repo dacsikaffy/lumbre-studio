@@ -30,11 +30,11 @@ type Outfit = NonNullable<SilhouetteRigProps['outfit']>;
 type Hair = NonNullable<SilhouetteRigProps['hair']>;
 
 /** Cada vestuario es un personaje recurrente con su paleta y objeto de firma. */
-interface Look {
+export interface Look {
   name: string;
   top: string; // camiseta / vestido / top
   over?: string; // chaleco / chaqueta / rebeca (paneles abiertos)
-  sleeves: 'short' | 'long' | 'none';
+  sleeves: 'short' | 'long' | 'none' | 'rolled';
   sleeveColor?: string;
   bottom: string; // pantalón o falda
   skirt?: 'dress' | 'skirt';
@@ -42,7 +42,11 @@ interface Look {
   hair: string;
   defaultHair: Hair;
   accent: string;
-  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs')[];
+  /** Segundo acento (corbata). */
+  accent2?: string;
+  /** Puño de camisa que asoma bajo la manga larga (traje). */
+  cuff?: string;
+  extras: ('cap' | 'scarf' | 'glasses' | 'beard' | 'hoops' | 'clip' | 'headband' | 'hood' | 'studs' | 'tie' | 'watch' | 'stubble' | 'collar' | 'pocketSquare' | 'quiff' | 'chain' | 'shadesUp' | 'headphones')[];
 }
 
 const LOOKS: Record<'male' | 'female', Partial<Record<Outfit, Look>>> = {
@@ -102,7 +106,7 @@ const extraLook = (seed: number, sex: 'male' | 'female', base: Look): Look => {
 };
 
 /** Piel de cristal por rol (conserva el cian / magenta del canal) y color de la luz interior. */
-const SKIN: Record<string, {glass: string; glow: string}> = {
+export const TOON_SKIN: Record<string, {glass: string; glow: string}> = {
   male: {glass: '#CDEFF4', glow: '#22D3EE'},
   female: {glass: '#FBE0EE', glow: '#EE4FD2'},
   shadow: {glass: '#5A5470', glow: '#EF4444'},
@@ -179,7 +183,51 @@ interface Piece {
   o?: number;
 }
 
-export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
+/**
+ * Estilo de dibujo alternativo para otros canales (p. ej. el vinilo mate de Un Día Más). Sin `toonStyle`
+ * el personaje se dibuja exactamente como el elenco Toon Glass de siempre.
+ */
+export interface ToonStyle {
+  /** Vestuario completo que sustituye al del elenco (personaje propio del canal). */
+  look?: Look;
+  /** Color de piel opaco (sustituye al cristal). */
+  skin?: string;
+  /** Grosor del contorno grueso (0 = sin contorno). Por defecto 15. */
+  outline?: number;
+  /** Líneas finas entre piezas y costuras. Por defecto true. */
+  lines?: boolean;
+  /** Cuánto oscurece la sombra dura (0..1). Por defecto 0.38. */
+  shade?: number;
+  /** Color hacia el que va la sombra. Por defecto ciruela. */
+  shadeColor?: string;
+  /** Opacidad de la luz de borde. Por defecto 0.55. */
+  rim?: number;
+  /** Color fijo de la luz de borde (por defecto el de la luz del mundo). */
+  rimColor?: string;
+  /** Ancho de la luz de borde en unidades locales. Por defecto 9. */
+  rimWidth?: number;
+  /** La luz interior en el pecho (firma de Lumbre). Por defecto true. */
+  innerLight?: boolean;
+  /** Brillo especular del cristal en la cabeza. Por defecto true. */
+  specular?: boolean;
+  /** Rayas de la gorra (firma de Mateo). Por defecto true. */
+  capStripes?: boolean;
+  /** Color de la gorra. */
+  capColor?: string;
+  /** Grosor de brazos y piernas (1 = elenco Toon Glass). */
+  limbs?: number;
+  /** Ancho del torso (1 = elenco Toon Glass). */
+  chest?: number;
+  /** Orejas visibles (de frente / 3/4). */
+  ears?: boolean;
+  /** Color del brillo del pelo (raya de luz sobre el peinado). */
+  hairSheen?: string;
+  /** Cara propia (sustituye a RigFace). Recibe el centro y la vista de la cara. */
+  face?: (a: {cx: number; cy: number; t: number; view: 'front' | 'threeQuarter'; spec: import('./Face').RigFaceSpec; seed: string}) => React.ReactNode;
+}
+
+export const ToonPerson: React.FC<SilhouetteRigProps & {toonStyle?: ToonStyle}> = (props) => {
+  const st = props.toonStyle;
   const frame = useCurrentFrame();
   const {durationInFrames, fps} = useVideoConfig();
   const {role, x, y, scale = 1, flipHorizontal = false, heartGlow = 0, glowIntensity = 1, crack = 0, tintColor = '#EF4444', tintAmount = 0, visible = 1, layer = 'all'} = props;
@@ -191,9 +239,9 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const sex: 'male' | 'female' = female ? 'female' : 'male';
   const outfit: Outfit = props.outfit && props.outfit !== 'robe' ? props.outfit : female ? 'dress' : 'tshirt-jeans';
   const baseLook = LOOKS[sex][outfit] ?? LOOKS[sex][female ? 'dress' : 'tshirt-jeans']!;
-  const look = props.extra !== undefined ? extraLook(props.extra, sex, baseLook) : baseLook;
+  const look = st?.look ?? (props.extra !== undefined ? extraLook(props.extra, sex, baseLook) : baseLook);
   const hair: Hair = props.hair ?? look.defaultHair;
-  const skin = SKIN[role] ?? SKIN.male;
+  const skin = TOON_SKIN[role] ?? TOON_SKIN.male;
   const profile = props.view === 'profile';
   // 3/4: el cuerpo girado ~45° hacia +x. Los detalles de frente (cara, abertura de la ropa, bufanda, pelo) se
   // desplazan hacia el lado cercano y el hombro/brazo lejano queda detrás del torso.
@@ -224,8 +272,9 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const sc = faceTL.sinceChange;
   const pop = sc >= 0 && sc < 0.45 ? Math.sin((sc / 0.45) * Math.PI) * (1 - sc / 0.45) * lv : 0; // pop al cambiar de expresión
   const talk = clamp01(props.face?.talk ?? 0) * lv;
-  const beat = talk * Math.max(0, Math.sin(t * 2.7 + ph)); // gesto de mano al hablar
-  const nod = talk * Math.sin(t * 5.6 + ph) * 0.5 + talk * Math.sin(t * 2.3 + ph) * 0.5;
+  // gesto de mano y cabeceo al hablar: automáticos, o escritos por fotograma (`gesture`, `nod`) si el vídeo los da
+  const beat = props.gesture !== undefined ? clamp01(props.gesture) * lv : talk * Math.max(0, Math.sin(t * 2.7 + ph));
+  const nod = props.nod !== undefined ? props.nod * lv : talk * Math.sin(t * 5.6 + ph) * 0.5 + talk * Math.sin(t * 2.3 + ph) * 0.5;
   const hipShift = 6 * w;
   /** Brazo en reposo: codo un poco doblado (no cuelga como un palo) + deriva lenta; gesto si habla. */
   const relax = (angle: number, elbow: number, side: -1 | 1, ik: boolean) => {
@@ -247,7 +296,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     rightElbow: aR.elbow,
     lean: r0.lean - 1.6 * w + 2.2 * nod,
     headTilt: r0.headTilt + 2.4 * wLag + 3 * nod - 5 * pop,
-    sk: {...r0.sk, shoulderY: r0.sk.shoulderY - 3 * br},
+    sk: {...r0.sk, shoulderY: r0.sk.shoulderY - 3 * br - (props.shrug ?? 0)},
   };
   const {sk, lean} = r;
   const sy = sk.shoulderY;
@@ -261,10 +310,10 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const lightCol = light ? mixHex(light.color, '#FFFFFF', 0.25) : '#FFFFFF';
   const ambient = light?.ambient ?? '#4B3B7A';
   const li = light ? clamp01(light.intensity) : 0.6;
-  const shadeOf = (base: string) => mixHex(mixHex(base, '#2A1E4A', 0.38), ambient, 0.12);
+  const shadeOf = (base: string) => mixHex(mixHex(base, st?.shadeColor ?? '#2A1E4A', st?.shade ?? 0.38), ambient, 0.12);
   const litOf = (base: string) => mixHex(base, lightCol, 0.08 * li);
   const tint = clamp01(tintAmount);
-  const glass = mixHex(skin.glass, tintColor, tint * 0.5);
+  const glass = mixHex(st?.skin ?? skin.glass, tintColor, tint * 0.5);
 
   // ── cabeza ──
   const HR = 100;
@@ -273,7 +322,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const headD = ellipse(head, HR, HR * 0.97);
 
   // ── torso (judía) ──
-  const tw = 70 * bx;
+  const tw = 70 * bx * (st?.chest ?? 1);
   const torsoTop = sy - 18;
   const torso = (w: number, top: number, bottom: number) =>
     `M ${fx(-w + 10)} ${fx(top + 10)} Q 0 ${fx(top - 14)} ${fx(w - 10)} ${fx(top + 10)} Q ${fx(w + 10)} ${fx((top + bottom) / 2)} ${fx(w - 2)} ${fx(bottom - 10)} Q 0 ${fx(bottom + 14)} ${fx(-w + 2)} ${fx(bottom - 10)} Q ${fx(-w - 10)} ${fx((top + bottom) / 2)} ${fx(-w + 10)} ${fx(top + 10)} Z`;
@@ -320,16 +369,20 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   const resting = (angle: number, elbow: number) => angle < 55 && elbow > -12;
   const leftBehind = profile || tq || resting(r.leftArm, r.leftElbow);
   const rightBehind = !profile && resting(r.rightArm, r.rightElbow);
-  const armW = female ? 24 : 27;
+  const armW = (female ? 24 : 27) * (st?.limbs ?? 1);
   const armPieces = (a: {S: Pt; E: Pt; W: Pt}, k: string): Piece[] => {
     const sleeveCol = look.sleeveColor ?? look.top;
     const out: Piece[] = [];
     if (look.sleeves === 'long') {
       out.push({k: `${k}-arm`, d: tube(a.S, a.E, a.W, armW + 4, armW - 1), c: sleeveCol, t: LEAN});
-      out.push({k: `${k}-cuff`, d: circle(a.W, armW / 2 + 2), c: mixHex(sleeveCol, '#000000', 0.12), t: LEAN, noLine: true});
+      out.push({k: `${k}-cuff`, d: circle(a.W, armW / 2 + 2), c: look.cuff ?? mixHex(sleeveCol, '#000000', 0.12), t: LEAN, noLine: true});
     } else {
       out.push({k: `${k}-arm`, d: tube(a.S, a.E, a.W, armW, armW - 4), c: glass, t: LEAN});
-      if (look.sleeves === 'short') {
+      if (look.sleeves === 'rolled') {
+        const m = {x: a.S.x + (a.E.x - a.S.x) * 0.92, y: a.S.y + (a.E.y - a.S.y) * 0.92};
+        out.push({k: `${k}-sleeve`, d: tube(a.S, {x: (a.S.x + m.x) / 2, y: (a.S.y + m.y) / 2}, m, armW + 10, armW + 8), c: sleeveCol, t: LEAN});
+        out.push({k: `${k}-roll`, d: circle(m, armW / 2 + 7), c: mixHex(sleeveCol, '#000000', 0.08), t: LEAN, noLine: true});
+      } else if (look.sleeves === 'short') {
         const m = {x: a.S.x + (a.E.x - a.S.x) * 0.55, y: a.S.y + (a.E.y - a.S.y) * 0.55};
         out.push({k: `${k}-sleeve`, d: tube(a.S, {x: (a.S.x + m.x) / 2, y: (a.S.y + m.y) / 2}, m, armW + 10, armW + 8), c: sleeveCol, t: LEAN});
       }
@@ -338,6 +391,10 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
     const dir = {x: a.W.x - a.E.x, y: a.W.y - a.E.y};
     const dl = Math.hypot(dir.x, dir.y) || 1;
     const hc = {x: a.W.x + (dir.x / dl) * 10, y: a.W.y + (dir.y / dl) * 10};
+    if (k === 'armL' && look.extras.includes('watch')) {
+      const wp = {x: a.E.x + (a.W.x - a.E.x) * 0.66, y: a.E.y + (a.W.y - a.E.y) * 0.66};
+      out.push({k: `${k}-watch`, d: tube({x: wp.x - (dir.x / dl) * 7, y: wp.y - (dir.y / dl) * 7}, wp, {x: wp.x + (dir.x / dl) * 7, y: wp.y + (dir.y / dl) * 7}, armW + 4, armW + 4), c: look.accent, t: LEAN});
+    }
     out.push({k: `${k}-hand`, d: circle(hc, 19), c: glass, t: LEAN});
     return out;
   };
@@ -390,7 +447,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
         return {H: l.H, K: {x: l.K.x + sd * 6 * lift, y: l.K.y - 26 * lift}, A: {x: l.A.x + sd * 4 * lift, y: l.A.y - 34 * lift}};
       });
   const bareLegs = !!look.skirt;
-  const legW = bareLegs ? 24 : 34;
+  const legW = (bareLegs ? 24 : 34) * (st?.limbs ?? 1);
   const legPieces: Piece[] = legs.flatMap((l, i) => {
     const out: Piece[] = [{k: `leg${i}`, d: tube(l.H, l.K, l.A, legW + 2, legW - 4), c: bareLegs ? glass : look.bottom}];
     if (sitFront) out.push({k: `shoe${i}`, d: ellipse({x: l.A.x + (i ? 10 : -10), y: l.A.y - 2}, 34, 20), c: look.shoes});
@@ -446,6 +503,34 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   } else if (look.over && (profile || backView)) {
     clothes.push({k: 'overP', d: torso(tw + 4, torsoTop - 2, hy + 30), c: look.over, t: LEAN, o: 1});
   }
+  if (look.extras.includes('collar') && !profile && !backView) {
+    const cx0 = fo * 0.5;
+    for (const sd of [-1, 1]) clothes.push({k: `collar${sd}`, d: `M ${fx(cx0 + sd * 6)} ${fx(torsoTop + 2)} L ${fx(cx0 + sd * 46)} ${fx(torsoTop - 6)} L ${fx(cx0 + sd * 34)} ${fx(torsoTop + 34)} Z`, c: mixHex(look.top, '#FFFFFF', 0.3), t: LEAN});
+  }
+  if (look.extras.includes('tie') && !profile && !backView) {
+    const tx = fo * 0.5 + 4;
+    const ty = torsoTop + 22; // loosened: the knot sits low, under an open collar
+    clothes.push({k: 'tieKnot', d: `M ${fx(tx - 13)} ${fx(ty)} L ${fx(tx + 13)} ${fx(ty)} L ${fx(tx + 8)} ${fx(ty + 22)} L ${fx(tx - 8)} ${fx(ty + 22)} Z`, c: mixHex(look.accent2 ?? '#1F2430', '#000000', 0.1), t: LEAN});
+    clothes.push({k: 'tie', d: `M ${fx(tx - 8)} ${fx(ty + 22)} L ${fx(tx + 8)} ${fx(ty + 22)} L ${fx(tx + 20 + 3 * wLag)} ${fx(hy - 40)} L ${fx(tx + 6 + 3 * wLag)} ${fx(hy - 22)} L ${fx(tx - 10 + 3 * wLag)} ${fx(hy - 42)} Z`, c: look.accent2 ?? '#1F2430', t: LEAN});
+  }
+  if (look.extras.includes('pocketSquare') && !profile && !backView) {
+    const px = -tw + 34 + fo * 0.3;
+    const py = sy + 62;
+    clothes.push({k: 'pocket', d: `M ${fx(px - 16)} ${fx(py)} L ${fx(px + 16)} ${fx(py)}`, c: look.over ?? look.top, t: LEAN, flat: true});
+    clothes.push({k: 'square', d: `M ${fx(px - 14)} ${fx(py + 2)} L ${fx(px - 8)} ${fx(py - 14)} L ${fx(px - 1)} ${fx(py - 6)} L ${fx(px + 6)} ${fx(py - 16)} L ${fx(px + 14)} ${fx(py + 2)} Z`, c: look.accent, t: LEAN, flat: true});
+  }
+  if (look.extras.includes('chain') && !profile && !backView) {
+    // a gold chain over an open collar (First Frame: the guru)
+    const cx0 = fo * 0.5;
+    clothes.push({k: 'chain', d: `M ${fx(cx0 - 34)} ${fx(torsoTop + 2)} Q ${fx(cx0)} ${fx(torsoTop + 78)} ${fx(cx0 + 34)} ${fx(torsoTop + 2)} L ${fx(cx0 + 28)} ${fx(torsoTop + 2)} Q ${fx(cx0)} ${fx(torsoTop + 66)} ${fx(cx0 - 28)} ${fx(torsoTop + 2)} Z`, c: look.accent, t: LEAN, flat: true, noLine: true});
+    clothes.push({k: 'chainTag', d: `M ${fx(cx0 - 9)} ${fx(torsoTop + 62)} L ${fx(cx0 + 9)} ${fx(torsoTop + 62)} L ${fx(cx0)} ${fx(torsoTop + 82)} Z`, c: look.accent, t: LEAN, flat: true, noLine: true});
+  }
+  if (look.extras.includes('headphones') && !profile && !backView) {
+    // over-ear headphones resting around the neck
+    const cx0 = fo * 0.5;
+    clothes.push({k: 'phonesBand', d: `M ${fx(cx0 - 62)} ${fx(torsoTop - 4)} Q ${fx(cx0)} ${fx(torsoTop + 40)} ${fx(cx0 + 62)} ${fx(torsoTop - 4)} L ${fx(cx0 + 54)} ${fx(torsoTop - 4)} Q ${fx(cx0)} ${fx(torsoTop + 28)} ${fx(cx0 - 54)} ${fx(torsoTop - 4)} Z`, c: '#15161A', t: LEAN, flat: true, noLine: true});
+    for (const sd of [-1, 1]) clothes.push({k: `phonesCup${sd}`, d: ellipse({x: cx0 + sd * 60, y: torsoTop + 4}, 22, 26), c: sd < 0 ? '#1C1E24' : look.accent, t: LEAN, flat: true, noLine: true});
+  }
   if (look.extras.includes('scarf') && !profile && !backView) {
     clothes.push({k: 'scarf', d: `M ${fx(-sw(46))} ${fx(sy - 12)} Q 4 ${fx(sy + 16)} ${fx(sw(50))} ${fx(sy - 12)} L ${fx(sw(48))} ${fx(sy + 6)} Q 4 ${fx(sy + 34)} ${fx(-sw(44))} ${fx(sy + 6)} Z`, c: look.accent, t: `${LEAN} translate(${fo * 0.5} 0)`});
     clothes.push({k: 'scarfEnd', d: `M 18 ${fx(sy + 12)} L ${fx(34 + 7 * wLag)} ${fx(sy + 76)} L ${fx(12 + 7 * wLag)} ${fx(sy + 78)} L 4 ${fx(sy + 18)} Z`, c: mixHex(look.accent, '#000000', 0.1), t: `${LEAN} translate(${fo * 0.6} 0)`});
@@ -482,11 +567,18 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   if (hair === 'bun') headBack.push({k: 'bun', d: circle({x: H.x - 14 + 3 * wLag, y: H.y - HR - 20 + 3 * pop}, 40), c: hairC, t: HT});
   if (hair === 'curly') headBack.push({k: 'curlsBack', d: scallop({x: H.x, y: H.y - 10}, HR + 22, HR + 18, Math.PI * 0.82, Math.PI * 2.18, 13), c: hairC, t: HT});
 
+  if (st?.ears && !profile && !backView)
+    for (const sd of tq ? [-1] : [-1, 1]) headBack.push({k: `ear${sd}`, d: ellipse({x: H.x + sd * (HR - 2) + (tq ? 10 : 0), y: H.y + 20}, 17, 24), c: glass, t: HT});
   const fringe = (depth: number) =>
     `M ${fx(H.x - HR - 2)} ${fx(H.y + 10)} C ${fx(H.x - HR - 8)} ${fx(H.y - HR - 18)} ${fx(H.x + HR + 8)} ${fx(H.y - HR - 18)} ${fx(H.x + HR + 2)} ${fx(H.y + 10)} C ${fx(H.x + 70)} ${fx(H.y - depth)} ${fx(H.x + 14)} ${fx(H.y - depth - 12)} ${fx(H.x - 2)} ${fx(H.y - depth + 4)} C ${fx(H.x - 26)} ${fx(H.y - depth - 10)} ${fx(H.x - 74)} ${fx(H.y - depth + 6)} ${fx(H.x - HR - 2)} ${fx(H.y + 10)} Z`;
   if (look.extras.includes('cap')) {
     headFront.push({k: 'hairSide', d: `M ${fx(H.x - HR)} ${fx(H.y + 4)} C ${fx(H.x - HR - 4)} ${fx(H.y - 40)} ${fx(H.x - 60)} ${fx(H.y - 64)} ${fx(H.x - 26)} ${fx(H.y - 58)} L ${fx(H.x - HR + 22)} ${fx(H.y + 2)} Z`, c: hairC, t: `${HT} translate(${fo * 0.35} 0)`});
-    headFront.push({k: 'cap', d: capD, c: '#36415E', t: HT});
+    headFront.push({k: 'cap', d: capD, c: st?.capColor ?? '#36415E', t: HT});
+  } else if (hair === 'slick') {
+    // peinado hacia atrás con volumen arriba y raya al lado: frente despejada
+    headFront.push({k: 'slick', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 6)} C ${fx(H.x - HR - 16)} ${fx(H.y - HR - 70)} ${fx(H.x + HR + 30)} ${fx(H.y - HR - 80)} ${fx(H.x + HR - 2)} ${fx(H.y - 8)} C ${fx(H.x + HR - 18)} ${fx(H.y - 52)} ${fx(H.x + 30)} ${fx(H.y - 76)} ${fx(H.x - 20)} ${fx(H.y - 66)} C ${fx(H.x - 60)} ${fx(H.y - 58)} ${fx(H.x - HR + 8)} ${fx(H.y - 40)} ${fx(H.x - HR + 2)} ${fx(H.y - 6)} Z`, c: hairC, t: `${HT} translate(${fo * 0.35} 0)`});
+    if (look.extras.includes('quiff')) headFront.push({k: 'quiff', d: ellipse({x: H.x + 14, y: H.y - HR + 6}, 72, 36), c: hairC, t: `${HT} translate(${fo * 0.35} 0) rotate(-6 ${fx(H.x)} ${fx(H.y - HR)})`, noLine: true});
+    if (st?.hairSheen) headFront.push({k: 'slickSheen', d: `M ${fx(H.x - 46)} ${fx(H.y - HR - 6)} C ${fx(H.x - 10)} ${fx(H.y - HR - 38)} ${fx(H.x + 40)} ${fx(H.y - HR - 38)} ${fx(H.x + 70)} ${fx(H.y - HR - 6)} C ${fx(H.x + 30)} ${fx(H.y - HR - 22)} ${fx(H.x - 10)} ${fx(H.y - HR - 22)} ${fx(H.x - 46)} ${fx(H.y - HR - 6)} Z`, c: st.hairSheen, t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true, o: 0.55});
   } else if (hair === 'buzz') {
     headFront.push({k: 'buzz', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 18)} C ${fx(H.x - HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR)} ${fx(H.y - HR - 14)} ${fx(H.x + HR - 2)} ${fx(H.y - 18)} C ${fx(H.x + 60)} ${fx(H.y - 56)} ${fx(H.x - 60)} ${fx(H.y - 56)} ${fx(H.x - HR + 2)} ${fx(H.y - 18)} Z`, c: hairC, t: `${HT} translate(${fo * 0.35} 0)`, o: 0.92});
   } else if (hair === 'curly') {
@@ -498,6 +590,21 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
   if (backView && look.extras.includes('cap')) headFront.push({k: 'napeHair', d: `M ${fx(H.x - HR + 6)} ${fx(H.y - 20)} Q ${fx(H.x)} ${fx(H.y + 34)} ${fx(H.x + HR - 6)} ${fx(H.y - 20)} Z`, c: hairC, t: HT});
   if (look.extras.includes('headband')) headFront.push({k: 'band', d: `M ${fx(H.x - HR + 2)} ${fx(H.y - 46)} Q ${fx(H.x)} ${fx(H.y - HR - 26)} ${fx(H.x + HR - 2)} ${fx(H.y - 46)} L ${fx(H.x + HR - 8)} ${fx(H.y - 30)} Q ${fx(H.x)} ${fx(H.y - HR - 8)} ${fx(H.x - HR + 8)} ${fx(H.y - 30)} Z`, c: look.accent, t: `${HT} translate(${fo * 0.35} 0)`});
   if (look.extras.includes('clip')) headFront.push({k: 'clip', d: `M ${fx(H.x + 20)} ${fx(H.y - HR - 22)} l 34 -10 l 4 12 l -34 10 Z`, c: look.accent, t: HT, flat: true});
+  if (look.extras.includes('shadesUp') && !backView) {
+    // sunglasses pushed up on the hair (First Frame: the guru)
+    for (const dx of profile ? [10] : tq ? [0, 46] : [-30, 30]) headFront.push({k: `shade${dx}`, d: ellipse({x: H.x + dx, y: H.y - HR + 14}, 27, 16), c: '#121317', t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true});
+    if (!profile) headFront.push({k: 'shadeBridge', d: `M ${fx(H.x - 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 10)} L ${fx(H.x + 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 10)} L ${fx(H.x + 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 16)} L ${fx(H.x - 6 + (tq ? 22 : 0))} ${fx(H.y - HR + 16)} Z`, c: '#121317', t: `${HT} translate(${fo * 0.35} 0)`, flat: true, noLine: true});
+  }
+  if (look.extras.includes('stubble') && !backView)
+    headFront.push({
+      k: 'stubble',
+      d: `M ${fx(H.x - HR + 8)} ${fx(H.y + 22)} Q ${fx(H.x - HR + 18)} ${fx(H.y + HR - 2)} ${fx(H.x + 2)} ${fx(H.y + HR + 2)} Q ${fx(H.x + HR - 18)} ${fx(H.y + HR - 2)} ${fx(H.x + HR - 8)} ${fx(H.y + 22)} Q ${fx(H.x + HR - 22)} ${fx(H.y + 70)} ${fx(H.x + 2)} ${fx(H.y + 68)} Q ${fx(H.x - HR + 22)} ${fx(H.y + 70)} ${fx(H.x - HR + 8)} ${fx(H.y + 22)} Z`,
+      c: hairC,
+      t: `${HT} translate(${fo * 0.45} 0)`,
+      o: 0.32,
+      flat: true,
+      noLine: true,
+    });
   if (look.extras.includes('beard'))
     headFront.push({
       k: 'beard',
@@ -545,7 +652,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
         {/* luz de borde: silueta − silueta desplazada en contra de la luz = media luna en el lado iluminado */}
         <mask id={`${id}-rim`} maskUnits="userSpaceOnUse" x={-600} y={-1000} width={1200} height={1200}>
           <g fill="#FFFFFF">{bodyPieces.map((p) => pieceEl(p, '#FFFFFF'))}</g>
-          <g fill="#000000" transform={`translate(${-9 * lightSide} 5)`}>
+          <g fill="#000000" transform={`translate(${-(st?.rimWidth ?? 9) * lightSide} ${((st?.rimWidth ?? 9) * 5) / 9})`}>
             {bodyPieces.map((p) => pieceEl(p, '#000000'))}
           </g>
         </mask>
@@ -565,9 +672,11 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       )}
 
       {/* 1. contorno grueso */}
-      <g stroke={TOON_OUTLINE} strokeWidth={15} strokeLinejoin="round">
-        {bodyPieces.map((p) => pieceEl(p, TOON_OUTLINE))}
-      </g>
+      {(st?.outline ?? 15) > 0 && (
+        <g stroke={TOON_OUTLINE} strokeWidth={st?.outline ?? 15} strokeLinejoin="round">
+          {bodyPieces.map((p) => pieceEl(p, TOON_OUTLINE))}
+        </g>
+      )}
 
       {/* 2. piezas con sombra dura + línea fina */}
       {bodyPieces.map((p) => (
@@ -580,12 +689,12 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
               <g transform={`translate(${shift.x} ${shift.y})`}>{pieceEl(p, litOf(p.c))}</g>
             </g>
           )}
-          {!p.noLine && pieceEl(p, 'none', {stroke: TOON_OUTLINE, strokeWidth: 3.2, strokeLinejoin: 'round', opacity: 0.9})}
+          {!p.noLine && st?.lines !== false && pieceEl(p, 'none', {stroke: TOON_OUTLINE, strokeWidth: 3.2, strokeLinejoin: 'round', opacity: 0.9})}
         </g>
       ))}
 
       {/* costuras y detalles finos */}
-      {showBody && (
+      {showBody && st?.lines !== false && (
         <g stroke={TOON_OUTLINE} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.8} transform={LEAN}>
           {!look.skirt && <path d={`M ${fx(-tw + 6)} ${fx(hy - 22)} L ${fx(tw - 6)} ${fx(hy - 22)}`} />}
           {outfit === 'hoodie-jeans' && <path d={`M -42 ${fx(hy - 52)} Q 0 ${fx(hy - 40)} 42 ${fx(hy - 52)} M -10 ${fx(sy + 4)} L -12 ${fx(sy + 52)} M 12 ${fx(sy + 4)} L 14 ${fx(sy + 52)}`} />}
@@ -594,8 +703,8 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       )}
 
       {/* 3. luz de borde del mundo (dentro del contorno, sólo en el lado iluminado) */}
-      {light && (
-        <rect x={-600} y={-1000} width={1200} height={1200} fill={lightCol} opacity={0.55 * li} mask={`url(#${id}-rim)`} />
+      {(light || st?.rimColor) && (
+        <rect x={-600} y={-1000} width={1200} height={1200} fill={st?.rimColor ?? lightCol} opacity={(st?.rim ?? 0.55) * (st?.rimColor ? 1 : li)} mask={`url(#${id}-rim)`} />
       )}
 
       {/* tinte temporal (dolor, etc.) */}
@@ -606,7 +715,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       )}
 
       {/* 4. la luz interior: atraviesa la ropa */}
-      {showBody && (
+      {showBody && st?.innerLight !== false && (
         <g style={{mixBlendMode: 'screen'}}>
           <circle cx={chest.x} cy={chest.y} r={110} fill={`url(#${id}-core)`} opacity={0.35 + 0.35 * glow} />
           <circle cx={chest.x} cy={chest.y} r={10} fill="#FFFDF2" opacity={0.2 + 0.3 * glow + 0.5 * (typeof heartGlow === "number" ? clamp01(heartGlow) : heartGlow ? 1 : 0)} />
@@ -628,7 +737,7 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       )}
 
       {/* rayas de la gorra (firma de Mateo): el recorte ya lleva la transformación de la cabeza */}
-      {showBody && look.extras.includes('cap') && (
+      {showBody && look.extras.includes('cap') && st?.capStripes !== false && (
         <g clipPath={`url(#${id}-c-cap)`} stroke="#8FA6CF" strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round">
           <g transform={HT}>
             {[-66, -40, -14, 12, 38, 64].map((dx) => (
@@ -641,8 +750,9 @@ export const ToonPerson: React.FC<SilhouetteRigProps> = (props) => {
       {/* 5. cara, brillo especular del cristal y accesorios encima de la cara */}
       {showBody && (
         <g transform={HT}>
-          <ellipse cx={H.x + lightSide * 58} cy={H.y - 4} rx={8} ry={19} fill="#FFFFFF" opacity={0.8} transform={`rotate(${-18 * lightSide} ${fx(H.x + lightSide * 58)} ${fx(H.y - 4)})`} />
-          {!backView && <RigFace
+          {st?.specular !== false && <ellipse cx={H.x + lightSide * 58} cy={H.y - 4} rx={8} ry={19} fill="#FFFFFF" opacity={0.8} transform={`rotate(${-18 * lightSide} ${fx(H.x + lightSide * 58)} ${fx(H.y - 4)})`} />}
+          {!backView && st?.face && st.face({cx: H.x + (profile ? 22 : tq ? 22 : 2), cy: H.y + 18, t: frame / fps, view: profile || tq ? 'threeQuarter' : 'front', spec: faceSpec, seed: `${role}-${look.name}`})}
+          {!backView && !st?.face && <RigFace
             spec={faceSpec}
             t={frame / fps}
             seed={`${role}-${outfit}-${props.extra ?? ''}`}

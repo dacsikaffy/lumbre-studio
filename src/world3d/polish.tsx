@@ -61,7 +61,7 @@ export const Shadows: React.FC<{spec: ShadowSpec; lightPos: V3; target: V3; cast
   const light = useMemo(() => {
     const l = new THREE.DirectionalLight('#ffffff', 0.0001);
     l.castShadow = true;
-    l.shadow.mapSize.set(1024, 1024);
+    l.shadow.mapSize.set(512, 512);
     l.shadow.radius = 5;
     l.shadow.blurSamples = 10;
     l.shadow.bias = -0.0006;
@@ -105,24 +105,18 @@ export const Shadows: React.FC<{spec: ShadowSpec; lightPos: V3; target: V3; cast
 
 /** Filtro SVG de bloom: lo más brillante se difumina y se suma en trama (screen). */
 export const BloomFilter: React.FC<{id: string; threshold?: number; radius?: number; strength?: number}> = ({id, threshold = 0.66, radius = 26, strength = 0.95}) => {
-  // luminancia → alfa, y una curva que corta lo que está por debajo del umbral
-  const slope = 1 / Math.max(0.05, 1 - threshold);
+  // umbral por canal en UNA matriz (la salida se recorta a 0..1): lo que pasa del umbral, estirado → difuminado →
+  // trama. 3 pasadas en vez de 6 (fase F: el bloom era lo más caro del render en la nube).
+  const k = (strength / Math.max(0.05, 1 - threshold)).toFixed(4);
+  const b = (-threshold * (strength / Math.max(0.05, 1 - threshold))).toFixed(4);
   return (
     <svg width={0} height={0} style={{position: 'absolute'}}>
       <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.299 0.587 0.114 0 0" result="lum" />
-        <feComponentTransfer in="lum" result="mask">
-          <feFuncA type="linear" slope={slope} intercept={-threshold * slope} />
-        </feComponentTransfer>
-        <feComposite in="SourceGraphic" in2="mask" operator="in" result="bright" />
+        <feColorMatrix in="SourceGraphic" type="matrix" values={`${k} 0 0 0 ${b}  0 ${k} 0 0 ${b}  0 0 ${k} 0 ${b}  0 0 0 1 0`} result="bright" />
         <feGaussianBlur in="bright" stdDeviation={radius} result="glow" />
-        <feComponentTransfer in="glow" result="glowK">
-          <feFuncR type="linear" slope={strength} />
-          <feFuncG type="linear" slope={strength} />
-          <feFuncB type="linear" slope={strength} />
-        </feComponentTransfer>
-        <feBlend in="SourceGraphic" in2="glowK" mode="screen" />
+        <feBlend in="SourceGraphic" in2="glow" mode="screen" />
       </filter>
     </svg>
   );
 };
+

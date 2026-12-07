@@ -72,7 +72,7 @@ export interface SilhouetteRigProps {
   /** Vestuario: 'robe' (elenco bíblico, por defecto) · 'tshirt-jeans' / 'dress' (elenco moderno). */
   outfit?: 'robe' | 'tshirt-jeans' | 'hoodie-jeans' | 'jacket-jeans' | 'dress' | 'top-skirt';
   /** Peinado del elenco moderno (por defecto: 'short' con tshirt-jeans, 'long' con dress). */
-  hair?: 'short' | 'long' | 'bun' | 'ponytail' | 'curly' | 'buzz';
+  hair?: 'short' | 'long' | 'bun' | 'ponytail' | 'curly' | 'buzz' | 'slick';
   /** Complexión del elenco moderno. */
   build?: 'slim' | 'regular' | 'broad';
   /** Vista: frente (por defecto) o perfil (ideal para caminar). */
@@ -91,11 +91,19 @@ export interface SilhouetteRigProps {
   squashX?: number;
   /** 0..1 animación secundaria automática del elenco Toon Glass (peso, respiración, pelo/falda, gestos al hablar). Por defecto 1. */
   lively?: number;
+  /** 0..1 talking hand gesture, authored per frame (overrides the automatic sine pump driven by `face.talk`). */
+  gesture?: number;
+  /** -1..1 head nod / lean, authored per frame (overrides the automatic talking nod). */
+  nod?: number;
+  /** Shoulders raised, in rig px (a shrug; mocap). Default 0. */
+  shrug?: number;
   /** Escala de la cabeza (1 = proporción real; 1.3–1.6 = más "cartoon", la cara se lee mejor en el móvil). */
   headScale?: number;
   /** Figurante genérico (kit de gente de fondo): semilla → ropa, pelo y accesorios variados que NO son el elenco
    *  recurrente (Mateo, Sofía…). El `outfit` sólo decide la silueta (falda, chaqueta abierta…). */
   extra?: number;
+  /** Estilo de personaje de otro canal (src/characters/rigStyles.ts), p. ej. 'udm-vinyl'. Sin él: elenco de Lumbre. */
+  rigStyle?: string;
 }
 
 /** Configuración de un personaje dentro de una escena (role, x, y obligatorios). */
@@ -192,6 +200,8 @@ export interface ScriptData {
   fps: number;
   durationInSeconds: number;
   captions: CaptionBlock[];
+  /** Capa de texto: 'classic' (título, monedas, versículo, sello; videos 2D) o 'cinema' (1–3 palabras bajo las caras; videos 3D). */
+  overlay?: 'classic' | 'cinema';
   verses: VerseCue[];
   steps?: StepsConfig;
   scenes: SceneSpec[];
@@ -219,10 +229,14 @@ export interface ScriptData {
   rehook?: {text: string; at: number; until: number};
   /** Llamada a comentar: burbuja de comentario que se escribe sola desde `at` (s). */
   comment?: {text: string; at: number; until?: number};
-  /** Pop-up de la comunidad (WhatsApp): segundo en que entra. Lo superpone `npm run make` por plataforma. */
-  promo?: {at: number};
   /** true = sin camas de ambiente automáticas (room tone) por mundo. */
   noAmbience?: boolean;
+  /**
+   * Picos del arco (dic. 2026, "arco moderno"): segundos absolutos de las frases que deben golpear. Cada uno lleva
+   * su sonido y su dinámica de música (ver defineVideo `Section.peak`); los videos 3D añaden un punch de cámara y
+   * un pulso de luz cálida (src/world3d/Video3D.tsx). `strength` 1 = pico normal, 1.4 = el giro que paga el gancho.
+   */
+  peaks?: {at: number; strength: number}[];
   /** Golpes sueltos de la línea de tiempo (sonido + cámara), en segundos absolutos. */
   beats?: {at: number; type: import('../engine/types').EventType; intensity?: number; shake?: number}[];
   /** Elenco por defecto: 'robe' (historias bíblicas) o 'modern' (relaciones y temas). */

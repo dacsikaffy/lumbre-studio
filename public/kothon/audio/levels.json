@@ -1,0 +1,278 @@
+{
+ "public/kothon/audio/music/night-on-the-docks-sax.mp3": {
+  "I": -23.8,
+  "peak": -5.5
+ },
+ "public/kothon/audio/music/spy-glass.mp3": {
+  "I": -16.3,
+  "peak": -1.4
+ },
+ "public/kothon/audio/music/crypto.mp3": {
+  "I": -17.6,
+  "peak": -5.1
+ },
+ "public/kothon/audio/music/dark-walk.mp3": {
+  "I": -15.9,
+  "peak": -0.1
+ },
+ "public/kothon/audio/music/covert-affair.mp3": {
+  "I": -15.3,
+  "peak": -0.1
+ },
+ "public/kothon/audio/music/echoes-of-time-v2.mp3": {
+  "I": -15.6,
+  "peak": -0.3
+ },
+ "public/kothon/audio/music/deadly-roulette.mp3": {
+  "I": -20.7,
+  "peak": -5.9
+ },
+ "public/kothon/audio/music/mystery-sax.mp3": {
+  "I": -11.6,
+  "peak": -0.4
+ },
+ "public/kothon/audio/music/lightless-dawn.mp3": {
+  "I": -24.3,
+  "peak": -2.1
+ },
+ "public/kothon/audio/music/dark-times.mp3": {
+  "I": -22.6,
+  "peak": -5
+ },
+ "public/kothon/audio/music/night-on-the-docks-trumpet.mp3": {
+  "I": -25,
+  "peak": -7.8
+ },
+ "public/kothon/audio/music/despair-and-triumph.mp3": {
+  "I": -24,
+  "peak": 0
+ },
+ "public/kothon/audio/music/sad-trio.mp3": {
+  "I": -36.4,
+  "peak": -17.1
+ },
+ "public/kothon/audio/music/heartbreaking.mp3": {
+  "I": -31.2,
+  "peak": -10.8
+ },
+ "public/kothon/audio/sfx/restaurant-1.mp3": {
+  "I": -27,
+  "peak": -3
+ },
+ "public/kothon/audio/sfx/street-alley-ambience-1.mp3": {
+  "I": -26.9,
+  "peak": -6.1
+ },
+ "public/kothon/audio/sfx/street-traffic-1.mp3": {
+  "I": -26.1,
+  "peak": -8.2
+ },
+ "public/kothon/audio/sfx/people-in-lounge-1.mp3": {
+  "I": -34.7,
+  "peak": -14.8
+ },
+ "public/kothon/audio/sfx/crowd-talking-1.mp3": {
+  "I": -11.1,
+  "peak": -0.5
+ },
+ "public/kothon/audio/sfx/train-station-hall-1.mp3": {
+  "I": -25.5,
+  "peak": -8.4
+ },
+ "public/audio/sfx/gen/sv-golpe-inicio.mp3": {
+  "I": -12.2,
+  "peak": -0.3
+ },
+ "public/kothon/audio/sfx/slide-1.mp3": {
+  "I": -23.8,
+  "peak": -11.3
+ },
+ "public/kothon/audio/sfx/typewriter-1.mp3": {
+  "I": -21.4,
+  "peak": 0.2
+ },
+ "public/kothon/audio/sfx/coffee-cup-1.mp3": {
+  "I": -20,
+  "peak": -1.4
+ },
+ "public/kothon/audio/sfx/clock-ticking-2.mp3": {
+  "I": -46.3,
+  "peak": -28.1
+ },
+ "public/audio/sfx/gen/sello-1.mp3": {
+  "I": -26.3,
+  "peak": -6.6
+ },
+ "public/kothon/audio/sfx/telephone-ring-01b.mp3": {
+  "I": -11.8,
+  "peak": -2.9
+ },
+ "public/kothon/audio/sfx/paper-rustle-2.mp3": {
+  "I": -23.3,
+  "peak": -3
+ },
+ "public/audio/sfx/gen/sv-subboom.mp3": {
+  "I": -8.8,
+  "peak": -0.7
+ },
+ "public/audio/sfx/gen/golpe-cine-2.mp3": {
+  "I": -10,
+  "peak": 1.6
+ },
+ "public/audio/sfx/gen/impacto-bajo-1.mp3": {
+  "I": -6.7,
+  "peak": -0.1
+ },
+ "public/audio/sfx/gen/sello-goma.mp3": {
+  "I": -20,
+  "peak": 0.1
+ },
+ "public/audio/sfx/foley/marker.wav": {
+  "I": -27.6,
+  "peak": -4.4
+ },
+ "public/audio/sfx/gen/film-cerilla-vela.mp3": {
+  "I": -37.8,
+  "peak": -6.2
+ },
+ "public/kothon/audio/sfx/bus-door-open-01.mp3": {
+  "I": -17.2,
+  "peak": -0.9
+ },
+ "public/kothon/audio/sfx/bus-pass-by-01.mp3": {
+  "I": -17.3,
+  "peak": -0.3
+ },
+ "public/kothon/audio/sfx/telephone-ring-04.mp3": {
+  "I": -16.1,
+  "peak": -9
+ },
+ "public/kothon/audio/sfx/phone-pick-up-1.mp3": {
+  "I": -25,
+  "peak": -4.3
+ },
+ "public/audio/sfx/gen/sv-golpe-seco.mp3": {
+  "I": -21.1,
+  "peak": -0.2
+ },
+ "public/kothon/audio/sfx/tv-static-02.mp3": {
+  "I": -9.2,
+  "peak": -4.4
+ },
+ "public/kothon/audio/sfx/door-1-close.mp3": {
+  "I": -20.3,
+  "peak": -0.8
+ },
+ "public/audio/sfx/gen/impacto-cine-1.mp3": {
+  "I": -7,
+  "peak": 1.8
+ },
+ "public/kothon/audio/sfx/door-2-open.mp3": {
+  "I": -19.9,
+  "peak": 0.3
+ },
+ "public/kothon/audio/sfx/switch-1.mp3": {
+  "I": -23.5,
+  "peak": -0.3
+ },
+ "public/audio/sfx/gen/sv-piano-nota.mp3": {
+  "I": -48.5,
+  "peak": -32.6
+ },
+ "public/kothon/audio/sfx/footsteps-1.mp3": {
+  "I": -27.7,
+  "peak": -5
+ },
+ "public/kothon/audio/sfx/pouring-liquid-1.mp3": {
+  "I": -29.6,
+  "peak": -7.7
+ },
+ "public/audio/sfx/gen/impacto-cine-2.mp3": {
+  "I": -20.6,
+  "peak": -0.3
+ },
+ "public/audio/sfx/gen/sub-drop.mp3": {
+  "I": -5.4,
+  "peak": -0.3
+ },
+ "public/kothon/audio/sfx/glass-clink-1.mp3": {
+  "I": -25.2,
+  "peak": -7.8
+ },
+ "public/kothon/audio/sfx/page-flip-01a.mp3": {
+  "I": -23.1,
+  "peak": -8.5
+ },
+ "public/kothon/audio/sfx/propeller-plane-fly-by-01.mp3": {
+  "I": -16.5,
+  "peak": 0.1
+ },
+ "public/kothon/audio/sfx/rotary-phone-1.mp3": {
+  "I": -29.3,
+  "peak": -0.7
+ },
+ "public/kothon/audio/sfx/phone-hang-up-1.mp3": {
+  "I": -19.8,
+  "peak": 0.1
+ },
+ "public/kothon/audio/sfx/boarding-accouncement-1.mp3": {
+  "I": -24.8,
+  "peak": -10.3
+ },
+ "public/kothon/audio/sfx/propeller-plane-take-off-01.mp3": {
+  "I": -12.3,
+  "peak": -0.1
+ },
+ "public/audio/sfx/gen/reverse-swell-1.mp3": {
+  "I": -10.3,
+  "peak": 0
+ },
+ "public/kothon/audio/sfx/rain-07.mp3": {
+  "I": -29.3,
+  "peak": -6.7
+ },
+ "public/kothon/audio/sfx/airplane-fly-over-03.mp3": {
+  "I": -15,
+  "peak": -0.8
+ },
+ "public/kothon/audio/sfx/airplane-fly-by-01a.mp3": {
+  "I": -15.9,
+  "peak": -0.3
+ },
+ "public/kothon/audio/sfx/airplane-fly-over-01.mp3": {
+  "I": -17.4,
+  "peak": -0.2
+ },
+ "public/kothon/audio/sfx/propeller-plane-idle-01.mp3": {
+  "I": -10.4,
+  "peak": -0.9
+ },
+ "public/kothon/audio/sfx/airplane-take-off-01.mp3": {
+  "I": -14.4,
+  "peak": -0.4
+ },
+ "public/kothon/audio/sfx/airplane-landing-01.mp3": {
+  "I": -16.2,
+  "peak": -0.2
+ },
+ "public/kothon/audio/sfx/camera-shutter-click-01.mp3": {
+  "I": -25.4,
+  "peak": -7.6
+ },
+ "public/kothon/audio/sfx/boiling-water-1.mp3": {
+  "I": -39.9,
+  "peak": -15.2
+ },
+ "public/kothon/audio/sfx/check-point-1.mp3": {
+  "I": -24.5,
+  "peak": -8.8
+ },
+ "public/kothon/audio/sfx/rain-03.mp3": {
+  "I": -25.7,
+  "peak": -7.5
+ },
+ "public/kothon/audio/sfx/glass-slide-1.mp3": {
+  "I": -41,
+  "peak": -27.1
+ }
+}

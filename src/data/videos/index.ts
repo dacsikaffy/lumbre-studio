@@ -19,6 +19,9 @@ import {puertaCerradaPorQue} from './puertaCerradaPorQue';
 import {mientrasEsperasCorto} from './mientrasEsperasCorto';
 import {mientrasEsperasLargo} from './mientrasEsperasLargo';
 import {loQueDiosVio} from './loQueDiosVio';
+import {cualquieraEsDulce} from './cualquieraEsDulce';
+import {elUltimoAutobus} from './elUltimoAutobus';
+import {diosNoTeDejaVolver} from './diosNoTeDejaVolver';
 // @new-video:import
 
 export interface VideoEntry {
@@ -46,6 +49,9 @@ export const VIDEOS: VideoEntry[] = [
   {id: puertaCerradaPorQue.id, script: puertaCerradaPorQue.script, durationInFrames: puertaCerradaPorQue.durationInFrames, thumbnailAt: puertaCerradaPorQue.thumbnailAt, thumbnailTitle: puertaCerradaPorQue.thumbnailTitle},
   {id: mientrasEsperasCorto.id, script: mientrasEsperasCorto.script, durationInFrames: mientrasEsperasCorto.durationInFrames, thumbnailAt: mientrasEsperasCorto.thumbnailAt, thumbnailTitle: mientrasEsperasCorto.thumbnailTitle},
   {id: mientrasEsperasLargo.id, script: mientrasEsperasLargo.script, durationInFrames: mientrasEsperasLargo.durationInFrames, thumbnailAt: mientrasEsperasLargo.thumbnailAt, thumbnailTitle: mientrasEsperasLargo.thumbnailTitle},
+  {id: cualquieraEsDulce.id, script: cualquieraEsDulce.script, durationInFrames: cualquieraEsDulce.durationInFrames, thumbnailAt: cualquieraEsDulce.thumbnailAt, thumbnailTitle: cualquieraEsDulce.thumbnailTitle, world3d: true},
+  {id: elUltimoAutobus.id, script: elUltimoAutobus.script, durationInFrames: elUltimoAutobus.durationInFrames, thumbnailAt: elUltimoAutobus.thumbnailAt, thumbnailTitle: elUltimoAutobus.thumbnailTitle, world3d: true},
+  {id: diosNoTeDejaVolver.id, script: diosNoTeDejaVolver.script, durationInFrames: diosNoTeDejaVolver.durationInFrames, thumbnailAt: diosNoTeDejaVolver.thumbnailAt, thumbnailTitle: diosNoTeDejaVolver.thumbnailTitle, world3d: true},
   // @new-video:entry
   {id: loQueDiosVio.id, script: loQueDiosVio.script, durationInFrames: loQueDiosVio.durationInFrames, thumbnailAt: loQueDiosVio.thumbnailAt, thumbnailTitle: loQueDiosVio.thumbnailTitle, world3d: true},
 ];

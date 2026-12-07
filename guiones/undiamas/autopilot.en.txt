@@ -1,0 +1,32 @@
+# «Autopilot» · First Frame Short (9:16, target 65–75 s) · cast: Chase (the guru), Leo
+# Peaks marked by hand (check-script only reads Spanish): ^ peak, ^^ twist. Speaker before the colon.
+# Numbers: all from the user's own metrics (CLAUDE.md results log / the long-form). Chase states no numbers.
+#
+# SHOTS
+#  0.0  Chase, face close-up on stage, mic up, LED wall behind; camera already drifting back. Hit on frame 0.
+#  ~2.6 PULL: the camera flies back off the stage, through a spotlight beam, over the dark seats,
+#       and lands behind Leo in the aisle, arms crossed. Leo turns round to camera on "I bought".
+#  then Leo in the aisle (Chase keeps selling behind him, silent, big gestures), graphics per point.
+#  twist  the LED wall glitches: AUTO falls off AUTOPILOT, leaving PILOT. Chase's grin freezes.
+#  fix   generic chat on Leo's phone (no real UI).
+#  end   Leo walks past camera; cut to Chase's frame-0 close-up for the loop.
+
+CHASE: ^Let AI make your videos. All of them. Full autopilot.
+
+LEO: ^I bought that exact pitch. My first fully automated video lost seventy percent of the people who saw it... ^in one second.
+
+LEO: Here's what he doesn't put on the big screen.
+
+LEO: ^One. AI writes the safe version. Two of my videos, same length, same tools. Two point four percent of viewers shared one. ^Zero point one seven shared the other. The only difference was the story.
+
+LEO: And two is worse, because you can't see it.
+
+LEO: ^AI over-explains. A full sentence on screen at the start kept twenty-eight percent watching. ^A few words kept forty-three to fifty-one.
+
+LEO: He's right about one thing, though. ^^Autopilot works. On planes. Because there's still a pilot.
+
+LEO: The pilot is whoever decides where people stop watching. ^Nobody can sell you that from a stage.
+
+LEO: So I don't ask Claude to make my videos. ^I ask it to judge them. "If you didn't know me, where would you stop watching?" ^Then I cut everything before that line.
+
+LEO: Next time a guy on a stage tells you...

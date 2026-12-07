@@ -58,11 +58,16 @@ execFileSync('node', ['scripts/check-script.mjs', scriptArg, '--audio', narr], {
 
 // 2) Guion → secciones
 const raw = readFileSync(scriptArg, 'utf8').replace(/\r/g, '').trim();
+// el título (y todo lo que no sea el corte en secciones) va sin las marcas ^ del arco
+const unmark = (t) => t.replace(/(^|\s)\^{1,2}(?=\S)/g, '$1');
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]/g, '');
 const STOP = new Set('aunque porque cuando mientras despues antes entonces tambien siempre nunca ahora solo todo toda todos todas nada algo alguien ellos ellas nosotros vosotros usted ustedes tienes tiene tenemos tenia estas estan estamos puedes puede pueden quiere quieres sobre entre hasta desde hacia contra donde quien quienes cual cuales esto esta este estos esas esos aquel otra otro otros otras mismo misma cada tanto tanta muchos mucho menos demasiado realmente esa ese aqui alli eso sino pero tus mis sus nuestra nuestro'.split(' '));
 const POINT = /^(primero|segundo|tercero|cuarto|quinto|sexto|septimo|octavo|noveno|decimo|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|numero|\d+)$/;
 const CTA = /^(envia|enviaselo|enviaselo|comparte|compartelo|siguenos|sigueme|guarda|guardalo|comenta|etiqueta|mandaselo)/;
 
+// Palabra clave: primero las palabras "de peso" del canal (raíces), luego la más larga con contenido.
+const STRONG = 'romp rescat traici promes perd dolor duel llor herid mied temor amor ama corazon fe gracia esperanz sana sanar cura salv libr cadena puerta cerr abr luz oscur tormenta fuerz forz paz alegr gozo bendic orac ora clam grit silenci solo sola soled rechaz espacio vaci llen mejor nuevo nueva prepar promet confi fiel verdad mentir menti engan mascar trai alej solt suelt aferr roto rota quebr escuch ve vio mira proteg cuid guard sost levant cae cay caid perdon culpa vergu pecad muert vida resucit milagr tiempo espera esper prueba pacien orgull humild sabid propos destin camin rumbo'.split(' ');
+const weight = (f) => (STRONG.some((r) => f.startsWith(r)) ? 100 : 0) + f.length;
 const paragraphs = raw.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
 const sentences = (p) => p.match(/[^.!?…:]+(?:\.\.\.|[.!?…:]+)?["»”]?\s*/g)?.map((x) => x.trim()).filter(Boolean) ?? [p];
 
@@ -76,23 +81,34 @@ paragraphs.forEach((p, pi) => {
   const isPoint = Boolean(pointWord) || /^\d+[.)]/.test(p);
   const isCta = pi === paragraphs.length - 1 && CTA.test(firstWord);
   // Frases agrupadas en trozos de ≥ 9 palabras (≈ 4–7 s de escena).
+  // Marcas del arco (docs/STORY_ARC.md): "^frase" = pico, "^^frase" = el giro. El golpe cae en su palabra más fuerte.
   const groups = [];
-  for (const s of sentences(p)) {
+  const marks = []; // por grupo: {level, word}
+  for (const s0 of sentences(p)) {
+    const m = s0.match(/^\^{1,2}/);
+    const s = s0.replace(/^\^{1,2}\s*/, '');
+    const pk = m ? {level: m[0].length, word: s.split(/\s+/).map(fold).filter((f) => f.length >= 4 && !STOP.has(f) && !POINT.test(f)).sort((a, b) => weight(b) - weight(a))[0]} : null;
     const last = groups[groups.length - 1];
-    if (last && last.split(/\s+/).length < 7) groups[groups.length - 1] = `${last} ${s}`;
-    else groups.push(s);
+    if (last && last.split(/\s+/).length < 7) {
+      groups[groups.length - 1] = `${last} ${s}`;
+      if (pk && (!marks[groups.length - 1] || pk.level > marks[groups.length - 1].level)) marks[groups.length - 1] = pk;
+    } else {
+      groups.push(s);
+      marks.push(pk);
+    }
   }
-  if (groups.length > 1 && groups[groups.length - 1].split(/\s+/).length < 6) groups[groups.length - 2] += ` ${groups.pop()}`;
+  if (groups.length > 1 && groups[groups.length - 1].split(/\s+/).length < 6) {
+    const pk = marks.pop();
+    groups[groups.length - 2] += ` ${groups.pop()}`;
+    if (pk && (!marks[groups.length - 1] || pk.level > marks[groups.length - 1].level)) marks[groups.length - 1] = pk;
+  }
   if (isPoint) pointNo++;
   groups.forEach((g, gi) => {
     const kind = pi === 0 && gi === 0 ? 'hook' : isCta ? 'cta' : isPoint ? 'point' : 'body';
-    chunks.push({text: g, kind, pointNo: isPoint ? pointNo : 0, first: gi === 0});
+    chunks.push({text: g, kind, pointNo: isPoint ? pointNo : 0, first: gi === 0, peak: kind === 'hook' ? null : marks[gi]});
   });
 });
 
-// Palabra clave: primero las palabras "de peso" del canal (raíces), luego la más larga con contenido.
-const STRONG = 'romp rescat traici promes perd dolor duel llor herid mied temor amor ama corazon fe gracia esperanz sana sanar cura salv libr cadena puerta cerr abr luz oscur tormenta fuerz forz paz alegr gozo bendic orac ora clam grit silenci solo sola soled rechaz espacio vaci llen mejor nuevo nueva prepar promet confi fiel verdad mentir menti engan mascar trai alej solt suelt aferr roto rota quebr escuch ve vio mira proteg cuid guard sost levant cae cay caid perdon culpa vergu pecad muert vida resucit milagr tiempo espera esper prueba pacien orgull humild sabid propos destin camin rumbo'.split(' ');
-const weight = (f) => (STRONG.some((r) => f.startsWith(r)) ? 100 : 0) + f.length;
 const markKeywords = (text) => {
   const words = text.split(/\s+/);
   const scored = words
@@ -133,7 +149,7 @@ const sections = chunks.map((c) => {
   while (ids.includes(sid)) sid = base === 's' ? `s${++k}` : `${base}${'bcdefgh'[k++ - 1]}`;
   ids.push(sid);
   const label = c.kind === 'point' && c.first ? 'TODO etiqueta del punto' : undefined;
-  return {sid, label, text: addBreaks(markKeywords(c.text)), kw: (c.text.match(/\[([^\]]+)\]/) ?? [])[1]};
+  return {sid, label, text: addBreaks(markKeywords(c.text)), kw: (c.text.match(/\[([^\]]+)\]/) ?? [])[1], peak: c.peak};
 });
 sections.forEach((s) => (s.kw = (s.text.match(/\[([^\]]+)\]/) ?? [])[1]));
 
@@ -144,6 +160,7 @@ const secLines = sections
   .map((s) => {
     const parts = [`id: '${s.sid}'`];
     if (s.label) parts.push(`point: '${s.label}'`);
+    if (s.peak?.word) parts.push(`peak: '${s.peak.word}'`, ...(s.peak.level === 2 ? ['twist: true'] : []));
     // El cierre NO cambia de escena ni quita el HUD: sigue el mundo del último punto (`continue`).
     // Un repaso o un corte a otro mundo en el cierre = la gente se va (FB, nov-2026).
     // El HUD se queda hasta el loop (sin `outro`).
@@ -151,7 +168,7 @@ const secLines = sections
     return `    {${parts.join(', ')}}, // ${s.kw ? `clave: "${s.kw}" → ctx.kw('${fold(s.kw)}')` : 'sin palabra clave'}`;
   })
   .join('\n');
-const title = paragraphs[0].split(/(?<=[?.!])\s/)[0].replace(/"/g, '');
+const title = unmark(paragraphs[0]).split(/(?<=[?.!])\s/)[0].replace(/"/g, '');
 // Título del gancho / miniatura: la palabra clave del gancho va en la caja azul.
 const hookKw = sections[0]?.kw;
 const hookTitle = hookKw && title.includes(hookKw) ? title.replace(hookKw, `[${hookKw}]`) : title;

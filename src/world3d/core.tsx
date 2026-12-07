@@ -104,7 +104,7 @@ export const useToonRamp = (kind: 'hard' | 'soft' = 'hard') =>
     return tex;
   }, [kind]);
 
-const outlineMat = new THREE.MeshBasicMaterial({color: TOON_OUTLINE, side: THREE.BackSide});
+export const outlineMat = new THREE.MeshBasicMaterial({color: TOON_OUTLINE, side: THREE.BackSide});
 
 /**
  * Malla toon con contorno de casco invertido (la misma línea ciruela que los personajes).

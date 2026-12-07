@@ -15,6 +15,12 @@ import {STREET, StreetSet, type StreetVariant} from './Street';
 import {CAR, CarSet, type CarVariant} from './Car';
 import {CHURCH, ChurchSet, churchExtras, type ChurchVariant} from './Church';
 import {KITCHEN, KitchenSet, type KitchenVariant} from './Kitchen';
+import {STUDIO, StudioSet, type StudioVariant} from '../channels/undiamas/sets/Studio';
+import {StreetHeroSet} from '../channels/undiamas/sets/StreetHero';
+import {StudioHeroSet} from '../channels/undiamas/sets/StudioHero';
+import {STREET as UDM_STREET, StreetSet as UdmStreetSet} from '../channels/undiamas/sets/Street';
+import {APARTMENT, ApartmentSet, type ApartmentVariant} from '../channels/undiamas/sets/Apartment';
+import {GURU_STAGE, GuruStageSet} from '../channels/undiamas/sets/GuruStage';
 
 export interface SetLook {
   fog: {color: string; near: number; far: number};
@@ -38,6 +44,8 @@ export interface SetDef {
   node: (variant: string) => React.ReactNode;
   /** Objetos que tapan a los personajes (se dibujan otra vez encima de ellos). */
   fg?: (variant: string) => React.ReactNode;
+  /** Sólo las luces del set (para iluminar en la capa fg lo que añade un plano). */
+  lightsOnly?: (variant: string) => React.ReactNode;
   /** Figurantes (gente al fondo) por variante. */
   extras?: (variant: string) => (t: number) => import('./Stage3D').Actor3D[];
   look: (variant: string) => SetLook;
@@ -111,6 +119,8 @@ export const SETS = {
   street: {
     variants: ['night', 'rain', 'dusk'],
     node: (v: string) => <StreetSet variant={v as StreetVariant} />,
+    /** Sólo luces: lo que un plano ponga delante (autobús, clima) se ilumina igual que en el set. */
+    lightsOnly: (v: string) => <StreetSet variant={v as StreetVariant} layer="lights" />,
     look: (v: string) => {
       const L = STREET.look[(v as StreetVariant) ?? 'night'] ?? STREET.look.night;
       return {
@@ -173,6 +183,44 @@ export const SETS = {
       v === 'morning'
         ? {beds: [{src: M('dawn-birds'), vol: 0.24}, {src: M('film-cubiertos'), vol: 0.1}], steps: STONE_STEPS, room: 0.3}
         : {beds: [{src: M('reloj-bed'), vol: 0.18}, {src: M('film-cubiertos'), vol: 0.12}, {src: M('bed-noche-viento'), vol: 0.08}], steps: STONE_STEPS, room: 0.3},
+  },
+  // ── Un Día Más (src/channels/undiamas/): the creator studio at 2 a.m. ──
+  'udm-studio': {
+    variants: ['night', 'dawn', 'hero'],
+    node: (v: string) => (v === 'hero' ? <StudioHeroSet /> : <StudioSet variant={v as StudioVariant} />),
+    look: (v: string) => {
+      const L = STUDIO.look[(v as StudioVariant) ?? 'night'] ?? STUDIO.look.night;
+      return {fog: {color: L.fog, near: 6, far: 15}, light: L.light, grade: v === 'dawn' ? {wash: '#FFB8C8', washOpacity: 0.06, vignette: 0.45} : {wash: '#3A4A80', washOpacity: 0.04, vignette: 0.4}, bloom: {threshold: 0.72}};
+    },
+    sound: (v: string) =>
+      v === 'dawn'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.12}, {src: M('low-drone'), vol: 0.1}], steps: WOOD_STEPS, room: 0.22}
+        : {beds: [{src: M('bed-lluvia-suave'), vol: 0.26}, {src: M('low-drone'), vol: 0.1}], steps: WOOD_STEPS, room: 0.22},
+  },
+  // ── First Frame (src/channels/undiamas/sets/): the world around the studio, Dec 2026 ──
+  'udm-street': {
+    variants: ['night', 'hero'],
+    node: (v: string) => (v === 'hero' ? <StreetHeroSet /> : <UdmStreetSet />),
+    look: () => ({fog: {color: UDM_STREET.look.night.fog, near: 6, far: 18}, light: UDM_STREET.look.night.light, grade: {wash: '#3A3A70', washOpacity: 0.05, vignette: 0.45}, bloom: {threshold: 0.7}}),
+    sound: () => ({beds: [{src: M('bed-lluvia-suave'), vol: 0.3}, {src: M('film-calle-noche'), vol: 0.16}], steps: STONE_STEPS, room: 0.12}),
+  },
+  'udm-apartment': {
+    variants: ['night', 'day'],
+    node: (v: string) => <ApartmentSet variant={v as ApartmentVariant} />,
+    look: (v: string) => {
+      const L = APARTMENT.look[(v as ApartmentVariant) ?? 'night'] ?? APARTMENT.look.night;
+      return {fog: {color: L.fog, near: 5, far: 12}, light: L.light, grade: v === 'day' ? {wash: '#C8D4E8', washOpacity: 0.06, vignette: 0.4, saturation: 0.9} : {wash: '#3A4060', washOpacity: 0.05, vignette: 0.5}, bloom: {threshold: 0.75}};
+    },
+    sound: (v: string) =>
+      v === 'day'
+        ? {beds: [{src: M('dawn-birds'), vol: 0.1}, {src: M('reloj-bed'), vol: 0.12}], steps: WOOD_STEPS, room: 0.18}
+        : {beds: [{src: M('reloj-bed'), vol: 0.14}, {src: M('bed-lluvia-suave'), vol: 0.12}], steps: WOOD_STEPS, room: 0.18},
+  },
+  'udm-guru-stage': {
+    variants: ['live'],
+    node: () => <GuruStageSet />,
+    look: () => ({fog: {color: GURU_STAGE.look.live.fog, near: 7, far: 20}, light: GURU_STAGE.look.live.light, grade: {wash: '#8A3A9A', washOpacity: 0.05, vignette: 0.5, saturation: 1.05}, bloom: {threshold: 0.66}}),
+    sound: () => ({beds: [{src: M('bed-multitud'), vol: 0.16}, {src: M('low-drone'), vol: 0.08}], steps: WOOD_STEPS, room: 0.5}),
   },
 } satisfies Record<string, SetDef>;
 

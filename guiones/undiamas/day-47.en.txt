@@ -1,0 +1,69 @@
+# «Day 47» · First Frame STORY Short (9:16, target 60–68 s) · cast: Young Leo (flashback), Leo (present)
+# DRAFT v2 (Dec 2026). Inspirational story built on the structure of the VI7 reference (STORY_SHORTS.md): present-day
+# stamps on every scene, a ladder (sticky notes first, then views), a false plateau, emotion shown in actions, a twist
+# that answers the hook in its own words, and a loop instead of "part 2". The theme is showing up one more day ("un día
+# más"), not retention stats. Leo is a character and his numbers are fiction (channel rule). Nothing is promised to
+# the viewer: the lesson line says so out loud.
+# Peaks by hand (check-script only reads Spanish): ^ peak, ^^ hook/twist. [STAMP] = on-screen day/time/place/views tag.
+#
+# SHOTS (sets: udm-apartment night/day, udm-studio hero; cast: udm-young, Leo)
+#  0.0  Young Leo's face CLOSE, lit by the laptop, camera already pushing in. Hit on frame 0. Event < 0.5 s: password
+#       dots tick into a generic "Delete channel" dialog (no real YouTube UI), his jaw sets.
+#  ~4   establish the apartment AFTER the hook: mattress, folding table, the sticky-note wall (dim, out of focus).
+#  ~9   flashback montage: 05:40 kitchen-table mornings, the same mug; the generic chat with one question a night.
+#  ~16  the sticky-note wall FILLS: one note per day (shorter hook / cut the intro / fewer words / …), counter 1 → 45.
+#       A views counter beside it stays flat: 41, 9, 0, 212, 37…
+#  ~27  back to day 46: cursor on DELETE. Rack focus to the wall behind the laptop: 45 notes. The ladder in one shot.
+#  ~36  he closes the dialog. Posts. Lights off (no all-nighter: he goes to sleep).
+#  ~40  morning light through the blinds (day variant): views ladder on the phone, roll-up counter + lime delta.
+#  ~52  the comment on screen. Same kitchen table, same mug.
+#  twist  match cut: young Leo at the table → present Leo in the hero studio, same framing, lime rim.
+#  end   Leo to the lens; last frame = frame-0 framing (laptop glow on the face) for the loop.
+
+[DAY 46 · 23:10 · MY ROOM]
+LEO: ^^I almost deleted my channel… the night before it worked.
+
+LEO: Password typed. Cursor on delete.
+
+LEO: Forty-five videos. My best one: two hundred views.
+
+LEO: My friends had stopped asking how it was going.
+
+[DAY 1 · 05:40 · BEFORE WORK]  (jump cuts: DAY 1 → DAY 9 → DAY 23, same table, same mug)
+LEO: But every morning before work, same table, same mug.
+
+LEO: And every night, one question to Claude:
+
+LEO: "What's one thing I can do better tomorrow?"
+
+LEO: ^Shorter hook. Cut the intro. Say it in fewer words.
+
+LEO: One sticky note a day. Forty-five of them.
+
+LEO: The views never moved.
+
+[DAY 46 · 23:12 · MY ROOM]
+LEO: ^But behind the laptop, I saw the wall.
+
+LEO: Forty-five things I couldn't do on day one.
+
+LEO: I closed the box. Posted one more. Went to sleep.
+
+[DAY 47 · 07:30 · 380 VIEWS]
+LEO: Morning. Three hundred eighty. My best ever.
+
+[DAY 47 · 12:15 · 6,200 VIEWS]
+LEO: ^Lunch. Six thousand.
+
+[DAY 48 · 07:40 · 41,327 VIEWS]
+LEO: Day forty-eight. Forty-one thousand. And one comment:
+
+LEO: "I needed this today."
+
+LEO: I read it at the same table. Same mug.
+
+LEO: ^^I didn't need a better video that night. I needed day forty-seven.
+
+LEO: Nobody can promise you're next. Quitting is the only sure no.
+
+LEO: So post one more tonight, because…

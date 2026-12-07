@@ -59,18 +59,22 @@ export const collectEvents = (script: ScriptData, total: number, opts: {world3d?
   script.captions.forEach((b) =>
     b.words.forEach((w) => {
       // Mientras está el título del gancho no hay subtítulos → tampoco su pop.
-      if (w.isKeyword && !(script.hook && w.start < (script.hook.captionsFrom ?? script.hook.until))) events.push({type: 'ui.pop', frame: secToFrame(w.start, fps), source: `keyword:${w.text}`});
+      if (w.isKeyword && (script.overlay === 'cinema' || !(script.hook && w.start < (script.hook.captionsFrom ?? script.hook.until)))) events.push({type: 'ui.pop', frame: secToFrame(w.start, fps), source: `keyword:${w.text}`});
     }),
   );
 
-  script.verses.forEach((v) => {
-    if (v.start > 0) events.push({type: 'ui.verse', frame: secToFrame(v.start, fps) + 4, source: `verse:${v.reference}`});
-  });
+  // capa 'cinema' (videos 3D): sin píldora de versículo, sin fila de monedas, sin título → sin sus sonidos;
+  // solo un toque suave cuando aparece el número de cada punto
+  const cinema = script.overlay === 'cinema';
+  if (!cinema)
+    script.verses.forEach((v) => {
+      if (v.start > 0) events.push({type: 'ui.verse', frame: secToFrame(v.start, fps) + 4, source: `verse:${v.reference}`});
+    });
 
-  if (script.steps) events.push(...stepEvents(script.steps, fps));
+  if (script.steps) events.push(...(cinema ? script.steps.chapters.map((ch) => ({type: 'coin.chapter' as const, frame: secToFrame(ch.start, fps), intensity: 0.6, source: 'CinemaPointPop'})) : stepEvents(script.steps, fps)));
 
   // Título cinético: pop en la palabra clave del título (sus subtítulos van ocultos).
-  (script.hook?.words ?? []).forEach((w) => {
+  if (!cinema) (script.hook?.words ?? []).forEach((w) => {
     if (w.hot) events.push({type: 'ui.pop', frame: secToFrame(w.at, fps), source: `hook:${w.text}`});
   });
 

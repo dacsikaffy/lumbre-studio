@@ -81,6 +81,25 @@ export const POSES = {
   leanIn: {torsoLean: 12, headTilt: 8, leftArmAngle: 12, rightArmAngle: 16, rightElbow: -30},
   /** Suspiro: hombros caídos, cabeza baja. */
   slump: {torsoLean: 8, headTilt: 18, leftArmAngle: 6, rightArmAngle: 6, leftElbow: 4, rightElbow: 4, crouch: 0.08},
+  // ── First Frame (Leo) signature gestures, Dec 2026 ──
+  /** One hand up, palm out, beside the face: "listen", "one thing". */
+  handUp: {rightArmAngle: 46, rightElbow: 98, leftArmAngle: 12, torsoLean: 3},
+  /** Both hands frame a rectangle at chest height: "the frame". */
+  frameBox: {leftArmAngle: 64, rightArmAngle: 64, leftElbow: 86, rightElbow: 86, torsoLean: 4, headTilt: 2},
+  /** Hand chops down across the body on the point. */
+  chop: {rightArmAngle: 74, rightElbow: -78, leftArmAngle: 14, torsoLean: 8, headTilt: 5},
+  /** Hands clasped low in front, weight back: calm, listening. */
+  handsLow: {leftArmAngle: 5, rightArmAngle: 5, leftElbow: -46, rightElbow: -46, torsoLean: -3, headTilt: -3},
+  /** Right hand fixes the left cuff in front of the chest. */
+  cuffFix: {rightArmAngle: 22, rightElbow: -128, leftArmAngle: 30, leftElbow: -96, headTilt: 8},
+  /** Open palm presenting something to the side. */
+  present: {leftArmAngle: 58, leftElbow: 34, rightArmAngle: 12, torsoLean: 2, headTilt: -3},
+  /** Both arms wide, palms up: the guru's "imagine". */
+  bigVision: {leftArmAngle: 112, rightArmAngle: 112, leftElbow: 24, rightElbow: 24, headTilt: -8, torsoLean: -4},
+  /** Finger at the temple: "think about it". */
+  temple: {rightArmAngle: 40, rightElbow: -150, leftArmAngle: 10, headTilt: -4, faceHandR: 0.6},
+  /** Hands together, fingertips touching: calculating. */
+  steeple: {leftArmAngle: 26, rightArmAngle: 26, leftElbow: -116, rightElbow: -116, torsoLean: 3, headTilt: 4},
 } satisfies Record<string, Pose>;
 
 export type PoseName = keyof typeof POSES;

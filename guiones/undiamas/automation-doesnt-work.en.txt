@@ -1,0 +1,78 @@
+# First Frame · LONG-FORM 16:9 · «YouTube Automation Doesn't Work (What Actually Does)» · draft 2 (~3:30–4:00)
+# Leo's story is inspired by the user's real path (creative licence); every NUMBER is a real metric.
+# [CH] = chapter card. ^ = peak, ^^ = twist.
+
+[CH 0 · COLD OPEN]
+^I let AI make my videos. All of it. The script, the voice, the edit.
+
+And the first one lost seventy percent of the people who saw it… in one second.
+
+So let me save you some time. YouTube automation doesn't work. ^But something does. And it's the exact part you were trying to skip.
+
+[CH 1 · THE PITCH]
+You've seen the pitch. Faceless channel. AI writes it, AI voices it, AI edits it. You upload, you sleep, it pays.
+
+And look, I get why it sells. It promises the one thing everybody wants: results without the boring part.
+
+It sounds like a business. ^It's a delivery truck.
+
+And I know, because I bought the truck first.
+
+[CH 2 · THE DROPSHIPPING LESSON]
+Remember dropshipping? Everybody thought the trick was the supplier. Ship from a warehouse, never touch the product.
+
+But the people who made it work weren't good at shipping. They were good at selling. Picking the product. Writing the ad. Knowing exactly why somebody stops scrolling and clicks "buy."
+
+^Dropshipping was just how the box got to the door.
+
+The people who failed had the same warehouse. The same apps. The same supplier. They just never learned to sell.
+
+AI is the same thing. It's fulfillment. It gets the video onto the screen. ^It doesn't make anybody want to watch it.
+
+I learned that three times. And the third one hurt the most.
+
+[CH 3 · THREE THINGS AI COULDN'T DO]
+One: the opening. AI gave me a beautiful first shot. A dark room. A small figure. A slow camera. Very cinematic.
+
+^Seventy percent of people were gone before the first second ended. AI can make a frame. It can't tell you which frame stops a thumb.
+
+Two: the text. It wrote me a great first line, and I put the whole sentence on screen. Videos that opened like that kept twenty-eight percent of people.
+
+^The ones that opened with a few words kept forty-three to fifty-one. The words weren't wrong. There were just too many of them.
+
+And three, the one that hurt. Two of my videos, same length. One opened a question and kept paying it off. The other opened on something small and made you wait.
+
+^The first got shared 2.4 percent of the time. The second: 0.17.
+
+Same tools. Same voice. Same AI. ^The only difference was the story.
+
+So what actually works? Three skills. And none of them is prompting.
+
+[CH 4 · WHAT ACTUALLY WORKS]
+One: story. Every video is a question you promise to answer. Open it in the first second. Pay it off. Then open the next one, before they have a reason to leave.
+
+That's it. That's the whole engine. ^A video isn't information. It's a promise you keep, over and over.
+
+Two: pacing. Nothing goes eight seconds without a hit. And I cut every pause in my voiceover down to a third of a second. ^You don't hear it. You feel it.
+
+Three: editing. This is the one nobody wants to learn, because it means deleting things you like. The first draft is never the video. ^The video is what's left after you cut everything a stranger wouldn't wait for.
+
+And here's how I use AI for that, because it's actually great at it. I paste my script into Claude and ask: "If you didn't know me, where would you stop watching?" Then I cut everything before that line.
+
+Notice what I'm doing there. I'm not asking it to make the video. ^I'm asking it to judge the video. And I can only use the answer because I know what good looks like.
+
+[CH 5 · THE TWIST]
+And that's the part nobody selling automation will tell you.
+
+^^AI didn't replace those skills. It made them worth more.
+
+Claude is the best editor I've ever had… for someone who already knows what good looks like. ^Without that, it just helps you make the wrong video faster.
+
+The tools are the same for everybody now. Same voices, same models, same editors. ^So the only thing left that's actually yours… is the craft.
+
+[CH 6 · CLOSE]
+So don't automate the craft. Learn it. Then let AI deliver it.
+
+That's this channel. What actually works, tested on my own videos, numbers included.
+
+If you want to learn it, subscribe. I'll show you the next thing I get wrong.

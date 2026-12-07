@@ -18,6 +18,7 @@ import {SETS, setVariant, shadowsOf, type SetName} from './sets';
 import {Sound3D} from './sound3d';
 import {InsertView, type InsertSpec} from './Inserts';
 import {Weather, withMood, type Mood, type WeatherSpec} from './kits';
+import {Bus, LightFx, type BusSpec, type LightFxSpec} from './Bus';
 
 export type {SetName} from './sets';
 
@@ -45,16 +46,37 @@ export interface Shot3D {
   weather?: WeatherSpec;
   /** Ánimo de luz: etalonaje que se mezcla encima del del set (golden, blue, overcast, tense, hope, intimate). */
   mood?: Mood;
+  /** Ajustes de etalonaje de este plano (encima del set y del ánimo), p. ej. `{brightness: 1.15}` en la apertura. */
+  grade?: import('./Stage3D').Grade3D;
+  /** Autobús en el plano (posición, cuándo se cierran las puertas y cuándo arranca). */
+  bus?: BusSpec;
+  /** El autobús pasa DELANTE de algún personaje (se redibuja en la capa fg). Por defecto no. */
+  busFront?: boolean;
+  /** Luces que se encienden en el plano (halo + haz), p. ej. una puerta que se abre. */
+  lights?: LightFxSpec[];
+  /** Golpe de sonido al empezar el plano (también en el frame 0: el primer plano del video lo debería llevar). */
+  hit?: boolean;
 }
 
 const ShotView: React.FC<{shot: Shot3D}> = ({shot}) => {
   const v = setVariant(shot.set, shot.variant);
   const def = SETS[shot.set] as import('./sets').SetDef;
   const L = def.look(v);
-  const S = {...L, grade: withMood(L.grade, shot.mood), node: () => (shot.weather ? <>{def.node(v)}<Weather spec={shot.weather} /></> : def.node(v))};
-  // el clima también cae DELANTE de los personajes (la capa fg respeta su profundidad)
+  const extra = (
+    <>
+      {shot.weather && <Weather spec={shot.weather} />}
+      {shot.bus && <Bus spec={shot.bus} />}
+      {(shot.lights ?? []).map((l, i) => (
+        <LightFx key={i} spec={l} />
+      ))}
+    </>
+  );
+  const hasExtra = !!(shot.weather || shot.bus || shot.lights?.length);
+  const S = {...L, grade: {...withMood(L.grade, shot.mood), ...(shot.grade ?? {})}, node: () => (hasExtra ? <>{def.node(v)}{extra}</> : def.node(v))};
+  // clima y autobús también DELANTE de los personajes (la capa fg respeta su profundidad)
   const fgSet = def.fg?.(v);
-  const fg = shot.weather ? <>{fgSet}<Weather spec={shot.weather} /></> : fgSet;
+  const busFg = shot.bus && shot.busFront;
+  const fg = shot.weather || busFg ? <>{fgSet}{shot.weather && <Weather spec={shot.weather} />}{busFg && <Bus spec={shot.bus!} />}{fgSet ? null : def.lightsOnly?.(v) ?? <ambientLight intensity={0.9} />}</> : fgSet;
   const extras = def.extras?.(v);
   const stage = shot.insert ? (
     <InsertView spec={shot.insert} background={<Stage3D path={shot.path} set={S.node()} fog={S.fog} light={S.light} cast={() => []} grade={S.grade} />} />
@@ -113,7 +135,10 @@ const ShotLayer: React.FC<{shot: Shot3D; next?: Shot3D}> = ({shot, next}) => {
   );
 };
 
-export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number; roomTrack?: string; sound?: boolean}> = ({shots, total, bridgeSeconds, roomTrack, sound = true}) => {
+/** Envolvente del pico: entra en ~0.07 s y se va en ~0.7 s (como el punch de la cámara 2D). */
+const peakEnv = (dt: number) => (dt < 0 ? 0 : (1 - Math.exp(-dt * 30)) * Math.exp(-dt * 3.2));
+
+export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: number; roomTrack?: string; sound?: boolean; peaks?: ScriptData['peaks']}> = ({shots, total, bridgeSeconds, roomTrack, sound = true, peaks = []}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -126,8 +151,23 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
     if (x > -d && x < d) flash = Math.max(flash, 1 - Math.abs(x) / d);
   }
   const bridge = Math.max(0, (t - (total - bridgeSeconds)) / bridgeSeconds);
+  // picos del arco: punch de cámara (zoom rápido que vuelve) + pulso de luz cálida
+  // (pulso frío y neutro en los picos normales —a menudo son frases de dolor—; dorado y cálido en el giro)
+  let pk = 0;
+  let warm = false;
+  for (const p of peaks) {
+    const dt = t - p.at;
+    if (dt >= 0 && dt < 1.6) {
+      const v = p.strength * peakEnv(dt);
+      if (v > pk) {
+        pk = v;
+        warm = p.strength > 1;
+      }
+    }
+  }
   return (
     <AbsoluteFill style={{background: '#0b0a14'}}>
+      <AbsoluteFill style={pk > 0.005 ? {transform: `scale(${1 + 0.055 * pk})`} : undefined}>
       {shots.map((s, i) => {
         const next = shots[i + 1];
         // si el siguiente entra con fundido, este plano se alarga por debajo
@@ -140,6 +180,18 @@ export const World3D: React.FC<{shots: Shot3D[]; total: number; bridgeSeconds: n
           </Sequence>
         );
       })}
+      </AbsoluteFill>
+      {pk > 0.01 && (
+        <AbsoluteFill
+          style={{
+            background: warm
+              ? 'radial-gradient(ellipse 75% 60% at 50% 42%, #FFE3A8 0%, rgba(255,214,150,0.35) 55%, rgba(255,200,140,0) 100%)'
+              : 'radial-gradient(ellipse 80% 65% at 50% 42%, #EEF2FF 0%, rgba(220,228,255,0.25) 55%, rgba(220,228,255,0) 100%)',
+            mixBlendMode: 'screen',
+            opacity: Math.min(0.32, (warm ? 0.2 : 0.12) * pk),
+          }}
+        />
+      )}
       {flash > 0.01 && <AbsoluteFill style={{background: '#FFF1D6', opacity: flash * flash}} />}
       {sound && <Sound3D shots={shots} total={total} roomTrack={roomTrack} />}
       {/* loop: en el último tramo vuelve el primer frame del video */}
@@ -160,6 +212,6 @@ export const Video3D: React.FC<{script: ScriptData; shots: Shot3D[]; total: numb
     script={script}
     layers={layers}
     overlays={overlays}
-    world={<World3D shots={shots} total={total} roomTrack={roomTrack} sound={layers !== 'video'} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />}
+    world={<World3D shots={shots} total={total} roomTrack={roomTrack} sound={layers !== 'video'} peaks={script.peaks} bridgeSeconds={script.loop.enabled ? script.loop.bridgeSeconds : 0} />}
   />
 );

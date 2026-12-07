@@ -16,6 +16,7 @@ import {pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
 import {ffmpegPath, ffprobePath, loudness, runFfmpeg} from './lib/ffmpeg.mjs';
 import {motionProfile, motionSummary} from './lib/motion.mjs';
+import {openingStats, openingWarnings} from './lib/opening.mjs';
 
 const video = process.argv[2] ?? 'out/video.master.mp4';
 const dataModule = process.argv[3] ?? 'src/data/scriptData.ts';
@@ -117,6 +118,13 @@ runFfmpeg(['-y', '-i', video, '-vf', `fps=1/${every},scale=216:-1,drawtext=text=
 check('Hoja de contactos', true, contact);
 
 rmSync(TMP, {recursive: true, force: true});
+// primer segundo: lo que ve quien llega (en «Lo que Dios vio» se fue ~70 % en el segundo 1)
+{
+  const o = openingStats(video, vDur);
+  const w = openingWarnings(o);
+  check('Primer segundo', w.length ? false : true, w.length ? w.join('; ') : `nítido (${Math.round(o.sharpRatio * 100)} %), movimiento ${Math.round((o.motion / o.motionRef) * 100)} % del resto, brillo ${Math.round(o.brightness * 100)} %, contraste ${Math.round(o.contrast * 100)} %`);
+}
+
 const failed = results.filter((r) => r.ok === false).length;
 console.log(`\n${failed ? `✘ ${failed} problema(s)` : '✔ todo en orden'}  (ffmpeg: ${ffmpegPath()})`);
 process.exit(failed ? 1 : 0);

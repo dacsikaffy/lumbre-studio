@@ -14,12 +14,19 @@
  *   7. Cierre corto: ≤ 11 palabras (≈ 3.5 s) y una declaración ("escribe Confío"), no "1, 2 o 3".
  *      Con palabra clave de la tienda ("comenta FE y te envío la guía…") se permiten 14.
  *      En FB (nov-2026) los reels perdían 15–20 % en 0:04–0:05 y otra caída fuerte al entrar el cierre.
+ *   9. ARCO (dic. 2026, docs/STORY_ARC.md): marca con ^ al inicio de una frase cada PICO (giro, revelación, "esa
+ *      soy yo") y con ^^ EL GIRO que paga el gancho. Revisa: primer pico ≤ 3.5 s, ningún tramo > 9 s sin pico,
+ *      cada punto termina con un puente al siguiente, el giro responde al gancho, y se termina ≤ 8 s tras el
+ *      último pico. Sin marcas, adivina los picos (y te pide marcarlos).
+ *      `--tts` imprime el texto limpio (sin ^ ni #secciones) para pegarlo en ElevenLabs.
  * No bloquea nada: solo avisa. `npm run new-video` lo ejecuta solo.
  */
 import {readFileSync} from 'node:fs';
 import {durationSec} from './lib/ffmpeg.mjs';
 
 const argv = process.argv.slice(2);
+// --story: guion de historia como las referencias 3D (dic. 2026): gancho = el momento más raro en acción, sin lista.
+const STORY = argv.includes('--story');
 const file = argv.find((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1] === '--audio'));
 const audioIdx = argv.indexOf('--audio');
 const audio = audioIdx >= 0 ? argv[audioIdx + 1] : null;
@@ -29,10 +36,22 @@ if (!file) {
 }
 
 const WPS = 2.9; // palabras/s de una locución tensada (video 3: 133 palabras en 45.3 s)
-const raw = readFileSync(file, 'utf8')
+const source = readFileSync(file, 'utf8').replace(/\r/g, '');
+if (argv.includes('--tts')) {
+  // texto para ElevenLabs: sin marcas de pico ni etiquetas de sección
+  console.log(source.replace(/(^|\s)\^{1,2}(?=\S)/g, '$1').replace(/#[A-Za-z0-9_-]+\s*/g, '').replace(/[[\]|]/g, '').replace(/[ \t]+\n/g, '\n').trim());
+  process.exit(0);
+}
+// marcas del arco: "^frase" = pico, "^^frase" = el giro. Se guardan aparte y se quitan del texto.
+const marked = source
   .replace(/#[A-Za-z0-9_-]+/g, ' ')
   .replace(/[[\]|]/g, ' ')
-  .replace(/\r/g, '');
+  .split(/\n\s*\n/)
+  .map((p) => p.replace(/\s+/g, ' ').trim())
+  .filter(Boolean);
+const raw = source.replace(/(^|\s)\^{1,2}(?=\S)/g, '$1')
+  .replace(/#[A-Za-z0-9_-]+/g, ' ')
+  .replace(/[[\]|]/g, ' ');
 const paragraphs = raw
   .split(/\n\s*\n/)
   .map((p) => p.replace(/\s+/g, ' ').trim())
@@ -67,7 +86,12 @@ const TEASE = /,\s*(y|pero)\s+(la|el)\s+([uú]ltim|tercer|cuart|segund|quint)[ao
 const hookCore = first.replace(TEASE, '');
 const fw = words(hookCore).length;
 const curious = /\d|\b(un[oa]?|dos|tres|cuatro|cinco|seis|siete)\b|jam[aá]s|nunca|nadie|nada|\bsi\b|por qu[eé]|\?|señal|error|secreto|verdad|mentir/i.test(first);
-if (fw <= 14 && curious) ok('Gancho', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)`);
+// historia: la curiosidad es una paradoja o un giro ("…y no era verdad", "…pero", "sin…") o una acción rara
+const paradox = /\.\.\.|…|\by no\b|\bpero\b|\bsin\b|\bnunca\b|\bjam[aá]s\b|en vez de|aunque/i.test(first);
+if (STORY) {
+  if (fw <= 12 && paradox) ok('Gancho (historia)', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s): el momento más raro, con giro`);
+  else warn('Gancho (historia)', `"${first}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)${fw > 12 ? ', largo' : ''}${paradox ? '' : ', sin giro'}`, 'primera frase ≤ 12 palabras: el momento más extraño de la historia, en acción y con un giro ("Le dijo que lo había perdido todo… y no era verdad")');
+} else if (fw <= 14 && curious) ok('Gancho', `"${hookCore}" (${fw} palabras ≈ ${est(fw).toFixed(1)} s)`);
 else
   warn(
     'Gancho',
@@ -80,8 +104,9 @@ const POINT = /^(y\s+)?(primero|segundo|tercero|cuarto|quinto|uno|dos|tres|cuatr
 const pointIdx = paragraphs.map((p, i) => (POINT.test(p) ? i : -1)).filter((i) => i >= 0);
 const REHOOK_LINE = /(segund|tercer|cuart|quint|[uú]ltim)[ao]/i;
 const firstPointIdx = paragraphs.findIndex((p) => POINT.test(p));
-const rehookPara = paragraphs.find((p, i) => i > firstPointIdx && firstPointIdx >= 0 && REHOOK_LINE.test(p) && /(la|el|lo) (m[aá]s|que m[aá]s)|peor|presta atenci[oó]n|casi nadie|peligros|duele|importante/i.test(p) && !POINT.test(p));
-if (rehookPara) ok('Re-gancho', `"${rehookPara}"`);
+const rehookPara = paragraphs.find((p, i) => i > firstPointIdx && firstPointIdx >= 0 && REHOOK_LINE.test(p) && /(la|el|lo) (m[aá]s|que m[aá]s)|peor|presta atenci[oó]n|casi nadie|nadie te (la |lo )?dice|peligros|duele|importante/i.test(p) && !POINT.test(p));
+if (STORY) ok('Re-gancho', 'historia (no aplica)');
+else if (rehookPara) ok('Re-gancho', `"${rehookPara}"`);
 else if (pointIdx.length >= 2) {
   const li = pointIdx[pointIdx.length - 1];
   const prevSentences = sentences(paragraphs[li - 1] ?? '');
@@ -100,12 +125,16 @@ if (!long.length) ok('Ritmo', `${paragraphs.length} párrafos, ninguno de más d
 else for (const x of long) warn('Ritmo', `párrafo de ≈ ${x.s.toFixed(0)} s: "${x.p.slice(0, 60)}…"`, 'pártelo en dos ideas o recórtalo (cada cambio de idea = cambio de escena)');
 
 // 6. Relevo del gancho (0:04): el primer punto debe llegar rápido y, mejor, con un bucle abierto.
-if (pointIdx.length) {
+if (STORY) {
+  // la historia arranca con la segunda frase: el gancho no debe pasar de ~4 s
+  if (est(fw) > 4.2) warn('Arranque (historia)', `el gancho dura ≈ ${est(fw).toFixed(1)} s antes de que empiece la historia`, 'acórtalo: la segunda frase ya debe ser acción o contexto');
+  else ok('Arranque (historia)', `la historia empieza a los ≈ ${est(fw).toFixed(1)} s`);
+} else if (pointIdx.length) {
   const before = paragraphs.slice(0, pointIdx[0]).join(' ');
   const bw = words(before).length;
   const tease = /(la|el) (m[aá]s|que m[aá]s|[uú]ltim[ao])|[uú]ltim[ao]|tercer[ao]|nadie|casi nadie|no te vayas|qu[eé]date|hasta el final|sorprend/i.test(before);
   // con bucle abierto se aceptan ~6 s (gancho ≤ 14 palabras + ≤ 5 de promesa)
-  if (bw / WPS > (tease ? 7 : 5)) warn('Relevo (0:04)', `el primer punto llega a los ≈ ${est(bw).toFixed(1)} s (${bw} palabras antes)`, 'del gancho al "Uno:" en ≤ 5 s: quita la frase de explicación entre el gancho y el primer punto');
+  if (bw / WPS > (tease ? 5.5 : 5)) warn('Relevo (0:04)', `el primer punto llega a los ≈ ${est(bw).toFixed(1)} s (${bw} palabras antes)`, 'del gancho al "Uno:" en ≤ 5 s: quita la frase de explicación entre el gancho y el primer punto');
   else if (!tease) warn('Relevo (0:04)', `el gancho pasa al primer punto sin bucle abierto (≈ ${est(bw).toFixed(1)} s)`, 'cuélgale ≤ 6 palabras al gancho: "…estas 3 cosas, y la última casi nadie la nota." (en pantalla: la fila de monedas)');
   else ok('Relevo (0:04)', `primer punto a los ≈ ${est(bw).toFixed(1)} s, con bucle abierto`);
 }
@@ -163,6 +192,80 @@ if (shares) ok('Compartidos', 'pide enviarlo a alguien');
   // Gancho en pregunta: "…a quien hoy se está preguntando…" → el loop arranca con la pregunta ("¿Por qué Dios…?").
   else if (/\?/.test(first) && /pregunt\w*\s*(\.\.\.|…)\s*$/i.test(last)) ok('Loop', 'termina en "…preguntando…" y la pregunta del gancho completa la frase');
   else warn('Loop', 'el final no empalma con el gancho', 'termina en un conector abierto: "…y envíaselo a esa amiga, porque…"');
+}
+
+// 9. ARCO MODERNO: picos frecuentes, el más alto primero, puentes entre puntos, giro que paga el gancho.
+{
+  const scale = real ? real / (nWords / WPS) : 1; // con --audio, tiempos reales aproximados
+  const sents = [];
+  let wc = 0;
+  marked.forEach((p, pi) => {
+    for (const s0 of sentences(p)) {
+      const m = s0.match(/^(\^{1,2})\s*/);
+      const text = s0.replace(/^\^{1,2}\s*/, '');
+      sents.push({pi, text, at: (wc / WPS) * scale, peak: m ? m[1].length : 0});
+      wc += words(text).length;
+    }
+  });
+  const total = secs;
+  const explicit = sents.some((x) => x.peak);
+  const TURN = /\bpero\b|\bsino\b|\bno es\b|en realidad|\?|…|\.\.\./i;
+  if (!explicit) {
+    // sin marcas: el gancho, cada "Uno/Dos…", y las frases con giro
+    sents.forEach((x, i) => {
+      if (i === 0 || (!STORY && POINT.test(x.text)) || (TURN.test(x.text) && words(x.text).length <= 14)) x.peak = 1;
+    });
+  }
+  // golpes que el video ya da solo: el número de cada punto (pop + sonido) y el re-gancho (subida + impacto)
+  const REH = /^(y\s+)?(la|el)\s+(segund|tercer|cuart|quint|[uú]ltim)[ao]\b.*(m[aá]s|peor|nadie|duele|importa)/i;
+  if (explicit)
+    sents.forEach((x) => {
+      if (!x.peak && ((!STORY && POINT.test(x.text)) || REH.test(x.text))) x.beat = true;
+    });
+  const peaks = sents.filter((x) => x.peak || x.beat);
+  const fmt = (x) => `${x.at.toFixed(1)} s "${x.text.length > 46 ? x.text.slice(0, 44) + '…' : x.text}"`;
+  // mini-gráfica: ▲ pico, ★ giro, · cada segundo
+  const W = Math.min(70, Math.max(20, Math.round(total)));
+  const bar = Array.from({length: W}, () => '·');
+  for (const x of peaks) bar[Math.min(W - 1, Math.round((x.at / total) * (W - 1)))] = x.peak === 2 ? '★' : x.peak ? '▲' : '△';
+  const nb = peaks.filter((x) => x.beat).length;
+  out.push(`  ${explicit ? '◆' : '◇'} Arco${explicit ? '' : ' (picos adivinados: márcalos con ^ / ^^)'}: ${peaks.length - nb} picos${nb ? ` + ${nb} golpes (△ = número del punto / re-gancho)` : ''}\n      0 s ${bar.join('')} ${total.toFixed(0)} s`);
+  // a) el primer pico, arriba de todo y pronto
+  if (peaks.length && peaks[0].at <= 3.5 && !peaks[0].beat) ok('Arco · primer pico', fmt(peaks[0]));
+  else warn('Arco · primer pico', peaks.length ? `llega a los ${peaks[0].at.toFixed(1)} s` : 'no hay picos', 'el gancho ES el pico más alto: la frase que más pica, en los primeros 3 s (marca el gancho con ^)');
+  // b) ningún valle largo
+  const gaps = [];
+  for (let i = 1; i < peaks.length; i++) if (peaks[i].at - peaks[i - 1].at > 9) gaps.push([peaks[i - 1], peaks[i]]);
+  if (peaks.length > 1 && total - peaks[peaks.length - 1].at > 8) gaps.push([peaks[peaks.length - 1], {at: total, text: '(final)'}]);
+  if (!gaps.length) ok('Arco · ritmo', `un pico cada ≤ 9 s (${(total / Math.max(1, peaks.length)).toFixed(1)} s de media)`);
+  else
+    for (const [a, b] of gaps)
+      warn('Arco · valle largo', `${(b.at - a.at).toFixed(1)} s sin pico (${a.at.toFixed(1)}–${b.at.toFixed(1)} s, tras "${a.text.slice(0, 40)}")`, b.text === '(final)' ? 'termina ≤ 8 s después del último pico: una frase de esperanza y el cierre, nada más' : 'mete un giro, una revelación o una frase "esa soy yo" en medio (y márcala con ^)');
+  // c) puentes: cada punto (menos el último) termina abriendo el siguiente
+  const pts = paragraphs.map((p, i) => (POINT.test(p) ? i : -1)).filter((i) => i >= 0);
+  const BRIDGE = /\b(y|pero)\s+(la|el|lo)\s+(dos|tres|cuatro|cinco|segund|tercer|cuart|quint|siguiente|que viene|pr[oó]xim)|\bpero\b|\by (la|el|lo) (siguiente|que viene|pr[oó]xim)|\bpeor\b|\bm[aá]s\b|todav[ií]a|\?|…|\.\.\.|\bespera\b|\bfalta\b/i;
+  const noBridge = [];
+  for (let k = 0; k + 1 < pts.length; k++) {
+    const endPara = paragraphs[pts[k + 1] - 1];
+    const lastS = sentences(endPara).slice(-1)[0] ?? '';
+    const nextOpen = sentences(paragraphs[pts[k + 1]])[0] ?? '';
+    if (!BRIDGE.test(lastS) && !/\bpero\b|peor|m[aá]s|todav[ií]a/i.test(nextOpen.split(/[:,]/)[0])) noBridge.push(k + 1);
+  }
+  if (pts.length < 2) ok('Arco · puentes', 'no es una lista (no aplica)');
+  else if (!noBridge.length) ok('Arco · puentes', 'cada punto abre el siguiente');
+  else warn('Arco · puentes', `el punto ${noBridge.join(', ')} se cierra sin abrir el siguiente (ahí se va gente)`, 'última frase del punto con un puente corto: "…pero la dos duele más." / "Y todavía falta lo peor:"');
+  // d) el giro paga el gancho
+  const twist = sents.find((x) => x.peak === 2);
+  const stems = (t) => words(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')).map((w) => w.replace(/[^a-zñ]/g, '')).filter((w) => w.length >= 5).map((w) => w.slice(0, 5));
+  const hookStems = new Set(stems(sents[0]?.text ?? ''));
+  if (!twist) warn('Arco · giro', explicit ? 'no hay giro marcado (^^)' : 'sin marcas', 'marca con ^^ la frase que da la vuelta al gancho (la respuesta inesperada), entre el 60 % y el 85 % del video');
+  else {
+    const pays = stems(twist.text).some((w) => hookStems.has(w));
+    const pos = twist.at / total;
+    if (!pays) warn('Arco · giro', `"${twist.text}" no retoma ninguna palabra del gancho`, 'el giro debe RESPONDER al gancho con sus mismas palabras ("volver" → "sí quiere que vuelvas… pero a Él")');
+    else if (pos < 0.55 || pos > 0.9) warn('Arco · giro', `llega al ${(pos * 100).toFixed(0)} % del video`, 'ponlo entre el 60 % y el 85 % (después del re-gancho, antes del cierre)');
+    else ok('Arco · giro', `${fmt(twist)} (${(pos * 100).toFixed(0)} %), responde al gancho`);
+  }
 }
 
 console.log(`\nRetención del guion: ${file}`);

@@ -20,6 +20,7 @@ import type {NarrationAnalysis} from '../../engine/narration';
 import {defineVideo} from '../../templates/defineVideo';
 import type {Shot3D} from '../../world3d/Video3D';
 import {CamPath, E} from '../../world3d/camera';
+import {coldOpen} from '../../world3d/shots';
 import type {Actor3D} from '../../world3d/Stage3D';
 import type {V3} from '../../world3d/core';
 import {parkHeight} from '../../world3d/terrain';
@@ -87,8 +88,11 @@ const s1: Shot3D = (() => {
     start,
     end,
     set: 'living',
-    path: new CamPath({pos: [0.7, 1.55, 4.6], target: [-0.2, 0.95, -1.6], fov: 42}).pushIn(d, {to: {pos: [-0.22, 1.28, -0.35], target: SOFA_HEAD, fov: 32, focus: 1.25, aperture: 7}}),
-    cast: () => [sofia({posture: 'sitting', face: {expr: [k(0, 'worried'), k(1.9, 'sad'), k(3.6, 'worried')], gaze: [0.2, 0.7]}, heartGlow: 0.15, glowIntensity: 0.6}, SOFA, {phone: true})],
+    // apertura en frío (dic. 2026): la v3 perdió ~70 % en el segundo 1 con un plano general oscuro y desenfocado
+    path: coldOpen(SOFA, d, {h: 1.36, side: -1, punch: 0.75}),
+    hit: true,
+    grade: {brightness: 1.12, contrast: 1.06},
+    cast: () => [sofia({posture: 'sitting', face: {expr: [k(0, 'worried'), k(0.3, 'sad'), k(3.6, 'worried')], gaze: [0.2, 0.7], fx: [{kind: 'tear', at: 0.3, side: 1}]}, heartGlow: 0.15, glowIntensity: 0.6}, SOFA, {phone: true})],
   };
 })();
 
