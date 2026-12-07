@@ -176,7 +176,7 @@ export const CUES: Cue[] = [
   c('Coffee a walk', T('b4-16', [0.5, 0.45], [1.06, 1.12])),
   c('along the river', T('b4-17', [0.5, 0.3], [1.5, 1.58])),
   c('the cinema She', T('b4-18', [0.5, 0.42], [1.06, 1.12])),
-  c('She laughs at your jokes', V('b2-04', 'n02-laugh', {from: 2.5})),
+  c('She laughs at your jokes', T('b4-17', [0.42, 0.3], [1.7, 1.8])),
   c('She asks about you', T('b4-19', [0.48, 0.42], [1.04, 1.1])),
   c('When you tell her', T('b4-16', [0.68, 0.35], [1.5, 1.6])),
   c("she doesn't ask for more", T('b4-19', [0.44, 0.32], [1.4, 1.5])),
