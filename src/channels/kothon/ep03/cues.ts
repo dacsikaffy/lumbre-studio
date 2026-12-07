@@ -1,0 +1,115 @@
+/**
+ * FILE 003 "The Honeypot" edit: every cut, sound and music change is anchored to a narration word (phrase found in
+ * order in src/data/narration/kothon-ep03.json; `^` marks the anchor word when it isn't the first). Re-tightening the
+ * voice re-syncs everything. Long image holds are split automatically into reframes (timeline.ts).
+ * Built part by part as the Flow batches arrive (opening first: Veo clips in public/kothon/ep03/veo/).
+ */
+import type {DossierProps} from '../graphics';
+import type {CardLine, CardProps} from '../cards';
+
+export type Shot =
+  | {kind: 'img'; src: string; f?: [number, number]; z?: [number, number]; d?: [number, number]; fl?: number; hold?: boolean; filter?: string; veo?: Veo}
+  | {kind: 'dossier'; props: DossierProps}
+  | {kind: 'card'; props: CardProps}
+  | {kind: 'title'; props: {file?: string; title?: string; sub?: string; stampAt?: number; stamp?: string}};
+
+/** a Veo animation (public/kothon/ep03/veo/<src>.mp4) played from `from` s; len = usable clip end; rate = fixed speed */
+export type Veo = {src: string; from?: number; len?: number; rate?: number};
+export type Cue = {at: string; off?: number; shot: Shot};
+export type SfxCue = {at: string; off?: number; file: string; vol?: number; dur?: number};
+export type BedCue = {at: string; off?: number; file: string | null; vol?: number; from?: number};
+export type PauseCue = {at: string; sec: number};
+
+// ---------- helpers ----------
+type ImgOpts = Partial<Extract<Shot, {kind: 'img'}>>;
+const I = (src: string, f: [number, number] = [0.5, 0.5], o: ImgOpts = {}): Shot => ({kind: 'img', src: `kothon/ep03/${src}.jpg`, f, ...o});
+/** tight framing on the focus point */
+const T = (src: string, f: [number, number], z: [number, number] = [1.3, 1.4], o: ImgOpts = {}): Shot => I(src, f, {z, ...o});
+/** a still with its Veo clip */
+const V = (src: string, clip: string, v: Omit<Veo, 'src'> = {}): Shot => I(src, [0.5, 0.5], {veo: {src: clip, ...v}});
+const L = (t: string, o: Partial<CardLine> = {}): CardLine => ({t, ...o});
+const card = (lines: (string | CardLine)[], o: Partial<CardProps> = {}): Shot => ({
+  kind: 'card',
+  props: {lines: lines.map((l) => (typeof l === 'string' ? {t: l} : l)), ...o},
+});
+export const chapter = (n: number, title: string): Shot =>
+  card([L(`FILE 003  ·  PART ${n}`, {size: 34, cps: 5}), L(title, {size: 120, font: 'stamp', at: 12})], {align: 'center', h: 440, w: 1300});
+const c = (at: string, shot: Shot, off?: number): Cue => ({at, shot, off});
+
+// ---------- picture ----------
+export const CUES: Cue[] = [
+  // PART 1 · cold open: her first, the way the title and thumbnail promise
+  c("She's beautiful", V('n01', 'n01-her-square', {from: 2.6})),
+  c('she laughs at your jokes', V('b2-04', 'n02-laugh', {from: 0, len: 2.5})),
+  c('and she never once asks', V('b2-01', 'o01-hands', {from: 0})),
+  c("She's also working for", V('n03', 'n03-reveal', {from: 0})),
+  c("and she's been sent", I('ep03-th3b', [0.62, 0.42], {z: [1.42, 1.56]})),
+  c('and right up to the end', V('b2-02', 'o02-side-by-side', {from: 0})),
+  c('The 30th of September', V('b2-03', 'o03-rome-plane', {from: 0, len: 2.4})),
+  c('Flight 504 London', card([L('BA 504', {size: 120, font: 'stamp'}), L('LONDON  →  ROME', {size: 64, at: 10}), L('30 SEPTEMBER 1986', {size: 40, at: 30})], {kind: 'ticket', align: 'center', h: 520})),
+  c("she's holding your hand", V('b2-01', 'o01-hands', {from: 3.6})),
+  c('In London a newspaper', V('b2-05', 'o05-presses', {from: 0})),
+  c("and you're the man who", V('b2-06', 'o06-taxi', {from: 0})),
+  c("At 9 o'clock", V('b2-07', 'o07-street', {from: 0, rate: 1.3})),
+  c("tonight she'll open", V('b2-08', 'o08-staircase', {from: 3})),
+  c('a ^door and for', V('b2-09', 'o09-door', {from: 4.8, rate: 1.5})),
+  c('very ^long time nobody', V('b2-10', 'o10-two-men', {from: 0.6, rate: 1.75})),
+
+  // PART 2 · the desert
+  c('Your name is Mordechai', {kind: 'title', props: {file: 'FILE 003', title: 'THE HONEYPOT', sub: 'LONDON, 1986', stampAt: 40, stamp: 'TOP SECRET'}}, -2.1),
+  c('You were born in', V('b2-11', 'o11-desert', {from: 0})),
+  // TEMP: holds the rest of the narration until the batch 3–5 stills arrive
+  c('When you were 10', I('b2-12', [0.5, 0.5])),
+];
+
+// ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
+export const PAUSES: PauseCue[] = [
+  {at: 'Your name is Mordechai', sec: 2.6},
+];
+
+// ---------- music & room tone ----------
+export const MUSIC: BedCue[] = [
+  {at: "She's beautiful", file: 'mystery-sax', vol: 0.42},
+  {at: "She's also working for", off: -0.15, file: 'dark-times', vol: 0.44},
+  {at: 'The 30th of September', file: 'echoes-of-time-v2', vol: 0.45},
+  {at: "At 9 o'clock", file: 'lightless-dawn', vol: 0.44},
+  {at: 'Your name is Mordechai', off: -2.1, file: 'spy-glass', vol: 0.34},
+  {at: 'You were born in', file: 'dark-walk', vol: 0.4},
+];
+export const AMB: BedCue[] = [
+  {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
+  {at: 'she laughs at your jokes', file: 'people-in-lounge-1', vol: 0.06},
+  {at: "She's also working for", file: null},
+  {at: 'and right up to the end', file: 'people-in-lounge-1', vol: 0.06},
+  {at: 'In London a newspaper', file: null},
+  {at: "and you're the man who", file: 'street-traffic-1', vol: 0.06},
+  {at: "tonight she'll open", file: null},
+  {at: 'You were born in', file: 'street-alley-ambience-1', vol: 0.05},
+];
+
+// ---------- sound effects ----------
+const S = (at: string, file: string, vol = 0.5, off = 0, dur?: number): SfxCue => ({at, file, vol, off, dur});
+const STAMP = 'audio/sfx/gen/sello-1.mp3';
+const HIT = 'audio/sfx/gen/impacto-cine-2.mp3';
+export const SFX: SfxCue[] = [
+  S("She's beautiful", 'audio/sfx/gen/impacto-cine-1.mp3', 0.4),
+  S("She's also working for", HIT, 0.5),
+  S("She's also working for", 'audio/sfx/gen/sub-drop.mp3', 0.35),
+  S('The 30th of September', 'airplane-fly-by-01a', 0.35, 0, 3),
+  S('Flight 504 London', 'typewriter-1', 0.16, 0, 1.4),
+  S('In London a newspaper', 'audio/sfx/gen/sv-subboom.mp3', 0.35),
+  S("and you're the man who", 'street-traffic-1', 0.15, 0, 2),
+  S("tonight she'll open", 'footsteps-1', 0.22, 0, 1.2),
+  S('a ^door and for', 'door-2-open', 0.45),
+  S('very ^long time nobody', 'switch-1', 0.4, 0.15),
+  S('very ^long time nobody', 'audio/sfx/gen/sv-golpe-seco.mp3', 0.4, 1.2),
+  S('Your name is Mordechai', 'typewriter-1', 0.15, -1.8, 1.0),
+  S('Your name is Mordechai', STAMP, 0.6, -2.1 + 40 / 30),
+  S('You were born in', 'bus-pass-by-01', 0.15, 0, 4),
+];
+
+// ---------- place / date supers ----------
+export type SuperCue = {at: string; off?: number; text: string};
+export const SUPERS: SuperCue[] = [
+  {at: "At 9 o'clock", text: 'ROME  ·  21:00'},
+];
