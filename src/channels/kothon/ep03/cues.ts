@@ -132,8 +132,43 @@ export const CUES: Cue[] = [
   c("What you don't know", T('b3-32', [0.84, 0.36], [1.6, 1.7])),
   c('Oscar Guerrero has already', T('b3-31', [0.55, 0.5], [1.04, 1.1])),
   c('with copies of four', T('b3-31', [0.66, 0.35], [1.55, 1.62], {hold: true})),
-  // TEMP: holds the rest of the narration until the batch 4–5 stills arrive
-  c('In September you fly', I('b2-12', [0.5, 0.5])),
+
+  // PART 5 · London
+  c('In September you fly', chapter(5, 'LONDON'), -1.3),
+  // TODO B4-01 (London, the taxi on the bridge): placeholder
+  c('The Sunday Times keeps', I('b2-12', [0.5, 0.5])),
+  c('a hotel under a false', T('b4-02', [0.42, 0.45], [1.06, 1.12])),
+  c('a quiet lodge', T('b4-03', [0.5, 0.48], [1.04, 1.1])),
+  c('A former British nuclear', T('b4-04', [0.45, 0.45], [1.04, 1.1])),
+  c('about every pipe', T('b4-04', [0.38, 0.4], [1.4, 1.48])),
+  c('His conclusion', T('b4-04', [0.55, 0.3], [1.6, 1.7])),
+  c('but the paper is careful', T('b4-05', [0.5, 0.45], [1.04, 1.1])),
+  c('and before it prints', T('b4-05', [0.22, 0.32], [1.55, 1.65])),
+  c('It asks the Israeli Embassy', T('b4-06', [0.5, 0.5], [1.04, 1.1])),
+  c('Now the government of Israel', T('b4-06', [0.6, 0.28], [1.6, 1.72])),
+  // TODO B4-01 again for "You're in Britain. Britain is a friend.": placeholder
+  c("You're in Britain", I('b2-12', [0.5, 0.5])),
+  c('According to later accounts the Prime', T('b4-07', [0.5, 0.5], [1.04, 1.1])),
+  c('gives one clear order', T('b4-07', [0.45, 0.4], [1.3, 1.38], {hold: true})),
+  c('Nothing happens on British', card([L('ONE ORDER', {size: 44, cps: 10}), L('NOTHING HAPPENS ON BRITISH SOIL', {size: 60, at: 8}), L('HE HAS TO LEAVE', {size: 64, at: 111}), L('AND WANT TO', {size: 96, font: 'stamp', at: 159})], {align: 'center', h: 560})),
+  c('Somewhere someone is reading', T('b4-08', [0.5, 0.5], [1.04, 1.1])),
+  c('your army record', T('b4-08', [0.37, 0.4], [1.6, 1.7])),
+  c('According to one later account', T('b4-09', [0.45, 0.45], [1.04, 1.1])),
+  c('come to one conclusion', T('b4-09', [0.36, 0.3], [1.6, 1.7])),
+  c("you're lonely", T('b4-10', [0.65, 0.4], [1.25, 1.33])),
+  c('and you wait Then', T('b4-10', [0.28, 0.38], [1.4, 1.5])),
+  c('Then Guerrero cut', T('b4-11', [0.5, 0.45], [1.04, 1.1])),
+  c('takes his copies', T('b4-11', [0.25, 0.35], [1.5, 1.6])),
+  c('At the end of September', card([L('SUNDAY MIRROR  ·  LONDON', {size: 44, cps: 10}), L('YOUR PHOTOGRAPH', {size: 64, at: 51}), L('THE WHOLE STORY', {size: 64, at: 84})], {align: 'center', h: 560, stamp: {text: 'HOAX', at: 129, x: 880, y: 420, size: 96, rotate: -8}})),
+  c('Now your face is in', T('b4-12', [0.55, 0.45], [1.05, 1.12])),
+  c('a London newspaper', T('b4-12', [0.72, 0.35], [1.5, 1.6])),
+  // TODO B4-13 (stay put): placeholder
+  c('The Sunday Times wants you', I('b2-12', [0.5, 0.5])),
+  c('So you sit in a hotel room', T('b4-02', [0.3, 0.32], [1.5, 1.6])),
+  c('with the biggest secret', T('b4-02', [0.45, 0.45], [1.25, 1.1])),
+  c("You've never been so alone", T('b4-10', [0.5, 0.5], [1.04, 1.1])),
+  // TEMP: holds the rest of the narration until the batch 4 (Cindy) and 5 stills arrive
+  c('You meet her crossing', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
@@ -144,6 +179,8 @@ export const PAUSES: PauseCue[] = [
   {at: 'and nobody at', sec: 0.3},
   {at: 'In January 1986', sec: 1.3},
   {at: "What you don't know", sec: 0.9},
+  {at: 'In September you fly', sec: 1.3},
+  {at: "you're lonely", sec: 0.7},
 ];
 
 // ---------- music & room tone ----------
@@ -165,6 +202,13 @@ export const MUSIC: BedCue[] = [
   {at: 'By spring', file: 'night-on-the-docks-sax', vol: 0.38},
   {at: "What you don't know", off: -0.9, file: null},
   {at: "What you don't know", file: 'dark-times', vol: 0.4},
+  {at: 'In September you fly', off: -1.3, file: 'night-on-the-docks-trumpet', vol: 0.36},
+  {at: 'Now the government of Israel', file: 'deadly-roulette', from: 30, vol: 0.36},
+  {at: 'Somewhere someone is reading', file: 'crypto', from: 30, vol: 0.36},
+  {at: "you're lonely", off: -0.7, file: 'sad-trio', vol: 0.4},
+  {at: 'Then Guerrero cut', file: 'covert-affair', from: 40, vol: 0.34},
+  {at: 'Now your face is in', file: 'dark-walk', from: 30, vol: 0.4},
+  {at: 'So you sit in a hotel room', file: 'heartbreaking', vol: 0.38},
 ];
 export const AMB: BedCue[] = [
   {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
@@ -193,6 +237,12 @@ export const AMB: BedCue[] = [
   {at: 'In July you become', file: null},
   {at: 'and in Sydney you meet', file: 'restaurant-1', vol: 0.05},
   {at: 'His name is Peter', file: null},
+  {at: 'The Sunday Times keeps', file: 'rain-03', vol: 0.05},
+  {at: 'a quiet lodge', file: null},
+  {at: "you're lonely", file: 'rain-07', vol: 0.06},
+  {at: 'Then Guerrero cut', file: null},
+  {at: 'Now your face is in', file: 'street-traffic-1', vol: 0.05},
+  {at: 'The Sunday Times wants you', file: null},
 ];
 
 // ---------- sound effects ----------
@@ -262,6 +312,23 @@ export const SFX: SfxCue[] = [
   S('Oscar Guerrero has already', 'footsteps-1', 0.2, 0.8, 2),
   S('consulate', 'door-1-close', 0.3),
   S('with copies of four', 'audio/sfx/gen/sv-piano-nota.mp3', 0.35),
+  S('In September you fly', 'typewriter-1', 0.15, -1.3, 1.0),
+  S('In September you fly', 'airplane-landing-01', 0.22, 0.2, 3),
+  S('a hotel under a false', 'tv-static-02', 0.05, 0, 1.4),
+  S('A former British nuclear', 'paper-rustle-2', 0.25),
+  S('but the paper is careful', 'typewriter-1', 0.13, 0, 2.5),
+  S('It asks the Israeli Embassy', 'rotary-phone-1', 0.2, 0, 1.5),
+  S('Now the government of Israel', HIT, 0.45),
+  S('Nothing happens on British', 'phone-hang-up-1', 0.3, -0.3),
+  S('Nothing happens on British', 'typewriter-1', 0.13, 0.2, 2),
+  S('Nothing happens on British', STAMP, 0.6, 159 / 30),
+  S('Somewhere someone is reading', 'page-flip-01a', 0.3),
+  S('your army record', 'page-flip-01a', 0.25),
+  S("you're lonely", 'audio/sfx/gen/sv-piano-nota.mp3', 0.35, -0.5),
+  S('takes his copies', 'paper-rustle-2', 0.2),
+  S('At the end of September', 'typewriter-1', 0.13, 0, 1.4),
+  S('At the end of September', STAMP, 0.6, 129 / 30),
+  S('Now your face is in', HIT, 0.45),
 ];
 
 // ---------- place / date supers ----------
@@ -273,4 +340,6 @@ export const SUPERS: SuperCue[] = [
   {at: 'you leave Israel', off: 0.3, text: 'HAIFA  ·  JANUARY 1986'},
   {at: 'a plane through Moscow', off: 0.5, text: 'MOSCOW  ·  TRANSIT'},
   {at: 'By spring', off: 0.3, text: 'SYDNEY  ·  1986'},
+  {at: 'a quiet lodge', off: 0.3, text: 'THE ENGLISH COUNTRYSIDE'},
+  {at: 'According to later accounts the Prime', off: 0.3, text: 'JERUSALEM'},
 ]; 
