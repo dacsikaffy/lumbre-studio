@@ -135,8 +135,7 @@ export const CUES: Cue[] = [
 
   // PART 5 · London
   c('In September you fly', chapter(5, 'LONDON'), -1.3),
-  // TODO B4-01 (London, the taxi on the bridge): placeholder
-  c('The Sunday Times keeps', I('b2-12', [0.5, 0.5])),
+  c('The Sunday Times keeps', T('b4-01', [0.55, 0.42], [1.04, 1.1])),
   c('a hotel under a false', T('b4-02', [0.42, 0.45], [1.06, 1.12])),
   c('a quiet lodge', T('b4-03', [0.5, 0.48], [1.04, 1.1])),
   c('A former British nuclear', T('b4-04', [0.45, 0.45], [1.04, 1.1])),
@@ -146,8 +145,7 @@ export const CUES: Cue[] = [
   c('and before it prints', T('b4-05', [0.22, 0.32], [1.55, 1.65])),
   c('It asks the Israeli Embassy', T('b4-06', [0.5, 0.5], [1.04, 1.1])),
   c('Now the government of Israel', T('b4-06', [0.6, 0.28], [1.6, 1.72])),
-  // TODO B4-01 again for "You're in Britain. Britain is a friend.": placeholder
-  c("You're in Britain", I('b2-12', [0.5, 0.5])),
+  c("You're in Britain", T('b4-01', [0.4, 0.3], [1.8, 1.9])),
   c('According to later accounts the Prime', T('b4-07', [0.5, 0.5], [1.04, 1.1])),
   c('gives one clear order', T('b4-07', [0.45, 0.4], [1.3, 1.38], {hold: true})),
   c('Nothing happens on British', card([L('ONE ORDER', {size: 44, cps: 10}), L('NOTHING HAPPENS ON BRITISH SOIL', {size: 60, at: 8}), L('HE HAS TO LEAVE', {size: 64, at: 111}), L('AND WANT TO', {size: 96, font: 'stamp', at: 159})], {align: 'center', h: 560})),
@@ -162,13 +160,50 @@ export const CUES: Cue[] = [
   c('At the end of September', card([L('SUNDAY MIRROR  ·  LONDON', {size: 44, cps: 10}), L('YOUR PHOTOGRAPH', {size: 64, at: 51}), L('THE WHOLE STORY', {size: 64, at: 84})], {align: 'center', h: 560, stamp: {text: 'HOAX', at: 129, x: 880, y: 420, size: 96, rotate: -8}})),
   c('Now your face is in', T('b4-12', [0.55, 0.45], [1.05, 1.12])),
   c('a London newspaper', T('b4-12', [0.72, 0.35], [1.5, 1.6])),
-  // TODO B4-13 (stay put): placeholder
-  c('The Sunday Times wants you', I('b2-12', [0.5, 0.5])),
+  c('The Sunday Times wants you', T('b4-13', [0.5, 0.45], [1.04, 1.1])),
   c('So you sit in a hotel room', T('b4-02', [0.3, 0.5], [1.5, 1.6])),
   c('with the biggest secret', T('b4-02', [0.45, 0.45], [1.25, 1.1])),
   c("You've never been so alone", T('b4-10', [0.5, 0.5], [1.04, 1.1])),
-  // TEMP: holds the rest of the narration until the batch 4 (Cindy) and 5 stills arrive
-  c('You meet her crossing', I('b2-12', [0.5, 0.5])),
+
+  // PART 6 · Cindy
+  c('You meet her crossing', chapter(6, 'CINDY'), -1.3),
+  // TODO Veo hero B4-14 (the crossing)
+  c('crossing a street', T('b4-14', [0.5, 0.5], [1.04, 1.1])),
+  c('she says something small', T('b4-14', [0.52, 0.32], [1.5, 1.6])),
+  c('You answer you end up', T('b4-15', [0.5, 0.45], [1.04, 1.1])),
+  c('Her name is Cindy', T('b4-15', [0.3, 0.3], [1.6, 1.7])),
+  c("and you're the one who asks", T('b4-15', [0.64, 0.3], [1.5, 1.6])),
+  c('Coffee a walk', T('b4-16', [0.5, 0.45], [1.06, 1.12])),
+  c('along the river', T('b4-17', [0.5, 0.3], [1.5, 1.58])),
+  c('the cinema She', T('b4-18', [0.5, 0.42], [1.06, 1.12])),
+  c('She laughs at your jokes', V('b2-04', 'n02-laugh', {from: 2.5})),
+  c('She asks about you', T('b4-19', [0.48, 0.42], [1.04, 1.1])),
+  c('When you tell her', T('b4-16', [0.68, 0.35], [1.5, 1.6])),
+  c("she doesn't ask for more", T('b4-19', [0.44, 0.32], [1.4, 1.5])),
+  // TODO Veo hero B4-17 (the river)
+  c('For the first time since', T('b4-17', [0.5, 0.48], [1.04, 1.12])),
+  c("You're not naive", T('b4-01', [0.62, 0.33], [1.6, 1.7])),
+  c('Someone a little too friendly', T('b4-20', [0.5, 0.45], [1.04, 1.1])),
+  c('Someone a little too curious', T('b4-21', [0.5, 0.45], [1.04, 1.1])),
+  c('Every time you\'ve noticed', T('b4-21', [0.74, 0.3], [1.55, 1.65])),
+  c('every time you\'ve walked away', T('b4-20', [0.64, 0.3], [1.5, 1.6])),
+  c('not Cindy', T('b4-18', [0.62, 0.32], [1.5, 1.6], {hold: true})),
+  c('But she won\'t stay', T('b4-22', [0.5, 0.45], [1.04, 1.1])),
+  c('Her sister has an apartment', T('b4-22', [0.42, 0.33], [1.5, 1.6])),
+  c('No newspapers', T('b4-22', [0.62, 0.3], [1.5, 1.6])),
+  c('You know what the Sunday', T('b4-13', [0.4, 0.4], [1.2, 1.3])),
+  // TODO B4-23 (the tickets) at "You don't tell them"
+  c("You don't tell them", T('b4-13', [0.66, 0.3], [1.55, 1.65], {hold: true})),
+
+  // PART 7 · the door (the cold open, now from the inside)
+  c('Flight 504 lands', chapter(7, 'THE DOOR'), -1.3),
+  c('lands in Rome', V('b2-03', 'o03-rome-plane', {from: 0, len: 2.4})),
+  c('A car The old', V('b2-06', 'o06-taxi', {from: 2.5})),
+  c('A narrow street', V('b2-07', 'o07-street', {from: 0})),
+  c('A staircase', V('b2-08', 'o08-staircase', {from: 3})),
+  c('She opens the door', V('b2-09', 'o09-door', {from: 3.5, rate: 1.2})),
+  // TEMP: holds the rest of the narration until the B4-24..33 and batch 5 stills arrive
+  c('Your hit', I('b2-12', [0.5, 0.5])),
 ];
 
 // ---------- reveal pauses (seconds of held picture with the voice stopped) ----------
@@ -181,6 +216,10 @@ export const PAUSES: PauseCue[] = [
   {at: "What you don't know", sec: 0.9},
   {at: 'In September you fly', sec: 1.3},
   {at: "you're lonely", sec: 0.7},
+  {at: 'You meet her crossing', sec: 1.3},
+  {at: 'not Cindy', sec: 0.5},
+  {at: 'Flight 504 lands', sec: 1.3},
+  {at: 'Your hit', sec: 0.8},
 ];
 
 // ---------- music & room tone ----------
@@ -209,6 +248,12 @@ export const MUSIC: BedCue[] = [
   {at: 'Then Guerrero cut', file: 'covert-affair', from: 40, vol: 0.34},
   {at: 'Now your face is in', file: 'dark-walk', from: 30, vol: 0.4},
   {at: 'So you sit in a hotel room', file: 'heartbreaking', vol: 0.38},
+  {at: 'You meet her crossing', off: -1.3, file: 'mystery-sax', vol: 0.42},
+  {at: "You're not naive", file: 'crypto', from: 60, vol: 0.36},
+  {at: 'not Cindy', off: -0.5, file: 'mystery-sax', from: 30, vol: 0.4},
+  {at: "You don't tell them", file: null},
+  {at: 'Flight 504 lands', off: -1.3, file: 'lightless-dawn', vol: 0.44},
+  {at: 'Your hit', off: -0.8, file: null},
 ];
 export const AMB: BedCue[] = [
   {at: "She's beautiful", file: 'crowd-talking-1', vol: 0.05},
@@ -243,6 +288,13 @@ export const AMB: BedCue[] = [
   {at: 'Then Guerrero cut', file: null},
   {at: 'Now your face is in', file: 'street-traffic-1', vol: 0.05},
   {at: 'The Sunday Times wants you', file: null},
+  {at: 'You meet her crossing', file: 'street-traffic-1', vol: 0.05},
+  {at: 'Coffee a walk', file: null},
+  {at: 'Someone a little too friendly', file: 'people-in-lounge-1', vol: 0.05},
+  {at: 'But she won\'t stay', file: 'street-alley-ambience-1', vol: 0.05},
+  {at: 'You know what the Sunday', file: null},
+  {at: 'A car The old', file: 'street-traffic-1', vol: 0.05},
+  {at: 'A staircase', file: null},
 ];
 
 // ---------- sound effects ----------
@@ -329,6 +381,19 @@ export const SFX: SfxCue[] = [
   S('At the end of September', 'typewriter-1', 0.13, 0, 1.4),
   S('At the end of September', STAMP, 0.6, 129 / 30),
   S('Now your face is in', HIT, 0.45),
+  S('You meet her crossing', 'typewriter-1', 0.15, -1.3, 1.0),
+  S('crossing a street', 'footsteps-1', 0.18, 0, 2),
+  S('Coffee a walk', 'coffee-cup-1', 0.2),
+  S('Someone a little too friendly', 'glass-clink-1', 0.2),
+  S('Someone a little too curious', 'page-flip-01a', 0.2),
+  S('not Cindy', 'audio/sfx/gen/sv-piano-nota.mp3', 0.3, -0.4),
+  S('Flight 504 lands', 'typewriter-1', 0.15, -1.3, 1.0),
+  S('lands in Rome', 'airplane-landing-01', 0.3, 0, 2.5),
+  S('A car The old', 'street-traffic-1', 0.15, 0, 2),
+  S('A staircase', 'footsteps-1', 0.25, 0, 1.2),
+  S('She opens the door', 'door-2-open', 0.35),
+  S('Your hit', HIT, 0.6),
+  S('Your hit', 'audio/sfx/gen/sub-drop.mp3', 0.4),
 ];
 
 // ---------- place / date supers ----------
@@ -342,4 +407,5 @@ export const SUPERS: SuperCue[] = [
   {at: 'By spring', off: 0.3, text: 'SYDNEY  ·  1986'},
   {at: 'a quiet lodge', off: 0.3, text: 'THE ENGLISH COUNTRYSIDE'},
   {at: 'According to later accounts the Prime', off: 0.3, text: 'JERUSALEM'},
+  {at: 'lands in Rome', off: 0.3, text: 'ROME  ·  18:38'},
 ]; 

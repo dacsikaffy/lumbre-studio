@@ -137,3 +137,15 @@ From the very first frame she slowly lifts her eyes from the photograph and look
 ```
 From the very first frame she walks slowly away from us down the sunny street, then turns her head back over her shoulder and gives us a slow, inviting smile. Her hair and coat move gently as she walks. The camera follows her smoothly. Her face stays exactly the same person. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
 ```
+
+## Hero clips (7 Dec 2026, written for the stills that came back)
+
+**V11 · B4-14 the crossing** (first frame: b4-14; used at "You meet her crossing a street" and again in the ending)
+```
+From the very first frame they keep walking slowly across the zebra crossing toward us, side by side. She turns her head toward him and says something small with a friendly smile; he glances at her, surprised, then smiles back shyly. The other pedestrians keep walking past, the bus and the taxis wait, a few leaves drift across the road. The camera tracks slowly backward in front of them. Their faces stay exactly the same people, their legs and hands keep their shape. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
+
+**V12 · B4-17 the river** (first frame: b4-17; used at "For the first time since Sydney, you look forward to something")
+```
+From the very first frame they walk slowly toward us along the embankment, arm in arm. She laughs and leans her head a little toward his shoulder; he looks down at her and smiles. A few golden leaves fall and drift across the path, the river glitters softly behind them. The camera tracks slowly backward in front of them. Their faces stay exactly the same people, their legs and hands keep their shape. Keep the comic-book illustration style, black ink outlines and flat colours exactly as in the image. No new people, no text, no cuts.
+```
