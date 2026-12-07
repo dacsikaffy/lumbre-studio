@@ -43,7 +43,7 @@ export const CUES: Cue[] = [
   c('she laughs at your jokes', V('b2-04', 'n02-laugh', {from: 0, len: 2.5})),
   c('and she never once asks', V('b2-01', 'o01-hands', {from: 0})),
   c("She's also working for", V('n03', 'n03-reveal', {from: 0})),
-  c("and she's been sent", I('ep03-th3b', [0.62, 0.42], {z: [1.42, 1.56]})),
+  c("and she's been sent", {kind: 'img', src: 'kothon/thumbs/ep03-th3b.jpg', f: [0.62, 0.42], z: [1.42, 1.56]}),
   c('and right up to the end', V('b2-02', 'o02-side-by-side', {from: 0})),
   c('The 30th of September', V('b2-03', 'o03-rome-plane', {from: 0, len: 2.4})),
   c('Flight 504 London', card([L('BA 504', {size: 120, font: 'stamp'}), L('LONDON  →  ROME', {size: 64, at: 10}), L('30 SEPTEMBER 1986', {size: 40, at: 30})], {kind: 'ticket', align: 'center', h: 520})),
