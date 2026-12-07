@@ -2,6 +2,9 @@
 
   python3 scripts/kothon-comic-prep.py pencil <img.jpg>...      -> public/kothon/comic/pencil/<id>.jpg  (blue-pencil sketch on paper)
   python3 scripts/kothon-comic-prep.py duo <img.jpg>...         -> public/kothon/comic/duo/<id>.jpg     (navy/cream duotone, oxblood reds kept)
+  python3 scripts/kothon-comic-prep.py glass <img.jpg> "x,y x,y …;x,y …"  -> public/kothon/comic/glass/<id>.png  (window mask for rain: inside
+                                                                    the polygons, image-fractions ('-' first = cut out), keep only the pale low-saturation outside view;
+                                                                    add 'plain' for night windows: the polygons alone)
   python3 scripts/kothon-comic-prep.py cut <img.jpg> [x0,y0,x1,y1]  -> public/kothon/comic/cut/<id>.png  (figure cut-out, ISNet; optional
                                                                     box in 0-1 image fractions keeps only the figure(s) inside it)
 
@@ -95,11 +98,32 @@ def cut(p, box=None):
     cv2.imwrite(f'{OUT}/cut/{ident(p)}.png', rgba)
 
 
+def glass(p, polys, plain=False):
+    img = cv2.imread(p)
+    H, W = img.shape[:2]
+    poly = np.zeros((H, W), np.uint8)
+    for ps in polys.split(';'):
+        cut = ps.strip().startswith('-')  # a polygon starting with '-' is taken out (a hand on the glass, a head)
+        pts = np.array([[float(a) * W, float(b) * H] for a, b in (q.split(',') for q in ps.strip().lstrip('-').split())], np.int32)
+        cv2.fillPoly(poly, [pts], 0 if cut else 255)
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    view = ((hsv[..., 1] < 70) & (hsv[..., 2] > 110)).astype(np.uint8) * 255
+    # close small gaps (drops drawn on the glass), drop specks, then soften the edge
+    view = cv2.morphologyEx(view, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    view = cv2.morphologyEx(view, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+    m = cv2.GaussianBlur(poly if plain else cv2.bitwise_and(view, poly), (0, 0), 2)
+    out = np.dstack([np.full_like(m, 255)] * 3 + [m])
+    os.makedirs(f'{OUT}/glass', exist_ok=True)
+    cv2.imwrite(f'{OUT}/glass/{ident(p)}.png', cv2.resize(out, (W // 2, H // 2), interpolation=cv2.INTER_AREA))
+
+
 if __name__ == '__main__':
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == 'pencil':
         [pencil(a) for a in args]
     elif cmd == 'duo':
         [duo(a) for a in args]
+    elif cmd == 'glass':
+        glass(args[0], args[1], len(args) > 2 and args[2] == 'plain')
     elif cmd == 'cut':
         cut(args[0], args[1] if len(args) > 1 else None)

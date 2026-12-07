@@ -31,7 +31,8 @@ const IMG_AR = 2752 / 1536;
 
 /** Living-panel effects. Coordinates are fractions of the IMAGE (they move with it), not of the panel. */
 export type Fx =
-  | {kind: 'rain'; box?: [number, number, number, number]; n?: number; slant?: number}
+  /** `mask`: a window mask from `kothon-comic-prep.py glass`, so rain only falls where the glass shows the outside. */
+  | {kind: 'rain'; box?: [number, number, number, number]; n?: number; slant?: number; mask?: string}
   | {kind: 'leaves'; n?: number}
   | {kind: 'steam'; at: [number, number]}
   | {kind: 'glow'; at: [number, number]; r?: number; color?: string; strength?: number}
@@ -153,7 +154,17 @@ const FxView: React.FC<{fx: Fx; t: number; seed: number}> = ({fx, t, seed}) => {
     const n = fx.n ?? 70;
     const slant = fx.slant ?? 0.12;
     return (
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          ...(fx.mask ? {WebkitMaskImage: `url(${staticFile(fx.mask)})`, WebkitMaskSize: '100% 100%', maskImage: `url(${staticFile(fx.mask)})`, maskSize: '100% 100%'} : {}),
+        }}
+      >
         <defs>
           <clipPath id={`rc${seed}`}>
             <rect x={bx * 100} y={by * 100} width={bw * 100} height={bh * 100} />

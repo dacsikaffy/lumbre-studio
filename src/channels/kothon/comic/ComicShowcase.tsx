@@ -123,7 +123,7 @@ const PAGE1: Page = {
       focus: [0.5, 0.45],
       ink: r(316.4),
       fx: [
-        {kind: 'rain', box: [0, 0, 0.53, 0.82], n: 90},
+        {kind: 'rain', box: [0, 0, 0.53, 0.85], n: 90, mask: 'kothon/comic/glass/b4-10.png'},
         {kind: 'glow', at: [0.955, 0.62], r: 0.07, strength: 0.7},
       ],
     },
@@ -185,7 +185,7 @@ const PAGE2: Page = {
   h: 2908,
   tab: 'FILE 003',
   panels: [
-    {id: 'taxi', x: 90, y: 90, w: 1900, h: 1300, src: img('b4-01'), focus: [0.55, 0.45], ink: r(349.5), duo: DUO, fx: [{kind: 'rain', box: [0.0, 0.14, 1, 0.36], n: 80, slant: 0.35}]},
+    {id: 'taxi', x: 90, y: 90, w: 1900, h: 1300, src: img('b4-01'), focus: [0.55, 0.45], ink: r(349.5), duo: DUO, fx: [{kind: 'rain', box: [0, 0.12, 1, 0.4], n: 110, slant: 0.35, mask: 'kothon/comic/glass/b4-01.png'}]},
     {id: 'friendly', x: 2034, y: 90, w: 1476, h: 1300, src: img('b4-20'), focus: [0.48, 0.5], ink: r(353.85), duo: DUO + 0.15, fx: [{kind: 'glow', at: [0.57, 0.03], r: 0.12, strength: 0.6}]},
     {id: 'curious', x: 90, y: 1434, w: 1500, h: 1384, src: img('b4-21'), focus: [0.56, 0.5], ink: r(355.75), duo: DUO + 0.3},
     {
