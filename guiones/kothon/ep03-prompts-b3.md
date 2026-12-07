@@ -25,7 +25,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 
 **B3-05 · The gate** (attach Y1)
 ```
-Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Warm dawn light with long hard shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. A guard post at a desert security gate at dawn: a red-and-white barrier arm, a small guard booth, a tall wire fence running into the distance. a slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, holding up a plain badge to a bored guard.
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Warm dawn light with long hard shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. A guard post at a desert security gate at dawn: a red-and-white barrier arm, a small guard booth, a tall wire fence running into the distance. A slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, holding up a plain badge to a bored guard.
 ```
 
 **B3-06 · Machon 2** (no reference)
@@ -40,7 +40,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 
 **B3-08 · The oath** (attach Y1)
 ```
-Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. a slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, sitting at a bare office desk signing a long document with a pen, the pages covered only in grey blurred lines; across the desk a stern security officer in a short-sleeved shirt watches him, arms folded.
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Bright high-key daylight. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. A slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, sitting at a bare office desk signing a long document with a pen, the pages covered only in grey blurred lines; across the desk a stern security officer in a short-sleeved shirt watches him, arms folded.
 ```
 
 **B3-09 · The lift** (attach Y1)
@@ -95,7 +95,7 @@ Detailed 1960s comic-book illustration with clean confident black ink outlines a
 
 **B3-19 · Walking out** (attach Y1)
 ```
-Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Warm golden late-afternoon light with long hard shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. a slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, seen from behind with a small bag over his shoulder, walking out through the desert security gate for the last time at sunset, the barrier arm raised, the guard booth beside him, his long shadow stretching back toward the fence.
+Detailed 1960s comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Palette: cream, warm sand, camel, pale sky blue, oxblood red, deep navy and ink black. Warm golden late-afternoon light with long hard shadows. Crisp detail on faces, clothes and props, strong readable expressions. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no signs, no emblems, no flags. A slim man of about 33 with short dark curly hair, clean-shaven, a pale blue shirt and a navy zip jacket, seen from behind with a small bag over his shoulder, walking out through the desert security gate for the last time at sunset, the barrier arm raised, the guard booth beside him, his long shadow stretching back toward the fence.
 ```
 
 **B3-20 · The ferry** (attach Y1)
