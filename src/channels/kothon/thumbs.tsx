@@ -399,3 +399,37 @@ export const THUMBS_GRID: Record<string, ThumbGridProps> = {
   // layout preview with placeholder busts, until the Flow portraits (batch 1, ep04-p1…p5) arrive
   'KTH-Thumb-04-grid-mock': {title: '6 NAZIS THE MOSSAD HUNTED', cards: EP04_CARDS(null)},
 };
+
+/**
+ * Lineup template (the "DELTA FORCE · DEVGRU · NAVY SEALs" winners, the user's pick 8 Dec 2026): three figures side by
+ * side on white, a black Anton label over each head. One Flow image with an empty white band across the top; labels
+ * are drawn here, centred on `at` (x fractions), all at the size of the longest one. Without `img`, placeholder busts.
+ */
+export type ThumbLineupProps = {img?: string; labels: string[]; at?: number[]; top?: number; maxSize?: number};
+
+export const ThumbLineup: React.FC<ThumbLineupProps> = ({img, labels, at = [0.17, 0.5, 0.83], top = 4, maxSize = 84}) => {
+  const colW = 1280 / labels.length - 24;
+  const longest = Math.max(...labels.map((l) => l.length));
+  const size = Math.min(maxSize, colW / (longest * 0.47));
+  return (
+    <AbsoluteFill style={{background: '#ffffff', overflow: 'hidden'}}>
+      {img ? (
+        <Img src={staticFile(img)} style={{position: 'absolute', left: 0, top: 0, width: 1280, height: 720, objectFit: 'cover'}} />
+      ) : (
+        at.map((x, i) => (
+          <div key={i} style={{position: 'absolute', left: x * 1280 - 230, top: 130, width: 460, height: 590}}>
+            <Bust color={i === 1 ? '#6d6a63' : '#a9a59b'} />
+          </div>
+        ))
+      )}
+      {labels.map((l, i) => (
+        <div key={i} style={{position: 'absolute', left: at[i] * 1280 - colW / 2, width: colW, top, textAlign: 'center', fontFamily: FONT.stamp, fontSize: size, lineHeight: 1.05, color: C.ink, letterSpacing: 1, whiteSpace: 'nowrap', WebkitTextStroke: '0px', textShadow: '0 0 6px #fff, 0 0 3px #fff'}}>{l}</div>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+export const THUMBS_LINEUP: Record<string, ThumbLineupProps> = {
+  // FILE 004: Cukurs "the Butcher of Riga", Mengele "the Angel of Death", Skorzeny "Scarface"
+  'KTH-Thumb-04-lineup-mock': {labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE']},
+};
