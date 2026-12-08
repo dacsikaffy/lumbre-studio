@@ -312,6 +312,24 @@ const PanelView: React.FC<{p: Panel; t: number; idx: number}> = ({p, t, idx}) =>
         </div>
       )}
       <div style={halftone} />
+      {p.node && inkK < 1 && (
+        // the document's pencil stage: itself shortly after it lands, as a faint blue-pencil ghost (no reveals yet)
+        <div
+          className="kth-sketch"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            opacity: 0.5,
+            mixBlendMode: 'multiply',
+            filter: 'grayscale(1) contrast(1.5) brightness(1.15) sepia(1) hue-rotate(172deg) saturate(2.4)',
+            WebkitMaskImage: `linear-gradient(120deg, rgba(0,0,0,0) ${edge - 12}%, #000 ${edge}%)`,
+            maskImage: `linear-gradient(120deg, rgba(0,0,0,0) ${edge - 12}%, #000 ${edge}%)`,
+          }}
+        >
+          <style>{'.kth-sketch, .kth-sketch * {color: transparent !important; text-shadow: none !important; -webkit-text-stroke: 0 !important}'}</style>
+          <p.node t={(p.ink ?? 0) + 0.9} w={p.w} h={p.h} />
+        </div>
+      )}
       {!p.node && inkK < 1 && (
         <div
           style={{
