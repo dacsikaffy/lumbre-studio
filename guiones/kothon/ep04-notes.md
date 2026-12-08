@@ -30,6 +30,12 @@ Everything hangs off Eichmann and the dirt road:
 - Paste `ep04-narration-1of3.oneline.txt` (cold open, wall, Eichmann; 886 words), `-2of3` (Cukurs, Müller, Brunner; 653),
   `-3of3` (Skorzeny, Mengele, ending; 670). Same voice and settings as FILE 001–003. Save as
   `narration/raw/kothon/ep04-1.mp3` … `ep04-3.mp3`; join with 0.6 s gaps; tighten with `--paragraph 0.5`; word timings with `en`.
+- **Recorded 8 Dec 2026** (voice "Christian – Warm American Commercial"): six raw files in `narration/raw/kothon/`:
+  `ep04-1` (part 1), `ep04-2` (part 2, cut off after "In 1980, another letter."), `ep04-2b` (re-take from "This one costs
+  him several fingers"), `ep04-3a` (Skorzeny to "And he believed it."), `ep04-3b` (to "…a dirt road", used up to 138.6 s),
+  `ep04-3c` (re-take of the ending). Joined in that order with 0.6 s gaps → `narration/raw/kothon/ep04.mp3` (849.9 s);
+  tightened → `public/kothon/ep04.mp3` (**801.4 s = 13:21**, 247 pauses cut). Checked word by word against the script
+  (Whisper): nothing missing. Listen once to "Cukurs" (Whisper heard "Kukus"); re-take only if it sounds wrong.
 - The oneline files have the read-aloud forms ("two-oh-three", "Sao Paulo", "Arais"). The script keeps the on-screen forms.
 - Put the beat back (0.6–0.9 s of silence) before: "Tonight, you're waiting at the stop", "He was blind. Nearly.",
   "The man writing the letters…", "And one, they hired." / "They hired him.", "He died a free man."
