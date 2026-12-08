@@ -23,7 +23,7 @@ flat weight, nobody to be). This list is built against that:
 ## 2. Packaging
 
 Accuracy: Mossad's lists of wanted Nazis were long, so "Every Nazi…" overclaims. Title candidates (Test & Compare):
-- **6 Nazis the Mossad Hunted (and the One It Hired)** (recommended: a number, a stake and a twist; all true)
+- **6 Nazis the Mossad Hunted (and the One It Hired)** (**chosen by the user, 8 Dec 2026**: a number, a stake and a twist; all true)
 - **The Nazis Mossad Hunted, Explained**
 - **Mossad's Nazi Hunters: Who They Caught, Who They Missed**
 
@@ -128,7 +128,7 @@ Checked in sources (8 Dec 2026), with how to frame it:
 | Skorzeny recruited by Mossad in 1962 against the German scientists working for Egypt; claims of killing Heinz Krug | Haaretz 2016 (Raviv & Melman, anonymous former agents), reported by WGBH, JTA, Times of Israel (FR) | "according to former agents who spoke in 2016"; say it rests on anonymous sources |
 | Mengele: Aharoni's sighting in July 1962 near a farm in Brazil; Harel stopped the operation (reasons differ); 1977 cabinet decision to renew the hunt; drowned 1979 in Brazil; confirmed 1985; Mossad files released 2017 | JTA; JPost; The JC; Daily Beast; Mosaic | "accounts differ on why" |
 
-Still to verify before scripting: Malkin's family losses and the gloves (memoir), the bus number and timing, the anniversary
+Verified 8 Dec 2026 (script v1, full table in `ep04-notes.md`); was: Malkin's family losses and the gloves (memoir), the bus number and timing, the anniversary
 flowers, the safe-house days and signed statement, the El Al flight details, the 1957–58 dismissal of Hermann's tip,
 Cukurs's crimes as documented (numbers vary widely: use the documented ones), Skorzeny's scar (for the drawing only).
 
