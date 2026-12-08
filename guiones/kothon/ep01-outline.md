@@ -25,7 +25,12 @@ country denies you. Every stage can end with you quietly dropped.
 the radio headlines as newspaper inserts, the passport, maps of Damascus, Cairo and Paris, stamps, redactions) or
 re-used with new camera moves.
 
-**Title options:**
+**Published title (5 Dec 2026):** Mossad Recruits You (And You Can't Tell Anyone). **Review 8 Dec:** change to
+**How Mossad Recruits (They Watched You for 11 Months)** (52 characters): recruitment is a weak topic for browse (0.62x), so this
+one leans on search ("how mossad recruits" is a top-25 query), and "11 months" adds a concrete detail the thumbnail's "KNOWS
+EVERYTHING" doesn't. Test B: Why Mossad Watched You for 11 Months Before Saying Hello. Don't tease Dov (the twist) in the title.
+
+**Title options (before publishing):**
 - You've Just Been Recruited by the Mossad (1965)
 - Your First Year as a Mossad Agent
 - The Mossad Wants You. You Can't Tell Anyone.

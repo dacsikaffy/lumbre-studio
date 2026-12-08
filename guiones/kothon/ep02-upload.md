@@ -1,6 +1,9 @@
 # FILE 002 · Operation Diamond: upload kit
 
 ## Title
+> **Review 8 Dec 2026 (published as "Mossad Needs Her to Steal a Soviet Jet"):** change to **Mossad Sent Her to Make a Pilot Steal His Own MiG-21**
+> (52 characters). The old one is short (38), "needs" is flat, "steal" is slightly off (she turns the pilot; he flies it out), and it
+> skips "MiG-21", which has its own autocomplete entries ("how mossad stole iraqi mig-21"). Test B: How Mossad Stole a MiG-21 With One Woman.
 - **Use:** Mossad Needs Her to Steal a Soviet Jet
 - **Title test B:** Mossad Sent Her to Make a Pilot Steal His Own Jet
 
