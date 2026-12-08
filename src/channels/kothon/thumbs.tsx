@@ -326,3 +326,76 @@ export const THUMBS_V3: Record<string, ThumbV3Props> = {
   'KTH-Thumb-03-3a-arrow': {file: 'FILE 003 · 1986', img: 'kothon/thumbs/ep03-th3a.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ["SHE'S", 'THE TRAP'], box: [40, 80, 470], arrow: [470, 560, 700, 470, -60]},
   'KTH-Thumb-03-3b': {file: 'FILE 003 · 1986', img: 'kothon/thumbs/ep03-th3b.jpg', focus: [0.5, 0.5], zoom: 1, head: 'MOSSAD', sub: ["SHE'S", 'THE TRAP'], box: [40, 80, 500]},
 };
+
+/**
+ * List template (FILE 004 on, the user's pick from the "Every … Explained" winners, 8 Dec 2026): the title across the
+ * top in black Anton, numbered portrait cards in a grid, a red stamp on each solved card, and the last card in oxblood
+ * with a black silhouette and a big "?" (the open loop). Portraits are Flow busts on a plain background, cover-cropped
+ * around `focus`; a card without `img` draws a placeholder silhouette.
+ */
+export type GridCard = {img?: string; focus?: [number, number]; zoom?: number; stamp?: string; mystery?: boolean};
+export type ThumbGridProps = {title: string; cards: GridCard[]; cols?: number; file?: string};
+
+const Bust: React.FC<{color: string}> = ({color}) => (
+  <svg viewBox="0 0 200 160" style={{position: 'absolute', left: '50%', bottom: 0, height: '92%', transform: 'translateX(-50%)'}}>
+    {/* peaked cap, head, collar and shoulders */}
+    <path d="M62 52 Q100 22 138 52 L146 60 Q100 52 54 60 Z" fill={color} />
+    <ellipse cx="100" cy="78" rx="30" ry="34" fill={color} />
+    <path d="M18 160 Q22 118 64 108 L84 104 Q100 122 116 104 L136 108 Q178 118 182 160 Z" fill={color} />
+  </svg>
+);
+
+export const ThumbGrid: React.FC<ThumbGridProps> = ({title, cards, cols = 3, file}) => {
+  const PAD = 22, GAP = 14, TOP = 138;
+  const rows = Math.ceil(cards.length / cols);
+  const cw = (1280 - PAD * 2 - GAP * (cols - 1)) / cols;
+  const ch = (720 - TOP - PAD - GAP * (rows - 1)) / rows;
+  const titleSize = Math.min(132, (1280 - PAD * 2) / (title.length * 0.47));
+  return (
+    <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
+      <Paper opacity={0.3} />
+      <div style={{position: 'absolute', left: 0, width: 1280, top: 6, textAlign: 'center', fontFamily: FONT.stamp, fontSize: titleSize, lineHeight: 1, color: C.ink, letterSpacing: 1, whiteSpace: 'nowrap'}}>{title}</div>
+      {cards.map((c, i) => {
+        const x = PAD + (i % cols) * (cw + GAP);
+        const y = TOP + Math.floor(i / cols) * (ch + GAP);
+        const z = c.zoom ?? 1;
+        const [fx, fy] = c.focus ?? [0.5, 0.42];
+        // cover-fit a 16:9 bust into the card, then zoom around the focus point
+        const ih = Math.max(ch, cw * (1536 / 2752)) * z;
+        const iw = ih * (2752 / 1536);
+        const il = Math.min(0, Math.max(cw - iw, cw / 2 - fx * iw));
+        const it = Math.min(0, Math.max(ch - ih, ch / 2 - fy * ih));
+        return (
+          <div key={i} style={{position: 'absolute', left: x, top: y, width: cw, height: ch, borderRadius: 14, overflow: 'hidden', background: c.mystery ? C.oxblood : '#ece0c2', border: `4px solid ${c.mystery ? '#d4231c' : C.ink}`, boxShadow: c.mystery ? '0 0 0 4px #d4231c, 0 0 26px rgba(212,35,28,0.8)' : hardShadow(5, 6, 'rgba(2,2,22,0.3)')}}>
+            {c.img && !c.mystery ? <Img src={staticFile(c.img)} style={{position: 'absolute', left: il, top: it, width: iw, height: ih}} /> : <Bust color={c.mystery ? C.ink : '#b8ab8c'} />}
+            <div style={{position: 'absolute', left: 12, top: 4, fontFamily: FONT.stamp, fontSize: 52, lineHeight: 1.05, color: c.mystery ? C.cream : C.ink, textShadow: c.mystery ? undefined : hardShadow(3, 3, 'rgba(243,231,201,0.95)')}}>{i + 1}</div>
+            {c.mystery ? (
+              <div style={{position: 'absolute', right: 26, top: -6, fontFamily: FONT.stamp, fontSize: 190, lineHeight: 1, color: C.cream, textShadow: hardShadow(6, 7, 'rgba(2,2,22,0.6)')}}>?</div>
+            ) : null}
+            {c.stamp ? (
+              <div style={{position: 'absolute', left: '50%', bottom: 18, transform: 'translateX(-50%) rotate(-8deg)', border: '6px solid #c8231b', borderRadius: 8, padding: '0 14px', background: 'rgba(243,231,201,0.82)', fontFamily: FONT.stamp, fontSize: Math.min(56, (cw - 70) / (c.stamp.length * 0.5)), lineHeight: 1.12, color: '#c8231b', letterSpacing: 2, whiteSpace: 'nowrap'}}>{c.stamp}</div>
+            ) : null}
+          </div>
+        );
+      })}
+      {file ? (
+        <div style={{position: 'absolute', left: PAD, top: TOP - 6, transform: 'translateY(-100%)', fontFamily: FONT.type, fontSize: 26, color: C.darkBrown}}>{file}</div>
+      ) : null}
+      <AbsoluteFill style={{backgroundImage: `url(${staticFile('kothon/tex/grain.png')})`, backgroundSize: '700px 700px', mixBlendMode: 'overlay', opacity: 0.1}} />
+    </AbsoluteFill>
+  );
+};
+
+const EP04_CARDS = (dir: string | null): GridCard[] => [
+  {img: dir ? `${dir}/ep04-p1.jpg` : undefined, stamp: 'CAPTURED'},
+  {img: dir ? `${dir}/ep04-p2.jpg` : undefined, stamp: 'KILLED'},
+  {img: dir ? `${dir}/ep04-p3.jpg` : undefined, stamp: 'NEVER FOUND'},
+  {img: dir ? `${dir}/ep04-p4.jpg` : undefined, stamp: 'SURVIVED'},
+  {img: dir ? `${dir}/ep04-p5.jpg` : undefined, stamp: 'RECRUITED'},
+  {mystery: true},
+];
+
+export const THUMBS_GRID: Record<string, ThumbGridProps> = {
+  // layout preview with placeholder busts, until the Flow portraits (batch 1, ep04-p1…p5) arrive
+  'KTH-Thumb-04-grid-mock': {title: '6 NAZIS THE MOSSAD HUNTED', cards: EP04_CARDS(null)},
+};
