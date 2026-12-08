@@ -137,7 +137,10 @@ const cameraAt = (keys: WallKey[], t: number): Cam & {k: number} => {
 
 /** The lamp follows the camera's target, slower than the camera (someone swings it over). */
 const lampAt = (keys: WallKey[], t: number) => {
-  const lag = 0.28;
+  // fast card-to-card moves (the litany) keep the light nearly on the camera, or the card lands in the dark
+  let i = 0;
+  while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
+  const lag = (keys[i].move ?? 0.6) < 0.6 ? 0.07 : 0.28;
   const a = cameraAt(keys, t - lag);
   const b = cameraAt(keys, t - lag * 2);
   return {x: (a.cx * 2 + b.cx) / 3 - 120, y: (a.cy * 2 + b.cy) / 3 - 160};

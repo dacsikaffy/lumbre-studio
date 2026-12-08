@@ -13,6 +13,7 @@ import {TOTAL_FRAMES as EP02_FRAMES} from './ep02/timeline';
 import {Ep03} from './ep03/Ep03';
 import {TOTAL_FRAMES as EP03_FRAMES} from './ep03/timeline';
 import {Ep04WallPreview, WALL_PREVIEW_SEC} from './ep04/WallPreview';
+import {EP04_FRAMES, Ep04} from './ep04/Ep04';
 import {THUMBS, THUMBS_GRID, THUMBS_LINEUP, THUMBS_V2, THUMBS_V3, Thumb, ThumbGrid, ThumbLineup, ThumbV2, ThumbV3} from './thumbs';
 import {BRAND} from './brand';
 import {COMIC_TEST_FRAMES, ComicTest} from './comic/ComicTest';
@@ -69,6 +70,7 @@ export const KothonCompositions: React.FC = () => (
     <Composition id="KTH-Ep01" component={Ep01} durationInFrames={EP01_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
     <Composition id="KTH-Ep02" component={Ep02} durationInFrames={EP02_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
     <Composition id="KTH-Ep03" component={Ep03} durationInFrames={EP03_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
+    <Composition id="KTH-Ep04" component={Ep04} durationInFrames={EP04_FRAMES} fps={KTH_FPS} width={1920} height={1080} defaultProps={{narration: true}} />
     {Object.entries(THUMBS).map(([id, p]) => (
       <Composition key={id} id={id} component={Thumb} defaultProps={p} durationInFrames={1} fps={KTH_FPS} width={1280} height={720} />
     ))}

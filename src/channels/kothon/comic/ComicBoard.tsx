@@ -56,6 +56,10 @@ export type Panel = {
   /** Figure cut-out that spills over the border at `at`, while image and figure push in together. */
   breakout?: {src: string; at: number; push?: number};
   fx?: Fx[];
+  /** Image aspect ratio (w/h) when it isn't Flow's 16:9 2K (portrait takes: 1536/2752). */
+  ar?: number;
+  /** Code-drawn panel: drawn instead of `src` (letters, maps, documents), wiped in like ink. */
+  node?: React.FC<{t: number; w: number; h: number}>;
 };
 
 export type Bubble = {
@@ -108,7 +112,8 @@ export type Page = {
 };
 
 /** Camera key: at time t (seconds) start moving to a panel (or the whole page). */
-export type CamKey = {t: number; page: number; to: string | 'page'; move?: number};
+/** `z`/`at`: push in on a point of the panel (fractions of the panel), for a new framing inside a long shot. */
+export type CamKey = {t: number; page: number; to: string | 'page'; move?: number; z?: number; at?: [number, number]};
 
 type Rect = {x: number; y: number; w: number; h: number};
 
@@ -135,10 +140,11 @@ const imageRect = (p: Panel, t: number) => {
   const [fx, fy] = p.focus ?? [0.5, 0.5];
   let z = p.zoom ?? 1;
   if (p.breakout) z *= 1 + (p.breakout.push ?? 0.1) * Easing.out(Easing.cubic)(clamp01((t - p.breakout.at) / 0.7));
-  const coverW = Math.max(p.w, p.h * IMG_AR) * z;
+  const ar = p.ar ?? IMG_AR;
+  const coverW = Math.max(p.w, p.h * ar) * z;
   const drift = 1 + 0.025 * (0.5 + 0.5 * Math.sin(t * 0.35 + p.x * 0.001));
   const w = coverW * drift;
-  const h = w / IMG_AR;
+  const h = w / ar;
   const left = Math.min(0, Math.max(p.w - w, p.w / 2 - fx * w));
   const top = Math.min(0, Math.max(p.h - h, p.h / 2 - fy * h));
   return {left, top, w, h};
@@ -284,7 +290,19 @@ const PanelView: React.FC<{p: Panel; t: number; idx: number}> = ({p, t, idx}) =>
   const imgStyle: React.CSSProperties = {position: 'absolute', left: r.left, top: r.top, width: r.w, height: r.h};
   return (
     <div style={{position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, overflow: 'hidden', background: C.cream}}>
-      {inkK > 0 && (
+      {p.node && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            WebkitMaskImage: inkK < 1 ? `linear-gradient(120deg, #000 ${edge - 12}%, rgba(0,0,0,0) ${edge}%)` : undefined,
+            maskImage: inkK < 1 ? `linear-gradient(120deg, #000 ${edge - 12}%, rgba(0,0,0,0) ${edge}%)` : undefined,
+          }}
+        >
+          <p.node t={t} w={p.w} h={p.h} />
+        </div>
+      )}
+      {!p.node && inkK > 0 && (
         <div style={imgStyle}>
           <Img src={staticFile(p.src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
           {duo > 0 && <Img src={staticFile(sub(p.src, 'duo'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: duo}} />}
@@ -294,7 +312,7 @@ const PanelView: React.FC<{p: Panel; t: number; idx: number}> = ({p, t, idx}) =>
         </div>
       )}
       <div style={halftone} />
-      {inkK < 1 && (
+      {!p.node && inkK < 1 && (
         <div
           style={{
             ...imgStyle,
@@ -591,7 +609,15 @@ const targetOf = (pages: Page[], k: CamKey) => {
   if (k.to === 'page') return fit({x: 0, y: 0, w: page.w, h: page.h}, 150);
   const p = page.panels.find((x) => x.id === k.to);
   if (!p) throw new Error(`no panel ${k.to}`);
-  return fit(p, MARGIN);
+  const f = fit(p, MARGIN);
+  if (!k.z && !k.at) return f;
+  const s = f.s * (k.z ?? 1);
+  const [ax, ay] = k.at ?? [0.5, 0.5];
+  // keep the view inside the panel where it can be
+  const hw = SW / 2 / s;
+  const hh = SH / 2 / s;
+  const clampTo = (v: number, a: number, b: number) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
+  return {s, cx: clampTo(p.x + ax * p.w, p.x + hw - 20, p.x + p.w - hw + 20), cy: clampTo(p.y + ay * p.h, p.y + hh - 20, p.y + p.h - hh + 20)};
 };
 
 const cameraAt = (pages: Page[], keys: CamKey[], pageIdx: number, t: number) => {
@@ -729,10 +755,11 @@ const PageCamera: React.FC<{pages: Page[]; keys: CamKey[]; idx: number; t: numbe
  * `turn` seconds: the old page lifts on its left edge and folds over, revealing the new page under it. Pull the old page
  * back to 'page' first and open the new one on 'page' too, so the turn reads as a real page on the desk.
  */
-export const ComicBoard: React.FC<{pages: Page[]; keys: CamKey[]; turn?: number}> = ({pages, keys, turn = 0.9}) => {
-  const frame = useCurrentFrame();
+export const ComicBoard: React.FC<{pages: Page[]; keys: CamKey[]; turn?: number; time?: number}> = ({pages, keys, turn = 0.9, time}) => {
+  const curFrame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = time ?? curFrame / fps;
+  const frame = Math.round(t * fps);
   const starts = pages.map((_, i) => Math.min(...keys.filter((k) => k.page === i).map((k) => k.t)));
   let cur = 0;
   while (cur + 1 < pages.length && starts[cur + 1] <= t) cur++;
