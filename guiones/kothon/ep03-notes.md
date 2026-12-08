@@ -4,7 +4,11 @@ Decided 6 Dec 2026 (the user): this is FILE 003, before Eichmann (now FILE 004).
 teases the Buenos Aires story as "file three"; the user chose to leave it. FILE 003's own ending teases it as file four.
 
 ## Packaging
-- **Title:** Mossad's Honeypot: She Was Sent to Bring You Back
+- **Title:** published 7 Dec 2026 as "Mossad's Honeypot: She Was Sent to Bring You Back". Review 8 Dec (the user asked for a critical pass):
+  change to **He Revealed Israel's Nuclear Secret. Mossad Sent Her.** (53 characters); title test B: **Mossad Couldn't Touch Him in London. So They Sent Her.**
+  Why: the old title hides the biggest stake (the nuclear secret), "bring you back" is vague, the "Label: subtitle" form reads like a
+  documentary, "you" in titles is neutral-to-negative in the peer data (22 % vs 24 %), and it repeats the thumbnail's "SHE'S THE TRAP"
+  instead of adding to it. "Mordechai Vanunu" (the top search measured, 90 points) goes in the description's first line and the tags.
 - **Thumbnails (Test & Compare):** `KTH-Thumb-03-3a` (Trafalgar Square close-up, lead) and `KTH-Thumb-03-3b` (street, over the shoulder). MOSSAD + "SHE'S THE TRAP" + "FILE 003 · 1986".
 - Search phrases for the description and tags (research §7): mordechai vanunu, honeypot spies, honey trap espionage, israel honey trap, vanunu documentary, cindy mossad agent.
 - "You" are Mordechai Vanunu (a public figure in published accounts). Cindy is drawn as a stylized character, not a likeness. Nothing about her life today.
