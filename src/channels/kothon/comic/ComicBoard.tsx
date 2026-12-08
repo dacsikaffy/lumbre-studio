@@ -613,7 +613,7 @@ const cameraAt = (pages: Page[], keys: CamKey[], pageIdx: number, t: number) => 
 };
 
 /** Directional motion blur + red/cyan print misregistration, driven by camera speed (screen px per frame). */
-const MotionFilter: React.FC<{id: string; vx: number; vy: number}> = ({id, vx, vy}) => {
+export const MotionFilter: React.FC<{id: string; vx: number; vy: number}> = ({id, vx, vy}) => {
   const sp = Math.hypot(vx, vy);
   const bl = Math.min(16, sp * 0.13);
   const bx = sp > 0 ? (Math.abs(vx) / sp) * bl : 0;
