@@ -367,13 +367,18 @@ export const ThumbGrid: React.FC<ThumbGridProps> = ({title, cards, cols = 3, fil
         const it = Math.min(0, Math.max(ch - ih, ch / 2 - fy * ih));
         return (
           <div key={i} style={{position: 'absolute', left: x, top: y, width: cw, height: ch, borderRadius: 14, overflow: 'hidden', background: c.mystery ? C.oxblood : '#ece0c2', border: `4px solid ${c.mystery ? '#d4231c' : C.ink}`, boxShadow: c.mystery ? '0 0 0 4px #d4231c, 0 0 26px rgba(212,35,28,0.8)' : hardShadow(5, 6, 'rgba(2,2,22,0.3)')}}>
-            {c.img && !c.mystery ? <Img src={staticFile(c.img)} style={{position: 'absolute', left: il, top: it, width: iw, height: ih}} /> : <Bust color={c.mystery ? C.ink : '#b8ab8c'} />}
+            {c.img && !c.mystery ? <Img src={staticFile(c.img)} style={{position: 'absolute', left: il, top: it, width: iw, height: ih}} /> : null}
+            {c.img && c.mystery ? (
+              // a cut-out (transparent PNG) drawn as a solid black silhouette, a little left of centre to leave room for the "?"
+              <Img src={staticFile(c.img)} style={{position: 'absolute', left: cw * 0.4, top: ch * 0.06, height: ch * 1.12, transform: 'translateX(-50%)', filter: 'brightness(0)'}} />
+            ) : null}
+            {!c.img ? <Bust color={c.mystery ? C.ink : '#b8ab8c'} /> : null}
             <div style={{position: 'absolute', left: 12, top: 4, fontFamily: FONT.stamp, fontSize: 52, lineHeight: 1.05, color: c.mystery ? C.cream : C.ink, textShadow: c.mystery ? undefined : hardShadow(3, 3, 'rgba(243,231,201,0.95)')}}>{i + 1}</div>
             {c.mystery ? (
               <div style={{position: 'absolute', right: 26, top: -6, fontFamily: FONT.stamp, fontSize: 190, lineHeight: 1, color: C.cream, textShadow: hardShadow(6, 7, 'rgba(2,2,22,0.6)')}}>?</div>
             ) : null}
             {c.stamp ? (
-              <div style={{position: 'absolute', left: '50%', bottom: 18, transform: 'translateX(-50%) rotate(-8deg)', border: '6px solid #c8231b', borderRadius: 8, padding: '0 14px', background: 'rgba(243,231,201,0.82)', fontFamily: FONT.stamp, fontSize: Math.min(56, (cw - 70) / (c.stamp.length * 0.5)), lineHeight: 1.12, color: '#c8231b', letterSpacing: 2, whiteSpace: 'nowrap'}}>{c.stamp}</div>
+              <div style={{position: 'absolute', left: '50%', bottom: 8, transform: 'translateX(-50%) rotate(-6deg)', border: '6px solid #c8231b', borderRadius: 8, padding: '0 14px', background: 'rgba(243,231,201,0.82)', fontFamily: FONT.stamp, fontSize: Math.min(56, (cw - 70) / (c.stamp.length * 0.5)), lineHeight: 1.12, color: '#c8231b', letterSpacing: 2, whiteSpace: 'nowrap'}}>{c.stamp}</div>
             ) : null}
           </div>
         );
@@ -392,12 +397,13 @@ const EP04_CARDS = (dir: string | null): GridCard[] => [
   {img: dir ? `${dir}/ep04-p3.jpg` : undefined, stamp: 'NEVER FOUND'},
   {img: dir ? `${dir}/ep04-p4.jpg` : undefined, stamp: 'SURVIVED'},
   {img: dir ? `${dir}/ep04-p5.jpg` : undefined, stamp: 'RECRUITED'},
-  {mystery: true},
+  {img: dir ? 'kothon/comic/cut/ep04-p6.png' : undefined, mystery: true},
 ];
 
 export const THUMBS_GRID: Record<string, ThumbGridProps> = {
   // layout preview with placeholder busts, until the Flow portraits (batch 1, ep04-p1…p5) arrive
   'KTH-Thumb-04-grid-mock': {title: '6 NAZIS THE MOSSAD HUNTED', cards: EP04_CARDS(null)},
+  'KTH-Thumb-04-grid': {title: '6 NAZIS THE MOSSAD HUNTED', cards: EP04_CARDS('kothon/thumbs').map((c) => (c.mystery ? c : {...c, focus: [0.5, 0.5] as [number, number], zoom: 1.4}))},
 };
 
 /**
@@ -405,16 +411,26 @@ export const THUMBS_GRID: Record<string, ThumbGridProps> = {
  * side on white, a black Anton label over each head. One Flow image with an empty white band across the top; labels
  * are drawn here, centred on `at` (x fractions), all at the size of the longest one. Without `img`, placeholder busts.
  */
-export type ThumbLineupProps = {img?: string; labels: string[]; at?: number[]; top?: number; maxSize?: number};
+export type ThumbLineupProps = {
+  img?: string;
+  labels: string[];
+  at?: number[];
+  top?: number;
+  maxSize?: number;
+  /** image placement: scale of the 1280-wide fit and its top offset in px (to open a band for the names); bg fills the rest */
+  scale?: number;
+  shift?: number;
+  bg?: string;
+};
 
-export const ThumbLineup: React.FC<ThumbLineupProps> = ({img, labels, at = [0.17, 0.5, 0.83], top = 4, maxSize = 84}) => {
+export const ThumbLineup: React.FC<ThumbLineupProps> = ({img, labels, at = [0.17, 0.5, 0.83], top = 4, maxSize = 84, scale = 1, shift = 0, bg = '#ffffff'}) => {
   const colW = 1280 / labels.length - 24;
   const longest = Math.max(...labels.map((l) => l.length));
   const size = Math.min(maxSize, colW / (longest * 0.47));
   return (
-    <AbsoluteFill style={{background: '#ffffff', overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
       {img ? (
-        <Img src={staticFile(img)} style={{position: 'absolute', left: 0, top: 0, width: 1280, height: 720, objectFit: 'cover'}} />
+        <Img src={staticFile(img)} style={{position: 'absolute', left: 640 - 640 * scale, top: shift, width: 1280 * scale, height: 720 * scale}} />
       ) : (
         at.map((x, i) => (
           <div key={i} style={{position: 'absolute', left: x * 1280 - 230, top: 130, width: 460, height: 590}}>
@@ -432,4 +448,5 @@ export const ThumbLineup: React.FC<ThumbLineupProps> = ({img, labels, at = [0.17
 export const THUMBS_LINEUP: Record<string, ThumbLineupProps> = {
   // FILE 004: Cukurs "the Butcher of Riga", Mengele "the Angel of Death", Skorzeny "Scarface"
   'KTH-Thumb-04-lineup-mock': {labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE']},
+  'KTH-Thumb-04-lineup': {img: 'kothon/thumbs/ep04-lineup.jpg', labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE'], at: [0.17, 0.5, 0.8], scale: 1.02, shift: 46, bg: '#f7f1d7'},
 };
