@@ -1429,7 +1429,7 @@ sfx(`${G}/pasos-grava.mp3`, A('few'), -16, 4.5, 0, 0.6, 1.2);
 sfx(`${G}/latido-profundo.mp3`, A('manInCar', -0.2), -12, 3.0, 0, 0.3, 0.8);
 sfx(`${G}/impacto-bajo-1.mp3`, A('stop', -0.02), -8, 2.0);
 sfx(`${G}/sub-drop.mp3`, A('stop', -0.05), -16, 2.0);
-sfx(`${G}/pasos-grava.mp3`, A('mustache'), -15, 4.2, 3, 0.4, 1.4);
+sfx(`${G}/pasos-grava.mp3`, A('mustache'), -15, 2.7, 0.3, 0.4, 1.0);
 sfx(`${G}/reverse-swell-1.mp3`, A('trial', -1.8), -13, 1.8, 0, 0.3, 0.02);
 sfx(`${G}/impacto-cine-2.mp3`, COVER_START + 0.95, -3, 2.5, 0, 0.005, 1.0);
 sfx(`${G}/sello-goma.mp3`, COVER_START + 2.1, -2, 1.0);

@@ -123,6 +123,23 @@ The user's idea: each stage is a comic page, and the camera glides from panel to
 - Text: boxes carry key phrases only, never the whole narration; bubbles only when a character speaks; SFX lettering rarely. Text is in board space and moves with the page.
 - Render cost: the showcase renders ~5 s of video per minute in the cloud (filters and fx), about 4× the plain test. A 14-minute episode needs chunked `--frames` renders.
 
+## FILE 004 build (Dec 2026, `ep04/`, `KTH-Ep04`, 823.5 s): the template for comic episodes
+- **One master timeline in video seconds.** `anchors.ts`: anchor words in narration order (`LIST`, `^` = the word), `BEATS` (silence put back before reveals, inserted at the middle of the gap before the anchor), `V(nt)` narration → video time, `A(key, off)`.
+- **`script.ts` is the whole edit as data.** It alternates board segments (`board()`: pages, panels with `cue`, boxes, bubbles, cards, breakouts, `node` panels) and wall segments (the wanted wall, `Wall.tsx`: camera keys, stamps, colour). It also holds SFX events (auto from page data: flips, typing, stamps, breakouts; plus hand cues), music `BEDS`, `ROOM` tone and `FLASHES`. Board→wall cuts are a whip (0.24 s); wall→board cuts are a white flash out of a photo dive.
+- **Camera rules that mattered:**
+  - a panel's key lands 0.4 s before its cue;
+  - a page turns 0.6 s before its first key and pulls back to 'page' about 0.85 s before;
+  - wide strips (w/h > 2.2) auto-zoom to fill the frame (`cueAt` picks the spot);
+  - drop revisits that turn a page too soon after its last panel.
+- **Built document panels** (`nodes.tsx`): `doc` (file, paper, card, clip, list, note with typed lines, redaction bars, stamps and a photo), `number`, `map`, `parcels`, `letters`, `guide`, `grave`. Keep stamps clear of typed lines: check every card in stills.
+- **Wall lamp:** the light trails the camera by 0.28 s, but only 0.07 s on moves shorter than 0.6 s, or the card lands in the dark (fixed in the final litany).
+- **Review:** `out/stills.mjs <dir> 0.5 <secs…>` (bundles once, 3 tabs) → PIL contact sheets. Three batches covered the episode.
+- **Sound:** `python3 scripts/kothon-ep04-mix.py [--stems]` is a numpy mixer:
+  - voice split at the beats; beds and room looped as needed; music ducked by an envelope follower (−6.5 dB);
+  - the SFX bus is limited to −7 dBFS (20 low hits stack up), then glue compression and two-pass loudnorm → −14 LUFS / −1.4 dBTP;
+  - writes `public/kothon/ep04/ep04-mix.wav` (gitignored, 160 MB).
+- **Render:** 2.3 frames/s in a 4-core container (~3 h for the episode). `out/kothon/ep04/render.sh` is a detached (`setsid nohup`) driver: it bundles once and renders 3600-frame chunks (~26 min each), skipping finished ones (`.done` markers).
+
 ## Brand
 `brand.tsx`: logos `KTH-Logo-A/B/C` (800×800; YouTube shows a circle; C, the redacted K, is the pick) and banners `KTH-Banner-A/B` (2560×1440, text inside the 1546×423 safe area). Render with `npx remotion still`.
 
