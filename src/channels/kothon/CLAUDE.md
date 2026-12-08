@@ -105,7 +105,7 @@ The user's note on v1: "visually is where I see it lack most the depth". Per-pix
 - **FILE 002 feedback (the user, 7 Dec 2026): the cut-outs "came out a bit bad, they looked a bit weird".** From FILE 003 on: depth only on one-figure close-ups and mediums with a clean edge between figure and background; amp ≤ 22 px (half the old sweep); when in doubt, no depth (a plain push-in never looks wrong). Before the full render, send the user a short reel of only the depth shots in motion to approve.
 - **Finishing (`fx.tsx`):** typed place/date supers lower-left (`SUPERS` in `cues.ts`, keep them off chapter cards), light leaks on chapter-card cuts, `ImgGlow` flame flicker on match/lighter shots, grain at 0.14.
 
-## Comic board (approved 7 Dec 2026 for FILE 004 on; plan: `guiones/kothon/ep04-plan.md`)
+## Comic board (approved 7 Dec 2026 for FILE 004 on; FILE 004 is a list, plan: `guiones/kothon/ep04-plan.md`)
 The user's idea: each stage is a comic page, and the camera glides from panel to panel instead of cutting between full-frame stills. Then: "push it to the limit visually … like a million subs channel".
 - Engine: `comic/ComicBoard.tsx`. `Page` = panels laid out in board px on cream paper, lying on a case file (`tab`) on a lamp-lit desk; `CamKey` = at t seconds move to a panel or `'page'`; a page turn starts at the next page's first key (pull the old page back to `'page'` and open the new one on `'page'`).
 - Showcase: `comic/ComicShowcase.tsx` → `KTH-ComicShowcase` (3.6 s issue-cover opener + FILE 003's Cindy stretch, narration 316.55–369.7 s, on two pages); audio `python3 scripts/kothon-comic-showcase-mix.py`. First test, plain: `KTH-ComicTest` (`scripts/kothon-comic-test-mix.sh`).

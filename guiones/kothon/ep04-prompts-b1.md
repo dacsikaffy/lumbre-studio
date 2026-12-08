@@ -1,5 +1,7 @@
 # FILE 004 · Eichmann (Buenos Aires, 1960) · Flow batch 1: thumbnail art
 
+> **8 Dec 2026: superseded.** FILE 004 became a list ("6 Nazis the Mossad Hunted…", `ep04-plan.md`). th1 (the bus stop) stays as thumbnail variant B; new batch-1 thumbnail prompts follow the plan.
+
 Working title (the user's favourite so far): **Mossad Found a Nazi Through His Son's Girlfriend**.
 Thumbnails: MOSSAD huge, the hook in the oxblood block, tab "FILE 004 · 1960". No swastikas, SS runes or insignia anywhere
 (check every take: Flow sometimes adds badges). "Klement" (Eichmann) is drawn stylized, not as a photo likeness.

@@ -1,118 +1,156 @@
-# FILE 004 · Eichmann (Buenos Aires, 1960) · production plan
+# FILE 004 · The Nazis Mossad Hunted · production plan (list format)
 
-Written 7 Dec 2026, after the user approved the comic-board style ("let's build this for 004"). First file made fully in the
-comic board (`KTH-ComicShowcase` is the bar). Thumbnail prompts already written: `ep04-prompts-b1.md`.
+Rewritten 8 Dec 2026: the user chose a **list** for FILE 004 ("I've seen lists like that work really well") over the single
+Eichmann story. First file made fully in the comic board (`KTH-ComicShowcase` is the bar). It's a format test: if it beats
+FILES 002–003 on click-through and average view duration, lists alternate with single-story files.
 
-## 1. The angle: you are the painter who catches him
+## 1. The format: a list with a spine
 
-**"You" are Peter Zvi Malkin**, the Mossad agent who physically grabbed Eichmann at the bus stop on 11 May 1960. He was
-also a painter, and during the mission he sketched and painted in the margins of a South American travel guide (his tourist
-cover let him carry pastels, pencils and paints). Those drawings later became the exhibition "The Artist Who Captured
-Eichmann". Malkin is a public figure in published accounts (memoir *Eichmann in My Hands*, 1990; died 2005).
+The "entire history" lists leak viewers at every chapter break (see `src/channels/kothon/REFERENCES.md`: one open loop,
+flat weight, nobody to be). This list is built against that:
 
-Why this POV:
-- It fits the comic board exactly: the **pencil → ink** reveal becomes Malkin's own sketchbook coming to life. The pages are
-  "his" pages. No other Eichmann video can do this.
-- It is a "you" story with hands, a body and a clock: the grab is personal, not a briefing.
-- The rule holds: one story, one ordeal, told from the inside.
+1. **One thread from the first second to the last: Mengele, the one they never caught.** The cold open is 1962, a dirt
+   road in Brazil, an agent looking at a man who looks like Mengele, and the order to stop. Every entry after it is "they
+   got this one… so why not him?" He is paid off last.
+2. **Escalation, not a list of equals:** captured → killed → never found → bombed twice and survived → **recruited** (the
+   twist) → died free.
+3. **Uneven weight:** Eichmann ~4 min; the others 1.5–2.5 min. The big story is allowed to build.
+4. **"You" stays, as the desk:** you are the officer working the Nazi files, and every entry is a card on your wall.
+   Inside the Eichmann entry, "you" becomes Peter Malkin at the bus stop (his sketchbook stays as the pencil → ink motif).
+5. **Every entry opens on a hook line and ends on a bridge** to the next one (written below). The mid-video subscribe ask
+   sits inside the bridge after Eichmann.
 
-Alternative (if the user prefers): "you" are Sylvia Hermann, the girl whose boyfriend bragged about his father. Stronger
-match to the working title, but she was a private teenager, the operation happens off-screen for her, and she gets less
-than half the runtime. Recommendation: Malkin as "you"; Sylvia and her father carry the twist (below), so the title still pays off.
+## 2. Packaging
 
-**Decision needed (the user):** POV (Malkin recommended) and the title.
-- Working title (the user's favourite): **Mossad Found a Nazi Through His Son's Girlfriend**. The twist (part 8) pays it off.
-- Alternative for the Malkin angle: "Mossad Sent a Painter to Catch a Nazi". Test both as titles in YouTube's Test & Compare if available.
+Accuracy: Mossad's lists of wanted Nazis were long, so "Every Nazi…" overclaims. Title candidates (Test & Compare):
+- **6 Nazis the Mossad Hunted (and the One It Hired)** (recommended: a number, a stake and a twist; all true)
+- **The Nazis Mossad Hunted, Explained**
+- **Mossad's Nazi Hunters: Who They Caught, Who They Missed**
 
-## 2. Structure (~2,200 words, ~13.5 min with reveal pauses)
+Thumbnail (new batch 1, replaces the single-story prompts in `ep04-prompts-b1.md`): MOSSAD huge, a wall of 5 dossier
+cards with stamps (CAPTURED, KILLED…), and the sixth card big in the foreground, a stylized face with a red "?" and the
+oxblood hook "THE ONE THEY MISSED". Tab "FILE 004". Variant B: the Klement bus-stop art (th1) with "HE TOOK THE BUS HOME".
+No swastikas, SS runes, insignia or emblems anywhere. Faces stylized, never photo likenesses.
 
-| Part | Starts | Beat | Open loop out |
-|---|---|---|---|
-| 1 Cold open | 0:00 | San Fernando, 11 May 1960, after dark. You wait by a car on Garibaldi Street, gloves on. The bus comes. He isn't on it. The order: one more bus, then abort. | does he get off? |
-| 2 Who you are | 0:30 | A boy from Poland, Palestine at 6, the family left behind. Mossad's locksmith and disguise man. A painter. The travel guide in your pocket. | why this man, why you |
-| 3 The letter | 2:00 | 1957: a German prosecutor (Fritz Bauer) gets a tip from Argentina. Mossad looks once, sees a poor house on a dirt road: "a man like that wouldn't live like this." File shelved. | who wrote the letter? (held for the twist) |
-| 4 Second look | 3:30 | 1959–60: new information; an interrogator (Zvi Aharoni) in Buenos Aires; the name Ricardo Klement; flowers on 21 March, a wedding anniversary that matches. | it's him, now what? |
-| 5 The team | 5:00 | Isser Harel himself; travelling separately; safe houses; rented cars; you sketch to stay calm. | the plan has one moment that can't fail |
-| 6 Watching | 6:30 | His routine: the factory, the bus, the walk. Rehearsals. The one Spanish phrase you practise. The gloves. | the night arrives |
-| 7 The grab | 7:45 | Back to the cold open. The late bus. His hand goes to his pocket (a flashlight). The fall, the car, "one word and you're dead". | you have him. Do you have the right man? |
-| 8 **Twist** | **~65%** | The man who found Eichmann was **blind**: Lothar Hermann, a German Jewish émigré, whose daughter Sylvia dated a boy named Klaus Eichmann who bragged about his father. Mossad didn't believe the blind man for two years. You've stared at this face for weeks; the man who found it never saw it. | — |
-| 9 Nine days | 9:45 | The safe house. Guard shifts. You talk to him (only what Malkin's memoir reports, framed as such). He signs a statement. You draw him. | the plane |
-| 10 The flight | 11:00 | An El Al airliner in Buenos Aires for Argentina's 150th anniversary; Eichmann sedated, dressed as tired crew; takeoff; Ben-Gurion's announcement days later. | — |
-| 11 Ending | 12:30 | Trial and verdict (told, not shown); your role secret for decades; the travel guide full of drawings. Callback: the bus stop, the gloves. CTA, FILE 005 tease. | — |
+Description first lines carry the search phrases: "Mossad Nazi hunters", "Eichmann capture", "Josef Mengele",
+"how Mossad hunted Nazis".
 
-Pauses (silence put back after tightening) before: the second bus (part 7), "he was blind" (part 8), the takeoff (part 10).
+## 3. Running order (~2,500 words, ~15.5 min)
 
-## 3. How the comic board is used in this file
+| # | Entry | Starts | Hook | Card stamp | Bridge out |
+|---|---|---|---|---|---|
+| 0 | **Cold open: Mengele** (1962) | 0:00 | July 1962, a dirt road near a farm in Brazil. Zvi Aharoni sees a man who looks like Josef Mengele. He wants to grab him. The order comes back: stop. | (no stamp yet: "?") | "He walks away. This is the story of every Nazi the Mossad went after, and why this one never paid." |
+| — | **The wall** | 0:30 | Your desk, your wall, six cards. "Start with the one that made the Mossad famous." | — | — |
+| 1 | **Adolf Eichmann** (1960) | 0:45 | "He takes the same bus home every night. Tonight, you're waiting at the stop." You are Malkin, the painter with the sketchbook. Inside: the 1957 tip shelved, the second look, the flowers, the grab, **the blind man** who found him (Lothar Hermann, his daughter, the boy who bragged), nine days, the El Al flight. | **CAPTURED** | Subscribe ask, then: "Five years later, one of the men from this team sits down to write a friendly letter." |
+| 2 | **Herberts Cukurs**, "the Butcher of Riga" (1965) | 4:45 | "Mossad didn't arrest this one. They wrote him letters." Yaakov Meidad (on the Eichmann team) becomes "Anton Künzle", a business partner; the house near Montevideo; the trunk with the verdict inside. Violence told, not shown. | **KILLED** | "That one they found. The next one, they never found at all." |
+| 3 | **Heinrich Müller**, Gestapo chief | 7:15 | "Hunting a ghost." Years of tracking; two agents arrested in Munich watching his wife's apartment; his death never confirmed. | **NEVER FOUND** | "Some they couldn't find. One they found, in Damascus, and couldn't reach." |
+| 4 | **Alois Brunner**, Eichmann's "best man" | 8:45 | "Mossad sent him mail. Twice." 1961: a letter bomb costs him an eye (attribution disputed). 1980: another costs him fingers (a former Mossad director confirmed Israel was behind it). He survives both, protected in Syria; dies there, date unknown. | **SURVIVED** | "One they bombed. And one… they hired." |
+| 5 | **Twist: Otto Skorzeny** (~65 %) | 10:45 | The commando who rescued Mussolini. Reported in 2016 (Raviv & Melman, citing former agents): instead of killing him, the Mossad recruited him in 1962 against the German scientists building Egypt's rockets. Framed as reported, with the doubts. | **RECRUITED** | "Which brings you back to the first card. The one with no stamp." |
+| 6 | **Josef Mengele** (payoff) | 12:45 | Back to the dirt road, 1962: why they stopped (accounts differ: not sure it was him; other priorities). 1977: a new government reopens the hunt. 1979: he drowns at a Brazilian beach, a free man. 1985: the grave is opened. The files, released in 2017. | **DIED FREE** | Ending (below) |
+| — | **Ending** | 14:45 | The wall, all six stamped. Callback: the bus stop and the dirt road, the one they took and the one they let walk. CTA, FILE 005 tease. | — | — |
 
-Everything from the showcase, plus what this story adds. ~14 pages, 6–9 panels each (~110 panels).
+Reveal pauses (silence put back after tightening) before: "Tonight, you're waiting at the stop", "he was blind",
+"they hired", "a free man".
 
-- **Issue covers** only twice: the cold-open title card (after part 1, "FILE 004 · THE BUS STOP") and the twist page. Every other
-  stage opens with a page turn and a **chapter heading lettered into the first panel** (cheaper, keeps the rhythm).
-- **Malkin's sketchbook:** pencil → ink on every page (the sketches are "his"). Plus 4–6 **guidebook panels** drawn in code: a
-  printed travel-guide page (fake Spanish/English guide text drawn by the engine) with a pencil sketch on top made from one of
-  our stills. We draw our own sketches in his spirit; we don't reproduce his real artworks (copyright), and the description says so.
-- **Break-outs (5):** Klement stepping off the bus; the gloved hands at the grab; the young officer in the old photo (thumbnail
-  th2) beside the face on the bus; Lothar Hermann at the twist; the airliner's nose at takeoff.
-- **Spot colour (duotone):** the twist page (only the oxblood left), and the nine days in the safe house (navy, one warm bulb).
-- **Dossier cards** at each character's first appearance: RICARDO KLEMENT, ISSER HAREL, FRITZ BAUER, LOTHAR HERMANN, SYLVIA,
-  KLAUS. Redaction reveal on "KLEMENT" → "EICHMANN".
-- **Code-drawn panels (30 %):** Hermann's letter, the 1957 file stamped SHELVED, Buenos Aires map with the bus route and
-  Garibaldi Street, the bus timetable, the flight route, a newspaper front page (fictional masthead) for the announcement,
-  the trial as a typed transcript card.
-- **Living panels:** bus headlights sweeping the street, the one streetlamp, cigarette smoke in the car, the flashlight beam,
-  airport lights and propellers.
-- **Veo (3 hero clips, inside a panel):** the bus arriving out of the dark (cold open), the grab, the takeoff.
-- **Sound:** night insects and distant traffic on Garibaldi Street, the bus engine and brakes, the car door, the airport.
-  Silence before the twist.
+## 4. The comic board for a list
 
-## 4. Engine work (my side, before the edit)
+- **The wanted wall is the hub page:** a cork board on the case-file desk with six dossier cards (crops of each target's
+  cast sheet, typed names, dates). Between entries the camera pulls back to the wall, the finished card gets its stamp
+  (slam + hit), and the camera pushes into the next card, which **turns into that entry's first page**. This is the
+  list's chrome; no list channel has it.
+- **Issue covers** only twice: after the cold open ("FILE 004 · THE HUNTERS") and at the twist (Skorzeny).
+- **Pages:** Eichmann 4–5 pages, the others 1–2 each; ~15 pages, ~115 panels.
+- **Pencil → ink** throughout; inside Eichmann it's Malkin's sketchbook (4 code-drawn travel-guide panels with our own
+  pencil sketches over printed guide text; we don't reproduce his real artworks).
+- **Break-outs (5):** Klement stepping off the bus, the gloved hands at the grab, Cukurs at the door of the house, Skorzeny's
+  scarred face at the twist, Mengele on the dirt road (the last).
+- **Spot colour:** the twist page, and the Mengele payoff (navy, only the oxblood left).
+- **Dossier cards** at each first appearance; **redaction reveals:** KLEMENT → EICHMANN, ANTON KÜNZLE → YAAKOV MEIDAD.
+- **Code-drawn panels (30 %):** Hermann's letter, the 1957 file stamped SHELVED, the Buenos Aires bus route, the flight
+  route, Meidad's letters, the Munich arrest as a newspaper clipping (fictional masthead), the parcel addressed to Damascus,
+  the 2017 file release, maps of Argentina, Uruguay, Syria and Brazil.
+- **Living panels:** bus headlights, streetlamps, cigarette smoke, the flashlight beam, airport lights, waves at the beach.
+- **Veo (3 clips inside panels):** the bus arriving out of the dark, the grab, the wave at the beach (the Mengele ending).
+
+## 5. Engine work (my side, before the edit)
 
 1. **Episode file anchored to words:** `ep04/pages.ts`, where panels, camera keys, boxes, bubbles and effects use narration
    phrases (`'^Klement steps off'`) like `cues.ts`, resolved with the same word finder; reveal pauses are put back in.
-2. **Page templates:** 8–10 grid layouts (2-1-3, splash + insets, tall left, three tiers…), so pages are panel lists, not hand coordinates.
-3. **Automatic timing:** ink 0.25 s before the camera arrives; whoosh, typewriter, pop and page-flip sounds generated from
-   the page data (no hand-placed SFX list).
-4. **Per-image aspect ratio** (portrait Flow images for tall panels; today the engine assumes 16:9).
-5. **New pieces:** chapter heading, the generic issue cover (from the showcase's), guidebook panel, letter/timetable/route panels
-   (reuse `cards.tsx` and `MapRoute`), headlights / smoke / flashlight effects, Veo clips inside panels.
-6. **Chunked render + mix:** `--frames` chunks of ~3 min (the showcase renders ~5 s per minute), concat, mux, −14 LUFS / −1 dBTP.
+2. **The wanted wall:** the hub page, card stamps, and the card-to-page transition.
+3. **Page templates:** 8–10 grid layouts, so pages are panel lists, not hand coordinates.
+4. **Automatic timing and sound:** ink 0.25 s before the camera arrives; whooshes, typewriter, pops, page flips and stamp
+   hits generated from the page data.
+5. **Per-image aspect ratio** (portrait Flow images for tall panels).
+6. **New pieces:** chapter heading, generic issue cover, travel-guide panel, letter / parcel / route panels (reuse
+   `cards.tsx` and `MapRoute`), headlights / smoke / flashlight / waves, Veo clips inside panels.
+7. **Chunked render + mix:** `--frames` chunks of ~3 min (the showcase renders ~5 s per minute, so ~3 h for the file),
+   concat, mux, −14 LUFS / −1 dBTP.
 
-## 5. Images (the user, in Flow)
+## 6. Images (the user, in Flow)
 
-- **Budget ~100 Flow images** (+ ~25 code-drawn panels): the board reuses crops of a still as insets and cards.
-- **Batch 1:** thumbnails (written). **Batch 2:** cast sheets: You, Klement (from th1), Klaus, Sylvia, Lothar Hermann, Isser Harel, Zvi Aharoni.
-- **Batches 3–9:** scenes in story order, 12–15 each. Every prompt says its panel shape (wide / tall / close-up) and, for
-  the 5 break-out shots, "head and shoulders clear of the frame edge, nothing touching the head".
-- Full-bleed, **no border** (the engine draws panels), 2K download, period check (1960 Buenos Aires: rounded buses, 1950s
-  cars, no modern signage), **no swastikas, SS runes or insignia anywhere**: check every take.
-- Eichmann is drawn stylized, not as a photo likeness. Violence and the Holocaust are told, not shown.
+~115 Flow images (+ ~30 code-drawn panels). Every prompt states its panel shape; full-bleed, no border; 2K; period check
+per place and year; no Nazi symbols in any take; violence never shown.
 
-## 6. Order of work
+| Batch | Content | Count |
+|---|---|---|
+| 1 | Thumbnails (new, the wall + the one they missed; variant B the bus stop) | 3–4 |
+| 2 | Cast sheets: Malkin, Klement/Eichmann, Lothar Hermann, Sylvia, Klaus, Aharoni, Harel, Cukurs, Meidad, Brunner, Skorzeny, Mengele | 12 |
+| 3 | Cold open (the dirt road, 1962) + the wall and desk | 8 |
+| 4–6 | Eichmann (the tip, the watching, the bus stop, the grab, the blind man, the safe house, the flight) | 40 |
+| 7 | Cukurs (letters, Montevideo, the house) | 15 |
+| 8 | Müller + Brunner (Munich at night, Damascus, the parcels) | 18 |
+| 9 | Skorzeny + Mengele payoff + ending | 20 |
 
-1. **The user decides:** POV and title (section 1).
-2. **Me:** fact sheet from sources (every name, date and place, with links) → script → narration parts (oneline files) +
-   pronunciation list (Eichmann, Klement, Garibaldi, San Fernando, Aharoni, Harel, Hermann, Coronel Suárez, Olivos).
-   Meanwhile, engine work (section 4).
-3. **The user:** batch 1 (thumbnails) and batch 2 (cast), then the narration in ElevenLabs.
+## 7. Order of work
+
+1. **The user:** pick the title (section 2).
+2. **Me:** the fact sheet with links for every claim (section 8), then the script, the narration parts (oneline files) and
+   the pronunciation list (Eichmann, Klement, Garibaldi, Aharoni, Harel, Hermann, Cukurs, Meidad, Künzle, Brunner, Skorzeny,
+   Mengele, Montevideo). Meanwhile, the engine work (section 5).
+3. **The user:** batches 1–2, then the narration in ElevenLabs.
 4. **Me:** scene prompts (batches 3–9) written against the final script, page by page.
-5. **The user:** scene batches back in order.
-6. **Me:** tighten + word timings (`en`), build the pages, send a **60 s preview of the first two pages** to approve, then
-   the full render, mix, master, QA, SRT, description (sources, music credits, AI disclosure), chapters.
+5. **The user:** the scene batches, in order.
+6. **Me:** tighten + word timings (`en`), build the pages, a **60 s preview (the wall + the first Eichmann page)** to approve,
+   then the full render, mix, master, QA, SRT, description (sources, music credits, AI disclosure), chapters (one per card).
 
-## 7. Facts to pin down in the fact sheet (to verify; nothing goes in the script unsourced)
+## 8. Fact sheet: what's checked and what isn't yet
 
-- Malkin: born 1927 in Poland, emigrated as a child; family members killed in the Holocaust (his sister and her children,
-  per his memoir); the gloves; what he said to Eichmann and what Eichmann answered (memoir only, framed as such).
-- Lothar Hermann: blindness (sources differ on the cause), Coronel Suárez, Sylvia and Klaus; the letter to Fritz Bauer;
-  Mossad's 1958 visit and why it was dismissed. Also the independent tip (Gerhard Klammer, via Bishop Kunst): mention, don't erase.
-- Bus number, the late bus, the time, the Garibaldi Street house, the factory; Aharoni and the anniversary flowers.
-- The safe house days, the signed statement, the El Al Britannia, the refuelling stop, the departure date, the announcement date.
-- Trial 1961, execution 1962 (told in one line).
-- How long Malkin's role stayed secret (sources say 25 or 31 years: frame it as "for decades").
+Checked in sources (8 Dec 2026), with how to frame it:
 
-Starting sources:
-- Wikipedia, "Adolf Eichmann's capture"; "Peter Malkin"; "Lothar Hermann".
-- St. Louis Kaplan Feldman Holocaust Museum, "The Artist Who Captured Eichmann" (stlholocaustmuseum.org/malkin).
-- History.com (Erin Blakemore), on the capture.
-- JTA archive (Lothar Hermann obituary; the Der Spiegel report on Bauer).
-- Books: Malkin & Stein, *Eichmann in My Hands* (1990); Neal Bascomb, *Hunting Eichmann* (2009); Isser Harel, *The House on Garibaldi Street*.
+| Claim | Source | Framing |
+|---|---|---|
+| Malkin sketched and painted in a South American travel guide during the mission; exhibition "The Artist Who Captured Eichmann" | St. Louis Kaplan Feldman Holocaust Museum; Wikipedia "Peter Malkin" | fact |
+| Lothar Hermann, nearly blind, daughter Sylvia dated Klaus Eichmann; letter to Fritz Bauer, who passed it to Israel; several versions exist; a second tip came from Gerhard Klammer | Wikipedia "Lothar Hermann", "Adolf Eichmann's capture"; JTA | "one of the tips"; mention Klammer |
+| Eichmann seized 11 May 1960 | Wikipedia; History.com | fact |
+| Cukurs lured by Yaakov Meidad ("Anton Künzle", on the Eichmann team) to a house near Montevideo, killed 23 Feb 1965, body in a trunk with documents on his crimes | Ynet (50 years on); Times of Israel; JTA archive; Time archive | fact; violence told |
+| Müller: Mossad tracked him; two agents arrested in Munich watching his wife; death unconfirmed (evidence points to May 1945) | Ynet; JTA archive; National Archives (CIA file) | "never found" |
+| Brunner: 1961 letter bomb cost an eye (attribution disputed); 1980 bomb cost fingers, a former Mossad director (Yitzhak Hofi) confirmed Israel was behind it; died in Syria, date unknown | Jerusalem Report; Times of Israel; Foreign Policy; Wikipedia | 1961 "a bomb many attribute to the Mossad"; finger count not stated |
+| Skorzeny recruited by Mossad in 1962 against the German scientists working for Egypt; claims of killing Heinz Krug | Haaretz 2016 (Raviv & Melman, anonymous former agents), reported by WGBH, JTA, Times of Israel (FR) | "according to former agents who spoke in 2016"; say it rests on anonymous sources |
+| Mengele: Aharoni's sighting in July 1962 near a farm in Brazil; Harel stopped the operation (reasons differ); 1977 cabinet decision to renew the hunt; drowned 1979 in Brazil; confirmed 1985; Mossad files released 2017 | JTA; JPost; The JC; Daily Beast; Mosaic | "accounts differ on why" |
+
+Still to verify before scripting: Malkin's family losses and the gloves (memoir), the bus number and timing, the anniversary
+flowers, the safe-house days and signed statement, the El Al flight details, the 1957–58 dismissal of Hermann's tip,
+Cukurs's crimes as documented (numbers vary widely: use the documented ones), Skorzeny's scar (for the drawing only).
+
+Sources:
+- https://en.wikipedia.org/wiki/Peter_Malkin
+- https://stlholocaustmuseum.org/malkin/
+- https://en.wikipedia.org/wiki/Adolf_Eichmann%27s_capture
+- https://en.wikipedia.org/wiki/Lothar_Hermann
+- https://www.history.com/articles/adolf-eichmann-nazi-capture-holocaust-trial-mossad
+- https://www.ynetnews.com/articles/0,7340,L-4634365,00.html (Cukurs)
+- https://timesofisrael.com/how-the-mossad-hunted-the-butcher-of-riga-who-murdered-up-to-30000-jews/
+- https://www.jta.org/archive/nazi-involved-in-killing-jews-in-riga-found-dead-in-uruguay
+- https://www.ynetnews.com/articles/0,7340,L-5015601,00.html (Mossad's Nazi files: Müller)
+- https://www.jta.org/archive/two-presumed-israeli-agents-arrested-by-police-in-munich
+- https://www.archives.gov/iwg/declassified-records/rg-263-cia-records/rg-263-mueller.html
+- https://m.jpost.com/jerusalem-report/israel/mossads-split-personality (Brunner 1980, Hofi)
+- https://www.timesofisrael.com/alois-brunner-most-wanted-nazi-died-unrepentant-in-syria/
+- https://foreignpolicy.com/2013/07/24/is-the-worlds-most-wanted-nazi-war-criminal-in-syria/
+- https://www.wgbh.org/news/2016-03-31/how-a-famous-former-nazi-officer-became-a-hitman-for-israel (Skorzeny)
+- https://www.jta.org/archive/former-nazi-was-once-duped-into-working-for-mossad
+- https://jta.org/archive/former-mossad-chief-discloses-that-its-agents-almost-captured-mengele-on-three-occasions-since-1960
+- https://www.jpost.com/Israel-News/Politics-And-Diplomacy/Mossad-to-release-secret-files-about-Nazi-Angel-of-Death-Mengele-504269
+- https://www.thejc.com/news/world/mossad-missed-two-chances-to-bring-mengele-to-justice-1.443970
+- https://mosaicmagazine.com/picks/2017/09/why-israel-never-brought-josef-mengele-to-justice/
+- Books: Malkin & Stein, *Eichmann in My Hands* (1990); Bascomb, *Hunting Eichmann* (2009); Harel, *The House on Garibaldi Street*.
