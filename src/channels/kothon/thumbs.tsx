@@ -449,4 +449,6 @@ export const THUMBS_LINEUP: Record<string, ThumbLineupProps> = {
   // FILE 004: Cukurs "the Butcher of Riga", Mengele "the Angel of Death", Skorzeny "Scarface"
   'KTH-Thumb-04-lineup-mock': {labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE']},
   'KTH-Thumb-04-lineup': {img: 'kothon/thumbs/ep04-lineup.jpg', labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE'], at: [0.17, 0.5, 0.8], scale: 1.02, shift: 46, bg: '#f7f1d7'},
+  // re-roll with the scary faces (the user, 8 Dec 2026); heads reach the top, so the image moves down to open the name band
+  'KTH-Thumb-04-lineup2': {img: 'kothon/thumbs/ep04-lineup2.jpg', labels: ['THE BUTCHER', 'ANGEL OF DEATH', 'SCARFACE'], at: [0.175, 0.5, 0.8], scale: 1, shift: 74, bg: '#ffffff'},
 };
