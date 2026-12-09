@@ -1,0 +1,17 @@
+{
+  "src": "footage/week/rdj-cut2.mp4", "layout": "full",
+  "segments": [
+    {"in": 0.0, "out": 3.7},
+    {"src": "footage/week/rdj-cut1.mp4", "in": 19.7, "out": 30.3},
+    {"in": 24.4, "out": 31.0},
+    {"in": 32.2, "out": 33.9, "captions": false}
+  ],
+  "hook": [
+    {"until": 3.7, "text": "\"I DON'T HUNT\\N{y}FOR THE FINISH\"{/y}"},
+    {"until": 99, "text": "ROBERT DURAN JR.\\N{y}BKB 62 WINNER{/y}"}
+  ],
+  "lower": "ROBERT DURAN JR.",
+  "event": "BKB 62 · LOS ANGELES",
+  "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS", "cta_secs": 2.5,
+  "fix": {"KNUCKLES": "KNUCKLE"}
+}

@@ -1,0 +1,11 @@
+{
+  "src": "footage/week/ortiz-duran-edit.mp4", "layout": "full",
+  "segments": [{"in": 0.0, "out": 21.6}, {"in": 38.3, "out": 55.6}, {"in": 76.1, "out": 80.6}],
+  "hook": [
+    {"until": 7.2, "text": "VICTOR ORTIZ HUNG UP ON\\N{y}SYLVESTER STALLONE{/y}"},
+    {"until": 38.9, "text": "HE THOUGHT IT WAS\\N{y}A PRANK CALL{/y}"},
+    {"until": 99, "text": "THEN DURAN JR.\\N{y}STOPPED HIM IN RD 2{/y}"}
+  ],
+  "lower": "VICTOR ORTIZ", "event": "BKB 62 · LOS ANGELES", "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS", "cta_secs": 2.5,
+  "fix": {"SLY": "", "LONE": "STALLONE", "LONE'S": "STALLONE'S"}
+}

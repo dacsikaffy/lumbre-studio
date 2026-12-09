@@ -12,6 +12,7 @@ Spec fields (times are in SOURCE seconds):
   event       event line, e.g. "BKB 62 · LOS ANGELES"
   cta         end text (shown the last cta_secs seconds in place of the hook)
   fix         {"WRONG": "RIGHT"} word fixes for auto captions (uppercase)
+  segment src  optional per-segment source (mix files in one clip)
   layout      "wide" (16:9 source, default) or "full" (source already vertical)
 """
 import json, os, re, subprocess, sys
@@ -53,19 +54,26 @@ def transcribe(src, work):
     return words
 
 
-def seg_video_filter(s):
+def seg_video_filter(s, CW=1920, CH=1080):
     sp = s.get("speed", 1.0); z = s.get("zoom", 1.0)
-    f = [f"fps={FPS}", "scale=1920:1080:force_original_aspect_ratio=increase", "crop=1920:1080",
+    if s.get("fit"):   # landscape footage inside a vertical clip: blurred fill + fitted video
+        fit = (f"split[fa][fb];[fa]scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},"
+               f"boxblur=30:2,eq=brightness=-0.28:saturation=1.2[fbg];[fb]scale={CW}:-2[ffg];"
+               f"[fbg][ffg]overlay=0:(H-h)/2")
+        f = [fit, f"fps={FPS}",
+             f"setpts=(PTS-STARTPTS)/{sp}"]
+    else:
+        f = [f"fps={FPS}", f"scale={CW}:{CH}:force_original_aspect_ratio=increase", f"crop={CW}:{CH}",
          f"setpts=(PTS-STARTPTS)/{sp}"]
     if "impact" in s:
         T = (s["impact"] - s["in"]) / sp
         zexpr = f"({z}+0.28*exp(-pow((t-{T:.3f})/0.22,2)))"
-        f += [f"scale=w='trunc(1920*{zexpr}/2)*2':h=-2:eval=frame",
-              f"crop=1920:1080:x='(iw-1920)/2+14*sin(90*t)*exp(-pow((t-{T:.3f})/0.15,2))':"
-              f"y='(ih-1080)/2+10*cos(80*t)*exp(-pow((t-{T:.3f})/0.15,2))'",
+        f += [f"scale=w='trunc({CW}*{zexpr}/2)*2':h=-2:eval=frame",
+              f"crop={CW}:{CH}:x='(iw-{CW})/2+14*sin(90*t)*exp(-pow((t-{T:.3f})/0.15,2))':"
+              f"y='(ih-{CH})/2+10*cos(80*t)*exp(-pow((t-{T:.3f})/0.15,2))'",
               f"drawbox=c=white@0.55:t=fill:enable='between(t,{T:.3f},{T+0.07:.3f})'"]
     elif z != 1.0:
-        f += [f"scale=trunc(1920*{z}/2)*2:-2", "crop=1920:1080"]
+        f += [f"scale=trunc({CW}*{z}/2)*2:-2", f"crop={CW}:{CH}"]
     return ",".join(f)
 
 
@@ -119,7 +127,7 @@ def build_ass(spec, segs_map, total, words, path):
         if not s.get("captions", True):
             continue
         sp = s.get("speed", 1.0)
-        for w in words:
+        for w in s["_words"]:
             if max(s["in"], s.get("cap_from", 0)) <= w["a"] < min(s["out"], s.get("cap_until", 1e9)):
                 a = o0 + (w["a"] - s["in"]) / sp
                 b = min(o1, o0 + (w["b"] - s["in"]) / sp)
@@ -167,16 +175,24 @@ def main(spec_path):
     src = os.path.join(ROOT, spec["src"])
     work = os.path.join(ROOT, "work", name); os.makedirs(work, exist_ok=True)
     out_dir = os.path.join(ROOT, "out"); os.makedirs(out_dir, exist_ok=True)
-    txdir = os.path.join(ROOT, "work", "tx_" + re.sub(r"\W", "_", os.path.basename(src)))
-    os.makedirs(txdir, exist_ok=True)
-    words = transcribe(src, txdir)
+    full = spec.get("layout") == "full"
+    CW, CH = (1080, 1920) if full else (1920, 1080)
+    wcache = {}
+    def words_for(path):
+        if path not in wcache:
+            txdir = os.path.join(ROOT, "work", "tx_" + re.sub(r"\W", "_", os.path.basename(path)))
+            os.makedirs(txdir, exist_ok=True)
+            wcache[path] = transcribe(path, txdir)
+        return wcache[path]
 
     parts, segs_map, t = [], [], 0.0
     for i, s in enumerate(spec["segments"]):
         sp = s.get("speed", 1.0)
         p = os.path.join(work, f"seg{i}.mp4")
-        run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["in"]), "-to", str(s["out"]), "-i", src,
-             "-vf", seg_video_filter(s), "-af", f"aresample=48000,{atempo(sp)},asetpts=PTS-STARTPTS",
+        ssrc = os.path.join(ROOT, s["src"]) if s.get("src") else src
+        s["_words"] = words_for(ssrc) if s.get("captions", True) else []
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(s["in"]), "-to", str(s["out"]), "-i", ssrc,
+             "-vf", seg_video_filter(s, CW, CH), "-af", f"aresample=48000,{atempo(sp)},asetpts=PTS-STARTPTS",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
              "-c:a", "pcm_s16le", "-ac", "2", p.replace(".mp4", ".mov")])
         p = p.replace(".mp4", ".mov")
@@ -189,7 +205,7 @@ def main(spec_path):
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
 
     ass = os.path.join(work, "text.ass")
-    build_ass(spec, segs_map, total, words, ass)
+    build_ass(spec, segs_map, total, None, ass)
     if spec.get("layout", "wide") == "wide":
         vf = (f"[0:v]split[a][b];"
               f"[a]scale=-2:{H},crop={W}:{H},boxblur=30:2,eq=brightness=-0.28:saturation=1.2[bg];"

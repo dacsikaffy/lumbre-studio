@@ -1,0 +1,6 @@
+{
+  "src": "footage/week/weighin.mp4", "layout": "full",
+  "segments": [{"in": 5.9, "out": 20.5, "captions": false}, {"in": 25.5, "out": 32.0, "captions": false}],
+  "hook": [{"until": 99, "text": "BKB 62 FACE-OFFS\\N{y}GOT TOO CLOSE{/y}"}],
+  "lower": "BKB 62 WEIGH-INS", "event": "BKB 62 · LOS ANGELES", "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS", "cta_secs": 2.5
+}

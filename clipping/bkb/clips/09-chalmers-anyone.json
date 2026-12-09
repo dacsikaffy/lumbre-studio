@@ -1,0 +1,14 @@
+{
+  "src": "footage/week/chalmers-edit.mp4", "layout": "full",
+  "segments": [
+    {"in": 22.4, "out": 27.2}, {"in": 42.8, "out": 52.5},
+    {"src": "footage/clipping-assets/clip-2129428442093420545.mp4", "fit": true, "in": 0.0, "out": 3.6, "impact": 1.35, "captions": false},
+    {"src": "footage/clipping-assets/clip-2129428442093420545.mp4", "fit": true, "in": 0.6, "out": 2.0, "speed": 0.4, "zoom": 1.3, "tag": "REPLAY", "captions": false},
+    {"src": "footage/clipping-assets/clip-2129428442093420545.mp4", "fit": true, "in": 3.6, "out": 8.0, "captions": false}
+  ],
+  "hook": [
+    {"until": 14.5, "text": "AARON CHALMERS:\\N{y}\"I'D FIGHT ANYONE\"{/y}"},
+    {"until": 99, "text": "THEN HE DID {y}THIS{/y}\\NAT BKB 62"}
+  ],
+  "lower": "AARON CHALMERS vs JD BURNS", "event": "BKB 62 · LOS ANGELES", "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS", "cta_secs": 2.5
+}

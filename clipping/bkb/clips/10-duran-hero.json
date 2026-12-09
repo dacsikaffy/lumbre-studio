@@ -1,0 +1,10 @@
+{
+  "src": "footage/week/rdj-cut1.mp4", "layout": "full",
+  "segments": [{"in": 0.1, "out": 8.4}, {"in": 38.3, "out": 44.4}, {"in": 47.0, "out": 50.6}],
+  "hook": [
+    {"until": 8.3, "text": "HE FOUGHT HIS\\N{y}FAVORITE FIGHTER{/y}"},
+    {"until": 99, "text": "AND STOPPED HIM\\N{y}IN ROUND 2{/y}"}
+  ],
+  "lower": "ROBERT DURAN JR. vs VICTOR ORTIZ", "event": "BKB 62 · LOS ANGELES", "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS", "cta_secs": 2.5,
+  "fix": {"5TH": "5TH"}
+}
