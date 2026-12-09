@@ -1,18 +1,43 @@
 {
   "src": "footage/clipping-assets/clip-2129386931393888256.mp4",
   "segments": [
-    {"in": 0.8, "out": 3.4, "impact": 2.6},
-    {"in": 2.0, "out": 3.4, "speed": 0.4, "zoom": 1.35, "tag": "REPLAY", "captions": false},
-    {"in": 5.0, "out": 8.6},
-    {"in": 14.2, "out": 23.5}
+    {
+      "in": 0.8,
+      "out": 3.4,
+      "impact": 2.6
+    },
+    {
+      "in": 2.0,
+      "out": 3.4,
+      "speed": 0.4,
+      "zoom": 1.35,
+      "tag": "REPLAY",
+      "captions": false
+    },
+    {
+      "in": 5.0,
+      "out": 8.6
+    },
+    {
+      "in": 14.2,
+      "out": 23.5
+    }
   ],
   "hook": [
-    {"until": 1.8, "text": "HIS DAD WAS A\\N{y}HEAVYWEIGHT CHAMP{/y}"},
-    {"until": 99, "text": "AND HE HITS\\N{y}LIKE ONE{/y}"}
+    {
+      "until": 1.8,
+      "text": "HIS DAD WAS A\\N{y}HEAVYWEIGHT CHAMP{/y}"
+    },
+    {
+      "until": 99,
+      "text": "AND HE HITS\\N{y}LIKE ONE{/y}"
+    }
   ],
-  "lower": "SHARIF RAHMAN vs WILLIAMS",
-  "event": "BKB 62 · LOS ANGELES",
+  "lower": "SHARIF RAHMAN vs JIMMY WILLIAMS",
+  "event": "BKB 62 \u00b7 LOS ANGELES",
   "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
   "cta_secs": 2.5,
-  "fix": {"ROCKMAN": "RAHMAN"}
+  "fix": {
+    "ROCKMAN": "RAHMAN"
+  }
 }

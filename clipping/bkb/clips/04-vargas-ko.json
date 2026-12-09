@@ -28,10 +28,10 @@
     },
     {
       "until": 99,
-      "text": "AND THAT'S\\N{y}A PROBLEM{/y}"
+      "text": "{y}ANTHONY VARGAS{/y}\\NBKB DEBUT"
     }
   ],
-  "lower": "VARGAS vs CROWDER",
+  "lower": "ANTHONY VARGAS vs JAVON CROWDER",
   "event": "BKB 62 \u00b7 LOS ANGELES",
   "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
   "cta_secs": 2.5

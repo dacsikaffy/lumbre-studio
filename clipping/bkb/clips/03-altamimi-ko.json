@@ -1,16 +1,38 @@
 {
   "src": "footage/clipping-assets/clip-2129432900596641792.mp4",
   "segments": [
-    {"in": 5.6, "out": 7.9, "impact": 7.05, "captions": false},
-    {"in": 6.5, "out": 7.7, "speed": 0.4, "zoom": 1.3, "tag": "REPLAY", "captions": false},
-    {"in": 7.9, "out": 12.4, "captions": false}
+    {
+      "in": 5.6,
+      "out": 7.9,
+      "impact": 7.05,
+      "captions": false
+    },
+    {
+      "in": 6.5,
+      "out": 7.7,
+      "speed": 0.4,
+      "zoom": 1.3,
+      "tag": "REPLAY",
+      "captions": false
+    },
+    {
+      "in": 7.9,
+      "out": 12.4,
+      "captions": false
+    }
   ],
   "hook": [
-    {"until": 1.5, "text": "ROUND 1.\\N{y}5 SECONDS IN.{/y}"},
-    {"until": 99, "text": "{y}ADEL ALTAMIMI{/y}\\NDOESN'T WASTE TIME"}
+    {
+      "until": 1.5,
+      "text": "ROUND 1.\\N{y}6 SECONDS.{/y}"
+    },
+    {
+      "until": 99,
+      "text": "{y}ADEL ALTAMIMI{/y}\\NDOESN'T WASTE TIME"
+    }
   ],
-  "lower": "ADEL ALTAMIMI vs HOWELL",
-  "event": "BKB 62 · LOS ANGELES",
+  "lower": "ADEL ALTAMIMI vs LIAM HOWELL",
+  "event": "BKB 62 \u00b7 LOS ANGELES",
   "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
   "cta_secs": 2.5
 }

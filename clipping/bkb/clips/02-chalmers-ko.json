@@ -1,18 +1,49 @@
 {
   "src": "footage/clipping-assets/clip-2129428442093420545.mp4",
   "segments": [
-    {"in": 0.0, "out": 3.6, "impact": 1.35, "cap_from": 1.9},
-    {"in": 0.6, "out": 2.0, "speed": 0.4, "zoom": 1.3, "tag": "REPLAY", "captions": false},
-    {"in": 3.6, "out": 9.6, "captions": false},
-    {"in": 15.8, "out": 21.4, "cap_until": 20.0}
+    {
+      "in": 0.0,
+      "out": 3.6,
+      "impact": 1.35,
+      "cap_from": 1.9
+    },
+    {
+      "in": 0.6,
+      "out": 2.0,
+      "speed": 0.4,
+      "zoom": 1.3,
+      "tag": "REPLAY",
+      "captions": false
+    },
+    {
+      "in": 3.6,
+      "out": 9.6,
+      "captions": false
+    },
+    {
+      "in": 15.8,
+      "out": 21.4,
+      "cap_until": 20.0
+    }
   ],
   "hook": [
-    {"until": 1.4, "text": "AARON CHALMERS\\N{y}STAYS PERFECT{/y}"},
-    {"until": 99, "text": "WATCH THE\\N{y}DOUBLE RIGHT HAND{/y}"}
+    {
+      "until": 1.4,
+      "text": "AARON CHALMERS\\N{y}STAYS PERFECT{/y}"
+    },
+    {
+      "until": 99,
+      "text": "WATCH THE\\N{y}DOUBLE RIGHT HAND{/y}"
+    }
   ],
-  "lower": "AARON CHALMERS vs BURNS",
-  "event": "BKB 62 · LOS ANGELES",
+  "lower": "AARON CHALMERS vs JD BURNS",
+  "event": "BKB 62 \u00b7 LOS ANGELES",
   "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
   "cta_secs": 2.5,
-  "fix": {"AREN": "AARON", "GUBBLE": "DOUBLE", "RIGHT-HANDS": "RIGHT HANDS", "JADIE": ""}
+  "fix": {
+    "AREN": "AARON",
+    "GUBBLE": "DOUBLE",
+    "RIGHT-HANDS": "RIGHT HANDS",
+    "JADIE": "JD"
+  }
 }
