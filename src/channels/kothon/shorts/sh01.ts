@@ -18,7 +18,7 @@ const LIST: [string, string][] = [
   ['nazi', 'hired a ^Nazi'],
   ['notJust', '^Not just any'],
   ['otto', '^Otto Skorzeny'],
-  ['commando', 'favourite ^commando'],
+  ['commando', 'favorite ^commando'],
   ['snatched', 'who ^snatched'],
   ['mussolini', '^Mussolini'],
   ['allies', 'The ^Allies'],
