@@ -1,0 +1,17 @@
+{
+ "src": "footage/hudson-vertical.mp4",
+ "layout": "full",
+ "segments": [
+  {
+   "in": 62.0,
+   "out": 96.0,
+   "captions": false
+  }
+ ],
+ "hook": [
+  {
+   "until": 99,
+   "text": "THE HUDSON HERO TRAILER\\N{y}GOES HARD{/y}"
+  }
+ ]
+}

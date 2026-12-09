@@ -1,0 +1,17 @@
+{
+ "src": "footage/s6-vertical.mp4",
+ "layout": "full",
+ "segments": [
+  {
+   "in": 4.6,
+   "out": 38.0,
+   "captions": false
+  }
+ ],
+ "hook": [
+  {
+   "until": 99,
+   "text": "OVERWATCH SEASON 6\\N{y}LOOKS SO GOOD{/y}"
+  }
+ ]
+}

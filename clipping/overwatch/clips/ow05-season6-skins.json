@@ -1,0 +1,17 @@
+{
+ "src": "footage/s6-vertical.mp4",
+ "layout": "full",
+ "segments": [
+  {
+   "in": 98.0,
+   "out": 131.5,
+   "captions": false
+  }
+ ],
+ "hook": [
+  {
+   "until": 99,
+   "text": "THE NEW SEASON 6\\N{y}SKINS{/y}"
+  }
+ ]
+}

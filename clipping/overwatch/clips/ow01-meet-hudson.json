@@ -1,0 +1,21 @@
+{
+ "src": "footage/hudson-vertical.mp4",
+ "layout": "full",
+ "segments": [
+  {
+   "in": 37.0,
+   "out": 67.0,
+   "captions": false
+  }
+ ],
+ "hook": [
+  {
+   "until": 23.3,
+   "text": "OVERWATCH SEASON 6\\N{y}HERO TRAILER{/y}"
+  },
+  {
+   "until": 99,
+   "text": "MEET THE NEW HERO\\N{y}HUDSON{/y}"
+  }
+ ]
+}

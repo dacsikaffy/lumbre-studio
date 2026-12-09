@@ -1,0 +1,17 @@
+{
+ "src": "footage/hudson-vertical.mp4",
+ "layout": "full",
+ "segments": [
+  {
+   "in": 130.4,
+   "out": 152.0,
+   "captions": false
+  }
+ ],
+ "hook": [
+  {
+   "until": 99,
+   "text": "HUDSON LOOKS\\N{y}SO GOOD{/y}"
+  }
+ ]
+}

@@ -17,11 +17,12 @@ Spec fields (times are in SOURCE seconds):
 """
 import json, os, re, subprocess, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = os.path.dirname(os.path.dirname(ROOT))
+SCRIPT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(SCRIPT_ROOT))
+ROOT = os.environ.get("CLIP_ROOT", SCRIPT_ROOT)   # project folder with footage/, clips/, out/
 WHISPER = os.environ.get("WHISPER_CLI", os.path.join(REPO, "tools/whisper/build/bin/whisper-cli"))
 MODEL = os.path.join(REPO, "tools/whisper/models/ggml-small.bin")
-FONTS = os.path.join(ROOT, "fonts")
+FONTS = os.path.join(SCRIPT_ROOT, "fonts")
 FPS = 30
 W, H = 1080, 1920
 VID_Y, VID_H = 540, 840          # where the 16:9 footage sits in the vertical frame
