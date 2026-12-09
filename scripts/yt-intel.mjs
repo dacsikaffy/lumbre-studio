@@ -49,7 +49,30 @@ const QUERIES = {
     'eli cohen', 'entebbe', 'eichmann capture', 'cambridge five', 'kim philby', 'aldrich ames', 'robert hanssen',
     'berlin tunnel', 'operation wrath of god', 'cuban missile crisis', 'u2 spy plane',
   ],
+  // Lumbre (Spanish faith channel): long-form Bible stories. Formats, then characters and events, then the
+  // relationship angle the channel's Shorts are built on.
+  lumbre: [
+    // formats
+    'historias de la biblia', 'historias biblicas', 'historia biblica completa', 'biblia animada', 'historias biblicas animadas',
+    'la biblia narrada', 'documental biblico', 'personajes biblicos', 'mujeres de la biblia', 'historias biblicas para dormir',
+    'misterios de la biblia', 'lo que no te contaron de la biblia', 'la verdadera historia de', 'arqueologia biblica',
+    'toda la historia de la biblia', 'la historia completa de', 'que paso despues biblia', 'como era la vida en tiempos de jesus',
+    // themes with search pull
+    'libro de enoc', 'libros prohibidos de la biblia', 'apocalipsis explicado', 'profecias biblicas', 'nefilim gigantes',
+    'angeles caidos', 'el fin de los tiempos biblia',
+    // Old Testament stories
+    'adan y eva', 'cain y abel', 'el arca de noe', 'torre de babel', 'sodoma y gomorra', 'abraham e isaac', 'jacob y esau',
+    'jose y sus hermanos', 'moises', 'las 10 plagas de egipto', 'sanson y dalila', 'rut y noemi', 'david y goliat',
+    'rey david y betsabe', 'rey salomon', 'reina de saba', 'jezabel', 'profeta elias', 'jonas y la ballena',
+    'daniel en el foso de los leones', 'la reina ester', 'job biblia',
+    // New Testament stories
+    'vida de jesus', 'maria madre de jesus', 'maria magdalena', 'judas iscariote', 'poncio pilato', 'rey herodes',
+    'apostol pedro', 'apostol pablo', 'los 12 apostoles', 'la crucifixion de jesus', 'resurreccion de jesus',
+    // the channel's own lane
+    'historias de amor de la biblia', 'parejas de la biblia',
+  ],
 }[NICHE];
+const LANG = {kothon: 'en', lumbre: 'es'}[NICHE];
 const queries = (opt('queries') && existsSync(opt('queries'))
   ? readFileSync(opt('queries'), 'utf8').split(/\n/).map((s) => s.trim()).filter(Boolean)
   : QUERIES
@@ -59,6 +82,8 @@ const queries = (opt('queries') && existsSync(opt('queries'))
 const NICHE_RE = {
   kothon:
     /spy|spies|espionage|intelligence|mossad|kgb|cia\b|mi6|mi5|stasi|gru\b|fsb|nkvd|agent|defector|double agent|cold war|operation|special forces|seal|delta force|\bsas\b|sniper|assassin|secret|declassified|military|soldier|war\b|commando|mission|soviet|nazi|ww2|wwii|world war|army|navy|raid|hostage|missile/i,
+  lumbre:
+    /biblia|b[ií]blic|jes[uú]s|\bdios\b|cristo|se[nñ]or|profet|ap[oó]stol|evangeli|testamento|cristian|iglesia|[aá]ngel|enoc|apocalipsis|nefilim|fara[oó]n|israel|hebre|templo|salmo|mois[eé]s|\bdavid\b|goliat|salom[oó]n|abraham|\bnoe\b|\bno[eé]\b|magdalena|judas|pilato|herodes|\bpedro\b|\bpablo\b|crucifi|resurrecci|sans[oó]n|jezabel|el[ií]as|jon[aá]s|\bdaniel\b|\bester\b|\bjob\b|\bjacob\b|\bjos[eé]\b|\bcain\b|\bca[ií]n\b|\bad[aá]n\b|babel|sodoma|plagas|\brut\b|betsab[eé]|reina de saba/i,
 }[NICHE];
 
 const CACHE = resolve('study/intel/cache');
@@ -113,7 +138,7 @@ try {
   for (const [qi, q] of queries.entries()) {
     const r = await api('search', {
       part: 'snippet', type: 'video', q, maxResults: 50, order: 'viewCount', publishedAfter: after,
-      relevanceLanguage: 'en', safeSearch: 'none',
+      relevanceLanguage: LANG, safeSearch: 'none',
     });
     hitsByQuery[q] = (r.items ?? []).map((it) => it.id.videoId);
     for (const id of hitsByQuery[q]) if (!videos.has(id)) videos.set(id, {id, queries: []});
@@ -146,7 +171,13 @@ const english = (t) => {
   return L.length > 0 && L.filter((c) => c.charCodeAt(0) < 128).length / L.length > 0.97 &&
     !/\b(como|mataram|jak|kaise|ka|ki|ke|hai|se|ne|kya|der|die|und|les|el|los|las|del|di|il)\b/i.test(t);
 };
-const isClean = (v) => english(v.title) && ONNICHE.test(v.title) && !OFF.test(`${v.title} ${v.channel}`);
+// Spanish, on-niche narrated stories: no films, series, music, sermons or Portuguese (the Bible niche is full of them)
+const OFF_ES = /pel[ií]cula|full movie|trailer|cap[ií]tulo \d|novela|serie\b|temporada|canci[oó]n|m[uú]sica|alabanza|adoraci[oó]n|letra|karaoke|minecraft|roblox|fortnite|\ben vivo\b|\blive\b|directo|pr[eé]dica|predicaci[oó]n|serm[oó]n|pastor|culto|estudio b[ií]blico|reflexi[oó]n del d[ií]a|devocional|oraci[oó]n de la|anime|dibujos para ni[nñ]os|para ni[nñ]os|infantil/i;
+const spanish = (t) => /[áéíóúñ¿¡]|\b(el|la|los|las|del|que|de|y|en|historia|biblia|nadie|nunca|por|qu[eé]|c[oó]mo)\b/i.test(t) &&
+  !/ção|ções|ões|\bnão\b|\bvocê\b|\bdos\b|\bdo\b|\bda\b|\bhistória da\b|\bem\b|\bpara o\b|\bele\b|\bela\b/i.test(t);
+const isClean = NICHE === 'lumbre'
+  ? (v) => spanish(v.title) && NICHE_RE.test(v.title) && !OFF_ES.test(`${v.title} ${v.channel}`)
+  : (v) => english(v.title) && ONNICHE.test(v.title) && !OFF.test(`${v.title} ${v.channel}`);
 const all = [...videos.values()].filter((v) => v.title);
 const longform = all.filter((v) => v.dur >= 180 && NICHE_RE.test(`${v.title} ${v.tags} ${v.desc}`));
 
@@ -218,7 +249,10 @@ try {
     for (const t of r.items ?? []) {
       const s = t.snippet.topLevelComment.snippet;
       const txt = s.textDisplay.replace(/\s+/g, ' ');
-      if (/(do|make|cover)( a| one| an)? (video|episode|one)|please (do|cover|make)|you should (do|cover|make)|next (video|episode|one)|part 2|can you (do|make|cover)/i.test(txt))
+      const REQ = NICHE === 'lumbre'
+        ? /\b(haz|hagan|has|haga|hacer|podr[ií]as|pueden|podr[ií]an)\b.{0,30}\b(video|historia|uno|una)\b|por favor (haz|hagan|cuenten|cuenta|hablen|habla)|me gustar[ií]a (que|ver)|pr[oó]ximo video|siguiente video|segunda parte|parte 2|cu[eé]ntanos|cuenten|hablen de|habla de|ojal[aá] (hagan|hicieran|hables)/i
+        : /(do|make|cover)( a| one| an)? (video|episode|one)|please (do|cover|make)|you should (do|cover|make)|next (video|episode|one)|part 2|can you (do|make|cover)/i;
+      if (REQ.test(txt))
         requests.push({video: v.id, likes: s.likeCount, text: txt.slice(0, 300)});
     }
   }
