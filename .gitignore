@@ -47,3 +47,4 @@ scripts/race-stills.mjs
 .DS_Store
 Thumbs.db
 public/kothon/ep04/ep04-mix.wav
+public/kothon/shorts/*-mix.wav

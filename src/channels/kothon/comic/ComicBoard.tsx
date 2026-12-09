@@ -23,8 +23,12 @@ import {C, FONT, Paper} from '../look';
 const LETTER = loadComicNeue('normal', {weights: ['700']}).fontFamily;
 export const SFXFONT = loadBangers().fontFamily;
 
-const SW = 1920;
-const SH = 1080;
+/**
+ * Screen size in px. 16:9 episodes are 1920×1080; the vertical Shorts (comic scroll) are 1080×1920. ComicBoard sets it
+ * from the composition at the start of every render, before any camera maths runs (one composition per render).
+ */
+let SW = 1920;
+let SH = 1080;
 const IMG_AR = 2752 / 1536;
 
 // ---------- types ----------
@@ -775,7 +779,9 @@ const PageCamera: React.FC<{pages: Page[]; keys: CamKey[]; idx: number; t: numbe
  */
 export const ComicBoard: React.FC<{pages: Page[]; keys: CamKey[]; turn?: number; time?: number}> = ({pages, keys, turn = 0.9, time}) => {
   const curFrame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
+  SW = width;
+  SH = height;
   const t = time ?? curFrame / fps;
   const frame = Math.round(t * fps);
   const starts = pages.map((_, i) => Math.min(...keys.filter((k) => k.page === i).map((k) => k.t)));

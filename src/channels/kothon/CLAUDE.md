@@ -1,6 +1,6 @@
 # Kothon Files (code name `kothon`)
 
-Long-form only YouTube channel, English. Handle @KothonFiles, display name "Kothon Files". Military and intelligence
+YouTube channel, English: long-form episodes, plus vertical comic-scroll Shorts (from Dec 2026, the user's decision). Handle @KothonFiles, display name "Kothon Files". Military and intelligence
 storytelling, pure entertainment, dramatized from public sources. Started Dec 2026.
 
 Only the **(shared, all channels)** sections of the root `CLAUDE.md` apply here. Nothing from Lumbre, HauteSaint or
@@ -139,6 +139,19 @@ The user's idea: each stage is a comic page, and the camera glides from panel to
   - the SFX bus is limited to −7 dBFS (20 low hits stack up), then glue compression and two-pass loudnorm → −14 LUFS / −1.4 dBTP;
   - writes `public/kothon/ep04/ep04-mix.wav` (gitignored, 160 MB).
 - **Render:** 2.3 frames/s in a 4-core container (~3 h for the episode). `out/kothon/ep04/render.sh` is a detached (`setsid nohup`) driver: it bundles once and renders 3600-frame chunks (~26 min each), skipping finished ones (`.done` markers).
+
+## Shorts: vertical comic scroll (Dec 2026, `shorts/`, first one `KTH-Short01`)
+A standalone 50–60 s story cut from an episode's material (not a trailer): 1080×1920, 30 fps, one tall webtoon strip.
+- The strongest claim is line 1, with a twist that pays it off at the end. The script and ElevenLabs block go in `guiones/kothon/sh<nn>-<slug>.md`.
+- `shorts/strip.ts` `buildStrip()` stacks panels 1400 wide (page 1500, gutter 56) into one `Page` for `ComicBoard`, which now takes its screen size from the composition.
+  - The camera lands on each panel at `cue − 0.4`. `land` sets the framing on arrival, `visits` push in or snap out, and `back: true` goes back up the strip on purpose.
+  - A panel 1900 tall needs z ≥ 1.45 to fill the phone screen; about 1250 shows a wider crop.
+  - SFX come automatically from the strip (whoosh per panel, typing, stamps, breakouts) plus hand cues.
+- `shorts/timeline.ts` uses the same anchors as FILE 004 (`^` word, `BEATS` put back).
+  - Until the voice exists, `node scripts/kothon-short-estimate.mjs <script.md> kothon-sh<nn>` writes estimated word timings (165 wpm).
+  - Once the voice exists, run tighten, then `npm run narration -- public/kothon/sh<nn>.mp3 kothon-sh<nn> en`, then check the anchors.
+- `shorts/Captions.tsx`: 1–3 word captions in Anton, cream with an ink outline, keywords in red, at y 1290; the first chunk is visible on frame 0.
+- Sound: `python3 scripts/kothon-short-mix.py sh<nn>` (the FILE 004 chain, reading `MIX` from the data module) writes `public/kothon/shorts/sh<nn>-mix.wav`. Render with `--props='{"narration":true}'`.
 
 ## Brand
 `brand.tsx`: logos `KTH-Logo-A/B/C` (800×800; YouTube shows a circle; C, the redacted K, is the pick) and banners `KTH-Banner-A/B` (2560×1440, text inside the 1546×423 safe area). Render with `npx remotion still`.
