@@ -1,0 +1,38 @@
+{
+  "src": "footage/clipping-assets/clip-2129390292537151488.mp4",
+  "segments": [
+    {
+      "in": 5.8,
+      "out": 8.4,
+      "impact": 7.65,
+      "captions": false
+    },
+    {
+      "in": 6.8,
+      "out": 8.0,
+      "speed": 0.4,
+      "zoom": 1.3,
+      "tag": "REPLAY",
+      "captions": false
+    },
+    {
+      "in": 8.8,
+      "out": 16.5,
+      "cap_until": 12.0
+    }
+  ],
+  "hook": [
+    {
+      "until": 1.9,
+      "text": "HE PUNCHES\\N{y}GOING BACKWARDS{/y}"
+    },
+    {
+      "until": 99,
+      "text": "AND THAT'S\\N{y}A PROBLEM{/y}"
+    }
+  ],
+  "lower": "VARGAS vs CROWDER",
+  "event": "BKB 62 \u00b7 LOS ANGELES",
+  "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
+  "cta_secs": 2.5
+}

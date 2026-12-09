@@ -120,12 +120,12 @@ def build_ass(spec, segs_map, total, words, path):
             continue
         sp = s.get("speed", 1.0)
         for w in words:
-            if s["in"] <= w["a"] < s["out"]:
+            if max(s["in"], s.get("cap_from", 0)) <= w["a"] < min(s["out"], s.get("cap_until", 1e9)):
                 a = o0 + (w["a"] - s["in"]) / sp
                 b = min(o1, o0 + (w["b"] - s["in"]) / sp)
                 if spec.get("cta") and a >= cta_t:
                     continue
-                txt = re.sub(r"[^\w'@&-]", "", w["w"].upper())
+                txt = re.sub(r"[^\w'@&-]", "", w["w"].upper()).strip("-")
                 txt = fix.get(txt, txt)
                 if txt and not re.fullmatch(r"(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN)", txt) or spec.get("keep_counts"):
                     mapped.append([a, max(b, a + 0.12), txt, w["w"][-1] in ".,!?"])
@@ -152,6 +152,8 @@ def build_ass(spec, segs_map, total, words, path):
                 "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
                 "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
                 "Alignment, MarginL, MarginR, MarginV, Encoding\n")
+        if spec.get("layout") == "full":
+            st = [x.replace(",1405,1", ",1660,1").replace(",1505,1", ",1760,1").replace(",1610,1", ",1480,1") for x in st]
         for s in st:
             f.write("Style: " + s + "\n")
         f.write("\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")

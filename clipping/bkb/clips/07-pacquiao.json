@@ -1,0 +1,10 @@
+{
+  "src": "footage/clipping-assets/BKB_62_-_Manny_Pacquiao.mov",
+  "layout": "full",
+  "segments": [{"in": 0.0, "out": 16.3, "captions": false}],
+  "hook": [{"until": 99, "text": "{y}MANNY PACQUIAO{/y}\\NPULLED UP TO BKB 62"}],
+  "lower": "MANNY PACQUIAO",
+  "event": "BKB 62 · LOS ANGELES",
+  "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
+  "cta_secs": 2.5
+}

@@ -1,0 +1,17 @@
+{
+  "src": "footage/clipping-assets/clip-2129415475662577664.mp4",
+  "segments": [
+    {"in": 0.4, "out": 3.6, "impact": 2.6, "captions": false},
+    {"in": 1.8, "out": 3.0, "speed": 0.4, "zoom": 1.3, "tag": "REPLAY", "captions": false},
+    {"in": 6.8, "out": 11.0, "captions": false},
+    {"in": 17.2, "out": 21.2, "captions": false}
+  ],
+  "hook": [
+    {"until": 2.2, "text": "TRAPPED IN\\N{y}THE CORNER{/y}"},
+    {"until": 99, "text": "{y}ANGULO{/y} FOUND\\NTHE OPENING"}
+  ],
+  "lower": "ANGULO vs MORA",
+  "event": "BKB 62 · LOS ANGELES",
+  "cta": "FOLLOW {y}@BKBBAREKNUCKLE{/y}\\NFOR MORE FIGHTS LIKE THIS",
+  "cta_secs": 2.5
+}
