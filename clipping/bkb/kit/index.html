@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutch Cuts Posting Kit</title>
+<meta name="claude:search" content="A posting run sheet for a batch of short vertical fight clips. Each clip has a time slot, a thumbnail and one-tap copy buttons for the TikTok, Instagram, Facebook, YouTube Shorts and X captions, with checkboxes to tick off each platform as it is scheduled. Dark broadcast-rundown look with a progress counter, like a TV run-of-show or a social media content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, used on a phone between posts
+   IDEA a broadcast run-of-show: slots in order, big hanging times, each segment ticked off as it airs
+   PICTURE the rundown itself: hanging times, clip thumbnails, per-platform rows with copy and tick
+   COLOUR near-black ground, white ink, brand yellow for times and done states, red for the live/next marker
+   TYPE Anton for times and titles, Inter for captions and controls
+   LAYOUT laptop: progress bar across the top, rundown in one 900px column, how-to beside it; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#0b0b0f);--panel:light-dark(#ffffff,#15151c);--line:light-dark(#dcdcd6,#2a2a34);--ink:light-dark(#101014,#f3f3f5);--mute:light-dark(#5b5b66,#a3a3b0);--y:light-dark(#b88a00,#ffc800);--yb:#ffc800;--r:#e8202a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:5;background:#0b0b0f;color:#fff;padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top img{width:40px;height:40px;border-radius:50%}
+.top h1{font:400 26px/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}
+.top h1 b{color:var(--yb);font-weight:400}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:10px;background:#2a2a34;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yb);width:0;transition:width .3s}
+.cnt{font:400 22px Anton,Impact,sans-serif;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.day{font:400 30px/1.05 Anton,Impact,sans-serif;margin:26px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.day:first-child{margin-top:0}
+.slot{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;margin-bottom:18px}
+.time{font:400 34px/1 Anton,Impact,sans-serif;color:var(--y);white-space:nowrap;padding-top:4px}
+.time small{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.card.done{opacity:.55}
+.thumb{width:96px;height:170px;object-fit:cover;border-radius:6px;background:#000}
+.card h3{font:400 24px/1.05 Anton,Impact,sans-serif;margin:0 0 4px}
+.file{font-size:13px;color:var(--mute);margin:0 0 10px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.row label{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
+.row input{width:22px;height:22px;accent-color:var(--yb)}
+.pf{font-weight:700;font-size:15px}
+.pf span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row.ok .pf{text-decoration:line-through;color:var(--mute)}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--y)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button.cp{background:var(--yb);color:#111;border-color:var(--yb)}
+button.cp.did{background:transparent;color:var(--ink)}
+details{margin-top:8px;font-size:14px;color:var(--mute)}
+details pre{white-space:pre-wrap;font:13px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);padding:10px;border-radius:6px;margin:6px 0 0}
+.side{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.side h2{font:400 24px/1.05 Anton,Impact,sans-serif;margin:0 0 10px}
+.side h4{margin:14px 0 4px;font-size:15px}
+.side p,.side li{font-size:14px;margin:0 0 6px;color:var(--mute)}
+.side ul{padding-left:18px;margin:0}
+.must{border-left:4px solid var(--r);padding:8px 10px;background:var(--bg);border-radius:0 6px 6px 0;margin-bottom:12px}
+.must p{color:var(--ink)}
+.reset{margin-top:12px;width:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yb);color:#111;font-weight:700;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr);gap:4px}.time{font-size:28px}.time small{display:inline;margin-left:8px}.card{grid-template-columns:72px minmax(0,1fr);padding:12px}.thumb{width:72px;height:128px}.row{grid-template-columns:44px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo-s.png" alt="Clutch Cuts logo">
+  <h1>CLUTCH <b>CUTS</b> · BKB BATCH 1</h1>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><div class="cnt" id="cnt">0 / 35</div></div>
+</header>
+<div class="wrap">
+  <main id="list"></main>
+  <aside class="side">
+    <h2>How to schedule free</h2>
+    <div class="must">
+      <p><b>Every post:</b> tag @bkbbareknuckle in the caption <b>and</b> as a tag on the post. No links. Link each account in Content Rewards before its first post.</p>
+    </div>
+    <h4>Instagram + Facebook (one upload)</h4>
+    <ul><li>Meta Business Suite app → Create → Reel → pick both your IG and FB accounts.</li><li>Paste the caption, tag @bkbbareknuckle, then Schedule.</li><li>Needs a professional IG account linked to your FB page. Free.</li></ul>
+    <h4>TikTok</h4>
+    <ul><li>Upload in TikTok or TikTok Studio → paste caption → mention @bkbbareknuckle → Schedule (if your app doesn't show it, use TikTok Studio on the web).</li><li>Turn on the "AI-generated content" label only if you add AI elements; these are real footage.</li></ul>
+    <h4>YouTube Shorts</h4>
+    <ul><li>YouTube app → + → Short → paste title → Visibility → Schedule. Paste the description after upload in YouTube Studio if the app hides it.</li></ul>
+    <h4>X</h4>
+    <ul><li>Post at the slot time with the X caption (it fits the 280 limit). Use the composer's schedule icon if your account has it.</li></ul>
+    <h4>After it's live</h4>
+    <ul><li>Submit each post link in Content Rewards right away.</li></ul>
+    <button class="reset" id="reset">Clear all ticks</button>
+  </aside>
+</div>
+<div class="toast" id="toast">Copied</div>
+<script>
+{
+const CTA = "Fastest growing bare knuckle boxing company in combat sports. Follow @bkbbareknuckle for more fights like this.";
+const B63 = " BKB 63 is December 19 at Foxwoods.";
+const TAGS = " #BKB62 #BKB #BareKnuckleBoxing";
+const clips = [
+  {id:"03-altamimi-ko",day:"Tue Dec 9",t:"19:00",title:"Altamimi · 6 seconds",
+   lead:"6 seconds ⏱️ Adel Altamimi vs Liam Howell, one of the fastest finishes in BKB history.",b63:false,
+   yt:"Adel Altamimi KO in 6 seconds | BKB 62 #Shorts",
+   x:"6 seconds. Adel Altamimi vs Liam Howell at #BKB62, one of the fastest finishes in BKB history ⏱️ Follow @bkbbareknuckle for more fights like this. #BKB #BareKnuckleBoxing"},
+  {id:"01-rahman-ko",day:"Wed Dec 10",t:"12:00",title:"Rahman debut KO",
+   lead:"Sharif Rahman made his BKB debut count vs Jimmy Williams 💥 His dad was a heavyweight champ, and he hits like one.",b63:false,
+   yt:"Heavyweight champ's son KOs in BKB debut | Sharif Rahman #Shorts",
+   x:"His dad was a heavyweight champ, and he hits like one 💥 Sharif Rahman's BKB debut vs Jimmy Williams at #BKB62. Follow @bkbbareknuckle for more fights like this. #BKB #BareKnuckleBoxing"},
+  {id:"07-pacquiao",day:"Wed Dec 10",t:"19:00",title:"Pacquiao at BKB 62",
+   lead:"Manny Pacquiao pulled up to BKB 62 🐐",b63:true,
+   yt:"Manny Pacquiao pulled up to BKB 62 #Shorts",
+   x:"Manny Pacquiao pulled up to #BKB62 in Los Angeles 🐐 Fastest growing bare knuckle boxing company in combat sports. Follow @bkbbareknuckle for more. #BKB #BareKnuckleBoxing"},
+  {id:"02-chalmers-ko",day:"Thu Dec 11",t:"12:00",title:"Chalmers stays perfect",
+   lead:"Aaron Chalmers stays perfect vs JD Burns 🔥 Watch the double right hand.",b63:true,
+   yt:"Aaron Chalmers stays perfect | BKB 62 KO #Shorts",
+   x:"Aaron Chalmers stays perfect 🔥 Watch the double right hand vs JD Burns at #BKB62. Follow @bkbbareknuckle for more fights like this. BKB 63 is December 19 at Foxwoods. #BKB #BareKnuckleBoxing"},
+  {id:"04-vargas-ko",day:"Thu Dec 11",t:"19:00",title:"Vargas punches backwards",
+   lead:"He punches going backwards… and that's a problem 😳 Anthony Vargas vs Javon Crowder, his BKB debut.",b63:false,
+   yt:"He punches going backwards | Anthony Vargas BKB debut #Shorts",
+   x:"He punches going backwards… and that's a problem 😳 Anthony Vargas' BKB debut vs Javon Crowder at #BKB62. Follow @bkbbareknuckle for more fights like this. #BKB #BareKnuckleBoxing"},
+  {id:"06-angulo-ko",day:"Fri Dec 12",t:"12:00",title:"Angulo finds the opening",
+   lead:"Trapped in the corner, and Alfredo Angulo found the opening vs Oscar Mora 👊",b63:true,
+   yt:"Alfredo Angulo finds the opening | BKB 62 #Shorts",
+   x:"Trapped in the corner, and Alfredo Angulo found the opening vs Oscar Mora 👊 #BKB62. Follow @bkbbareknuckle for more fights like this. BKB 63 is December 19 at Foxwoods. #BKB"},
+  {id:"05-liera-spivey-ko",day:"Fri Dec 12",t:"19:00",title:"Liera: that's the shot",
+   lead:"Right hand over the top. That's the shot 🎯 Sam Liera vs Austin Spivey at BKB 62.",b63:false,
+   yt:"Right hand over the top | Sam Liera KO at BKB 62 #Shorts",
+   x:"Right hand over the top. That's the shot 🎯 Sam Liera vs Austin Spivey at #BKB62. Follow @bkbbareknuckle for more fights like this. #BKB #BareKnuckleBoxing"}
+];
+const full = c => c.lead + " " + CTA + (c.b63 ? B63 : "") + TAGS;
+const plats = [
+  {k:"tt",n:"TikTok",off:0,txt:full},
+  {k:"ig",n:"Instagram + Facebook Reels",off:15,txt:full},
+  {k:"yt",n:"YouTube Shorts",off:30,txt:c=>c.yt+"\n\n"+full(c),note:"title, blank line, description"},
+  {k:"x",n:"X",off:45,txt:c=>c.x}
+];
+const KEY="cc-bkb1-ticks";
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const plus=(t,m)=>{const[h,mm]=t.split(":").map(Number);const d=h*60+mm+m;return String(Math.floor(d/60)).padStart(2,"0")+":"+String(d%60).padStart(2,"0")};
+const total=clips.length*5;
+function render(){
+  let html="",last="";
+  for(const c of clips){
+    if(c.day!==last){html+=`<h2 class="day">${esc(c.day)}</h2>`;last=c.day}
+    const all=plats.every(p=>ticks[c.id+p.k]);
+    html+=`<section class="slot"><div class="time">${esc(c.t)}<small>your local time</small></div>
+    <div class="card${all?" done":""}"><img class="thumb" src="${esc(c.id)}.jpg" alt="Frame from ${esc(c.title)}">
+    <div><h3>${esc(c.title)}</h3><p class="file">${esc(c.id)}.mp4</p>`+
+    plats.map(p=>`<div class="row${ticks[c.id+p.k]?" ok":""}"><label><input type="checkbox" data-t="${esc(c.id+p.k)}"${ticks[c.id+p.k]?" checked":""} aria-label="${esc(p.n)} scheduled"></label>
+      <div class="pf">${esc(p.n)}<span>${esc(plus(c.t,p.off))}${p.note?" · "+esc(p.note):""}${p.k==="x"?" · "+p.txt(c).length+"/280":""}</span></div>
+      <button class="cp" data-c="${esc(c.id)}" data-p="${p.k}">Copy</button></div>`).join("")+
+    `<details><summary>Show caption</summary><pre>${esc(full(c))}</pre></details></div></div></section>`;
+  }
+  document.getElementById("list").innerHTML=html;
+  const n=Object.keys(ticks).filter(k=>ticks[k]).length*1+Object.keys(ticks).filter(k=>ticks[k]&&k.endsWith("ig")).length;
+  document.getElementById("cnt").textContent=Math.min(n,total)+" / "+total;
+  document.getElementById("bar").style.width=Math.min(100,n/total*100)+"%";
+}
+const toast=document.getElementById("toast");
+function flash(msg){toast.textContent=msg;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1300)}
+document.getElementById("list").addEventListener("click",async e=>{
+  const b=e.target.closest("button.cp");if(!b)return;
+  const c=clips.find(x=>x.id===b.dataset.c),p=plats.find(x=>x.k===b.dataset.p);
+  const text=p.txt(c);
+  try{await navigator.clipboard.writeText(text);b.textContent="Copied";b.classList.add("did");flash(p.n+" caption copied")}
+  catch(err){const pre=b.closest(".card").querySelector("details");pre.open=true;pre.querySelector("pre").textContent=text;flash("Copy blocked: select the text below")}
+});
+document.getElementById("list").addEventListener("change",e=>{
+  const t=e.target.dataset.t;if(!t)return;ticks[t]=e.target.checked;save();render();
+});
+document.getElementById("reset").addEventListener("click",()=>{ticks={};save();render()});
+render();
+}
+</script>
+</body>
+</html>
