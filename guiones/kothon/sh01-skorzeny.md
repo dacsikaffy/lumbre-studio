@@ -46,8 +46,8 @@ Save as `narration/raw/kothon/sh01.mp3` (or just send it in the chat). Read the 
 voice drags "Not just any Nazi", re-roll only that sentence.
 
 ## Edit notes
-- Beats put back after tightening: before "He says yes." (0.6 s), before "The letter was a fake." (0.7 s).
+- Beats put back after tightening: before "He says yes." (0.6 s), before "Names." (0.45 s), before "The letter was a fake." (0.75 s).
 - Sound: a hit on frame 0, a low pulse under the hook, a bed that drops out for "He says yes." and for the last line,
   a stamp hit on "The Mossad wrote it." (the camera scrolls back up to the letter and FORGED slams onto it).
-- Captions: 1–3 words at a time, Anton, white with an ink outline, the key word in oxblood, at y ≈ 1350 (clear of
+- Captions: 1–3 words at a time, Anton, cream with an ink outline, the key word in red, at y ≈ 1290 (clear of
   the Shorts UI at the bottom and the right edge).
