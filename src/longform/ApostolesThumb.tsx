@@ -140,3 +140,91 @@ export const ApoThumbAbajo: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/* ---------- v2 (10 Dec 2026): measured against the niche's top 48 thumbnails ----------
+ * The winners are warm and glowing, with one dominant subject. v1 B and C were too dark (L 28 / 25 vs 39 median,
+ * 56–67 % of the frame near-black vs 31 %), C was cold (31 % warm vs 57 %), and A had twice the niche's edge density
+ * (twelve equal cards, no focal point). v2: one hero per thumbnail, warm light, bigger faces, less clutter. */
+const cut = (f: string) => staticFile(`longform/apostoles/cut/${f}.png`);
+const rim = (c: string, w: number) =>
+  [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `drop-shadow(${(Math.cos((a * Math.PI) / 180) * w).toFixed(1)}px ${(Math.sin((a * Math.PI) / 180) * w).toFixed(1)}px 0 ${c})`).join(' ');
+
+const Fallen: React.FC<{f: string; x: number; y: number; d: number; seed: number}> = ({f, x, y, d, seed}) => {
+  const iw = d * 3.4;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: d, height: d}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', border: `4px solid ${CREAM}`, boxSizing: 'border-box', background: CREAM, boxShadow: '0 5px 12px rgba(0,0,0,0.5)'}}>
+        <Img src={cast(f)} style={{position: 'absolute', width: iw, left: d / 2 - iw / 2 - 4, top: -d * 0.2, filter: 'grayscale(0.6) brightness(0.85) contrast(1.05)'}} />
+      </div>
+      <MarkerX w={d} h={d} seed={seed} />
+    </div>
+  );
+};
+
+/** A v2: Juan big and glowing, the other eleven small and crossed out. */
+export const ApoThumbWall2: React.FC = () => {
+  const others = WALL.filter((c) => c.f !== 'p04-juan');
+  const D = 98;
+  const GX = 612;
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 95% at 24% 46%, #ffe08a 0%, #f0a83a 24%, #b8621c 52%, #4a2408 82%, #241004 100%)'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 24% 40%, rgba(255,255,235,0.85) 0%, rgba(255,240,190,0.0) 26%)'}} />
+      <Img src={cut('p04-juan')} style={{position: 'absolute', width: 1000, left: -222, top: 150, filter: `${rim(GOLD, 5)} drop-shadow(0 0 30px rgba(255,220,120,0.9)) contrast(1.06) saturate(1.1)`}} />
+      <div style={{position: 'absolute', left: GX - 8, width: 650, top: 14, textAlign: 'center', fontFamily: ANTON, textTransform: 'uppercase', lineHeight: 0.98}}>
+        <div style={{fontSize: 122, color: GOLD, textShadow: `${outline(INK, 8)}, 0 8px 24px rgba(0,0,0,0.6)`}}>no pudieron</div>
+        <div style={{fontSize: 150, color: '#fff', textShadow: `${outline(INK, 9)}, 0 8px 24px rgba(0,0,0,0.6)`}}>matarlo</div>
+      </div>
+      {others.map((c, i) => {
+        const row = i < 6 ? 0 : 1;
+        const col = row ? i - 6 : i;
+        const n = row ? 5 : 6;
+        const x = GX + (636 - n * D - (n - 1) * 8) / 2 + col * (D + 8);
+        return <Fallen key={c.f} f={c.f} x={x} y={330 + row * (D + 10)} d={D} seed={i + 3} />;
+      })}
+      <div style={{position: 'absolute', left: GX, width: 636, top: 548, textAlign: 'center', fontFamily: ANTON, fontSize: 56, color: '#fff', textTransform: 'uppercase', textShadow: outline(INK, 6)}}>
+        a los otros once, sí
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** B v2: tighter on the face, lit by the fire, bigger bubble. */
+export const ApoThumbFuego2: React.FC = () => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '45% 42%'}}>
+      <Img src={cast('tb-pedro-fuego')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(1.24) contrast(1.06) saturate(1.22)'}} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 70% at 8% 100%, rgba(255,140,40,0.7) 0%, rgba(255,120,30,0.25) 40%, rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 30% 40% at 45% 40%, rgba(255,190,120,0.28) 0%, rgba(0,0,0,0) 100%)', mixBlendMode: 'screen'}} />
+    <svg width={1280} height={720} style={{position: 'absolute', left: 0, top: 0}}>
+      <g stroke={INK} strokeWidth={8} strokeLinejoin="round" fill="#fffdf6">
+        <path d="M 905 318 L 752 378 L 862 296 Z" />
+        <ellipse cx={1040} cy={176} rx={226} ry={156} />
+      </g>
+      <path d="M 893 310 L 768 372 L 866 290 Z" fill="#fffdf6" />
+    </svg>
+    <div style={{position: 'absolute', left: 834, width: 412, top: 44, height: 264, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      fontFamily: BANGERS, fontSize: 104, lineHeight: 0.96, color: INK, textAlign: 'center', letterSpacing: 2, transform: 'rotate(-3deg)'}}>
+      <div>NO LO</div>
+      <div>CONOZCO.</div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** C v2: bigger head, Rome's glow along the (upside-down) rooftops, and the subline names him. */
+export const ApoThumbAbajo2: React.FC = () => (
+  <AbsoluteFill style={{background: '#0d1030'}}>
+    <AbsoluteFill style={{transform: 'rotate(180deg) scale(1.14)', transformOrigin: '50% 50%'}}>
+      <AbsoluteFill style={{transform: 'translate(-5%, 0%)'}}>
+        <Img src={cast('tc-pedro-anciano')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(1.18) contrast(1.06) saturate(1.12)'}} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,30,0.85) 0%, rgba(255,150,60,0.45) 20%, rgba(255,150,60,0) 46%)', mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 26% 40% at 36% 62%, rgba(255,200,120,0.4) 0%, rgba(0,0,0,0) 100%)', mixBlendMode: 'screen'}} />
+    <div style={{position: 'absolute', right: 46, top: 150, textAlign: 'right', fontFamily: ANTON, textTransform: 'uppercase', lineHeight: 0.94}}>
+      <div style={{fontSize: 178, color: GOLD, textShadow: `${outline(INK, 9)}, 0 0 44px rgba(255,200,80,0.35)`}}>boca</div>
+      <div style={{fontSize: 178, color: GOLD, textShadow: `${outline(INK, 9)}, 0 0 44px rgba(255,200,80,0.35)`}}>abajo</div>
+      <div style={{fontSize: 62, marginTop: 14, color: '#fff', textShadow: outline(INK, 6)}}>lo pidió pedro</div>
+    </div>
+  </AbsoluteFill>
+);
