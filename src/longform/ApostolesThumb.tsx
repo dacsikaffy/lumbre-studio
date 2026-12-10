@@ -10,6 +10,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont as loadAnton} from '@remotion/google-fonts/Anton';
 import {loadFont as loadBangers} from '@remotion/google-fonts/Bangers';
+import {loadFont as loadCinzel} from '@remotion/google-fonts/Cinzel';
 
 const {fontFamily: ANTON} = loadAnton();
 const {fontFamily: BANGERS} = loadBangers();
@@ -227,4 +228,51 @@ export const ApoThumbAbajo2: React.FC = () => (
       <div style={{fontSize: 62, marginTop: 14, color: '#fff', textShadow: outline(INK, 6)}}>lo pidió pedro</div>
     </div>
   </AbsoluteFill>
+);
+
+/* ---------- A v3 (10 Dec 2026): the empty table. A2 read as a Canva collage (cut-out on a gradient, clip-art circles);
+ * A3 is one integrated illustration (Flow TA): old Juan alone at the Last Supper table, eleven cups upside down.
+ * Type: gold with a carved bevel, two layers (a dark extruded/outlined base, the gradient fill on top), because
+ * text-shadow paints over a background-clip:text fill. */
+const {fontFamily: CINZEL} = loadCinzel('normal', {weights: ['900'], subsets: ['latin', 'latin-ext']});
+const GOLD_FILL = 'linear-gradient(180deg, #fff8d6 0%, #ffe07a 30%, #f2b232 55%, #c97a12 78%, #ffe9a0 100%)';
+const extrude = (depth: number) =>
+  [...Array.from({length: depth}, (_, i) => `0 ${i + 1}px 0 #4a2606`), outline('#120a04', 5), `0 ${depth + 6}px 26px rgba(0,0,0,0.75)`].join(', ');
+
+const GoldWord: React.FC<{text: string; size: number; font: string; spacing?: number; depth?: number}> = ({text, size, font, spacing = 0, depth = 7}) => (
+  <div style={{position: 'relative', fontFamily: font, fontSize: size, lineHeight: 1, letterSpacing: spacing, whiteSpace: 'nowrap', textTransform: 'uppercase'}}>
+    <div style={{color: '#7a440c', textShadow: extrude(depth)}}>{text}</div>
+    <div style={{position: 'absolute', left: 0, top: 0, background: GOLD_FILL, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>{text}</div>
+  </div>
+);
+
+const Mesa: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <Img src={cast('ta-mesa')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(1.18) contrast(1.08) saturate(1.42) sepia(0.08)'}} />
+    {/* the lamp's warmth on the table and on his face */}
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 34% 40% at 47% 80%, rgba(255,170,70,0.55) 0%, rgba(255,140,40,0.18) 45%, rgba(0,0,0,0) 75%)', mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 24% 34% at 27% 30%, rgba(255,200,130,0.3) 0%, rgba(0,0,0,0) 100%)', mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 85% at 40% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)'}} />
+    {children}
+  </AbsoluteFill>
+);
+
+/** A v3, Anton: the YouTube-standard heavy type. */
+export const ApoThumbMesa: React.FC = () => (
+  <Mesa>
+    <div style={{position: 'absolute', right: 40, top: 34, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4}}>
+      <GoldWord text="solo quedó" size={118} font={ANTON} spacing={1} />
+      <GoldWord text="él" size={176} font={ANTON} spacing={2} depth={9} />
+    </div>
+  </Mesa>
+);
+
+/** A v3, Cinzel: the carved, biblical-epic serif the niche's premium channels use. */
+export const ApoThumbMesaSerif: React.FC = () => (
+  <Mesa>
+    <div style={{position: 'absolute', right: 36, top: 30, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6}}>
+      <GoldWord text="solo quedó" size={90} font={CINZEL} spacing={1} />
+      <GoldWord text="él" size={170} font={CINZEL} spacing={4} depth={9} />
+    </div>
+  </Mesa>
 );
