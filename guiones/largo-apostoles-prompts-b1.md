@@ -9,6 +9,8 @@
 
 **Settings:** Flow's best image model, 16:9, the largest download Flow offers. Send back P1–P12, J2, TB and TC.
 
+**Numbering = the user's Flow slots** (changed 10 Dec 2026): P8 Santiago de Alfeo, P9 Tadeo, P10 Simón, P11 Judas, **P12 Mateo**.
+
 **Check every take before you send it:**
 - Same framing in all twelve portraits: head and shoulders, looking at the viewer, on a plain cream background. The face sits in the top two thirds, because the engine stamps the chest (BIBLIA / TRADICIÓN, a red X, John's gold circle).
 - No halos, crosses, flames above heads or medallions. Reject takes that add them, since Catholic iconography measured weaker in our thumbnail study.
@@ -52,29 +54,29 @@ Detailed comic-book illustration with clean confident black ink outlines and fla
 Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A serious, sharp-featured man of about 33 with short dark hair, a short trimmed beard and thoughtful narrowed eyes, one eyebrow raised in doubt, in a sand-coloured tunic with a striped travelling shawl. Bold, simple, instantly readable face.
 ```
 
-**P8 · Mateo (Matthew)** (attach P1)
-```
-Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A well-groomed man of about 42 with a neatly trimmed dark beard and neat oiled hair, intelligent watchful eyes, in a finer deep indigo robe with a cream sash, a reed pen tucked into the sash: a former tax collector who became a writer. Bold, simple, instantly readable face.
-```
-
-**P9 · Santiago, hijo de Alfeo (James the Less)** (attach P1)
+**P8 · Santiago, hijo de Alfeo (James the Less)** (attach P1)
 ```
 Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A quiet, thin man of about 35 with a long narrow face, a receding hairline, short brown hair, a short sparse brown beard and calm modest eyes, in a plain undyed tunic with a brown wool shawl. Bold, simple, instantly readable face.
 ```
 
-**P10 · Judas Tadeo (Jude Thaddeus)** (attach P1)
+**P9 · Judas Tadeo (Jude Thaddeus)** (attach P1)
 ```
 Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A kind-faced man of about 36 with short curly brown hair, a rounded brown beard and gentle hopeful eyes, in an olive-green robe with a cream mantle over his shoulders. Bold, simple, instantly readable face.
 ```
 
-**P11 · Simón el Zelote (Simon the Zealot)** (attach P1)
+**P10 · Simón el Zelote (Simon the Zealot)** (attach P1)
 ```
 Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A rugged, fierce man of about 38 with a lean hard face, close-cropped dark hair, a dark stubble beard, a pale scar across one eyebrow and defiant eyes, a dark red cloth headband, in a dark brown tunic with a wide leather belt. Bold, simple, instantly readable face.
 ```
 
-**P12 · Judas Iscariote** (attach P1)
+**P11 · Judas Iscariote** (attach P1)
 ```
 Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A gaunt man of about 35 with dark hair, hollow cheeks, a short dark beard and troubled, guilty eyes glancing slightly away from the viewer, in a dark ochre tunic with a small leather money bag at his belt. Bold, simple, instantly readable face.
+```
+
+**P12 · Mateo (Matthew)** (attach P1)
+```
+Detailed comic-book illustration with clean confident black ink outlines and flat cel colours, like a modern graphic novel. Set in the first-century Middle East. Palette: warm sand, ochre, terracotta, olive green, cream linen, deep indigo and lamp gold, with ink black. Bright warm high-key daylight. Crisp detail on faces, robes and props, strong readable expressions. Natural, dignified Middle Eastern faces, no caricature. Cinematic 16:9 composition. No text, no letters, no numbers, no logos, no halos, no religious symbols. Head-and-shoulders portrait in exactly the same style and framing as the reference, centred, the head in the upper middle of the frame, looking straight at the viewer, on a plain flat warm cream background with nothing else in it. A well-groomed man of about 42 with a neatly trimmed dark beard and neat oiled hair, intelligent watchful eyes, in a finer deep indigo robe with a cream sash, a reed pen tucked into the sash: a former tax collector who became a writer. Bold, simple, instantly readable face.
 ```
 
 **J2 · Juan, anciano (old John, the twist)** (attach P4)
