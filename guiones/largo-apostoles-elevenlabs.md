@@ -2,7 +2,7 @@
 
 Paste each block as its own generation (each is under 5,000 characters). Save the takes as `narration/raw/largo-apostoles/block1.mp3`, `block2.mp3`, `block3.mp3`. Same voice and settings for all three.
 
-## Block 1 · Apertura → Andrés llega al mar (partes 0–4) · 4233 characters
+## Block 1 · Apertura → la dispersión (partes 0–4) · 4233 characters
 ```
 Es de noche. En el patio de la casa del sumo sacerdote hay un fuego encendido. Un pescador se acerca a calentarse las manos. Una muchacha lo mira a la cara. —Tú también estabas con él. —Mujer, no lo conozco. Lo dice tres veces. Y en ese momento, canta un gallo. Esa noche, los hombres que siguieron a Jesús durante tres años lo dejaron solo. Todos huyeron. Treinta años después, casi todos habían muerto… antes que volver a decir esa frase. Solo uno llegó a viejo. Y a ese… intentaron matarlo, y no pudieron. Esta es la historia de cómo murieron los doce apóstoles. Y casi toda… la Biblia no la cuenta.
 
