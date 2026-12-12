@@ -60,7 +60,8 @@ const makeCover = (c: CoverSpec, cta: boolean): React.FC<{t: number; fps: number
     const sub = Easing.inOut(Easing.cubic)(cl((t - 1.05) / 0.45));
     const ls = lines(c.title);
     const longest = Math.max(...ls.map((l) => l.length));
-    const boxW = c.no === '' && !cta ? 2300 : 1900;
+    const boxW = c.boxW ?? (c.no === '' && !cta ? 2300 : c.no && c.src ? 1900 : 1900);
+    const top = c.titleTop ?? (cta ? 980 : c.no ? 1050 : 820);
     const fs = Math.min(cta ? 300 : 340, boxW / (longest * 0.74));
     const right = c.side === 'r';
     const x = right ? PW - 230 : 230;
@@ -73,7 +74,7 @@ const makeCover = (c: CoverSpec, cta: boolean): React.FC<{t: number; fps: number
           {c.no ? (
             <div style={{position: 'absolute', left: 60, top: 40, width: 400, height: 420, background: C.oxblood, color: C.lampCream, fontFamily: FONT.stamp, textAlign: 'center', paddingTop: 34}}>
               <div style={{fontSize: 64, fontWeight: 700, letterSpacing: 8, lineHeight: 1}}>CAPÍTULO</div>
-              <div style={{fontSize: 250, fontWeight: 900, lineHeight: 1.1, color: C.gold}}>{c.no}</div>
+              <div style={{fontSize: c.no.length >= 4 ? 165 : c.no.length === 3 ? 200 : 250, fontWeight: 900, lineHeight: c.no.length >= 3 ? 1.5 : 1.1, color: C.gold, whiteSpace: 'nowrap'}}>{c.no}</div>
             </div>
           ) : (
             <div style={{position: 'absolute', left: 60, top: 40, width: 400, height: 420, background: C.oxblood, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -112,7 +113,7 @@ const makeCover = (c: CoverSpec, cta: boolean): React.FC<{t: number; fps: number
             position: 'absolute',
             left: right ? undefined : x,
             right: right ? PW - x : undefined,
-            top: cta ? 980 : c.no ? 1050 : 820,
+            top,
             transformOrigin: right ? '100% 50%' : '0 50%',
             transform: `scale(${titleS}) rotate(${right ? 2 : -2.5}deg)`,
             opacity: title,
@@ -139,7 +140,7 @@ const makeCover = (c: CoverSpec, cta: boolean): React.FC<{t: number; fps: number
             position: 'absolute',
             left: right ? undefined : x,
             right: right ? PW - x : undefined,
-            top: (cta ? 980 : c.no ? 1050 : 820) + ls.length * fs * 1.02 + 90,
+            top: top + ls.length * fs * 1.02 + 90,
             clipPath: right ? `inset(0 0 0 ${(1 - sub) * 100}%)` : `inset(0 ${(1 - sub) * 100}% 0 0)`,
           }}
         >

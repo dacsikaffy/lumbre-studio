@@ -674,8 +674,8 @@ const CardView: React.FC<{c: Card; p: Panel; frame: number; fps: number}> = ({c,
         <div
           style={{
             position: 'absolute',
-            right: 20,
-            bottom: 150,
+            right: 34,
+            top: 330,
             transform: `rotate(-14deg) scale(${interpolate(frame, [c.stamp.at * fps, c.stamp.at * fps + 4], [1.6, 1], {extrapolateRight: 'clamp'})})`,
             color: c.stamp.color ?? C.oxblood,
             border: `6px solid ${c.stamp.color ?? C.oxblood}`,

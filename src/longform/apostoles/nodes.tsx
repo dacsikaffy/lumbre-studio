@@ -485,7 +485,7 @@ const Label: React.FC<{x: number; y: number; u: number; k: number; name: string;
       position: 'absolute',
       left: x + dx * 34 * u,
       top: y + dy * 30 * u,
-      transform: `translate(${dx < 0 ? '-100%' : '0'}, ${dy < 0 ? '-100%' : '0'})`,
+      transform: `translate(${dx < 0 ? '-100%' : '0'}, ${dy < 0 ? '-100%' : dy === 0 ? '-50%' : '0'})`,
       opacity: k,
       background: gold ? C.ink : C.cream,
       border: `${5 * u}px solid ${C.ink}`,

@@ -52,6 +52,11 @@ export type CoverSpec = {
   focus?: [number, number];
   /** title side: the figure sits on the other side */
   side?: 'l' | 'r';
+  /** extra zoom of the cover image (move a centred portrait aside with `focus`) */
+  zoom?: number;
+  /** title box top (page px) and width for the font fit; defaults by cover kind */
+  titleTop?: number;
+  boxW?: number;
   stamp?: {text: string; t: number; color: string};
 };
 export type PageSpec = {tab: string; rows: Row[]; bubbles?: Bubble[]; boxes?: NarrBox[]; sfx?: SfxText[]; cards?: Card[]; extra?: string; cover?: CoverSpec};
@@ -133,7 +138,7 @@ const board = (name: string, start: number, end: number, specs: PageSpec[]): Boa
     let laid: (PSpec & {x: number; y: number; w: number; h: number})[];
     if (spec.cover) {
       const c = spec.cover;
-      laid = [{id: 'cover', src: c.src, node: c.node, focus: c.focus, ...COVER_PANEL}];
+      laid = [{id: 'cover', src: c.src, node: c.node, focus: c.focus, zoom: c.zoom, ...COVER_PANEL}];
       visits.push({t: c.at, page: pi, to: 'page', move: 0.6});
     } else {
       laid = layout(spec.rows);
@@ -391,7 +396,7 @@ const S_1 = board('ch1', A('paraEntender', -0.15), B('elPrimero'), [
 
 const TAB2 = 'II · EL PRIMERO';
 const S_2 = board('ch2', B('elPrimero'), B('aSantiago'), [
-  {tab: TAB2, rows: [], cover: {at: B('elPrimero'), no: 'II', title: 'EL PRIMERO', sub: 'Judas Iscariote · Matías', src: 'p11-judas', focus: [0.62, 0.4], side: 'l'}},
+  {tab: TAB2, rows: [], cover: {at: B('elPrimero'), no: 'II', title: 'EL PRIMERO', sub: 'Judas Iscariote · Matías', src: 'p11-judas', focus: [0.3, 0.4], zoom: 1.25, side: 'l'}},
   {
     tab: TAB2,
     rows: [
@@ -446,7 +451,7 @@ const S_2 = board('ch2', B('elPrimero'), B('aSantiago'), [
             id: 'frase',
             w: 1.5,
             cue: A('acostumbrate'),
-            node: {k: 'quote', text: 'La Biblia se calla… y la tradición no se pone de acuerdo.', t: A('seCalla', -0.6), t1: A('tradNo2', 1.0), dark: true, stamp: {text: 'ACOSTÚMBRATE', t: A('acostumbrate', 0.5), color: '#c9933f', at: [0.74, 0.18], rot: 6, size: 0.7}},
+            node: {k: 'quote', text: 'La Biblia se calla… y la tradición no se pone de acuerdo.', t: A('seCalla', -0.6), t1: A('tradNo2', 1.0), dark: true, stamp: {text: 'ACOSTÚMBRATE', t: A('acostumbrate', 0.5), color: '#c9933f', at: [0.62, 0.15], rot: 5, size: 0.55}},
           },
         ],
       },
@@ -465,14 +470,14 @@ const MAP_W = 3420;
 const MAP_H = 1620;
 const pin = (lon: number, lat: number, z = 1.7): {z: number; at: [number, number]} => ({z, at: panelAt(lon, lat, MAP_W, MAP_H)});
 const S_3 = board('ch3', B('aSantiago'), B('andresFue'), [
-  {tab: TAB3, rows: [], cover: {at: B('aSantiago'), no: 'III', title: 'LOS HIJOS DEL TRUENO', sub: 'Santiago y Juan', node: {k: 'portraits', srcs: [img('p03-santiago'), img('p04-juan')], names: ['Santiago', 'Juan'], t0: B('aSantiago', 0.2)}}},
+  {tab: TAB3, rows: [], cover: {at: B('aSantiago'), no: 'III', title: 'LOS HIJOS DEL TRUENO', sub: 'Santiago y Juan', titleTop: 1960, boxW: 1500, node: {k: 'portraits', srcs: [img('p03-santiago'), img('p04-juan')], names: ['Santiago', 'Juan'], t0: B('aSantiago', 0.2)}}},
   {
     tab: TAB3,
     rows: [
       {h: 1.15, cells: [{id: 'copa', src: '3-01', focus: [0.45, 0.45], cue: A('derecha', -0.2), cueAt: [0.32, 0.35], visits: [{t: A('puedenBeber', -0.35), at: [0.62, 0.5], move: 0.9}, {t: A('podemos', -0.35), at: [0.32, 0.3], move: 0.6}, {t: A('laBeberan', -0.3), z: 1.12, at: [0.48, 0.55], move: 0.8}]}]},
       {
         cells: [
-          {id: 'anio44', w: 0.75, cue: A('santiagoPrimero'), node: {k: 'year', prefix: 'AÑO', value: 44, t: A('anio44', -0.2), label: 'SANTIAGO FUE EL PRIMERO'}},
+          {id: 'anio44', w: 0.75, cue: A('santiagoPrimero'), node: {k: 'year', prefix: 'AÑO', value: 44, t: A('santiagoPrimero', 0.35), label: 'SANTIAGO FUE EL PRIMERO'}},
           {id: 'herodes', w: 1.4, src: '3-02', focus: [0.6, 0.35], cue: A('herodes'), visits: [{t: A('perseguir', -0.3), z: 1.45, at: [0.72, 0.2], move: 1.0}]},
         ],
       },
@@ -540,10 +545,10 @@ const S_3 = board('ch3', B('aSantiago'), B('andresFue'), [
               k: 'map',
               origin: {name: 'Jerusalén', lon: 35.2, lat: 31.8, t: A('andres4', -0.6)},
               pins: [
-                {name: 'Grecia', sub: 'Andrés', lon: 21.7, lat: 38.25, t: A('andres4'), dx: -1, dy: -1},
+                {name: 'Grecia', sub: 'Andrés', lon: 21.7, lat: 38.25, t: A('andres4'), dx: -1, dy: 0},
                 {name: 'India', sub: 'Tomás', lon: 80.3, lat: 13.1, t: A('tomas4'), dx: -1, dy: -1},
                 {name: 'Armenia', sub: 'Bartolomé', lon: 44.5, lat: 40.2, t: A('bartolome4'), dx: 1, dy: -1},
-                {name: 'Turquía', sub: 'Felipe', lon: 29.1, lat: 37.9, t: A('felipe4'), dx: -1, dy: 1},
+                {name: 'Turquía', sub: 'Felipe', lon: 29.1, lat: 37.9, t: A('felipe4'), dx: 1, dy: -1},
                 {name: 'Persia', sub: 'Simón y Judas Tadeo', lon: 52.5, lat: 32.6, t: A('simon4'), dx: 1, dy: 1},
               ],
             },
@@ -587,7 +592,7 @@ const S_3 = board('ch3', B('aSantiago'), B('andresFue'), [
 
 const TAB5 = 'V · ANDRÉS';
 const S_5 = board('ch5', B('andresFue'), B('aTomas'), [
-  {tab: TAB5, rows: [], cover: {at: B('andresFue'), no: 'V', title: 'ANDRÉS', sub: 'El que traía a otros', src: 'p02-andres', focus: [0.62, 0.38], side: 'l'}},
+  {tab: TAB5, rows: [], cover: {at: B('andresFue'), no: 'V', title: 'ANDRÉS', sub: 'El que traía a otros', src: 'p02-andres', focus: [0.3, 0.38], zoom: 1.25, side: 'l'}},
   {
     tab: TAB5,
     rows: [
@@ -621,7 +626,7 @@ const S_5 = board('ch5', B('andresFue'), B('aTomas'), [
 
 const TAB6 = 'VI · TOMÁS';
 const S_6 = board('ch6', B('aTomas'), B('felipeEs'), [
-  {tab: TAB6, rows: [], cover: {at: B('aTomas'), no: 'VI', title: 'TOMÁS', sub: 'El que más dudó', src: 'p07-tomas', focus: [0.62, 0.38], side: 'l'}},
+  {tab: TAB6, rows: [], cover: {at: B('aTomas'), no: 'VI', title: 'TOMÁS', sub: 'El que más dudó', src: 'p07-tomas', focus: [0.3, 0.38], zoom: 1.25, side: 'l'}},
   {
     tab: TAB6,
     rows: [
@@ -671,7 +676,7 @@ const S_6 = board('ch6', B('aTomas'), B('felipeEs'), [
 
 const TAB7 = 'VII · FELIPE';
 const S_7 = board('ch7', B('felipeEs'), B('deOtros'), [
-  {tab: TAB7, rows: [], cover: {at: B('felipeEs'), no: 'VII', title: 'FELIPE', sub: 'La pregunta sencilla', src: 'p05-felipe', focus: [0.62, 0.38], side: 'l'}},
+  {tab: TAB7, rows: [], cover: {at: B('felipeEs'), no: 'VII', title: 'FELIPE', sub: 'La pregunta sencilla', src: 'p05-felipe', focus: [0.3, 0.38], zoom: 1.25, side: 'l'}},
   {
     tab: TAB7,
     rows: [
@@ -707,7 +712,7 @@ const S_8 = board('ch8', B('deOtros'), B('juan'), [
   {
     tab: TAB8,
     rows: [],
-    cover: {at: B('deOtros'), no: 'VIII', title: 'LOS OLVIDADOS', sub: 'De otros sabemos todavía menos', node: {k: 'portraits', srcs: [img('p06-bartolome'), img('p12-mateo'), img('p08-santiago-alfeo'), img('p10-simon'), img('p09-tadeo')], names: [], t0: B('deOtros', 0.2)}},
+    cover: {at: B('deOtros'), no: 'VIII', title: 'LOS OLVIDADOS', sub: 'De otros sabemos todavía menos', titleTop: 1880, boxW: 1700, node: {k: 'portraits', srcs: [img('p06-bartolome'), img('p12-mateo'), img('p08-santiago-alfeo'), img('p10-simon'), img('p09-tadeo')], names: [], t0: B('deOtros', 0.2)}},
   },
   {
     tab: TAB8,
@@ -745,7 +750,7 @@ const S_8 = board('ch8', B('deOtros'), B('juan'), [
     ],
     bubbles: [{panel: 'armenia', at: [0.22, 0.14], tail: [0.38, 0.14], text: '¿De Nazaret puede salir algo bueno?', t: A('nazaret', -0.2), until: A('armenia8', -0.3), width: 760}],
     boxes: [{panel: 'mesa', corner: 'tr', text: 'Dejó su mesa en una tarde.', t: A('mesa8', 0.1), width: 760}],
-    cards: [{panel: 'armenia', at: [0.82, 0.66], t: A('armenia8', -0.2), photo: face('p06-bartolome'), lines: ['BARTOLOMÉ', 'Armenia', 'uno de sus fundadores'], stamp: {text: 'TRADICIÓN', at: A('armenia8', 0.5), color: TRA}, rotate: 4}],
+    cards: [{panel: 'armenia', at: [0.76, 0.6], t: A('armenia8', -0.2), photo: face('p06-bartolome'), lines: ['BARTOLOMÉ', 'Armenia', 'uno de sus fundadores'], stamp: {text: 'TRADICIÓN', at: A('armenia8', 0.5), color: TRA}, rotate: 4}],
   },
   {
     tab: TAB8,
@@ -778,7 +783,7 @@ const S_8 = board('ch8', B('deOtros'), B('juan'), [
 
 const TAB9 = 'IX · JUAN';
 const S_9 = board('ch9', B('juan'), B('yPedro'), [
-  {tab: TAB9, rows: [], cover: {at: B('juan'), no: 'IX', title: 'EL QUE NO PUDIERON MATAR', sub: 'Juan, el otro hijo del trueno', src: 'j2-juan-anciano', focus: [0.62, 0.36], side: 'l'}},
+  {tab: TAB9, rows: [], cover: {at: B('juan'), no: 'IX', title: 'EL QUE NO PUDIERON MATAR', sub: 'Juan, el otro hijo del trueno', src: 'j2-juan-anciano', focus: [0.3, 0.36], zoom: 1.25, side: 'l'}},
   {
     tab: TAB9,
     rows: [
@@ -868,7 +873,7 @@ const S_9 = board('ch9', B('juan'), B('yPedro'), [
 
 const TAB10 = 'X · PEDRO';
 const S_10 = board('ch10', B('yPedro'), B('once'), [
-  {tab: TAB10, rows: [], cover: {at: B('yPedro'), no: 'X', title: 'ESTA VEZ, NO', sub: 'Pedro', src: 'tc-pedro-anciano', focus: [0.72, 0.4], side: 'l'}},
+  {tab: TAB10, rows: [], cover: {at: B('yPedro'), no: 'X', title: 'ESTA VEZ, NO', sub: 'Pedro', src: 'tc-pedro-anciano', focus: [0.3, 0.4], zoom: 1.25, side: 'l'}},
   {
     tab: TAB10,
     rows: [
@@ -903,7 +908,7 @@ const S_10 = board('ch10', B('yPedro'), B('once'), [
       {
         cells: [
           {id: 'viejo', w: 1.35, cue: A('cuandoSeas', -0.4), node: {k: 'quote', text: 'Cuando seas viejo, extenderás tus manos, y otro te llevará a donde no quieras.', ref: 'Juan 21:18', t: A('cuandoSeas'), t1: A('treinta10', -0.3), stamp: {text: 'BIBLIA', t: A('treinta10', -0.2), color: BIB}}},
-          {id: 'roma64', w: 1, cue: A('treinta10'), node: {k: 'year', prefix: 'AÑO', value: 64, t: A('roma10', -0.2), label: 'ROMA'}},
+          {id: 'roma64', w: 1, cue: A('treinta10'), node: {k: 'year', prefix: 'AÑO', value: 64, from: 33, t: A('treinta10', 0.15), t1: A('anio64', 0.1), label: 'ROMA'}},
         ],
       },
     ],
