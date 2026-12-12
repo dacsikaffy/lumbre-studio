@@ -276,3 +276,116 @@ export const ApoThumbMesaSerif: React.FC = () => (
     </div>
   </Mesa>
 );
+
+/* ---------- D "SOLO UNO" (12 Dec 2026): the promise of the title at a glance. A gallery wall of the twelve portraits:
+ * eleven in cold shadow, Juan the only one in the lamp's light, stepping out of the row in a gold frame.
+ * No X's or clip-art: one lit scene (shared light pool, frames that catch it, grain), so it doesn't read as a collage.
+ * All twelve Flow portraits share one framing (face centred at x 0.50, y 0.40, face ≈ 0.24 of the width). */
+const D_ORDER = ['p01-pedro', 'p02-andres', 'p03-santiago', 'p05-felipe', 'p04-juan', 'p06-bartolome', 'p07-tomas', 'p12-mateo', 'p08-santiago-alfeo', 'p09-tadeo', 'p10-simon', 'p11-judas'];
+const TW = 150;
+const TH = 184;
+const TG = 13;
+const GX0 = 1280 - 30 - (4 * TW + 3 * TG);
+const GY0 = (720 - (3 * TH + 2 * TG)) / 2;
+
+const Portrait: React.FC<{f: string; w: number; h: number; lit: boolean}> = ({f, w, h, lit}) => {
+  const iw = (w * 0.62) / 0.24; // face fills ~62 % of the tile width (and the image overfills the tile)
+  const ih = (iw * 1536) / 2752;
+  return (
+    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
+      <Img
+        src={cast(f)}
+        style={{
+          position: 'absolute',
+          width: iw,
+          height: ih,
+          left: w / 2 - iw * 0.5,
+          top: h * 0.45 - ih * 0.4,
+          filter: lit ? 'brightness(1.12) contrast(1.08) saturate(1.25)' : 'grayscale(0.92) sepia(0.2) brightness(0.36) contrast(1.25)',
+        }}
+      />
+      {!lit && <div style={{position: 'absolute', inset: 0, background: 'rgba(30,48,96,0.55)', mixBlendMode: 'multiply'}} />}
+      {lit && <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 70% at 30% 35%, rgba(255,200,120,0.35) 0%, rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />}
+      {/* inner shadow so the image sits inside the frame */}
+      <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 18px rgba(0,0,0,0.75)'}} />
+    </div>
+  );
+};
+
+const Frame: React.FC<{x: number; y: number; w: number; h: number; lit?: boolean; children: React.ReactNode}> = ({x, y, w, h, lit, children}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      width: w,
+      height: h,
+      padding: lit ? 9 : 6,
+      boxSizing: 'border-box',
+      background: lit ? 'linear-gradient(145deg, #fff1b8 0%, #f2b232 30%, #a8650f 60%, #ffd76a 100%)' : 'linear-gradient(145deg, #4a3624 0%, #241a10 50%, #3a2a1a 100%)',
+      boxShadow: lit ? '0 0 34px 8px rgba(255,190,80,0.55), 0 18px 34px rgba(0,0,0,0.8)' : '0 10px 20px rgba(0,0,0,0.7)',
+    }}
+  >
+    <div style={{position: 'relative', width: '100%', height: '100%'}}>{children}</div>
+  </div>
+);
+
+export const ApoThumbSoloUno: React.FC = () => {
+  const JI = D_ORDER.indexOf('p04-juan');
+  const jx = GX0 + (JI % 4) * (TW + TG);
+  const jy = GY0 + Math.floor(JI / 4) * (TH + TG);
+  const S = 1.42;
+  const lightX = jx + TW / 2;
+  const lightY = jy + TH / 2;
+  return (
+    <AbsoluteFill style={{background: '#0b0705'}}>
+      {/* the wall: dark plaster, the lamp's pool around Juan */}
+      <Img src={staticFile('kothon/tex/paper.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.34, filter: 'sepia(1) brightness(0.5) contrast(1.4)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle 520px at ${lightX}px ${lightY}px, rgba(255,170,70,0.42) 0%, rgba(200,110,30,0.16) 38%, rgba(0,0,0,0) 72%)`}} />
+      {D_ORDER.map((f, i) => {
+        if (i === JI) return null;
+        const x = GX0 + (i % 4) * (TW + TG);
+        const y = GY0 + Math.floor(i / 4) * (TH + TG);
+        return (
+          <Frame key={f} x={x} y={y} w={TW} h={TH}>
+            <Portrait f={f} w={TW - 12} h={TH - 12} lit={false} />
+          </Frame>
+        );
+      })}
+      {/* the lamp's light spills over the frames nearest Juan */}
+      <AbsoluteFill style={{background: `radial-gradient(circle 300px at ${lightX}px ${lightY}px, rgba(255,180,90,0.22) 0%, rgba(0,0,0,0) 100%)`, mixBlendMode: 'screen'}} />
+      {/* Juan steps out of the row */}
+      <Frame x={jx + (TW - TW * S) / 2 + 6} y={jy + (TH - TH * S) / 2} w={TW * S} h={TH * S} lit>
+        <Portrait f="p04-juan" w={TW * S - 18} h={TH * S - 18} lit />
+      </Frame>
+      <div
+        style={{
+          position: 'absolute',
+          left: jx + 6 + TW / 2 - 62,
+          top: jy + (TH + TH * S) / 2 - 8,
+          width: 124,
+          textAlign: 'center',
+          padding: '3px 0 2px',
+          background: 'linear-gradient(180deg, #ffe48a, #c9862a)',
+          border: '2px solid #4a2606',
+          fontFamily: CINZEL,
+          fontSize: 26,
+          color: '#2a1404',
+          letterSpacing: 3,
+          boxShadow: '0 6px 12px rgba(0,0,0,0.7)',
+        }}
+      >
+        JUAN
+      </div>
+      {/* type */}
+      <div style={{position: 'absolute', left: 30, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0}}>
+        <GoldWord text="solo" size={142} font={CINZEL} spacing={4} depth={8} />
+        <GoldWord text="uno" size={196} font={CINZEL} spacing={6} depth={10} />
+      </div>
+      {/* grade: vignette and grain, one image */}
+      <Img src={staticFile('kothon/tex/paper.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.1, mixBlendMode: 'overlay'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 80% at 55% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle 520px at ${lightX}px ${lightY}px, rgba(255,210,140,0.08) 0%, rgba(0,0,0,0) 60%)`, mixBlendMode: 'screen'}} />
+    </AbsoluteFill>
+  );
+};

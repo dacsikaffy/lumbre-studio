@@ -49,7 +49,7 @@ import {WomenVideo, WV_FPS, womenDurationFrames} from './longform/WomenVideo';
 import {ArcaThumbProcesion, ArcaThumbBrillo, ArcaThumbCueva} from './longform/ArcaThumb';
 import {MagThumbDespues, MagThumbMito, MagThumbNombre} from './longform/MagdalenaThumb';
 import {APO_FRAMES, ApostolesVideo} from './longform/apostoles/ApostolesVideo';
-import {ApoThumbWall, ApoThumbFuego, ApoThumbAbajo, ApoThumbWall2, ApoThumbFuego2, ApoThumbAbajo2, ApoThumbMesa, ApoThumbMesaSerif} from './longform/ApostolesThumb';
+import {ApoThumbWall, ApoThumbFuego, ApoThumbAbajo, ApoThumbWall2, ApoThumbFuego2, ApoThumbAbajo2, ApoThumbMesa, ApoThumbMesaSerif, ApoThumbSoloUno} from './longform/ApostolesThumb';
 import {MagdalenaVideo, MV_FPS, magDurationFrames} from './longform/MagdalenaVideo';
 import {BrandLogo, BrandBannerYT, BrandCoverFB} from './brand/Brand';
 import {Culpa, CULPA_DURATION, CulpaVertical, CULPA_VERTICAL_DURATION} from './film/Culpa';
@@ -91,6 +91,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Apostoles-Thumb-C-Abajo2" component={ApoThumbAbajo2} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="Apostoles-Thumb-A3-Mesa" component={ApoThumbMesa} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="Apostoles-Thumb-A3-Mesa-Serif" component={ApoThumbMesaSerif} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="Apostoles-Thumb-D-SoloUno" component={ApoThumbSoloUno} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="LUM-Apostoles" component={ApostolesVideo} durationInFrames={APO_FRAMES} fps={30} width={1920} height={1080} defaultProps={{narration: true}} />
       <Composition id="Magdalena-Thumb-Despues" component={MagThumbDespues} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="Magdalena-Thumb-Mito" component={MagThumbMito} durationInFrames={1} fps={30} width={1280} height={720} />
