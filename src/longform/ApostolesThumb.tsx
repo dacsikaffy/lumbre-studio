@@ -294,20 +294,19 @@ const Portrait: React.FC<{f: string; w: number; h: number; lit: boolean}> = ({f,
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
       <Img
-        src={lit ? cast(f) : staticFile(`longform/apostoles/comic/duo/${f}.jpg`)}
+        src={cast(f)}
         style={{
           position: 'absolute',
           width: iw,
           height: ih,
           left: w / 2 - iw * 0.5,
           top: h * 0.45 - ih * 0.4,
-          filter: lit ? 'brightness(1.12) contrast(1.08) saturate(1.25)' : 'brightness(0.84) contrast(1.08) saturate(0.5)',
+          filter: lit ? 'brightness(1.12) contrast(1.08) saturate(1.25)' : 'brightness(1.03) contrast(1.05) saturate(1.1)',
         }}
       />
-      {!lit && <div style={{position: 'absolute', inset: 0, background: 'rgba(70,95,170,0.24)', mixBlendMode: 'multiply'}} />}
       {lit && <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 70% at 30% 35%, rgba(255,200,120,0.35) 0%, rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />}
       {/* inner shadow so the image sits inside the frame */}
-      <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 18px rgba(0,0,0,0.75)'}} />
+      <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 10px rgba(40,25,10,0.35)'}} />
     </div>
   );
 };
@@ -323,7 +322,7 @@ const Frame: React.FC<{x: number; y: number; w: number; h: number; lit?: boolean
       padding: lit ? 9 : 6,
       boxSizing: 'border-box',
       background: lit ? 'linear-gradient(145deg, #fff1b8 0%, #f2b232 30%, #a8650f 60%, #ffd76a 100%)' : 'linear-gradient(145deg, #a8763c 0%, #5a3a1c 50%, #8a5e2e 100%)',
-      boxShadow: lit ? '0 0 46px 14px rgba(255,200,90,0.7), 0 18px 34px rgba(0,0,0,0.8)' : '0 10px 20px rgba(0,0,0,0.7)',
+      boxShadow: lit ? '0 0 46px 14px rgba(255,190,70,0.75), 0 16px 30px rgba(80,50,20,0.45)' : '0 8px 16px rgba(80,55,25,0.35)',
     }}
   >
     <div style={{position: 'relative', width: '100%', height: '100%'}}>{children}</div>
@@ -338,10 +337,10 @@ export const ApoThumbSoloUno: React.FC = () => {
   const lightX = jx + TW / 2;
   const lightY = jy + TH / 2;
   return (
-    <AbsoluteFill style={{background: '#2a180c'}}>
+    <AbsoluteFill style={{background: '#f7f0e2'}}>
       {/* the wall: dark plaster, the lamp's pool around Juan */}
-      <Img src={staticFile('kothon/tex/paper.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5, filter: 'sepia(1) brightness(0.72) contrast(1.3)'}} />
-      <AbsoluteFill style={{background: `radial-gradient(circle 520px at ${lightX}px ${lightY}px, rgba(255,190,90,0.7) 0%, rgba(230,130,40,0.32) 40%, rgba(0,0,0,0) 78%)`}} />
+      <Img src={staticFile('kothon/tex/paper.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.16, mixBlendMode: 'multiply'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle 520px at ${lightX}px ${lightY}px, rgba(255,205,110,0.5) 0%, rgba(250,190,100,0.18) 40%, rgba(255,255,255,0) 78%)`}} />
       {D_ORDER.map((f, i) => {
         if (i === JI) return null;
         const x = GX0 + (i % 4) * (TW + TG);
@@ -384,7 +383,7 @@ export const ApoThumbSoloUno: React.FC = () => {
       </div>
       {/* grade: vignette and grain, one image */}
       <Img src={staticFile('kothon/tex/paper.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.1, mixBlendMode: 'overlay'}} />
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 80% at 55% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.38) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 80% at 55% 50%, rgba(0,0,0,0) 62%, rgba(120,85,40,0.22) 100%)'}} />
       <AbsoluteFill style={{background: `radial-gradient(circle 520px at ${lightX}px ${lightY}px, rgba(255,210,140,0.08) 0%, rgba(0,0,0,0) 60%)`, mixBlendMode: 'screen'}} />
     </AbsoluteFill>
   );
