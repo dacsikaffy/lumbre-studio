@@ -48,3 +48,5 @@ scripts/race-stills.mjs
 Thumbs.db
 public/kothon/ep04/ep04-mix.wav
 public/kothon/shorts/*-mix.wav
+public/longform/apostoles/mix.wav
+__pycache__/
