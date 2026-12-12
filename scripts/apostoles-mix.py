@@ -20,9 +20,10 @@ LEVELS = os.path.join(ROOT, 'public/longform/apostoles/levels.json')
 TMP = os.environ.get('TMPDIR', '/tmp')
 SR = 48000
 DUCK = 7.0
-MUSIC_LUFS = -31.0
-ROOM_LUFS = -37.0
+MUSIC_LUFS = -26.0
+ROOM_LUFS = -34.0
 XF = 2.0
+FX_TRIM = -4.0  # whole SFX bus: sits ~1.5 dB under the voice, like FILE 004
 
 
 def run(cmd, **kw):
@@ -156,7 +157,7 @@ fx = np.zeros((N, 2), dtype=np.float32)
 TRIM = {'impacto-bajo-1.mp3': -3.0, 'impacto-cine-1.mp3': -2.0, 'page-flip-01a.mp3': -1.0}
 for e in D['sfx']:
     trim = TRIM.get(os.path.basename(e['f']), 0.0)
-    place(fx, e['f'], e['t'], e['db'] + trim, e.get('ss') or 0, e.get('d'), e.get('fi') or 0.01, e.get('fo') or 0.08)
+    place(fx, e['f'], e['t'], e['db'] + trim + FX_TRIM, e.get('ss') or 0, e.get('d'), e.get('fi') or 0.01, e.get('fo') or 0.08)
 
 
 def limit(bus, ceil_db, look=0.004, rel=0.09):
@@ -179,6 +180,7 @@ def limit(bus, ceil_db, look=0.004, rel=0.09):
 
 
 print(f"sfx bus limiter: {limit(fx, -8.0):.1f} dB at most")
+print(f"room bus limiter: {limit(room, -16.0):.1f} dB at most")
 print(f"{len(D['beds'])} beds, {len(D['room'])} room, {len(D['sfx'])} sfx, {len(_cache)} files")
 
 # ---- ducking ----
